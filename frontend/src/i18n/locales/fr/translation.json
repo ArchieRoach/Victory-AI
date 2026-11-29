@@ -872,7 +872,8 @@
       "startASquadSo": "Crée un squad pour que tes amis soient prévenus quand tu passes en direct, et ton premier moment fort viendra facilement →",
       "yourCameraAndMicrophone": "Ta caméra et ton micro seront utilisés pour diffuser en direct.",
       "everyone": "Tout le monde",
-      "squadOnly2": "Squad uniquement"
+      "squadOnly2": "Squad uniquement",
+      "alsoLiveOn": "Aussi en direct sur {{platforms}}"
     },
     "highlightsPage": {
       "goLive": "Passer en direct",
@@ -2570,7 +2571,10 @@
       "portrait": "Portrait (Reels)",
       "landscape": "Paysage",
       "earbudsTip": "Connecte des écouteurs pour une meilleure expérience : les annonces vont directement dans tes oreilles.",
-      "dontShowAgain": "Ne plus afficher"
+      "dontShowAgain": "Ne plus afficher",
+      "styleShadow": "Fight Coach · Shadow",
+      "styleBag": "Fight Coach · Sac",
+      "styleSparring": "Fight Coach · Sparring"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Lien copié : envoie-le à un parent",
@@ -3165,6 +3169,82 @@
       "share": "Partager",
       "save": "Enregistrer la vidéo",
       "note": "Vertical 9:16 avec les annonces du coach. Sans le bruit de la salle."
+    },
+    "nav": {
+      "team": "Équipe",
+      "fight": "Fight",
+      "sc": "S&C",
+      "promoter": "Promoteur",
+      "profile": "Profil"
+    },
+    "merchFeeds": {
+      "copied": "Lien copié",
+      "title": "Vends sur Instagram et TikTok",
+      "line": "Tes {{count}} articles, prêts pour Instagram Shopping et TikTok Shop. L'achat se fait ici, donc la Protection acheteur s'applique.",
+      "meta": "Instagram et Facebook",
+      "metaHow": "Commerce Manager → Catalogue → Sources de données → Flux de données → Flux programmé. Colle ce lien et choisis quotidien.",
+      "copyMeta": "Copier le lien du flux Instagram",
+      "tiktok": "TikTok Shop",
+      "tiktokHow": "Seller Center → Produits → Ajouter en masse. Télécharge ce fichier et copie chaque colonne dans le modèle TikTok.",
+      "downloadTiktok": "Télécharger le fichier TikTok Shop"
+    },
+    "streamDestinations": {
+      "youtubeHelp": "YouTube Studio → Créer → Passer au direct → Diffusion. Copie l'URL et la clé de flux.",
+      "tiktokHelp": "TikTok LIVE Center → Passer en LIVE → copie l'URL du serveur et la clé. Nécessite l'accès TikTok LIVE.",
+      "instagramHelp": "Sur ordinateur : Instagram → Créer → Vidéo en direct. Copie l'URL et la clé. Instagram donne une nouvelle clé à chaque live.",
+      "adultsOnly": "Diffuser en même temps sur YouTube, TikTok et Instagram, c'est pour les 18 ans et plus. Tu peux toujours passer en direct sur Victory AI.",
+      "saved": "Enregistré. Ton prochain live part sur chaque plateforme activée.",
+      "couldntSave": "Impossible d'enregistrer",
+      "title": "En direct partout à la fois",
+      "line": "Colle la clé de flux de chaque plateforme une fois. Ton prochain live part sur toutes. Les lives réservés à ta squad restent dans Victory AI.",
+      "keySaved": "Clé enregistrée ({{hint}})",
+      "serverUrl": "URL du serveur (rtmp://…)",
+      "keepKey": "Laisse vide pour garder la clé enregistrée",
+      "pasteKey": "Colle ta clé de flux",
+      "save": "Enregistrer"
+    },
+    "teamCards": {
+      "yourTeam": "Ton équipe"
+    },
+    "coaches": {
+      "fightTitle": "Fight Coach",
+      "fightLine": "Shadow, sac et sparring. Annonce tes combos et note tes rounds.",
+      "scTitle": "Coach S&C",
+      "scLine": "Circuits en direct, HIIT et Tabata. Annonce chaque exercice et chaque repos.",
+      "promoterTitle": "Promoteur",
+      "promoterLine": "Passe en direct sur YouTube, TikTok et Instagram en même temps, et vends ton merch."
+    },
+    "fightHub": {
+      "shadow": "Shadow boxing",
+      "shadowLine": "Ton coach annonce les combos et ta caméra compte chaque coup.",
+      "bag": "Sac",
+      "bagLine": "Combos au sac. Filme-le et fais noter tes rounds.",
+      "sparring": "Sparring",
+      "sparringLine": "Pas d'annonces, juste le chrono. Filme-le et ton coach note ce qui s'est passé.",
+      "compare": "À côté d'un pro",
+      "compareLine": "Regarde ton round à côté de celui d'un pro.",
+      "timer": "Juste le chrono",
+      "timerLine": "Cloche et repos pour les pattes d'ours ou le sac, caméra allumée."
+    },
+    "promoterHub": {
+      "goLive": "Passer en direct",
+      "shop": "Merch",
+      "yourShop": "Ta boutique",
+      "yourShopLine": "Mets ton merch en vente, vois les commandes. Tu gardes 100 % du prix et de la livraison.",
+      "becomePro": "Vends du merch en tant que pro vérifié",
+      "becomeProLine": "Les pros ont une Fighter Card et leur propre boutique.",
+      "more": "Plus",
+      "earnings": "Tes gains",
+      "earningsLine": "Les cadeaux de tes lives et les ventes de ta boutique, au même endroit.",
+      "share": "Clips pour Reels et TikTok",
+      "shareLine": "Termine un round filmé, puis touche « Partage ton round » dans les résultats.",
+      "watch": "Qui est en direct",
+      "watchLine": "Les boxeurs qui streament en ce moment."
+    },
+    "scHub": {
+      "sessions": "Séances en direct",
+      "build": "Crée la tienne",
+      "buildLine": "Choisis tes exercices, temps d'effort et de repos. Ton coach les annonce en direct."
     }
   },
   "feedback": {
@@ -3319,7 +3399,9 @@
       "anytimeLabel": "À tout moment",
       "helpTitle": "Bloqué ? Demande ici.",
       "helpBody": "Demande à Victory répond à tes questions sur l'app et peut transmettre le reste à l'équipe.",
-      "startBody": "Un round de 3 minutes avec {{partner}}. C'est toute ta première séance."
+      "startBody": "Un round de 3 minutes avec {{partner}}. C'est toute ta première séance.",
+      "fightTitle": "Ton Fight Coach est ici.",
+      "fightBody": "Shadow, sac et sparring. Ton coach S&C et ton promoteur ont leurs onglets à côté."
     }
   }
 }

@@ -25,8 +25,8 @@ export function walkthroughSteps(user) {
       body: tx("lib.walkthrough.startBody", "One 3-minute round with {{partner}}. That's your whole first session.", { partner: ctx.partner }) },
     { target: "partner-condition", label: tx("lib.walkthrough.thenLabel", "Your partner"), title: tx("lib.walkthrough.meetPartner", "Meet {{partner}}.", { partner: ctx.partner }),
       body: tipText("home_partner", ctx) },
-    { target: "nav-train", label: tx("lib.walkthrough.nextTimeLabel", "Next time"), title: tx("lib.walkthrough.trainTitle", "Every session starts here."),
-      body: tx("lib.walkthrough.trainBody", "Pick your round, turn on video if you want a score, and press start.") },
+    { target: "nav-fight", label: tx("lib.walkthrough.nextTimeLabel", "Next time"), title: tx("lib.walkthrough.fightTitle", "Your Fight Coach lives here."),
+      body: tx("lib.walkthrough.fightBody", "Shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it.") },
     { target: "help-button", label: tx("lib.walkthrough.anytimeLabel", "Any time"), title: tx("lib.walkthrough.helpTitle", "Stuck? Ask here."),
       body: tx("lib.walkthrough.helpBody", "Ask Victory answers questions about the app, and can pass anything else to the team.") },
   ];

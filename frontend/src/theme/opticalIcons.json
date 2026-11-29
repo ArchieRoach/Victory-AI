@@ -91,6 +91,7 @@
   "MoreVertical",
   "Mountain",
   "Music",
+  "Music2",
   "Package",
   "Palette",
   "PartyPopper",
@@ -102,6 +103,7 @@
   "QrCode",
   "Radio",
   "RefreshCw",
+  "Repeat",
   "Rocket",
   "RotateCcw",
   "ScanEye",
@@ -149,10 +151,12 @@
   "Volume2",
   "VolumeX",
   "Vote",
+  "Wallet",
   "Wifi",
   "WifiOff",
   "X",
   "XCircle",
+  "Youtube",
   "Zap"
  ],
  "nudges": {
@@ -307,6 +311,10 @@
   "lucide-music": [
    -5.9,
    0
+  ],
+  "lucide-music2": [
+   5.9,
+   -3.5
   ],
   "lucide-play": [
    6,

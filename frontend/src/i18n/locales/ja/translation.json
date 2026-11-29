@@ -872,7 +872,8 @@
       "startASquadSo": "スクワッドを作れば、ライブ開始時に友達へ通知が届き、最初のハイライトも簡単に →",
       "yourCameraAndMicrophone": "ライブ配信にカメラとマイクを使用します。",
       "everyone": "全員",
-      "squadOnly2": "スクワッド限定"
+      "squadOnly2": "スクワッド限定",
+      "alsoLiveOn": "{{platforms}}でも配信中"
     },
     "highlightsPage": {
       "goLive": "ライブ配信",
@@ -2570,7 +2571,10 @@
       "portrait": "縦（リール）",
       "landscape": "横",
       "earbudsTip": "イヤホンをつなぐと快適です。コールが直接耳に届きます。",
-      "dontShowAgain": "今後表示しない"
+      "dontShowAgain": "今後表示しない",
+      "styleShadow": "ファイトコーチ・シャドー",
+      "styleBag": "ファイトコーチ・サンドバッグ",
+      "styleSparring": "ファイトコーチ・スパーリング"
     },
     "merchSheet": {
       "linkCopiedSendIt": "リンクをコピーしました：保護者に送ってください",
@@ -3165,6 +3169,82 @@
       "share": "シェア",
       "save": "動画を保存",
       "note": "縦9:16でコーチのコール入り。ジムの騒音は入りません。"
+    },
+    "nav": {
+      "team": "チーム",
+      "fight": "ファイト",
+      "sc": "S&C",
+      "promoter": "プロモーター",
+      "profile": "プロフィール"
+    },
+    "merchFeeds": {
+      "copied": "リンクをコピーしました",
+      "title": "InstagramとTikTokで販売",
+      "line": "あなたの{{count}}件の商品をInstagramショッピングとTikTok Shop向けに用意しました。購入はここで行うので購入者保護がそのまま適用されます。",
+      "meta": "InstagramとFacebook",
+      "metaHow": "コマースマネージャ → カタログ → データソース → データフィード → スケジュールフィード。このリンクを貼り付け、毎日を選択。",
+      "copyMeta": "Instagramフィードのリンクをコピー",
+      "tiktok": "TikTok Shop",
+      "tiktokHow": "セラーセンター → 商品 → 一括追加。このファイルをダウンロードし、各列をTikTokのテンプレートにコピー。",
+      "downloadTiktok": "TikTok Shop用ファイルをダウンロード"
+    },
+    "streamDestinations": {
+      "youtubeHelp": "YouTube Studio → 作成 → ライブ配信を開始 → エンコーダ配信。ストリームURLとキーをコピー。",
+      "tiktokHelp": "TikTok LIVEセンター → LIVEを開始 → サーバーURLとストリームキーをコピー。TikTok LIVEの権限が必要です。",
+      "instagramHelp": "パソコンで：Instagram → 作成 → ライブ動画。URLとキーをコピー。Instagramは配信ごとに新しいキーを出します。",
+      "adultsOnly": "YouTube・TikTok・Instagramへの同時配信は18歳以上が対象です。Victory AI内での配信はできます。",
+      "saved": "保存しました。次のライブはオンにした全プラットフォームに配信されます。",
+      "couldntSave": "保存できませんでした",
+      "title": "どこでも同時にライブ",
+      "line": "各プラットフォームのストリームキーを一度貼るだけ。次のライブが全部に配信されます。スクワッド限定ライブはVictory AI内だけです。",
+      "keySaved": "キー保存済み（{{hint}}）",
+      "serverUrl": "サーバーURL（rtmp://…）",
+      "keepKey": "保存済みのキーを使う場合は空欄のまま",
+      "pasteKey": "ストリームキーを貼り付け",
+      "save": "保存"
+    },
+    "teamCards": {
+      "yourTeam": "あなたのチーム"
+    },
+    "coaches": {
+      "fightTitle": "ファイトコーチ",
+      "fightLine": "シャドー、サンドバッグ、スパーリング。コンビネーションをコールし、ラウンドを採点。",
+      "scTitle": "S&Cコーチ",
+      "scLine": "ライブサーキット、HIIT、タバタ。すべての種目と休憩をコール。",
+      "promoterTitle": "プロモーター",
+      "promoterLine": "YouTube・TikTok・Instagramで同時ライブ、グッズ販売も。"
+    },
+    "fightHub": {
+      "shadow": "シャドーボクシング",
+      "shadowLine": "コーチがコンビネーションをコールし、カメラがパンチを数えます。",
+      "bag": "サンドバッグ",
+      "bagLine": "サンドバッグでコンビネーション。撮影してラウンドを採点。",
+      "sparring": "スパーリング",
+      "sparringLine": "コールなし、時計だけ。撮影すればコーチが内容を採点します。",
+      "compare": "プロと並べて比較",
+      "compareLine": "自分のラウンドをプロの横で見る。",
+      "timer": "ラウンドタイマーだけ",
+      "timerLine": "ミットやサンドバッグ用のゴングと休憩、カメラ付き。"
+    },
+    "promoterHub": {
+      "goLive": "ライブを始める",
+      "shop": "グッズ",
+      "yourShop": "あなたのショップ",
+      "yourShopLine": "グッズを出品し注文を確認。商品代と送料は100%あなたのもの。",
+      "becomePro": "認証プロとしてグッズを販売",
+      "becomeProLine": "プロはファイターカードと自分のグッズショップを持てます。",
+      "more": "その他",
+      "earnings": "あなたの収益",
+      "earningsLine": "ライブのギフトとショップ売上をまとめて。",
+      "share": "リール・TikTok用クリップ",
+      "shareLine": "撮影したラウンドを終えたら、結果画面で「ラウンドをシェア」をタップ。",
+      "watch": "ライブ中の人",
+      "watchLine": "今配信中のファイター。"
+    },
+    "scHub": {
+      "sessions": "ライブセッション",
+      "build": "自分で作る",
+      "buildLine": "種目、運動・休憩時間を選ぶと、コーチがライブでコールします。"
     }
   },
   "feedback": {
@@ -3319,7 +3399,9 @@
       "anytimeLabel": "いつでも",
       "helpTitle": "困ったらここで質問。",
       "helpBody": "Victoryに聞くはアプリの質問に答え、それ以外はチームに伝えられます。",
-      "startBody": "{{partner}}と3分間1ラウンド。それが最初のセッションのすべてです。"
+      "startBody": "{{partner}}と3分間1ラウンド。それが最初のセッションのすべてです。",
+      "fightTitle": "ファイトコーチはここです。",
+      "fightBody": "シャドー、サンドバッグ、スパーリング。S&Cコーチとプロモーターは隣のタブにいます。"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import {
@@ -453,6 +453,16 @@ export default function TimerPage() {
   }, []);
 
   const mine = (data?.presets || []).filter((p) => !p.builtin);
+
+  // Opened from a coach's screen with a session picked: go straight to its start sheet.
+  const location = useLocation();
+  const wanted = location.state?.start;
+  useEffect(() => {
+    if (!wanted || !data?.presets) return;
+    const p = data.presets.find((x) => x.id === wanted);
+    if (p) setStarting(p);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [wanted, data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const savePresets = async (list) => {
     try {

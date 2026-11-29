@@ -1,4 +1,5 @@
 import { WelcomeBack } from "@/components/home/WelcomeBack";
+import { TeamCards } from "@/components/TeamCards";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -637,6 +638,7 @@ export default function HomePage() {
             <OneRoundButton />
           </CoachMark>
           {unlocks && !unlocks.newcomer && <StreakFlame />}
+          {unlocks && !unlocks.newcomer && <TeamCards />}
           {unlocks && !unlocks.newcomer && <TimerCard />}
           <CoachMark id="home_partner" position="bottom" block hold={!unlocks?.newcomer}>
             <PartnerCondition />

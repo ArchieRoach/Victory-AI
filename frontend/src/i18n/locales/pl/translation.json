@@ -872,7 +872,8 @@
       "startASquadSo": "Załóż squad, żeby znajomi dostawali powiadomienie, gdy nadajesz — a pierwszy highlight przyjdzie łatwo →",
       "yourCameraAndMicrophone": "Kamera i mikrofon będą używane do transmisji na żywo.",
       "everyone": "Wszyscy",
-      "squadOnly2": "Tylko squad"
+      "squadOnly2": "Tylko squad",
+      "alsoLiveOn": "Na żywo także na {{platforms}}"
     },
     "highlightsPage": {
       "goLive": "Nadawaj na żywo",
@@ -2570,7 +2571,10 @@
       "portrait": "Pionowy (Reels)",
       "landscape": "Poziomy",
       "earbudsTip": "Podłącz słuchawki, żeby było najlepiej — komendy trafią prosto do uszu.",
-      "dontShowAgain": "Nie pokazuj więcej"
+      "dontShowAgain": "Nie pokazuj więcej",
+      "styleShadow": "Fight Coach · Walka z cieniem",
+      "styleBag": "Fight Coach · Worek",
+      "styleSparring": "Fight Coach · Sparing"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",
@@ -3165,6 +3169,82 @@
       "share": "Udostępnij",
       "save": "Zapisz wideo",
       "note": "Pionowo 9:16 z komendami trenera. Bez hałasu z siłowni."
+    },
+    "nav": {
+      "team": "Zespół",
+      "fight": "Walka",
+      "sc": "S&C",
+      "promoter": "Promotor",
+      "profile": "Profil"
+    },
+    "merchFeeds": {
+      "copied": "Link skopiowany",
+      "title": "Sprzedawaj na Instagramie i TikToku",
+      "line": "Twoje {{count}} produkty, gotowe na Instagram Shopping i TikTok Shop. Zakup odbywa się tutaj, więc Ochrona kupującego nadal działa.",
+      "meta": "Instagram i Facebook",
+      "metaHow": "Commerce Manager → Katalog → Źródła danych → Plik danych → Zaplanowany plik. Wklej ten link i wybierz codziennie.",
+      "copyMeta": "Kopiuj link do pliku Instagram",
+      "tiktok": "TikTok Shop",
+      "tiktokHow": "Seller Center → Produkty → Dodaj zbiorczo. Pobierz ten plik i skopiuj każdą kolumnę do szablonu TikToka.",
+      "downloadTiktok": "Pobierz plik TikTok Shop"
+    },
+    "streamDestinations": {
+      "youtubeHelp": "YouTube Studio → Utwórz → Transmisja na żywo → Strumień. Skopiuj URL i klucz strumienia.",
+      "tiktokHelp": "TikTok LIVE Center → Rozpocznij LIVE → skopiuj URL serwera i klucz. Wymaga dostępu do TikTok LIVE.",
+      "instagramHelp": "Na komputerze: Instagram → Utwórz → Wideo na żywo. Skopiuj URL i klucz. Instagram daje nowy klucz przy każdej transmisji.",
+      "adultsOnly": "Transmisja jednocześnie na YouTube, TikTok i Instagram jest od 18 lat. Nadal możesz nadawać w Victory AI.",
+      "saved": "Zapisano. Twoja następna transmisja pójdzie na każdą włączoną platformę.",
+      "couldntSave": "Nie udało się zapisać",
+      "title": "Na żywo wszędzie naraz",
+      "line": "Wklej klucz strumienia każdej platformy raz. Następna transmisja pójdzie na wszystkie. Transmisje tylko dla squadu zostają w Victory AI.",
+      "keySaved": "Klucz zapisany ({{hint}})",
+      "serverUrl": "URL serwera (rtmp://…)",
+      "keepKey": "Zostaw puste, aby zachować zapisany klucz",
+      "pasteKey": "Wklej swój klucz strumienia",
+      "save": "Zapisz"
+    },
+    "teamCards": {
+      "yourTeam": "Twój zespół"
+    },
+    "coaches": {
+      "fightTitle": "Fight Coach",
+      "fightLine": "Walka z cieniem, worek i sparing. Wywołuje kombinacje i ocenia rundy.",
+      "scTitle": "Trener S&C",
+      "scLine": "Obwody na żywo, HIIT i Tabata. Wywołuje każde ćwiczenie i każdą przerwę.",
+      "promoterTitle": "Promotor",
+      "promoterLine": "Nadawaj jednocześnie na YouTube, TikTok i Instagram i sprzedawaj merch."
+    },
+    "fightHub": {
+      "shadow": "Walka z cieniem",
+      "shadowLine": "Trener wywołuje kombinacje, a kamera liczy każdy cios.",
+      "bag": "Worek",
+      "bagLine": "Kombinacje na worku. Nagraj i oceń swoje rundy.",
+      "sparring": "Sparing",
+      "sparringLine": "Bez komend, tylko zegar. Nagraj, a trener oceni, co się działo.",
+      "compare": "Obok zawodowca",
+      "compareLine": "Zobacz swoją rundę obok rundy zawodowca.",
+      "timer": "Tylko timer rund",
+      "timerLine": "Gong i przerwa na tarcze lub worek, z kamerą."
+    },
+    "promoterHub": {
+      "goLive": "Na żywo",
+      "shop": "Merch",
+      "yourShop": "Twój sklep",
+      "yourShopLine": "Wystawiaj merch, sprawdzaj zamówienia. Zatrzymujesz 100% ceny i dostawy.",
+      "becomePro": "Sprzedawaj merch jako zweryfikowany zawodowiec",
+      "becomeProLine": "Zawodowcy dostają Fighter Card i własny sklep.",
+      "more": "Więcej",
+      "earnings": "Twoje zarobki",
+      "earningsLine": "Prezenty z transmisji i sprzedaż ze sklepu w jednym miejscu.",
+      "share": "Klipy na Reels i TikTok",
+      "shareLine": "Skończ nagraną rundę, potem w wynikach dotknij „Udostępnij rundę”.",
+      "watch": "Kto nadaje na żywo",
+      "watchLine": "Zawodnicy nadający teraz."
+    },
+    "scHub": {
+      "sessions": "Sesje na żywo",
+      "build": "Stwórz własną",
+      "buildLine": "Wybierz ćwiczenia, czas pracy i przerwy. Trener wywoła je na żywo."
     }
   },
   "feedback": {
@@ -3319,7 +3399,9 @@
       "anytimeLabel": "W każdej chwili",
       "helpTitle": "Utknąłeś? Zapytaj tutaj.",
       "helpBody": "Zapytaj Victory odpowiada na pytania o aplikację i może przekazać resztę zespołowi.",
-      "startBody": "Jedna 3-minutowa runda z {{partner}}. To cała twoja pierwsza sesja."
+      "startBody": "Jedna 3-minutowa runda z {{partner}}. To cała twoja pierwsza sesja.",
+      "fightTitle": "Tu jest twój Fight Coach.",
+      "fightBody": "Walka z cieniem, worek i sparing. Trener S&C i promotor mają karty obok."
     }
   }
 }

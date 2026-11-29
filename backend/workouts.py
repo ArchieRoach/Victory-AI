@@ -57,7 +57,25 @@ DEFAULT_PRESETS = [
         {"name": "Plank", "seconds": 40},
     ]),
     _preset("skipping_3x3", "Skipping", "skipping", 3, 180, 60),
+    # The S&C Coach's ready sessions: live circuits, HIIT and Tabata, called move by move.
+    _preset("tabata_legs", "Tabata - legs and lungs", "hiit", 4, 20, 10, station_rest_s=10, stations=[
+        {"name": "High knees", "seconds": 20}, {"name": "Squat jumps", "seconds": 20},
+    ]),
+    _preset("hiit_40_20", "HIIT 40-20", "hiit", 3, 40, 60, station_rest_s=20, stations=[
+        {"name": "Burpees", "seconds": 40}, {"name": "Mountain climbers", "seconds": 40},
+        {"name": "Jump lunges", "seconds": 40}, {"name": "Push-ups", "seconds": 40},
+        {"name": "Skater hops", "seconds": 40},
+    ]),
+    _preset("fighter_strength", "Fighter strength circuit", "strength", 3, 45, 60, station_rest_s=15, stations=[
+        {"name": "Push-ups", "seconds": 45}, {"name": "Squats", "seconds": 45},
+        {"name": "Plank shoulder taps", "seconds": 45}, {"name": "Glute bridges", "seconds": 45},
+        {"name": "Russian twists", "seconds": 45},
+    ]),
 ]
+
+# Which coach runs each kind of workout (Fight Coach or S&C Coach).
+COACH_FOR_TYPE = {"bag": "fight", "shadowboxing": "fight", "pads": "fight", "sparring": "fight",
+                  "circuit": "sc", "hiit": "sc", "skipping": "sc", "strength": "sc"}
 
 NAME_RE = re.compile(r"^[\w' .,&()\-]{1,40}$", re.UNICODE)
 

@@ -135,6 +135,8 @@ export default function GoLivePage() {
         notify_squad: notifySquad && squadCount > 0,
       });
       streamData = res.data;
+      const elsewhere = (res.data.also_live_on || []).map((p) => ({ youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" }[p] || p));
+      if (elsewhere.length) toast.success(tx("ui.goLivePage.alsoLiveOn", "Also live on {{platforms}}", { platforms: elsewhere.join(", ") }));
     } catch (err) {
       cleanup();
       const detail = err?.response?.data?.detail;
