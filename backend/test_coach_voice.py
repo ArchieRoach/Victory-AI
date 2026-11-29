@@ -64,22 +64,30 @@ def test_no_key_means_no_clips_and_no_error():
     assert out["clips"] == {}
 
 
+def test_the_openai_key_alone_never_turns_on_the_paid_voice():
+    server.ELEVENLABS_API_KEY, server.GOOGLE_TTS_API_KEY = "", ""
+    server.OPENAI_API_KEY, server.OPENAI_VOICE_ON = "sk-test", False
+    assert server.coach_voice_id("male") is None, "the key is for the free content filter only"
+    server.OPENAI_API_KEY = ""
+
+
 def test_without_elevenlabs_the_openai_voice_is_used():
     setup()
     made.clear()
     server.ELEVENLABS_API_KEY = ""
-    server.OPENAI_API_KEY = "sk-test"
+    server.OPENAI_API_KEY, server.OPENAI_VOICE_ON = "sk-test", True
     out = clips_for({"user_id": "f"}, ["Jab, Jab, Cross"])
     assert out["clips"] and made == [("openai:onyx", "Jab, Jab, Cross")]
     her = clips_for({"user_id": "g", "training_partner": {"appearance_gender": "female"}}, ["Jab, Jab, Cross"])
     assert made[-1] == ("openai:nova", "Jab, Jab, Cross"), "a different voice is a different clip"
     assert her["clips"]["Jab, Jab, Cross"] != out["clips"]["Jab, Jab, Cross"]
-    server.OPENAI_API_KEY = ""
+    server.OPENAI_API_KEY, server.OPENAI_VOICE_ON = "", False
 
 
 def test_out_of_credit_elevenlabs_hands_over_to_the_backup_voice():
     import time
     server.ELEVENLABS_API_KEY, server.OPENAI_API_KEY = "el-test", "sk-test"
+    server.OPENAI_VOICE_ON = True
     assert not server.coach_voice_id("male").startswith("openai:")
     server._elevenlabs_out_until = time.time() + 60
     assert server.coach_voice_id("male") == "openai:onyx"
@@ -87,6 +95,7 @@ def test_out_of_credit_elevenlabs_hands_over_to_the_backup_voice():
     assert not server.coach_voice_id("male").startswith("openai:"), "with no backup, keep trying ElevenLabs"
     server._elevenlabs_out_until = 0.0
     server.ELEVENLABS_API_KEY = ""
+    server.OPENAI_VOICE_ON = False
 
 
 def test_google_free_voice_comes_first_and_stops_at_the_free_limit():

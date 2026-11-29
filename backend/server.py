@@ -166,6 +166,10 @@ _clerk_jwks_cache: dict = {"keys": [], "fetched_at": 0}
 
 # OpenAI
 OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
+# The OpenAI key switches on the free content filter (chat, comments, names). OpenAI's paid voice
+# is only used as a backup coach voice when OPENAI_VOICE=1, so adding the key never costs money
+# by surprise.
+OPENAI_VOICE_ON = os.environ.get('OPENAI_VOICE', '').strip() == '1'
 
 # Livepeer
 LIVEPEER_API_KEY = os.environ.get('LIVEPEER_API_KEY', '')
@@ -3295,7 +3299,7 @@ async def health():
 async def health_services():
     cloudinary_on = all(os.environ.get(k) for k in ("CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"))
     return {
-        "coach_voice": {"google": bool(GOOGLE_TTS_API_KEY), "elevenlabs": bool(ELEVENLABS_API_KEY), "openai": bool(OPENAI_API_KEY),
+        "coach_voice": {"google": bool(GOOGLE_TTS_API_KEY), "elevenlabs": bool(ELEVENLABS_API_KEY), "openai": bool(OPENAI_API_KEY and OPENAI_VOICE_ON), "content_filter": bool(OPENAI_API_KEY),
                         "google_chars_this_month": ((await db.voice_usage.find_one(
                             {"_id": f"google:{datetime.now(timezone.utc).strftime('%Y-%m')}"})) or {}).get("chars", 0),
                         "google_free_chars": GOOGLE_TTS_FREE_CHARS,
@@ -3511,9 +3515,9 @@ _elevenlabs_out_until = 0.0
 def coach_voice_id(voice: str) -> Optional[str]:
     if GOOGLE_TTS_API_KEY and _google_full_month != datetime.now(timezone.utc).strftime("%Y-%m"):
         return f"google:{GOOGLE_TTS_VOICES[voice]}"
-    if ELEVENLABS_API_KEY and (time.time() >= _elevenlabs_out_until or not OPENAI_API_KEY):
+    if ELEVENLABS_API_KEY and (time.time() >= _elevenlabs_out_until or not (OPENAI_API_KEY and OPENAI_VOICE_ON)):
         return COACH_VOICES[voice]
-    if OPENAI_API_KEY:
+    if OPENAI_API_KEY and OPENAI_VOICE_ON:
         return f"openai:{OPENAI_VOICES[voice]}"
     return None
 
