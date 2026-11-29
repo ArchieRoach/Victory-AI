@@ -38,7 +38,7 @@ def test_services_say_yes_or_no_and_never_show_a_key():
     r = client.get("/api/health/services")
     assert r.status_code == 200 and "secret" not in r.text
     voice = r.json()["coach_voice"]
-    assert {k: voice[k] for k in ("elevenlabs", "openai", "storage", "ready")} == {"elevenlabs": False, "openai": True, "storage": True, "ready": True}
+    assert {k: voice[k] for k in ("elevenlabs", "openai", "content_filter", "storage")} == {"elevenlabs": False, "openai": False, "content_filter": True, "storage": True}
     assert voice["recent_errors"] == [] and voice["clips_made_today"] == 0
     assert r.json()["video_scoring"]["ready"] is True
     del os.environ["CLOUDINARY_API_SECRET"]
