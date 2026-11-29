@@ -1,31 +1,36 @@
 import { useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Home, Search, Dumbbell, User, Tv } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { Users, Swords, Dumbbell, Megaphone, User } from "lucide-react";
+import { tx } from "@/i18n/tx";
 import { GlassView } from "expo-glass-effect";
 import { createSpring, prefersReducedMotion, SPRING } from "@/lib/motion";
 import { lensScale, previousTab, rememberTab, travel } from "@/lib/navLens";
 
+// The fighter's team of three AI coaches, each with a tab (lib/coaches.js).
 const NAV_ITEMS = [
-  { path: "/live",     icon: Tv,       key: "live"     },
-  { path: "/discover", icon: Search,   key: "discover" },
-  { path: "/home",     icon: Home,     key: "home"     },
-  { path: "/train",    icon: Dumbbell, key: "train"    },
-  { path: "/profile",  icon: User,     key: "profile"  },
+  { path: "/home",     icon: Users,     key: "team",     get label() { return tx("ui.nav.team", "Team"); } },
+  { path: "/fight",    icon: Swords,    key: "fight",    get label() { return tx("ui.nav.fight", "Fight"); } },
+  { path: "/sc",       icon: Dumbbell,  key: "sc",       get label() { return tx("ui.nav.sc", "S&C"); } },
+  { path: "/promoter", icon: Megaphone, key: "promoter", get label() { return tx("ui.nav.promoter", "Promoter"); } },
+  { path: "/profile",  icon: User,      key: "profile",  get label() { return tx("ui.nav.profile", "Profile"); } },
 ];
+
+const UNDER = {
+  "/home": ["/discover", "/feed", "/squads", "/callouts", "/leaderboard", "/invite"],
+  "/fight": ["/train", "/score", "/compare", "/sessions", "/combos", "/camp"],
+  "/sc": ["/timer"],
+  "/promoter": ["/go-live", "/live", "/stream", "/shop", "/pro/dashboard", "/pro/apply", "/dashboard", "/orders", "/emotes", "/highlights", "/clips", "/fantasy"],
+  "/profile": [],
+};
 
 function activeIndex(pathname) {
   return NAV_ITEMS.findIndex(({ path }) =>
-    pathname === path ||
-    (path === "/train"    && (pathname.startsWith("/score") || pathname.startsWith("/timer"))) ||
-    (path === "/discover" && pathname.startsWith("/profile/")) ||
-    (path === "/live"     && (pathname.startsWith("/stream") || pathname === "/go-live" || pathname.startsWith("/fantasy"))));
+    pathname === path || (UNDER[path] || []).some((p) => pathname === p || pathname.startsWith(`${p}/`)));
 }
 
 // The selected tab sits under a glowing lens that glides from the tab you left (lib/navLens.js).
 export const BottomNav = () => {
   const location = useLocation();
-  const { t } = useTranslation();
   const active = activeIndex(location.pathname);
   const rowRef = useRef(null);
   const lensRef = useRef(null);
@@ -70,7 +75,8 @@ export const BottomNav = () => {
               style={{ boxShadow: "0 0 18px rgb(var(--victory-lime) / 0.35), inset 0 0 12px rgb(var(--victory-lime) / 0.18)", opacity: 0.35 }} />
           </span>
         )}
-        {NAV_ITEMS.map(({ path, icon: Icon, key }, i) => {
+        {NAV_ITEMS.map((item, i) => {
+          const { path, icon: Icon, key } = item;
           const isActive = i === active;
           return (
             <NavLink
@@ -88,7 +94,7 @@ export const BottomNav = () => {
                   style={isActive ? { filter: "drop-shadow(0 0 6px rgb(var(--victory-lime) / 0.6))" } : undefined} />
               </div>
               <span className={`text-[10px] leading-none ${isActive ? "font-bold" : "font-medium"}`}>
-                {t(`nav.${key}`)}
+                {item.label}
               </span>
             </NavLink>
           );

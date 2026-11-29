@@ -2149,7 +2149,8 @@
       "goLive": "Go Live",
       "yourCameraAndMicrophone": "Your camera and microphone will be used to broadcast live.",
       "everyone": "Everyone",
-      "squadOnly2": "Squad only"
+      "squadOnly2": "Squad only",
+      "alsoLiveOn": "Also live on {{platforms}}"
     },
     "gymDetailPage": {
       "goBack": "Go back",
@@ -2912,7 +2913,10 @@
       "portrait": "Portrait (Reels)",
       "landscape": "Landscape",
       "earbudsTip": "Connect earbuds for best experience — callouts go straight to your ears.",
-      "dontShowAgain": "Don't show again"
+      "dontShowAgain": "Don't show again",
+      "styleShadow": "Fight Coach · Shadowboxing",
+      "styleBag": "Fight Coach · Bag work",
+      "styleSparring": "Fight Coach · Sparring"
     },
     "trendingClipsPage": {
       "viral": "VIRAL",
@@ -3181,6 +3185,82 @@
       "share": "Share",
       "save": "Save video",
       "note": "Vertical 9:16 with the coach's calls. Gym noise isn't in it."
+    },
+    "nav": {
+      "team": "Team",
+      "fight": "Fight",
+      "sc": "S&C",
+      "promoter": "Promoter",
+      "profile": "Profile"
+    },
+    "merchFeeds": {
+      "copied": "Link copied",
+      "title": "Sell on Instagram and TikTok",
+      "line": "Your {{count}} listings, ready for Instagram Shopping and TikTok Shop. People buy here, so Buyer Protection still applies.",
+      "meta": "Instagram and Facebook",
+      "metaHow": "Commerce Manager → Catalogue → Data sources → Data feed → Scheduled feed. Paste this link and pick daily.",
+      "copyMeta": "Copy Instagram feed link",
+      "tiktok": "TikTok Shop",
+      "tiktokHow": "Seller Center → Products → Add products in bulk. Download this file and copy each column into TikTok's template.",
+      "downloadTiktok": "Download TikTok Shop file"
+    },
+    "streamDestinations": {
+      "youtubeHelp": "YouTube Studio → Create → Go live → Stream. Copy the Stream URL and Stream key.",
+      "tiktokHelp": "TikTok LIVE Center → Go LIVE → copy the Server URL and Stream key. Needs TikTok LIVE access.",
+      "instagramHelp": "On a computer: Instagram → Create → Live video. Copy the URL and key. Instagram gives a new key each time you go live.",
+      "adultsOnly": "Streaming to YouTube, TikTok and Instagram at the same time is for 18+. You can still go live in Victory AI.",
+      "saved": "Saved. Your next live goes out to every platform you switched on.",
+      "couldntSave": "Couldn't save that",
+      "title": "Go live everywhere at once",
+      "line": "Paste each platform's stream key once. Your next live goes out on all of them. Squad-only lives stay in Victory AI.",
+      "keySaved": "Key saved ({{hint}})",
+      "serverUrl": "Server URL (rtmp://…)",
+      "keepKey": "Leave empty to keep the saved key",
+      "pasteKey": "Paste your stream key",
+      "save": "Save"
+    },
+    "teamCards": {
+      "yourTeam": "Your team"
+    },
+    "coaches": {
+      "fightTitle": "Fight Coach",
+      "fightLine": "Shadowboxing, bag work and sparring. Calls your combos and scores your rounds.",
+      "scTitle": "S&C Coach",
+      "scLine": "Live circuits, HIIT and Tabata. Calls every move and every rest.",
+      "promoterTitle": "Promoter",
+      "promoterLine": "Go live on YouTube, TikTok and Instagram at once, and sell your merch."
+    },
+    "fightHub": {
+      "shadow": "Shadowboxing",
+      "shadowLine": "Your coach calls combos and your camera counts every punch.",
+      "bag": "Bag work",
+      "bagLine": "Combos called on the bag. Film it and get your rounds scored.",
+      "sparring": "Sparring",
+      "sparringLine": "No calls, just the clock. Film it and your coach scores what happened.",
+      "compare": "Side by side with a pro",
+      "compareLine": "Watch your round next to a pro's.",
+      "timer": "Just the round timer",
+      "timerLine": "Bells and rest for pads or the bag, with the camera on."
+    },
+    "promoterHub": {
+      "goLive": "Go live",
+      "shop": "Merch",
+      "yourShop": "Your shop",
+      "yourShopLine": "List merch, see orders. You keep 100% of the item price and delivery.",
+      "becomePro": "Sell merch as a verified pro",
+      "becomeProLine": "Pros get a Fighter Card and their own merch shop.",
+      "more": "More",
+      "earnings": "Your earnings",
+      "earningsLine": "Gifts from your lives and your shop sales, in one place.",
+      "share": "Clips for Reels and TikTok",
+      "shareLine": "Finish a filmed round, then tap Share your round on the results.",
+      "watch": "Watch who's live",
+      "watchLine": "Fighters streaming right now."
+    },
+    "scHub": {
+      "sessions": "Live sessions",
+      "build": "Build your own",
+      "buildLine": "Pick your moves, work and rest times. Your coach calls them live."
     }
   },
   "lib": {
@@ -3319,7 +3399,9 @@
       "anytimeLabel": "Any time",
       "helpTitle": "Stuck? Ask here.",
       "helpBody": "Ask Victory answers questions about the app, and can pass anything else to the team.",
-      "startBody": "One 3-minute round with {{partner}}. That's your whole first session."
+      "startBody": "One 3-minute round with {{partner}}. That's your whole first session.",
+      "fightTitle": "Your Fight Coach lives here.",
+      "fightBody": "Shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it."
     }
   }
 }

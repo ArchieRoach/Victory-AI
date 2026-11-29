@@ -124,6 +124,8 @@ export default function TrainPage() {
   // Set by a booked-round or callout push: "/train?focus=Footwork".
   const [searchParams] = useSearchParams();
   const focus = searchParams.get("focus");
+  // Picked on the Fight Coach's screen: shadowboxing, bag work or sparring (no calls in sparring).
+  const style = ["shadow", "bag", "sparring"].includes(searchParams.get("style")) ? searchParams.get("style") : null;
   // "/train?quick=1" is the Just One Round button; "/train?mode=boss|freestyle" picks a round type.
   const quick = searchParams.get("quick") === "1";
   // New fighters get a simple setup; round types, combo calls and going live arrive as they
@@ -135,7 +137,7 @@ export default function TrainPage() {
   const canGoLive = isUnlocked(unlocks, "go_live");
   const kindsOpen = KINDS.filter((k) => k.key !== "boss" || isUnlocked(unlocks, "boss"));
   const [boss, setBoss] = useState(null);
-  const [callsOn, setCallsOn] = useState(readCalls);
+  const [callsOn, setCallsOn] = useState(() => (style === "sparring" ? false : readCalls()));
   const [currentCall, setCurrentCall] = useState(null);
   const callerRef = useRef(null);
   const roundWorkRef = useRef(null);
@@ -908,7 +910,10 @@ export default function TrainPage() {
         /* ── Config screen ──────────────────────────────────────────────────── */
         <div className="flex-1 flex flex-col justify-center p-6">
           <div className="text-center mb-8">
-            <p className="text-victory-lime text-xs font-bold uppercase tracking-[0.2em] mb-2">{tx("ui.trainPage.readyToWork", "Ready to work")}</p>
+            <p className="text-victory-lime text-xs font-bold uppercase tracking-[0.2em] mb-2">{style === "shadow" ? tx("ui.trainPage.styleShadow", "Fight Coach · Shadowboxing")
+              : style === "bag" ? tx("ui.trainPage.styleBag", "Fight Coach · Bag work")
+              : style === "sparring" ? tx("ui.trainPage.styleSparring", "Fight Coach · Sparring")
+              : tx("ui.trainPage.readyToWork", "Ready to work")}</p>
             <h1 className="text-3xl font-heading font-extrabold text-victory-text leading-tight">
               {t("train.title")}
             </h1>

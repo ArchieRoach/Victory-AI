@@ -13,7 +13,7 @@ test("rule 1: it stays short", () => {
 });
 
 test("rule 2: steps go in the order people use the app (first round first, help last)", () => {
-  expect(steps.map((s) => s.target)).toEqual(["one-round", "partner-condition", "nav-train", "help-button"]);
+  expect(steps.map((s) => s.target)).toEqual(["one-round", "partner-condition", "nav-fight", "help-button"]);
   expect(steps[0].body).toMatch(/Coach K/);
 });
 
@@ -21,7 +21,7 @@ test("rule 3: nothing on screen means no walkthrough yet", () => {
   expect(readySteps(steps, () => false)).toBeNull();
   expect(readySteps(steps, (id) => id !== "one-round")).toBeNull();
   const some = readySteps(steps, (id) => id !== "partner-condition");
-  expect(some.map((s) => s.target)).toEqual(["one-round", "nav-train", "help-button"]);
+  expect(some.map((s) => s.target)).toEqual(["one-round", "nav-fight", "help-button"]);
 });
 
 test("every step points at a real button that exists in the app", () => {
@@ -30,7 +30,7 @@ test("every step points at a real button that exists in the app", () => {
   expect(all).toMatch(/data-testid="one-round"/);
   expect(all).toMatch(/data-testid="partner-condition"/);
   expect(all).toMatch(/data-testid=\{`nav-\$\{key\}`\}/);
-  expect(all).toMatch(/key: "train"/);
+  expect(all).toMatch(/key: "fight"/);
   expect(all).toMatch(/data-testid="help-button"/);
 });
 

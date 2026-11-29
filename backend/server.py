@@ -239,6 +239,8 @@ AD_PACKAGES = {
     "champion": {"days": 90, "price": 349.00, "label": "Champion", "description": "90-day run · maximum exposure · best value"},
 }
 LIVEPEER_BASE_URL = "https://livepeer.studio/api"
+# This server's own public address, for links other services fetch (e.g. shop feeds).
+BACKEND_PUBLIC_URL = os.environ.get("BACKEND_PUBLIC_URL", "https://victory-ai-backend-production.up.railway.app").rstrip("/")
 
 _rate_buckets: Dict[str, list] = {}
 
@@ -812,6 +814,8 @@ async def get_me(user: dict = Depends(get_current_user_with_subscription)):
             FEATUREBASE_JWT_SECRET,
             algorithm="HS256",
         )
+    # Stream keys for other platforms stay on the server, even encrypted (promoter.py).
+    user.pop("stream_destinations", None)
     return user
 
 @api_router.post("/auth/logout")
@@ -3204,7 +3208,7 @@ async def export_my_data(user: dict = Depends(get_current_user)):
     chat_in_own_streams = await db.chat_messages.find({"stream_id": {"$in": stream_ids}}, proj).to_list(10000) if stream_ids else []
 
     export = {
-        "profile": await db.users.find_one({"user_id": user_id}, {**proj, "password": 0}),
+        "profile": await db.users.find_one({"user_id": user_id}, {**proj, "password": 0, "stream_destinations.key_sealed": 0}),
         "posts": await db.posts.find({"user_id": user_id}, proj).to_list(10000),
         "comments_authored": await db.comments.find({"user_id": user_id}, proj).to_list(10000),
         "comments_on_own_posts": comments_on_own_posts,
@@ -6274,6 +6278,37 @@ async def merch_market(seller_id: str = Query("", max_length=40)):
                      "spotlight_price": px.SPOTLIGHT_PRICE_GBP, "spotlight_days": px.SPOTLIGHT_DAYS}}
 
 
+# ---- The Promoter: shop feeds for Instagram/Facebook and TikTok Shop (rules in promoter.py) ----
+import promoter as prm
+
+
+@api_router.get("/promoter/merch-feeds")
+async def my_merch_feeds(user: dict = Depends(get_current_user)):
+    await _verified_pro(user)
+    base = f"{BACKEND_PUBLIC_URL}/api/merch/feed/{user['user_id']}/{prm.feed_token(user['user_id'])}"
+    count = await db.merch_items.count_documents({"seller_id": user["user_id"], "active": True})
+    return {"meta_url": f"{base}/meta.csv", "tiktok_url": f"{base}/tiktok.csv", "items": count}
+
+
+@api_router.get("/merch/feed/{user_id}/{token}/{kind}.csv")
+async def merch_feed(user_id: str, token: str, kind: str, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    if _rate_limited(f"merch_feed:{client_ip}", 60, 3600):
+        raise HTTPException(429, "Too many requests")
+    if kind not in ("meta", "tiktok") or token != prm.feed_token(user_id[:40]):
+        raise HTTPException(404, "Feed not found")
+    seller = await db.users.find_one({"user_id": user_id, "pro.status": "verified"}, {"_id": 0, "pro": 1, "display_name": 1, "name": 1})
+    if not seller:
+        raise HTTPException(404, "Feed not found")
+    items = await db.merch_items.find({"seller_id": user_id, "active": True}, {"_id": 0}).to_list(px.MAX_LISTINGS)
+    p = seller.get("pro") or {}
+    brand = (p.get("ring_name") or p.get("alias") or seller.get("display_name") or seller.get("name") or "Victory AI")[:70]
+    shop = f"{FRONTEND_URL}/shop"
+    body = prm.meta_feed(items, brand, shop) if kind == "meta" else prm.tiktok_feed(items, brand, shop)
+    return Response(content=body, media_type="text/csv; charset=utf-8",
+                    headers={"Cache-Control": "public, max-age=900", "Content-Disposition": f'inline; filename="{kind}-catalogue.csv"'})
+
+
 class MerchBuy(BaseModel):
     size: str = Field("", max_length=10)
     quantity: int = Field(1, ge=1, le=5)
@@ -7748,6 +7783,8 @@ async def _livepeer(method: str, path: str, payload: dict = None) -> dict:
             r = await c.post(f"{LIVEPEER_BASE_URL}{path}", headers=headers, json=payload or {})
         elif method == "DELETE":
             r = await c.delete(f"{LIVEPEER_BASE_URL}{path}", headers=headers)
+        elif method == "PATCH":
+            r = await c.patch(f"{LIVEPEER_BASE_URL}{path}", headers=headers, json=payload or {})
         else:
             raise ValueError(method)
         if not r.is_success:
@@ -8259,6 +8296,76 @@ async def create_stream(data: StreamCreate, user: dict = Depends(get_current_use
     return doc
 
 
+# ---- The Promoter: go live on YouTube, TikTok and Instagram at once (rules in promoter.py) ----
+
+class DestinationIn(BaseModel):
+    platform: str = Field(..., max_length=20)
+    url: str = Field("", max_length=300)
+    stream_key: str = Field("", max_length=300)
+    enabled: bool = True
+
+
+class DestinationsIn(BaseModel):
+    destinations: List[DestinationIn] = Field(default_factory=list, max_length=3)
+
+
+@api_router.get("/promoter/destinations")
+async def my_destinations(user: dict = Depends(get_current_user)):
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"stream_destinations": 1, "birth_date": 1}) or {}
+    saved = {d["platform"]: d for d in fresh.get("stream_destinations") or []}
+    return {
+        "allowed": not _is_minor({**user, **fresh}),
+        "destinations": [prm.public_destination(saved[p]) if p in saved
+                         else {"platform": p, "name": v["name"], "url": v["default_url"], "key_hint": "", "enabled": False}
+                         for p, v in prm.PLATFORMS.items()],
+    }
+
+
+@api_router.put("/promoter/destinations")
+async def save_destinations(data: DestinationsIn, user: dict = Depends(get_current_user)):
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"stream_destinations": 1, "birth_date": 1}) or {}
+    if _is_minor({**user, **fresh}):
+        raise HTTPException(403, "Streaming to other platforms is for 18+")
+    if _rate_limited(f"destinations:{user['user_id']}", 20, 3600):
+        raise HTTPException(429, "Too many changes, try again later")
+    saved = {d["platform"]: d for d in fresh.get("stream_destinations") or []}
+    out = []
+    for d in data.destinations:
+        if d.platform in {o["platform"] for o in out}:
+            continue
+        old = saved.get(d.platform) or {}
+        key = d.stream_key.strip()
+        problem = prm.destination_problem(d.platform, d.url.strip(), key, bool(old.get("key_sealed")))
+        if problem:
+            raise HTTPException(400, problem)
+        out.append({"platform": d.platform, "url": d.url.strip(), "enabled": d.enabled,
+                    "key_sealed": prm.seal(key) if key else old["key_sealed"]})
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"stream_destinations": out}})
+    return {"destinations": [prm.public_destination(d) for d in out]}
+
+
+@api_router.delete("/promoter/destinations/{platform}")
+async def remove_destination(platform: str, user: dict = Depends(get_current_user)):
+    await db.users.update_one({"user_id": user["user_id"]}, {"$pull": {"stream_destinations": {"platform": platform[:20]}}})
+    return {"ok": True}
+
+
+async def _send_to_platforms(user: dict, livepeer_id: str, public: bool) -> List[str]:
+    """Points the Livepeer stream at the fighter's other platforms (or none for squad-only and
+    under-18 streams). Best effort: a platform problem never stops the stream itself."""
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"stream_destinations": 1, "birth_date": 1}) or {}
+    dests = fresh.get("stream_destinations") or []
+    targets = prm.multistream_targets(dests) if public and not _is_minor({**user, **fresh}) else []
+    if not targets and not dests:
+        return []
+    try:
+        await _livepeer("PATCH", f"/stream/{livepeer_id}", {"multistream": {"targets": targets}})
+    except Exception as e:
+        logger.error(f"Multistream setup failed: {e}")
+        return []
+    return [t["spec"]["name"].removeprefix("victory-") for t in targets]
+
+
 class GoLiveOptions(BaseModel):
     audience: Literal["public", "squad"] = "public"
     notify_squad: bool = True
@@ -8340,6 +8447,7 @@ async def go_live(options: Optional[GoLiveOptions] = None, user: dict = Depends(
             "playback_id": existing["playback_id"],
             "stream_key": existing["stream_key"],
             "title": existing["title"],
+            "also_live_on": await _send_to_platforms(user, existing["livepeer_id"], public=not squad_only),
         }
     # Create a fresh Livepeer stream
     title = f"{stream_meta['display_name']} — Live"
@@ -8385,6 +8493,7 @@ async def go_live(options: Optional[GoLiveOptions] = None, user: dict = Depends(
         "playback_id": doc["playback_id"],
         "stream_key": doc["stream_key"],
         "title": doc["title"],
+        "also_live_on": await _send_to_platforms(user, lp["id"], public=not squad_only),
     }
 
 

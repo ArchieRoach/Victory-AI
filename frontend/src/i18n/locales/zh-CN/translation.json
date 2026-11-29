@@ -872,7 +872,8 @@
       "startASquadSo": "创建小队，你开播时朋友们会收到通知，第一个精彩瞬间来得更容易 →",
       "yourCameraAndMicrophone": "将使用你的摄像头和麦克风进行直播。",
       "everyone": "所有人",
-      "squadOnly2": "仅限小队"
+      "squadOnly2": "仅限小队",
+      "alsoLiveOn": "同时在{{platforms}}直播"
     },
     "highlightsPage": {
       "goLive": "开始直播",
@@ -2570,7 +2571,10 @@
       "portrait": "竖屏（Reels）",
       "landscape": "横屏",
       "earbudsTip": "连接耳机体验最好——口令直接传进耳朵。",
-      "dontShowAgain": "不再显示"
+      "dontShowAgain": "不再显示",
+      "styleShadow": "格斗教练 · 空击",
+      "styleBag": "格斗教练 · 沙袋",
+      "styleSparring": "格斗教练 · 实战"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",
@@ -3165,6 +3169,82 @@
       "share": "分享",
       "save": "保存视频",
       "note": "竖屏 9:16，带教练口令，没有拳馆噪音。"
+    },
+    "nav": {
+      "team": "团队",
+      "fight": "格斗",
+      "sc": "体能",
+      "promoter": "推广",
+      "profile": "我的"
+    },
+    "merchFeeds": {
+      "copied": "链接已复制",
+      "title": "在 Instagram 和 TikTok 上卖",
+      "line": "你的 {{count}} 件商品已可用于 Instagram 购物和 TikTok Shop。购买在这里完成，买家保障照常有效。",
+      "meta": "Instagram 和 Facebook",
+      "metaHow": "商务管理工具 → 目录 → 数据源 → 数据 Feed → 计划 Feed。粘贴此链接并选择每天。",
+      "copyMeta": "复制 Instagram Feed 链接",
+      "tiktok": "TikTok Shop",
+      "tiktokHow": "卖家中心 → 商品 → 批量添加。下载此文件，把每列复制到 TikTok 的模板中。",
+      "downloadTiktok": "下载 TikTok Shop 文件"
+    },
+    "streamDestinations": {
+      "youtubeHelp": "YouTube 工作室 → 创建 → 开始直播 → 推流。复制推流网址和推流密钥。",
+      "tiktokHelp": "TikTok LIVE 中心 → 开始直播 → 复制服务器网址和推流密钥。需要 TikTok 直播权限。",
+      "instagramHelp": "在电脑上：Instagram → 创建 → 直播。复制网址和密钥。Instagram 每次直播都会给新密钥。",
+      "adultsOnly": "同时在 YouTube、TikTok 和 Instagram 直播仅限 18 岁以上。你仍然可以在 Victory AI 里直播。",
+      "saved": "已保存。下次直播会推送到所有已开启的平台。",
+      "couldntSave": "无法保存",
+      "title": "同时在所有平台直播",
+      "line": "把每个平台的推流密钥粘贴一次，下次直播就会推送到所有平台。仅限小队的直播只在 Victory AI 内。",
+      "keySaved": "密钥已保存（{{hint}}）",
+      "serverUrl": "服务器网址（rtmp://…）",
+      "keepKey": "留空以保留已保存的密钥",
+      "pasteKey": "粘贴你的推流密钥",
+      "save": "保存"
+    },
+    "teamCards": {
+      "yourTeam": "你的团队"
+    },
+    "coaches": {
+      "fightTitle": "格斗教练",
+      "fightLine": "空击、沙袋和实战。喊出组合拳并为你的回合打分。",
+      "scTitle": "体能教练",
+      "scLine": "实时循环训练、HIIT 和 Tabata。喊出每个动作和每次休息。",
+      "promoterTitle": "推广经理",
+      "promoterLine": "同时在 YouTube、TikTok 和 Instagram 直播，并卖你的周边。"
+    },
+    "fightHub": {
+      "shadow": "空击",
+      "shadowLine": "教练喊组合拳，摄像头数每一拳。",
+      "bag": "沙袋",
+      "bagLine": "在沙袋上打组合拳。拍下来并为回合打分。",
+      "sparring": "实战",
+      "sparringLine": "不喊口令，只计时。拍下来，教练为过程打分。",
+      "compare": "和职业选手并排对比",
+      "compareLine": "把你的回合放在职业选手旁边看。",
+      "timer": "只用回合计时器",
+      "timerLine": "手靶或沙袋的铃声和休息，开着摄像头。"
+    },
+    "promoterHub": {
+      "goLive": "开始直播",
+      "shop": "周边",
+      "yourShop": "你的店铺",
+      "yourShopLine": "上架周边、查看订单。商品价格和运费 100% 归你。",
+      "becomePro": "以认证职业选手身份卖周边",
+      "becomeProLine": "职业选手有自己的 Fighter Card 和周边店。",
+      "more": "更多",
+      "earnings": "你的收入",
+      "earningsLine": "直播礼物和店铺销售，一处查看。",
+      "share": "Reels 和 TikTok 片段",
+      "shareLine": "完成一个拍摄的回合，然后在结果页点「分享你的回合」。",
+      "watch": "谁在直播",
+      "watchLine": "正在直播的拳手。"
+    },
+    "scHub": {
+      "sessions": "实时训练",
+      "build": "自己创建",
+      "buildLine": "选择动作、训练和休息时间，教练会实时喊出来。"
     }
   },
   "feedback": {
@@ -3319,7 +3399,9 @@
       "anytimeLabel": "随时",
       "helpTitle": "卡住了？在这里问。",
       "helpBody": "“问问 Victory”解答关于应用的问题，其他问题可以转给团队。",
-      "startBody": "和 {{partner}} 打一个 3 分钟回合。这就是你的第一次训练。"
+      "startBody": "和 {{partner}} 打一个 3 分钟回合。这就是你的第一次训练。",
+      "fightTitle": "你的格斗教练在这里。",
+      "fightBody": "空击、沙袋和实战。体能教练和推广经理在旁边各有标签页。"
     }
   }
 }
