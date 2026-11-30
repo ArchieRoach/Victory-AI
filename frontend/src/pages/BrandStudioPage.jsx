@@ -7,6 +7,7 @@ import { API, useAuth } from "@/App";
 import { tx } from "@/i18n/tx";
 import { analytics } from "@/lib/analytics";
 import { uploadToCloudinary } from "@/lib/proShop";
+import { ticketPage, fightDate } from "@/lib/fightTickets";
 import { brandPalettes } from "@/theme/theme";
 import { LogoArt, PosterArt, MockupArt } from "@/components/BrandArt";
 import {
@@ -100,18 +101,23 @@ export default function BrandStudioPage() {
   const [poster, setPoster] = useState(null);
   const [round, setRound] = useState(0);
   const [busy, setBusy] = useState("");
+  const [hasFight, setHasFight] = useState(false);
   const fileRef = useRef(null);
   const isPro = user?.pro?.status === "verified";
 
   useEffect(() => {
     ensureFonts();
-    axios.get(`${API}/promoter/brand`).then(({ data }) => {
+    const fightReq = axios.get(`${API}/promoter/fight`).then((r) => r.data.fight).catch(() => null);
+    axios.get(`${API}/promoter/brand`).then(async ({ data }) => {
+      const fight = await fightReq;
+      setHasFight(!!fight);
       setInfo(data);
       const name = data.suggested_name || tx("ui.brandStudio.defaultName", "Fighter");
       const first = data.brand?.logo || suggestLogos(name, data.fighter_style, 0)[0];
       setLogo(first);
-      setPoster(data.brand?.poster || { template: "main_event", headline: name, opponent: "", event: "", date_text: "", venue: "",
-        tagline: "", photo_url: "", palette: first.palette, show_logo: true });
+      setPoster(data.brand?.poster || { template: "main_event", headline: name, opponent: fight?.opponent || "", event: fight?.event || "",
+        date_text: fight ? fightDate(fight.date) : "", venue: data.minor ? "" : fight?.venue || "",
+        tagline: "", photo_url: "", palette: first.palette, show_logo: true, ticket_qr: !!fight });
     }).catch(() => toast.error(tx("ui.brandStudio.couldntLoad", "Couldn't load your brand. Try again.")));
   }, []);
 
@@ -126,6 +132,7 @@ export default function BrandStudioPage() {
   const setP = (patch) => setPoster((s) => ({ ...s, ...patch }));
   const pinnedLogo = info.brand?.logo;
   const posterLogo = logo;
+  const posterTickets = hasFight && user?.user_id ? ticketPage(user.user_id) : null;
 
   const pin = async (kind) => {
     const spec = kind === "logo" ? logo : poster;
@@ -147,7 +154,7 @@ export default function BrandStudioPage() {
     try {
       const c = document.createElement("canvas");
       if (kind === "logo") { await ensureFonts(); renderLogo(c, logo, { size: 2048, transparent: true }); }
-      else await renderPoster(c, poster, { logo: poster.show_logo ? posterLogo : null });
+      else await renderPoster(c, poster, { logo: poster.show_logo ? posterLogo : null, ticketPage: posterTickets, qrLabel: tx("ui.brandStudio.qrLabel", "TICKETS") });
       const how = await shareOrDownload(await canvasBlob(c), fileName(kind === "logo" ? logo.name : poster.headline, kind),
         kind === "logo" ? logo.name : poster.headline);
       if (how === "downloaded") toast.success(tx("ui.brandStudio.saved", "Saved to your downloads"));
@@ -243,7 +250,7 @@ export default function BrandStudioPage() {
         {tab === "poster" && (
           <div className="space-y-4">
             <div className="rounded-2xl overflow-hidden border border-victory-border" data-testid="brand-poster-preview">
-              <PosterArt spec={poster} logo={poster.show_logo ? posterLogo : null} />
+              <PosterArt spec={poster} logo={poster.show_logo ? posterLogo : null} ticketPage={posterTickets} />
             </div>
             <Chips options={TEMPLATES} value={poster.template} onChange={(v) => setP({ template: v })} names={L.template} testId="brand-templates" />
             <Swatches value={poster.palette} onChange={(v) => setP({ palette: v })} />
@@ -277,6 +284,17 @@ export default function BrandStudioPage() {
               </span>
               {tx("ui.brandStudio.showLogo", "Put my logo on it")}
             </button>
+            {hasFight ? (
+              <button type="button" onClick={() => setP({ ticket_qr: !poster.ticket_qr })} aria-pressed={!!poster.ticket_qr} data-testid="poster-ticket-qr"
+                className="flex items-center gap-2 text-sm text-victory-text min-h-[40px]">
+                <span className={`w-6 h-6 rounded-md border flex items-center justify-center ${poster.ticket_qr ? "bg-victory-lime border-victory-lime text-victory-bg" : "border-victory-border"}`}>
+                  {poster.ticket_qr && <Check className="w-4 h-4" />}
+                </span>
+                {tx("ui.brandStudio.ticketQr", "Add a QR code for tickets")}
+              </button>
+            ) : (
+              <p className="text-victory-muted text-xs">{tx("ui.brandStudio.ticketQrHint", "Add your next fight on the Promoter screen to put a ticket QR code on your poster.")}</p>
+            )}
             <div className="grid grid-cols-2 gap-3">
               <button type="button" className="victory-btn-secondary flex items-center justify-center gap-2" disabled={!!busy}
                 onClick={() => exportArt("poster")} data-testid="brand-poster-share">

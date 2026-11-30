@@ -3341,7 +3341,51 @@
       "downloadPrint": "Save logo for printing",
       "listIt": "List it in your shop",
       "proOnly": "Verified pros can sell their merch in the app.",
-      "realPhoto": "Shop listings need a photo of the real item, so buyers know exactly what they'll get."
+      "realPhoto": "Shop listings need a photo of the real item, so buyers know exactly what they'll get.",
+      "qrLabel": "TICKETS",
+      "ticketQr": "Add a QR code for tickets",
+      "ticketQrHint": "Add your next fight on the Promoter screen to put a ticket QR code on your poster."
+    },
+    "fightTickets": {
+      "adultsOnly": "Ticket links for your fights open when you're 18.",
+      "saved": "Link checked. Fans can get tickets now",
+      "saveFailed": "Couldn't save. Try again.",
+      "shareText": "I'm fighting {{when}}. Get your tickets here:",
+      "copied": "Link copied",
+      "vsShort": "vs {{opponent}}",
+      "checked": "Tickets on {{host}}, link checked",
+      "clicks": "{{n}} fans have tapped Get tickets",
+      "noClicks": "No taps yet. Share your fight page to get fans in.",
+      "share": "Share fight page",
+      "edit": "Edit fight",
+      "remove": "Remove fight",
+      "addTitle": "Sell tickets to your fight",
+      "addLine": "Add your next fight and ticket link. Fans get a Get tickets button on your profile.",
+      "formTitle": "Your next fight",
+      "opponent": "Opponent",
+      "date": "Fight date",
+      "event": "Event (optional)",
+      "venue": "Venue (optional)",
+      "link": "Ticket link",
+      "linkHelp": "Paste the full link from your ticket seller, like Eventbrite or your promoter's site. We open it to check it works. Anyone can see this fight.",
+      "cancel": "Cancel",
+      "checking": "Checking link…",
+      "save": "Check and save"
+    },
+    "nextFight": {
+      "inDays": "In {{n}} days",
+      "today": "Tonight",
+      "tomorrow": "Tomorrow",
+      "vs": "{{name}} vs {{opponent}}",
+      "label": "Next fight",
+      "getTickets": "Get tickets",
+      "soldOn": "Sold on {{host}}, not by Victory AI"
+    },
+    "ticketsPage": {
+      "gone": "This fight isn't on sale here any more",
+      "openApp": "Open Victory AI",
+      "line": "Come and watch me fight",
+      "train": "See {{name}}'s training on Victory AI"
     }
   },
   "lib": {

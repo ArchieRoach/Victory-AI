@@ -64,6 +64,7 @@ def clean_poster(spec: dict, minor: bool) -> Tuple[Optional[dict], Optional[str]
         palette=_pick(spec.get("palette"), PALETTES, "victory"),
         photo_url=photo,
         show_logo=bool(spec.get("show_logo", True)),
+        ticket_qr=bool(spec.get("ticket_qr", False)),
     )
     return out, None
 

@@ -3325,7 +3325,51 @@
       "downloadPrint": "Logo zum Drucken speichern",
       "listIt": "In deinem Shop anbieten",
       "proOnly": "Verifizierte Profis können ihr Merch in der App verkaufen.",
-      "realPhoto": "Shop-Angebote brauchen ein Foto des echten Artikels, damit Käufer genau wissen, was sie bekommen."
+      "realPhoto": "Shop-Angebote brauchen ein Foto des echten Artikels, damit Käufer genau wissen, was sie bekommen.",
+      "qrLabel": "TICKETS",
+      "ticketQr": "QR-Code für Tickets hinzufügen",
+      "ticketQrHint": "Füge auf dem Promoter-Bildschirm deinen nächsten Kampf hinzu, um einen Ticket-QR-Code auf dein Plakat zu setzen."
+    },
+    "fightTickets": {
+      "adultsOnly": "Ticket-Links für deine Kämpfe gibt es ab 18.",
+      "saved": "Link geprüft. Fans können jetzt Tickets holen",
+      "saveFailed": "Speichern hat nicht geklappt. Versuch es nochmal.",
+      "shareText": "Ich kämpfe am {{when}}. Hol dir hier deine Tickets:",
+      "copied": "Link kopiert",
+      "vsShort": "gegen {{opponent}}",
+      "checked": "Tickets auf {{host}}, Link geprüft",
+      "clicks": "{{n}} Fans haben auf Tickets holen getippt",
+      "noClicks": "Noch keine Klicks. Teile deine Kampfseite, um Fans zu holen.",
+      "share": "Kampfseite teilen",
+      "edit": "Kampf bearbeiten",
+      "remove": "Kampf entfernen",
+      "addTitle": "Verkaufe Tickets für deinen Kampf",
+      "addLine": "Füge deinen nächsten Kampf und den Ticket-Link hinzu. Fans bekommen auf deinem Profil einen Tickets-holen-Button.",
+      "formTitle": "Dein nächster Kampf",
+      "opponent": "Gegner",
+      "date": "Kampfdatum",
+      "event": "Event (optional)",
+      "venue": "Ort (optional)",
+      "link": "Ticket-Link",
+      "linkHelp": "Füge den vollständigen Link deines Ticketverkäufers ein, z. B. Eventbrite oder die Seite deines Promoters. Wir öffnen ihn, um zu prüfen, ob er funktioniert. Jeder kann diesen Kampf sehen.",
+      "cancel": "Abbrechen",
+      "checking": "Link wird geprüft…",
+      "save": "Prüfen und speichern"
+    },
+    "nextFight": {
+      "inDays": "In {{n}} Tagen",
+      "today": "Heute Abend",
+      "tomorrow": "Morgen",
+      "vs": "{{name}} gegen {{opponent}}",
+      "label": "Nächster Kampf",
+      "getTickets": "Tickets holen",
+      "soldOn": "Verkauft über {{host}}, nicht von Victory AI"
+    },
+    "ticketsPage": {
+      "gone": "Dieser Kampf wird hier nicht mehr verkauft",
+      "openApp": "Victory AI öffnen",
+      "line": "Komm und sieh mir beim Kämpfen zu",
+      "train": "Sieh dir das Training von {{name}} auf Victory AI an"
     }
   },
   "feedback": {

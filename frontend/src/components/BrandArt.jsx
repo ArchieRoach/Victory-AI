@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ensureFonts, renderLogo, renderPoster, drawMockup } from "@/lib/brandKit";
+import { tx } from "@/i18n/tx";
 
 const dpr = () => Math.min(3, (typeof window !== "undefined" && window.devicePixelRatio) || 1);
 
@@ -17,11 +18,11 @@ export function LogoArt({ spec, size = 160, className = "", label, fill = false 
 }
 
 // A fight poster (4:5), drawn at full size and scaled to fit its box.
-export function PosterArt({ spec, logo, className = "", label }) {
+export function PosterArt({ spec, logo, ticketPage = null, className = "", label }) {
   const ref = useRef(null);
-  const key = JSON.stringify([spec, logo]);
+  const key = JSON.stringify([spec, logo, ticketPage]);
   useEffect(() => {
-    if (ref.current) renderPoster(ref.current, spec, { logo });
+    if (ref.current) renderPoster(ref.current, spec, { logo, ticketPage, qrLabel: tx("ui.brandStudio.qrLabel", "TICKETS") });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return <canvas ref={ref} role="img" aria-label={label || spec?.headline || ""} className={`w-full h-auto aspect-[4/5] ${className}`} />;

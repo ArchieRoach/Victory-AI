@@ -13,6 +13,7 @@ import { ArrowLeft, LogOut, User, Target, Bell, Trophy, Swords, ExternalLink, Ca
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { FightFilm } from "@/components/FightFilm";
 import { PinnedBrand } from "@/components/PinnedBrand";
+import { daysUntil, ticketPage } from "@/lib/fightTickets";
 import { TrophyShelf } from "@/components/progress/TrophyShelf";
 import { HoursLadder } from "@/components/progress/HoursLadder";
 import { ThenVsNow } from "@/components/progress/ThenVsNow";
@@ -704,7 +705,7 @@ export default function ProfilePage() {
           </button>
         </section>
 
-        {user?.user_id && <PinnedBrand brand={user.brand} isOwn />}
+        {user?.user_id && <PinnedBrand brand={user.brand} isOwn ticketPage={(daysUntil(user.next_fight?.date) ?? -1) >= 0 ? ticketPage(user.user_id) : null} />}
         {user?.user_id && <FightFilm userId={user.user_id} isOwn />}
         {user?.user_id && <ThenVsNow />}
         {user?.user_id && (

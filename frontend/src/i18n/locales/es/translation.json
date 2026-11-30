@@ -3325,7 +3325,51 @@
       "downloadPrint": "Guardar logo para imprimir",
       "listIt": "Ponerlo en tu tienda",
       "proOnly": "Los profesionales verificados pueden vender su merch en la app.",
-      "realPhoto": "Los anuncios de la tienda necesitan una foto del artículo real, para que los compradores sepan exactamente qué recibirán."
+      "realPhoto": "Los anuncios de la tienda necesitan una foto del artículo real, para que los compradores sepan exactamente qué recibirán.",
+      "qrLabel": "ENTRADAS",
+      "ticketQr": "Añadir un código QR para entradas",
+      "ticketQrHint": "Añade tu próxima pelea en la pantalla del Promotor para poner un QR de entradas en tu cartel."
+    },
+    "fightTickets": {
+      "adultsOnly": "Los enlaces de entradas para tus peleas se activan cuando cumplas 18.",
+      "saved": "Enlace comprobado. Tus fans ya pueden conseguir entradas",
+      "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+      "shareText": "Peleo el {{when}}. Consigue tus entradas aquí:",
+      "copied": "Enlace copiado",
+      "vsShort": "vs {{opponent}}",
+      "checked": "Entradas en {{host}}, enlace comprobado",
+      "clicks": "{{n}} fans han tocado Conseguir entradas",
+      "noClicks": "Aún no hay toques. Comparte la página de tu pelea para atraer fans.",
+      "share": "Compartir página de la pelea",
+      "edit": "Editar pelea",
+      "remove": "Quitar pelea",
+      "addTitle": "Vende entradas para tu pelea",
+      "addLine": "Añade tu próxima pelea y el enlace de entradas. Tus fans verán un botón Conseguir entradas en tu perfil.",
+      "formTitle": "Tu próxima pelea",
+      "opponent": "Rival",
+      "date": "Fecha de la pelea",
+      "event": "Evento (opcional)",
+      "venue": "Lugar (opcional)",
+      "link": "Enlace de entradas",
+      "linkHelp": "Pega el enlace completo de tu vendedor de entradas, como Eventbrite o la web de tu promotor. Lo abrimos para comprobar que funciona. Cualquiera puede ver esta pelea.",
+      "cancel": "Cancelar",
+      "checking": "Comprobando enlace…",
+      "save": "Comprobar y guardar"
+    },
+    "nextFight": {
+      "inDays": "En {{n}} días",
+      "today": "Esta noche",
+      "tomorrow": "Mañana",
+      "vs": "{{name}} vs {{opponent}}",
+      "label": "Próxima pelea",
+      "getTickets": "Conseguir entradas",
+      "soldOn": "Vendidas en {{host}}, no por Victory AI"
+    },
+    "ticketsPage": {
+      "gone": "Esta pelea ya no está a la venta aquí",
+      "openApp": "Abrir Victory AI",
+      "line": "Ven a verme pelear",
+      "train": "Ver el entrenamiento de {{name}} en Victory AI"
     }
   },
   "feedback": {

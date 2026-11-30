@@ -3325,7 +3325,51 @@
       "downloadPrint": "Salvar logo para impressão",
       "listIt": "Anunciar na sua loja",
       "proOnly": "Profissionais verificados podem vender merch no app.",
-      "realPhoto": "Os anúncios da loja precisam de uma foto do item real, para os compradores saberem exatamente o que vão receber."
+      "realPhoto": "Os anúncios da loja precisam de uma foto do item real, para os compradores saberem exatamente o que vão receber.",
+      "qrLabel": "INGRESSOS",
+      "ticketQr": "Adicionar QR code de ingressos",
+      "ticketQrHint": "Adicione sua próxima luta na tela do Promoter para colocar um QR code de ingressos no seu pôster."
+    },
+    "fightTickets": {
+      "adultsOnly": "Links de ingressos para suas lutas liberam quando você fizer 18.",
+      "saved": "Link verificado. Os fãs já podem comprar ingressos",
+      "saveFailed": "Não foi possível salvar. Tente de novo.",
+      "shareText": "Vou lutar {{when}}. Garanta seu ingresso aqui:",
+      "copied": "Link copiado",
+      "vsShort": "vs {{opponent}}",
+      "checked": "Ingressos em {{host}}, link verificado",
+      "clicks": "{{n}} fãs tocaram em Comprar ingressos",
+      "noClicks": "Nenhum toque ainda. Compartilhe a página da sua luta para atrair fãs.",
+      "share": "Compartilhar página da luta",
+      "edit": "Editar luta",
+      "remove": "Remover luta",
+      "addTitle": "Venda ingressos para sua luta",
+      "addLine": "Adicione sua próxima luta e o link dos ingressos. Os fãs ganham um botão Comprar ingressos no seu perfil.",
+      "formTitle": "Sua próxima luta",
+      "opponent": "Adversário",
+      "date": "Data da luta",
+      "event": "Evento (opcional)",
+      "venue": "Local (opcional)",
+      "link": "Link dos ingressos",
+      "linkHelp": "Cole o link completo do seu vendedor de ingressos, como a Eventbrite ou o site do seu promotor. Nós abrimos para conferir se funciona. Qualquer pessoa pode ver esta luta.",
+      "cancel": "Cancelar",
+      "checking": "Verificando link…",
+      "save": "Verificar e salvar"
+    },
+    "nextFight": {
+      "inDays": "Em {{n}} dias",
+      "today": "Hoje à noite",
+      "tomorrow": "Amanhã",
+      "vs": "{{name}} vs {{opponent}}",
+      "label": "Próxima luta",
+      "getTickets": "Comprar ingressos",
+      "soldOn": "Vendidos em {{host}}, não pela Victory AI"
+    },
+    "ticketsPage": {
+      "gone": "Esta luta não está mais à venda aqui",
+      "openApp": "Abrir Victory AI",
+      "line": "Venha me ver lutar",
+      "train": "Ver o treino de {{name}} na Victory AI"
     }
   },
   "feedback": {

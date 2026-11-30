@@ -97,6 +97,7 @@ const FightHubPage = lazyPage(() => import("@/pages/FightHubPage"));
 const SCHubPage = lazyPage(() => import("@/pages/SCHubPage"));
 const PromoterHubPage = lazyPage(() => import("@/pages/PromoterHubPage"));
 const BrandStudioPage = lazyPage(() => import("@/pages/BrandStudioPage"));
+const TicketsPage = lazyPage(() => import("@/pages/TicketsPage"));
 const ReferralLandingPage = lazyPage(() => import("@/pages/ReferralLandingPage"));
 const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
 import { takePendingInvite } from "@/lib/pendingInvite";
@@ -523,6 +524,7 @@ const AppRouter = () => {
         <Route path="/callouts" element={<ProtectedRoute><CalloutsPage /></ProtectedRoute>} />
         <Route path="/join/:inviteId" element={<JoinSquadPage />} />
         <Route path="/r/:code" element={<ReferralLandingPage />} />
+        <Route path="/tickets/:userId" element={<TicketsPage />} />
         <Route path="/invite" element={<ProtectedRoute><InvitePage /></ProtectedRoute>} />
         <Route path="/billing" element={<ProtectedRoute><BillingPage /></ProtectedRoute>} />
         <Route path="/tokens" element={<ProtectedRoute>{isNativeShell() ? <NativePurchaseNoticePage /> : <TokensPage />}</ProtectedRoute>} />
