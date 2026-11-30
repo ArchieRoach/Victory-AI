@@ -69,6 +69,7 @@
   "Home",
   "Hourglass",
   "IdCard",
+  "ImagePlus",
   "Info",
   "Instagram",
   "Lightbulb",
@@ -97,6 +98,7 @@
   "PartyPopper",
   "Pause",
   "Pencil",
+  "Pin",
   "Play",
   "Plus",
   "Printer",
@@ -315,6 +317,10 @@
   "lucide-music2": [
    5.9,
    -3.5
+  ],
+  "lucide-pin": [
+   0,
+   5.6
   ],
   "lucide-play": [
    6,

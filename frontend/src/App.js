@@ -96,6 +96,7 @@ const InvitePage = lazyPage(() => import("@/pages/InvitePage"));
 const FightHubPage = lazyPage(() => import("@/pages/FightHubPage"));
 const SCHubPage = lazyPage(() => import("@/pages/SCHubPage"));
 const PromoterHubPage = lazyPage(() => import("@/pages/PromoterHubPage"));
+const BrandStudioPage = lazyPage(() => import("@/pages/BrandStudioPage"));
 const ReferralLandingPage = lazyPage(() => import("@/pages/ReferralLandingPage"));
 const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
 import { takePendingInvite } from "@/lib/pendingInvite";
@@ -468,6 +469,7 @@ const AppRouter = () => {
         <Route path="/fight" element={<ProtectedRoute><FightHubPage /></ProtectedRoute>} />
         <Route path="/sc" element={<ProtectedRoute><SCHubPage /></ProtectedRoute>} />
         <Route path="/promoter" element={<ProtectedRoute><PromoterHubPage /></ProtectedRoute>} />
+        <Route path="/brand" element={<ProtectedRoute><BrandStudioPage /></ProtectedRoute>} />
         <Route path="/library" element={<ProtectedRoute><LibraryPage /></ProtectedRoute>} />
         <Route path="/sessions/:sessionId" element={<ProtectedRoute><SessionDetailPage /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />

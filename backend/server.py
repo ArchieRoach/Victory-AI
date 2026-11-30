@@ -4223,6 +4223,7 @@ async def get_public_profile(user_id: str, current_user: dict = Depends(get_curr
     profile["titles"] = target.get("titles", [])
     profile["identity_traits"] = top_identity_traits(target.get("identity_traits"))
     profile["fight_film_count"] = len(target.get("fight_film") or [])
+    profile["brand"] = brd.public_brand(target.get("brand"), _is_minor(target))
     profile["avg_score"] = _avg_score(sessions)
     profile["best_score"] = _best_score(sessions)
     profile["current_streak"], profile["longest_streak"] = _compute_streaks(sessions)
@@ -6276,6 +6277,51 @@ async def merch_market(seller_id: str = Query("", max_length=40)):
             "fees": {"buyer_protection_fixed": px.BUYER_FEE_FIXED_GBP, "buyer_protection_percent": px.BUYER_FEE_PERCENT,
                      "bump_price": px.BUMP_PRICE_GBP, "bump_days": px.BUMP_DAYS,
                      "spotlight_price": px.SPOTLIGHT_PRICE_GBP, "spotlight_days": px.SPOTLIGHT_DAYS}}
+
+
+# ---- The Promoter: brand studio, a fighter's logo and fight poster (rules in brand.py) ----
+import brand as brd
+
+
+class BrandSpecIn(BaseModel):
+    spec: dict
+
+
+@api_router.get("/promoter/brand")
+async def my_brand(user: dict = Depends(get_current_user)):
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"brand": 1, "birth_date": 1, "pro": 1}) or {}
+    pro = fresh.get("pro") or {}
+    return {"brand": fresh.get("brand") or {}, "minor": _is_minor(fresh),
+            "suggested_name": (pro.get("alias") if pro.get("status") == "verified" else None)
+            or user.get("display_name") or user.get("name") or "",
+            "fighter_style": user.get("fighter_style") or ""}
+
+
+@api_router.put("/promoter/brand/{kind}")
+async def pin_brand(kind: str, data: BrandSpecIn, user: dict = Depends(get_current_user)):
+    if kind not in ("logo", "poster"):
+        raise HTTPException(404, "Not found")
+    if _rate_limited(f"brand_pin:{user['user_id']}", 20, 60):
+        raise HTTPException(429, "Too many changes. Try again in a minute")
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"birth_date": 1}) or {}
+    spec, problem = (brd.clean_logo(data.spec) if kind == "logo"
+                     else brd.clean_poster(data.spec, _is_minor(fresh)))
+    if problem:
+        raise HTTPException(400, problem)
+    words = brd.words_to_check(kind, spec)
+    if words and await is_content_flagged(words):
+        raise HTTPException(400, "Those words break the community rules. Try different ones")
+    spec["pinned_at"] = datetime.now(timezone.utc).isoformat()
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {f"brand.{kind}": spec}})
+    return {"pinned": True, kind: spec}
+
+
+@api_router.delete("/promoter/brand/{kind}")
+async def unpin_brand(kind: str, user: dict = Depends(get_current_user)):
+    if kind not in ("logo", "poster"):
+        raise HTTPException(404, "Not found")
+    await db.users.update_one({"user_id": user["user_id"]}, {"$unset": {f"brand.{kind}": ""}})
+    return {"pinned": False}
 
 
 # ---- The Promoter: shop feeds for Instagram/Facebook and TikTok Shop (rules in promoter.py) ----

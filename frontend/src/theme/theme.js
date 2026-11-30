@@ -67,6 +67,19 @@ const ui = {
 export const palettes = { light, dark };
 export const SCHEMES = ["light", "dark"];
 
+// Colour sets a fighter picks for their own logo and posters (lib/brandKit.js, backend/brand.py
+// PALETTES). These are the artwork's colours, so they stay the same in light and dark mode.
+export const brandPalettes = {
+  victory: { bg: dark.bg, ink: dark.text, accent: dark.lime },
+  teal: { bg: "#07161A", ink: "#EEF7F6", accent: dark.teal },
+  blaze: { bg: "#140A06", ink: "#FFF4EC", accent: dark.orange },
+  gold: { bg: "#0E1424", ink: "#F6EFD9", accent: "#D9B45A" },
+  crimson: { bg: "#12070A", ink: "#FBEFF0", accent: "#E3263B" },
+  ice: { bg: "#0B1020", ink: "#EAF2FF", accent: "#7FB8FF" },
+  mono: { bg: "#0B0B0B", ink: "#FFFFFF", accent: "#C9C9C9" },
+  vintage: { bg: "#F2E8D5", ink: "#1B1B1B", accent: "#B3261E" },
+};
+
 export function getPalette(scheme) {
   return scheme === "light" ? light : dark;
 }
