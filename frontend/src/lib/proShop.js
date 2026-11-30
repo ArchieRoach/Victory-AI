@@ -35,8 +35,8 @@ export const DIVISIONS = [
   "Middleweight", "Super middleweight", "Light heavyweight", "Cruiserweight", "Heavyweight",
 ];
 
-export async function uploadToCloudinary(axios, API, file, kind = "image") {
-  const sig = (await axios.get(`${API}/cloudinary/signature?resource_type=${kind}&folder=victory_pro`)).data;
+export async function uploadToCloudinary(axios, API, file, kind = "image", folder = "victory_pro") {
+  const sig = (await axios.get(`${API}/cloudinary/signature?resource_type=${kind}&folder=${folder}`)).data;
   if (!sig.cloud_name || !sig.api_key) throw new Error("Upload service not configured");
   const fd = new FormData();
   fd.append("file", file);

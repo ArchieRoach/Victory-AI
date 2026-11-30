@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Radio, Tv, Store, Wallet, BadgeCheck, Share2 } from "lucide-react";
+import { Radio, Tv, Store, Wallet, BadgeCheck, Share2, Palette } from "lucide-react";
 import { useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
@@ -21,6 +21,9 @@ export default function PromoterHubPage() {
           className="victory-btn-primary w-full flex items-center justify-center gap-2">
           <Radio className="w-5 h-5" /> {tx("ui.promoterHub.goLive", "Go live")}
         </button>
+        <CoachOption icon={Palette} tone="orange" testId="promoter-brand" onClick={() => navigate("/brand")}
+          title={tx("ui.promoterHub.brand", "Brand studio")}
+          line={tx("ui.promoterHub.brandLine", "Your logo and fight posters, ready for merch and your profile.")} />
         <StreamDestinations />
         <p className="section-label pt-2">{tx("ui.promoterHub.shop", "Merch")}</p>
         {pro ? (

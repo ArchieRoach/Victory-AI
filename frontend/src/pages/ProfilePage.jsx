@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { ArrowLeft, LogOut, User, Target, Bell, Trophy, Swords, ExternalLink, Camera, X, Clapperboard, CalendarDays, TrendingUp, Zap, BellOff, Lock, Shield, Download, Trash2, Ban, Users, GraduationCap, CreditCard, QrCode } from "lucide-react";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { FightFilm } from "@/components/FightFilm";
+import { PinnedBrand } from "@/components/PinnedBrand";
 import { TrophyShelf } from "@/components/progress/TrophyShelf";
 import { HoursLadder } from "@/components/progress/HoursLadder";
 import { ThenVsNow } from "@/components/progress/ThenVsNow";
@@ -703,6 +704,7 @@ export default function ProfilePage() {
           </button>
         </section>
 
+        {user?.user_id && <PinnedBrand brand={user.brand} isOwn />}
         {user?.user_id && <FightFilm userId={user.user_id} isOwn />}
         {user?.user_id && <ThenVsNow />}
         {user?.user_id && (

@@ -19,6 +19,7 @@ import { StreakHeatmap } from "@/components/StreakHeatmap";
 import { formatWeightClass, getWeightUnit } from "@/utils/weightClasses";
 import { ReportModal } from "@/components/ReportModal";
 import { FightFilm, FighterReputation } from "@/components/FightFilm";
+import { PinnedBrand } from "@/components/PinnedBrand";
 import { TrophyShelf } from "@/components/progress/TrophyShelf";
 import { tx } from "@/i18n/tx";
 
@@ -774,6 +775,7 @@ export default function PublicProfilePage() {
       {tab === "home" && (
         <main className="px-4 pt-4 space-y-4 pb-4">
           <FighterReputation profile={profile} />
+          <PinnedBrand brand={profile.brand} isOwn={isOwn} />
           <FightFilm userId={userId} isOwn={isOwn} />
           <TrophyShelf key={shelfKey} userId={userId} isMe={isOwn} />
 
