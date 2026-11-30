@@ -457,6 +457,12 @@ export default function TimerPage() {
   // Opened from a coach's screen with a session picked: go straight to its start sheet.
   const location = useLocation();
   const wanted = location.state?.start;
+  const given = location.state?.preset;
+  useEffect(() => {
+    if (!given) return;
+    setStarting(given);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [given]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!wanted || !data?.presets) return;
     const p = data.presets.find((x) => x.id === wanted);

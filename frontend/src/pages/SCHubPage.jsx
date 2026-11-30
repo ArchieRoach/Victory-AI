@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { Flame, Zap, Dumbbell, Repeat, Plus } from "lucide-react";
+import { Flame, Zap, Dumbbell, Repeat, Plus, RotateCw, Sparkles, BookOpen } from "lucide-react";
 import { API } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
@@ -27,6 +27,22 @@ export default function SCHubPage() {
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="sc-hub">
       <CoachHeader id="sc" />
       <main className="px-4 space-y-3 max-w-md mx-auto">
+        <section className="victory-card p-4 space-y-3 border-victory-teal/30" data-testid="sc-rotational">
+          <div className="flex items-start gap-3">
+            <div className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 bg-victory-teal/10 border-victory-teal/25">
+              <RotateCw className="w-5 h-5 text-victory-teal" />
+            </div>
+            <div className="min-w-0">
+              <p className="section-label text-victory-teal">{tx("ui.scHub.featured", "Featured")}</p>
+              <p className="text-victory-text font-heading font-bold text-lg leading-tight">{tx("ui.scHub.rotational", "Rotational strength")}</p>
+              <p className="text-victory-muted text-xs leading-snug">{tx("ui.scHub.rotationalLine", "The turn behind every hook and cross. A 4-move circuit built for your kit and level.")}</p>
+            </div>
+          </div>
+          <button type="button" onClick={() => navigate("/sc/rotational")} data-testid="sc-rotational-generate"
+            className="victory-btn-primary w-full flex items-center justify-center gap-2">
+            <Sparkles className="w-5 h-5" /> {tx("ui.scHub.generate", "Generate my rotational program")}
+          </button>
+        </section>
         <p className="section-label">{tx("ui.scHub.sessions", "Live sessions")}</p>
         {presets === null && <div className="skeleton-shimmer h-40 rounded-lg" />}
         {(presets || []).map((p) => (
@@ -35,6 +51,9 @@ export default function SCHubPage() {
             title={p.name}
             line={`${describe(p)} · ${clock(totalSeconds(buildTimeline(p)))}`} />
         ))}
+        <CoachOption icon={BookOpen} tone="teal" testId="sc-library" onClick={() => navigate("/sc/exercises")}
+          title={tx("ui.scHub.library", "Exercise library")}
+          line={tx("ui.scHub.libraryLine", "Every move, with how to do it and where it came from.")} />
         <CoachOption icon={Plus} testId="sc-build" onClick={() => navigate("/timer")}
           title={tx("ui.scHub.build", "Build your own")}
           line={tx("ui.scHub.buildLine", "Pick your moves, work and rest times. Your coach calls them live.")} />

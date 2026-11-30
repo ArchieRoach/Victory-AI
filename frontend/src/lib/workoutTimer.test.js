@@ -62,3 +62,17 @@ test("words people read and hear", () => {
   expect(allSpokenLines(circuit)).toContain("Burpees. 40 seconds.");
   expect(allSpokenLines({ ...bag, round_s: 20, rest_s: 10 })).toContain("Go.");
 });
+
+test("a generated rotational program runs 19:10 and switches sides each round; saved workouts are unchanged", () => {
+  const rot = { name: "Rotational strength", type: "strength", warmup_s: 0, rounds: 4, round_s: 40, rest_s: 90, station_rest_s: 20,
+    round_warning_s: 10, rest_warning_s: 10, inner_alert_s: 0,
+    stations: [{ name: "Plate rotational lift", seconds: 40, sides: true }, { name: "Medicine ball rotational throw", seconds: 40, sides: true },
+      { name: "Shoulder roll", seconds: 40, sides: true }, { name: "Plank", seconds: 40, sides: false }] };
+  const t = buildTimeline(rot);
+  expect(totalSeconds(t)).toBe(19 * 60 + 10);
+  const work = t.filter((s) => s.kind === "work");
+  expect(work[0].label).toBe("Plate rotational lift, left side");
+  expect(work[4].label).toBe("Plate rotational lift, right side");
+  expect(work[3].label).toBe("Plank");
+  expect(buildTimeline(circuit).filter((s) => s.kind === "work").every((s) => !/side/.test(s.label))).toBe(true);
+});
