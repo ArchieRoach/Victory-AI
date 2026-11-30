@@ -2,6 +2,9 @@ name: iOS
 
 # compile: every push that touches ios/ — unsigned simulator build, needs no secrets.
 # testflight: run by hand (Actions tab → iOS → Run workflow) — signs and uploads to App Store Connect.
+#   Cloud signing (default): with only the App Store Connect API key (Admin role), ios/ci/asc_signing.py
+#   makes the certificate and profiles itself, so no Mac or terminal is needed. If the secret
+#   DIST_CERT_P12_BASE64 is set, the hand-made certificate + profiles are used instead.
 on:
   push:
     paths: ["ios/**", ".github/workflows/ios.yml"]
@@ -22,9 +25,10 @@ env:
   BACKEND_URL: ${{ vars.BACKEND_URL }}
   WEB_APP_URL: ${{ vars.WEB_APP_URL || 'https://app.victoryai.co.uk' }}
   BUILD_NUMBER: ${{ github.run_number }}
-  # Live Activities ship only once their extension's profile is set up (ios/SETUP.md).
+  # Widgets and Live Activities ship once their App Group is set up (ios/SETUP.md): set the variable
+  # IOS_WIDGETS=true (cloud signing) or WIDGET_PROFILE_NAME (hand-made profiles).
   WIDGET_PROFILE_NAME: ${{ vars.WIDGET_PROFILE_NAME }}
-  ENABLE_LIVE_ACTIVITIES: ${{ vars.WIDGET_PROFILE_NAME != '' && 'true' || 'false' }}
+  ENABLE_LIVE_ACTIVITIES: ${{ (vars.WIDGET_PROFILE_NAME != '' || vars.IOS_WIDGETS == 'true') && 'true' || 'false' }}
 
 jobs:
   compile:
@@ -65,20 +69,37 @@ jobs:
           HAS_ASC_KEY: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' }}
         run: |
           missing=()
-          for v in APPLE_TEAM_ID IOS_PROFILE_NAME CLERK_PUBLISHABLE_KEY BACKEND_URL; do
+          for v in APPLE_TEAM_ID CLERK_PUBLISHABLE_KEY BACKEND_URL; do
             [ -n "${!v}" ] || missing+=("variable $v")
           done
           [ "${{ vars.IOS_BUNDLE_ID }}" != "" ] || missing+=("variable IOS_BUNDLE_ID")
-          [ "$HAS_CERT" = "true" ] || missing+=("secret DIST_CERT_P12_BASE64")
-          [ "$HAS_PROFILE" = "true" ] || missing+=("secret PROFILE_BASE64")
           [ "$HAS_ASC_KEY" = "true" ] || missing+=("secrets ASC_KEY_P8 / ASC_KEY_ID / ASC_ISSUER_ID")
-          if [ "$ENABLE_LIVE_ACTIVITIES" = "true" ] && [ "$HAS_WIDGET_PROFILE" != "true" ]; then
-            missing+=("secret WIDGET_PROFILE_BASE64 (variable WIDGET_PROFILE_NAME is set)")
+          if [ "$HAS_CERT" = "true" ]; then
+            echo "SIGNING=manual" >> "$GITHUB_ENV"
+            [ -n "$IOS_PROFILE_NAME" ] || missing+=("variable IOS_PROFILE_NAME")
+            [ "$HAS_PROFILE" = "true" ] || missing+=("secret PROFILE_BASE64")
+            if [ -n "$WIDGET_PROFILE_NAME" ] && [ "$HAS_WIDGET_PROFILE" != "true" ]; then
+              missing+=("secret WIDGET_PROFILE_BASE64 (variable WIDGET_PROFILE_NAME is set)")
+            fi
+          else
+            echo "SIGNING=cloud" >> "$GITHUB_ENV"
           fi
           if [ ${#missing[@]} -gt 0 ]; then
             printf '::error::Missing %s\n' "${missing[@]}"
             exit 1
           fi
+
+      - name: Make certificate and profiles (cloud signing)
+        if: env.SIGNING == 'cloud'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography 2>/dev/null \
+            || python3 -m pip install --quiet pyjwt cryptography
+          python3 ios/ci/asc_signing.py
 
       - name: Install signing certificate and profile
         env:
@@ -92,25 +113,37 @@ jobs:
           security create-keychain -p "$KC_PASS" "$KEYCHAIN"
           security set-keychain-settings -lut 21600 "$KEYCHAIN"
           security unlock-keychain -p "$KC_PASS" "$KEYCHAIN"
-          echo "$DIST_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
-          security import "$RUNNER_TEMP/dist.p12" -P "$DIST_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          if [ "$SIGNING" = "cloud" ]; then
+            CERT_PASS="$CI_CERT_PASSWORD"
+          else
+            echo "$DIST_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+            CERT_PASS="$DIST_CERT_PASSWORD"
+            echo "$PROFILE_BASE64" | base64 --decode > "$RUNNER_TEMP/app.mobileprovision"
+            if [ -n "$WIDGET_PROFILE_BASE64" ]; then
+              echo "$WIDGET_PROFILE_BASE64" | base64 --decode > "$RUNNER_TEMP/widgets.mobileprovision"
+            fi
+          fi
+          security import "$RUNNER_TEMP/dist.p12" -P "$CERT_PASS" -A -t cert -f pkcs12 -k "$KEYCHAIN"
           security set-key-partition-list -S apple-tool:,apple: -k "$KC_PASS" "$KEYCHAIN" > /dev/null
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/dist.p12"
           # Xcode 16+ reads the UserData location; older tooling still reads MobileDevice.
           for dir in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/Library/MobileDevice/Provisioning Profiles"; do
             mkdir -p "$dir"
-            echo "$PROFILE_BASE64" | base64 --decode > "$dir/victoryai_appstore.mobileprovision"
-            if [ -n "$WIDGET_PROFILE_BASE64" ]; then
-              echo "$WIDGET_PROFILE_BASE64" | base64 --decode > "$dir/victoryai_widgets_appstore.mobileprovision"
+            cp "$RUNNER_TEMP/app.mobileprovision" "$dir/victoryai_appstore.mobileprovision"
+            if [ -f "$RUNNER_TEMP/widgets.mobileprovision" ]; then
+              cp "$RUNNER_TEMP/widgets.mobileprovision" "$dir/victoryai_widgets_appstore.mobileprovision"
             fi
           done
+          # Later steps read one name, whichever way the profiles were made.
+          echo "APP_PROFILE=${CI_APP_PROFILE:-$IOS_PROFILE_NAME}" >> "$GITHUB_ENV"
+          echo "WIDGET_PROFILE=${CI_WIDGET_PROFILE:-$WIDGET_PROFILE_NAME}" >> "$GITHUB_ENV"
 
       - name: Generate Xcode project
         run: |
           brew install xcodegen
           mkdir -p ios/Config
-          cd ios && xcodegen generate
+          cd ios && IOS_PROFILE_NAME="$APP_PROFILE" WIDGET_PROFILE_NAME="$WIDGET_PROFILE" xcodegen generate
 
       - name: Archive
         run: |
@@ -132,7 +165,7 @@ jobs:
           printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
           WIDGET_ENTRY=""
           if [ "$ENABLE_LIVE_ACTIVITIES" = "true" ]; then
-            WIDGET_ENTRY="<key>${{ vars.IOS_BUNDLE_ID }}.widgets</key><string>${WIDGET_PROFILE_NAME}</string>"
+            WIDGET_ENTRY="<key>${{ vars.IOS_BUNDLE_ID }}.widgets</key><string>${WIDGET_PROFILE}</string>"
           fi
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
@@ -145,7 +178,7 @@ jobs:
             <key>signingStyle</key><string>manual</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
             <key>provisioningProfiles</key>
-            <dict><key>${{ vars.IOS_BUNDLE_ID }}</key><string>${IOS_PROFILE_NAME}</string>${WIDGET_ENTRY}</dict>
+            <dict><key>${{ vars.IOS_BUNDLE_ID }}</key><string>${APP_PROFILE}</string>${WIDGET_ENTRY}</dict>
             <key>uploadSymbols</key><true/>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict>
@@ -164,4 +197,4 @@ jobs:
         if: always()
         run: |
           security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
-          rm -f "$RUNNER_TEMP/AuthKey.p8"
+          rm -f "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/dist.p12" "$RUNNER_TEMP"/*.mobileprovision

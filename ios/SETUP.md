@@ -21,7 +21,35 @@ GitHub's macOS 26 / Xcode 26 runners. No local Mac or Xcode is needed to ship.
   certificate + App Store profile below and uploads; the build appears in App Store Connect →
   TestFlight after 10–30 min of processing. The build number is the workflow run number.
 
-### One-time signing setup (no Xcode needed)
+### One-time setup with cloud signing (recommended: no Mac, no terminal)
+
+The workflow makes its own distribution certificate and App Store profiles with the App Store
+Connect API (`ios/ci/asc_signing.py`). You only need a website and GitHub:
+
+1. **App ID** — Apple Developer → Certificates, Identifiers & Profiles → Identifiers → **+** →
+   App IDs → App → description `Victory AI`, Bundle ID **Explicit** `uk.co.victoryai.app` → tick
+   **Push Notifications** and **Sign In with Apple** → Continue → Register.
+2. **App record** — App Store Connect → Apps → **+** → New App: iOS, name `Victory AI`, language
+   English (UK), bundle ID from step 1, SKU `victoryai-ios`, Full Access.
+3. **API key** — App Store Connect → Users and Access → Integrations → App Store Connect API →
+   Team Keys → **+** → name `GitHub`, access **Admin** (needed to make certificates) → Generate →
+   **Download API Key** (the `.p8`, once only). Note the **Key ID** and the **Issuer ID** above the list.
+4. **Team ID** — Apple Developer → Membership details → Team ID (10 characters).
+5. GitHub → Settings → Secrets and variables → Actions:
+   - Variables: `IOS_BUNDLE_ID` = `uk.co.victoryai.app`, `APPLE_TEAM_ID`, `CLERK_PUBLISHABLE_KEY`,
+     `BACKEND_URL` (the Railway address, no trailing slash).
+   - Secrets: `ASC_KEY_P8` (open the `.p8` in Notepad, copy everything), `ASC_KEY_ID`, `ASC_ISSUER_ID`.
+6. GitHub → Actions → **iOS** → **Run workflow**. About 20 minutes later the build is in
+   App Store Connect → TestFlight.
+
+Each run makes a fresh certificate and deletes the last run's "VictoryAI CI" profiles. When Apple's
+certificate limit is reached, the oldest distribution certificate is revoked; builds already uploaded
+are not affected. Widgets and Live Activities: do the App Group steps in "Home screen widget" below
+(steps 4–5 only), then add the variable `IOS_WIDGETS` = `true`.
+
+### Alternative: hand-made certificate and profiles
+
+If the secret `DIST_CERT_P12_BASE64` is set, the workflow uses these instead of cloud signing.
 
 1. **Distribution certificate** — on any Mac/Linux terminal:
    ```bash
