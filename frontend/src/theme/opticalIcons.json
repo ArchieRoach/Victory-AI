@@ -108,6 +108,7 @@
   "Repeat",
   "Rocket",
   "RotateCcw",
+  "RotateCw",
   "ScanEye",
   "ScanSearch",
   "Scissors",
@@ -329,6 +330,10 @@
   ],
   "lucide-rotate-ccw": [
    3.2,
+   3.2
+  ],
+  "lucide-rotate-cw": [
+   -3.1,
    3.2
   ],
   "lucide-scissors": [

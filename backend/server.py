@@ -13509,6 +13509,40 @@ class WorkoutPresetsIn(BaseModel):
     presets: List[WorkoutPresetIn] = Field(default_factory=list)
 
 
+# ---- S&C Coach: exercise library and rotational programs (rules in exercises.py) ----
+import exercises as exl
+
+
+class RotationalIn(BaseModel):
+    equipment: List[str] = Field(default_factory=list, max_length=20)
+    level: str = Field("beginner", max_length=20)
+    rounds: int = Field(exl.DEFAULT_ROUNDS, ge=exl.MIN_ROUNDS, le=exl.MAX_ROUNDS)
+    avoid: List[str] = Field(default_factory=list, max_length=20)
+
+
+@api_router.get("/sc/exercises")
+async def sc_exercises(category: str = "", equipment: str = "", source: str = "", user: dict = Depends(get_current_user)):
+    items = exl.filter_library(category[:40], equipment[:30], source[:30])
+    return {"exercises": items, "count": len(items), "total": len(exl.LIBRARY),
+            "from_gym_cumados": exl.IMPORT_REPORT["from_gym_cumados"],
+            "categories": exl.CATEGORIES, "equipment": exl.EQUIPMENT, "levels": exl.LEVELS}
+
+
+@api_router.get("/sc/exercises/{exercise_id}")
+async def sc_exercise(exercise_id: str, user: dict = Depends(get_current_user)):
+    e = exl.BY_ID.get(exercise_id[:80])
+    if not e:
+        raise HTTPException(404, "Exercise not found")
+    return e
+
+
+@api_router.post("/sc/rotational-program")
+async def sc_rotational_program(data: RotationalIn, user: dict = Depends(get_current_user)):
+    if _rate_limited(f"sc_program:{user['user_id']}", 30, 60):
+        raise HTTPException(429, "Too many requests — slow down")
+    return exl.build_rotational_program(data.equipment, data.level, data.rounds, data.avoid)
+
+
 @api_router.get("/workouts/presets")
 async def get_workout_presets(user: dict = Depends(get_current_user)):
     u = await db.users.find_one({"user_id": user["user_id"]}, {"workout_presets": 1}) or {}

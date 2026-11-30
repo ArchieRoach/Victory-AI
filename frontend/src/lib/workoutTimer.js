@@ -1,6 +1,7 @@
 // The workout timer's clock: turns a saved workout into a list of segments and says, for any
 // moment, where you are and which bells, warnings and alerts are due. The rules and reasoning
 // live in backend/workouts.py.
+import { tx } from "@/i18n/tx";
 
 export function buildTimeline(p) {
   const out = [];
@@ -9,7 +10,9 @@ export function buildTimeline(p) {
   if (p.warmup_s > 0) out.push({ kind: "warmup", seconds: p.warmup_s, label: "Warm up", round: 0 });
   for (let r = 1; r <= p.rounds; r += 1) {
     stations.forEach((s, i) => {
-      out.push({ kind: "work", seconds: s.seconds, label: s.name, round: r, station: circuit ? i + 1 : null });
+      // Generated rotational programs mark one-sided moves; they switch sides each round.
+      const label = s.sides ? `${s.name}, ${r % 2 ? tx("ui.timer.leftSide", "left side") : tx("ui.timer.rightSide", "right side")}` : s.name;
+      out.push({ kind: "work", seconds: s.seconds, label, round: r, station: circuit ? i + 1 : null });
       if (circuit && i < stations.length - 1 && p.station_rest_s > 0) {
         out.push({ kind: "rest", seconds: p.station_rest_s, label: "Rest", round: r, short: true });
       }

@@ -18,7 +18,7 @@ const NAV_ITEMS = [
 const UNDER = {
   "/home": ["/discover", "/feed", "/squads", "/callouts", "/leaderboard", "/invite"],
   "/fight": ["/train", "/score", "/compare", "/sessions", "/combos", "/camp"],
-  "/sc": ["/timer"],
+  "/sc": ["/timer", "/sc/rotational", "/sc/exercises"],
   "/promoter": ["/brand", "/go-live", "/live", "/stream", "/shop", "/pro/dashboard", "/pro/apply", "/dashboard", "/orders", "/emotes", "/highlights", "/clips", "/fantasy"],
   "/profile": [],
 };

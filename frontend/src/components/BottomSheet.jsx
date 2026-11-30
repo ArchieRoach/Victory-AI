@@ -39,18 +39,22 @@ export function BottomSheet({ onClose, label, children, className = "", testId }
     });
   }
 
+  // The latest onClose, read at close time: a parent redrawing mid-slide (new onClose) must not
+  // restart the effect below, whose cleanup would stop the opening spring halfway.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const close = useCallback((velocity = 0) => {
     if (closing.current) return;
     closing.current = true;
     if (reduced.current) {
       if (sheetRef.current) sheetRef.current.style.opacity = "0";
       if (scrimRef.current) scrimRef.current.style.opacity = "0";
-      setTimeout(() => onClose?.(), 160);
+      setTimeout(() => onCloseRef.current?.(), 160);
       return;
     }
-    onRest.current = () => onClose?.();
+    onRest.current = () => onCloseRef.current?.();
     spring.current.to(heightRef.current + 24, { velocity, config: SPRING.default });
-  }, [onClose]);
+  }, []);
 
   useLayoutEffect(() => {
     const el = sheetRef.current;

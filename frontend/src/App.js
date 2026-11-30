@@ -97,6 +97,8 @@ const FightHubPage = lazyPage(() => import("@/pages/FightHubPage"));
 const SCHubPage = lazyPage(() => import("@/pages/SCHubPage"));
 const PromoterHubPage = lazyPage(() => import("@/pages/PromoterHubPage"));
 const BrandStudioPage = lazyPage(() => import("@/pages/BrandStudioPage"));
+const RotationalProgramPage = lazyPage(() => import("@/pages/RotationalProgramPage"));
+const ExerciseLibraryPage = lazyPage(() => import("@/pages/ExerciseLibraryPage"));
 const TicketsPage = lazyPage(() => import("@/pages/TicketsPage"));
 const ReferralLandingPage = lazyPage(() => import("@/pages/ReferralLandingPage"));
 const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
@@ -471,6 +473,8 @@ const AppRouter = () => {
         <Route path="/sc" element={<ProtectedRoute><SCHubPage /></ProtectedRoute>} />
         <Route path="/promoter" element={<ProtectedRoute><PromoterHubPage /></ProtectedRoute>} />
         <Route path="/brand" element={<ProtectedRoute><BrandStudioPage /></ProtectedRoute>} />
+        <Route path="/sc/rotational" element={<ProtectedRoute><RotationalProgramPage /></ProtectedRoute>} />
+        <Route path="/sc/exercises" element={<ProtectedRoute><ExerciseLibraryPage /></ProtectedRoute>} />
         <Route path="/library" element={<ProtectedRoute><LibraryPage /></ProtectedRoute>} />
         <Route path="/sessions/:sessionId" element={<ProtectedRoute><SessionDetailPage /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
