@@ -20,6 +20,8 @@ import { formatWeightClass, getWeightUnit } from "@/utils/weightClasses";
 import { ReportModal } from "@/components/ReportModal";
 import { FightFilm, FighterReputation } from "@/components/FightFilm";
 import { PinnedBrand } from "@/components/PinnedBrand";
+import { NextFightCard } from "@/components/NextFightCard";
+import { ticketPage } from "@/lib/fightTickets";
 import { TrophyShelf } from "@/components/progress/TrophyShelf";
 import { tx } from "@/i18n/tx";
 
@@ -775,7 +777,8 @@ export default function PublicProfilePage() {
       {tab === "home" && (
         <main className="px-4 pt-4 space-y-4 pb-4">
           <FighterReputation profile={profile} />
-          <PinnedBrand brand={profile.brand} isOwn={isOwn} />
+          <NextFightCard userId={userId} fight={profile.next_fight} fighterName={displayName} />
+          <PinnedBrand brand={profile.brand} isOwn={isOwn} ticketPage={profile.next_fight ? ticketPage(userId) : null} />
           <FightFilm userId={userId} isOwn={isOwn} />
           <TrophyShelf key={shelfKey} userId={userId} isMe={isOwn} />
 

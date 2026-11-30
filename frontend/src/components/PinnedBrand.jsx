@@ -6,7 +6,7 @@ import { LogoArt, PosterArt } from "@/components/BrandArt";
 import { BottomSheet } from "@/components/BottomSheet";
 
 // A fighter's pinned logo and fight poster at the top of their profile (Brand studio, /brand).
-export function PinnedBrand({ brand, isOwn }) {
+export function PinnedBrand({ brand, isOwn, ticketPage = null }) {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const logo = brand?.logo;
@@ -48,7 +48,7 @@ export function PinnedBrand({ brand, isOwn }) {
         {poster && (
           <button type="button" onClick={() => setOpen(true)} aria-label={tx("ui.pinnedBrand.openPoster", "Open fight poster")}
             className="rounded-2xl overflow-hidden border border-victory-border active:scale-[0.98] motion-safe:transition-transform">
-            <PosterArt spec={poster} logo={poster.show_logo ? logo : null} />
+            <PosterArt spec={poster} logo={poster.show_logo ? logo : null} ticketPage={ticketPage} />
           </button>
         )}
       </div>
@@ -56,7 +56,7 @@ export function PinnedBrand({ brand, isOwn }) {
         <BottomSheet onClose={() => setOpen(false)} label={tx("ui.pinnedBrand.posterLabel", "Fight poster")}>
           <div className="p-4 pb-8">
             <div className="rounded-2xl overflow-hidden border border-victory-border max-w-sm mx-auto">
-              <PosterArt spec={poster} logo={poster.show_logo ? logo : null} />
+              <PosterArt spec={poster} logo={poster.show_logo ? logo : null} ticketPage={ticketPage} />
             </div>
           </div>
         </BottomSheet>

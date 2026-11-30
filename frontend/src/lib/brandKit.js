@@ -1,3 +1,4 @@
+import QRCode from "qrcode";
 import { brandPalettes, dark as uiDark, light as uiLight } from "@/theme/theme";
 
 // The Promoter's designer kit: draws a fighter's logo and fight posters on a canvas from a small
@@ -259,7 +260,7 @@ function posterMainEvent(ctx, W, H, spec, pal, photo, logo) {
   }
   ctx.fillStyle = pal.accent;
   ctx.beginPath(); ctx.moveTo(0, 905); ctx.lineTo(W, 790); ctx.lineTo(W, 812); ctx.lineTo(0, 927); ctx.closePath(); ctx.fill();
-  if (spec.event) writeFit(ctx, spec.event.toUpperCase(), W / 2, 100, W - 360, 46, "modern", pal.accent, { track: 0.3 });
+  if (spec.event) writeFit(ctx, spec.event.toUpperCase(), W / 2, 100, spec.qr ? W - 520 : W - 360, 46, "modern", pal.accent, { track: 0.3 });
   if (photo && showLogo) logoStamp(ctx, logo, W - 190, 30, 160);
   const head = spec.headline.toUpperCase();
   if (spec.opponent) {
@@ -323,7 +324,7 @@ function posterNeon(ctx, W, H, spec, pal, photo, logo) {
   } else {
     neonText(spec.headline.toUpperCase(), 660, 230);
   }
-  if (spec.event) writeFit(ctx, spec.event.toUpperCase(), W / 2, 170, W - 240, 52, "modern", pal.ink, { track: 0.35 });
+  if (spec.event) writeFit(ctx, spec.event.toUpperCase(), W / 2, 170, spec.qr ? W - 520 : W - 240, 52, "modern", pal.ink, { track: 0.35 });
   if (logo && spec.show_logo !== false) logoStamp(ctx, logo, W / 2 - 70, 230, 140);
   if (spec.tagline) writeFit(ctx, spec.tagline, W / 2, 1020, W - 240, 44, "modern", pal.accent, { weight: 600 });
   const line = bottomLine(spec);
@@ -374,7 +375,8 @@ function posterClassic(ctx, W, H, spec, pal, photo, logo) {
   }
   if (spec.tagline) text(spec.tagline, 70, 42, red, { weight: 400 });
   const total = blocks.reduce((n, b) => n + b.h, 0);
-  let y = Math.max(170, 170 + (H - 220 - 170 - total) / 2);
+  const top = spec.qr ? 290 : 170;
+  let y = Math.max(top, top + (H - 220 - top - total) / 2);
   for (const b of blocks) { b.draw(y); y += b.h; }
   const line = bottomLine(spec);
   ctx.fillStyle = ink; ctx.fillRect(120, H - 190, W - 240, 3);
@@ -386,18 +388,37 @@ function posterClassic(ctx, W, H, spec, pal, photo, logo) {
 export const POSTER_W = 1080;
 export const POSTER_H = 1350;
 
-export function drawPoster(ctx, spec, { photo = null, logo = null } = {}) {
-  const pal = palette(spec.palette);
-  const s = { tagline: "", opponent: "", event: "", date_text: "", venue: "", ...spec, headline: spec.headline || "" };
-  const draw = s.template === "neon" ? posterNeon : s.template === "classic" ? posterClassic : posterMainEvent;
-  draw(ctx, POSTER_W, POSTER_H, s, pal, photo, logo);
+// A white tile with a QR code that opens the fighter's ticket page, top-left on every poster.
+function qrTile(ctx, img, x, y, label) {
+  const size = 170, pad = 12;
+  ctx.save();
+  ctx.fillStyle = uiLight.card;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, size + pad * 2, size + pad * 2 + 34, 18); else ctx.rect(x, y, size + pad * 2, size + pad * 2 + 34);
+  ctx.fill();
+  ctx.drawImage(img, x + pad, y + pad, size, size);
+  writeFit(ctx, label, x + pad + size / 2, y + pad * 2 + size + 10, size, 24, "modern", uiLight.text, { track: 0.2 });
+  ctx.restore();
 }
 
-export async function renderPoster(canvas, spec, { logo = null } = {}) {
+export function drawPoster(ctx, spec, { photo = null, logo = null, qr = null, qrLabel = "TICKETS" } = {}) {
+  const pal = palette(spec.palette);
+  const s = { tagline: "", opponent: "", event: "", date_text: "", venue: "", ...spec, headline: spec.headline || "", qr: !!qr };
+  const draw = s.template === "neon" ? posterNeon : s.template === "classic" ? posterClassic : posterMainEvent;
+  draw(ctx, POSTER_W, POSTER_H, s, pal, photo, logo);
+  if (qr) qrTile(ctx, qr, s.template === "main_event" ? 36 : 72, s.template === "main_event" ? 30 : 72, qrLabel);
+}
+
+export async function qrImage(url) {
+  if (!url) return null;
+  try { return await loadImage(await QRCode.toDataURL(url, { margin: 0, width: 340, errorCorrectionLevel: "M" })); } catch { return null; }
+}
+
+export async function renderPoster(canvas, spec, { logo = null, ticketPage = null, qrLabel } = {}) {
   await ensureFonts();
-  const photo = await loadImage(spec.photo_url);
+  const [photo, qr] = await Promise.all([loadImage(spec.photo_url), spec.ticket_qr ? qrImage(ticketPage) : null]);
   canvas.width = POSTER_W; canvas.height = POSTER_H;
-  drawPoster(canvas.getContext("2d"), spec, { photo, logo });
+  drawPoster(canvas.getContext("2d"), spec, { photo, logo, qr, qrLabel });
   return canvas;
 }
 

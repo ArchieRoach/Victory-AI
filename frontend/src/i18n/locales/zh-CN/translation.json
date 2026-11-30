@@ -3325,7 +3325,51 @@
       "downloadPrint": "保存标志用于印刷",
       "listIt": "在你的店铺上架",
       "proOnly": "认证职业拳手可以在应用里销售周边。",
-      "realPhoto": "店铺商品需要真实物品的照片，让买家清楚知道会收到什么。"
+      "realPhoto": "店铺商品需要真实物品的照片，让买家清楚知道会收到什么。",
+      "qrLabel": "门票",
+      "ticketQr": "添加门票二维码",
+      "ticketQrHint": "在推广经理页面添加下一场比赛，即可在海报上放门票二维码。"
+    },
+    "fightTickets": {
+      "adultsOnly": "年满18岁后即可为你的比赛添加门票链接。",
+      "saved": "链接已检查。粉丝现在可以买票了",
+      "saveFailed": "保存失败，请重试。",
+      "shareText": "我将于{{when}}比赛。在这里买票：",
+      "copied": "链接已复制",
+      "vsShort": "对阵 {{opponent}}",
+      "checked": "门票在 {{host}} 出售，链接已检查",
+      "clicks": "已有 {{n}} 位粉丝点了「购买门票」",
+      "noClicks": "还没有人点击。分享你的比赛页面吸引粉丝吧。",
+      "share": "分享比赛页面",
+      "edit": "编辑比赛",
+      "remove": "移除比赛",
+      "addTitle": "为你的比赛卖票",
+      "addLine": "添加你的下一场比赛和门票链接。粉丝会在你的主页看到「购买门票」按钮。",
+      "formTitle": "你的下一场比赛",
+      "opponent": "对手",
+      "date": "比赛日期",
+      "event": "赛事（可选）",
+      "venue": "场馆（可选）",
+      "link": "门票链接",
+      "linkHelp": "粘贴售票方的完整链接，比如 Eventbrite 或你推广方的网站。我们会打开它检查是否可用。任何人都能看到这场比赛。",
+      "cancel": "取消",
+      "checking": "正在检查链接…",
+      "save": "检查并保存"
+    },
+    "nextFight": {
+      "inDays": "还有{{n}}天",
+      "today": "今晚",
+      "tomorrow": "明天",
+      "vs": "{{name}} 对阵 {{opponent}}",
+      "label": "下一场比赛",
+      "getTickets": "购买门票",
+      "soldOn": "由 {{host}} 售票，而非 Victory AI"
+    },
+    "ticketsPage": {
+      "gone": "这场比赛已不在这里售票",
+      "openApp": "打开 Victory AI",
+      "line": "来看我比赛吧",
+      "train": "在 Victory AI 上看看 {{name}} 的训练"
     }
   },
   "feedback": {

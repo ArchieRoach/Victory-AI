@@ -3325,7 +3325,51 @@
       "downloadPrint": "Enregistrer le logo pour l'impression",
       "listIt": "Le mettre en vente dans ta boutique",
       "proOnly": "Les pros vérifiés peuvent vendre leur merch dans l'app.",
-      "realPhoto": "Les annonces de la boutique ont besoin d'une photo du vrai article, pour que les acheteurs sachent exactement ce qu'ils recevront."
+      "realPhoto": "Les annonces de la boutique ont besoin d'une photo du vrai article, pour que les acheteurs sachent exactement ce qu'ils recevront.",
+      "qrLabel": "BILLETS",
+      "ticketQr": "Ajouter un QR code pour les billets",
+      "ticketQrHint": "Ajoute ton prochain combat sur l'écran Promoteur pour mettre un QR code de billetterie sur ton affiche."
+    },
+    "fightTickets": {
+      "adultsOnly": "Les liens de billetterie pour tes combats s'ouvrent à tes 18 ans.",
+      "saved": "Lien vérifié. Tes fans peuvent prendre leurs billets",
+      "saveFailed": "Impossible d'enregistrer. Réessaie.",
+      "shareText": "Je combats le {{when}}. Prends tes billets ici :",
+      "copied": "Lien copié",
+      "vsShort": "vs {{opponent}}",
+      "checked": "Billets sur {{host}}, lien vérifié",
+      "clicks": "{{n}} fans ont touché Prendre des billets",
+      "noClicks": "Aucun clic pour l'instant. Partage la page de ton combat pour attirer des fans.",
+      "share": "Partager la page du combat",
+      "edit": "Modifier le combat",
+      "remove": "Retirer le combat",
+      "addTitle": "Vends des billets pour ton combat",
+      "addLine": "Ajoute ton prochain combat et le lien de billetterie. Tes fans auront un bouton Prendre des billets sur ton profil.",
+      "formTitle": "Ton prochain combat",
+      "opponent": "Adversaire",
+      "date": "Date du combat",
+      "event": "Événement (facultatif)",
+      "venue": "Lieu (facultatif)",
+      "link": "Lien de billetterie",
+      "linkHelp": "Colle le lien complet de ton vendeur de billets, comme Eventbrite ou le site de ton promoteur. On l'ouvre pour vérifier qu'il marche. Tout le monde peut voir ce combat.",
+      "cancel": "Annuler",
+      "checking": "Vérification du lien…",
+      "save": "Vérifier et enregistrer"
+    },
+    "nextFight": {
+      "inDays": "Dans {{n}} jours",
+      "today": "Ce soir",
+      "tomorrow": "Demain",
+      "vs": "{{name}} vs {{opponent}}",
+      "label": "Prochain combat",
+      "getTickets": "Prendre des billets",
+      "soldOn": "Vendus sur {{host}}, pas par Victory AI"
+    },
+    "ticketsPage": {
+      "gone": "Ce combat n'est plus en vente ici",
+      "openApp": "Ouvrir Victory AI",
+      "line": "Viens me voir combattre",
+      "train": "Voir l'entraînement de {{name}} sur Victory AI"
     }
   },
   "feedback": {

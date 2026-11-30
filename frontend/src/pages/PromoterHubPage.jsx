@@ -5,6 +5,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
 import { StreamDestinations } from "@/components/StreamDestinations";
 import { MerchFeeds } from "@/components/MerchFeeds";
+import { FightTicketsEditor } from "@/components/FightTicketsEditor";
 import { tx } from "@/i18n/tx";
 
 // The Promoter: streaming everywhere at once and selling merch, so fighters build an audience
@@ -21,6 +22,7 @@ export default function PromoterHubPage() {
           className="victory-btn-primary w-full flex items-center justify-center gap-2">
           <Radio className="w-5 h-5" /> {tx("ui.promoterHub.goLive", "Go live")}
         </button>
+        <FightTicketsEditor />
         <CoachOption icon={Palette} tone="orange" testId="promoter-brand" onClick={() => navigate("/brand")}
           title={tx("ui.promoterHub.brand", "Brand studio")}
           line={tx("ui.promoterHub.brandLine", "Your logo and fight posters, ready for merch and your profile.")} />

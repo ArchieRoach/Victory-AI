@@ -4224,6 +4224,8 @@ async def get_public_profile(user_id: str, current_user: dict = Depends(get_curr
     profile["identity_traits"] = top_identity_traits(target.get("identity_traits"))
     profile["fight_film_count"] = len(target.get("fight_film") or [])
     profile["brand"] = brd.public_brand(target.get("brand"), _is_minor(target))
+    upcoming = not _is_minor(target) and tkt.is_upcoming(target.get("next_fight"), _today())
+    profile["next_fight"] = tkt.public_fight(target["next_fight"]) if upcoming else None
     profile["avg_score"] = _avg_score(sessions)
     profile["best_score"] = _best_score(sessions)
     profile["current_streak"], profile["longest_streak"] = _compute_streaks(sessions)
@@ -6322,6 +6324,96 @@ async def unpin_brand(kind: str, user: dict = Depends(get_current_user)):
         raise HTTPException(404, "Not found")
     await db.users.update_one({"user_id": user["user_id"]}, {"$unset": {f"brand.{kind}": ""}})
     return {"pinned": False}
+
+
+# ---- The Promoter: ticket links for a fighter's next fight (rules in tickets.py) ----
+import tickets as tkt
+
+
+class FightIn(BaseModel):
+    opponent: str = Field("", max_length=80)
+    event: str = Field("", max_length=120)
+    venue: str = Field("", max_length=160)
+    date: str = Field("", max_length=20)
+    ticket_url: str = Field("", max_length=600)
+
+
+def _fighter_name(user: dict) -> str:
+    pro = user.get("pro") or {}
+    return (pro.get("alias") if pro.get("status") == "verified" else None) or user.get("display_name") or user.get("name") or "Fighter"
+
+
+def _today() -> date:
+    return datetime.now(timezone.utc).date()
+
+
+@api_router.get("/promoter/fight")
+async def my_next_fight(user: dict = Depends(get_current_user)):
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"next_fight": 1, "birth_date": 1}) or {}
+    fight = fresh.get("next_fight")
+    upcoming = tkt.is_upcoming(fight, _today())
+    return {"allowed": not _is_minor(fresh), "fight": fight if upcoming else None,
+            "page_url": f"{FRONTEND_URL}/tickets/{user['user_id']}"}
+
+
+@api_router.put("/promoter/fight")
+async def save_next_fight(data: FightIn, user: dict = Depends(get_current_user)):
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"next_fight": 1, "birth_date": 1}) or {}
+    if _is_minor(fresh):
+        raise HTTPException(403, "Ticket links are for fighters aged 18 and over")
+    if _rate_limited(f"fight_save:{user['user_id']}", 10, 300):
+        raise HTTPException(429, "Too many changes. Try again in a few minutes")
+    fight, problem = tkt.clean_fight(data.model_dump() if hasattr(data, "model_dump") else data.dict(), _today())
+    if problem:
+        raise HTTPException(400, problem)
+    words = " | ".join(v for v in (fight["opponent"], fight["event"], fight["venue"], fight["ticket_host"]) if v)
+    if await is_content_flagged(words):
+        raise HTTPException(400, "Those words break the community rules. Try different ones")
+    async with httpx.AsyncClient(timeout=8) as client:
+        problem = await tkt.check_link(fight["ticket_url"], client)
+    if problem:
+        raise HTTPException(400, problem)
+    old = fresh.get("next_fight") or {}
+    same = old.get("ticket_url") == fight["ticket_url"] and old.get("date") == fight["date"]
+    fight["clicks"] = int(old.get("clicks") or 0) if same else 0
+    fight["checked_at"] = datetime.now(timezone.utc).isoformat()
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"next_fight": fight}})
+    return {"fight": fight, "page_url": f"{FRONTEND_URL}/tickets/{user['user_id']}"}
+
+
+@api_router.delete("/promoter/fight")
+async def remove_next_fight(user: dict = Depends(get_current_user)):
+    await db.users.update_one({"user_id": user["user_id"]}, {"$unset": {"next_fight": ""}})
+    return {"removed": True}
+
+
+async def _public_fight_owner(user_id: str) -> dict:
+    owner = await db.users.find_one({"user_id": user_id[:64]}, {"_id": 0, "user_id": 1, "name": 1, "display_name": 1,
+                                                                 "picture": 1, "avatar_url": 1, "pro": 1, "birth_date": 1, "next_fight": 1}) or {}
+    if not owner or _is_minor(owner) or not tkt.is_upcoming(owner.get("next_fight"), _today()):
+        raise HTTPException(404, "No fight to show")
+    return owner
+
+
+@api_router.get("/fights/{user_id}")
+async def public_fight_page(user_id: str, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    if _rate_limited(f"fight_page:{client_ip}", 60, 60):
+        raise HTTPException(429, "Too many requests — slow down")
+    owner = await _public_fight_owner(user_id)
+    return {"user_id": owner["user_id"], "fighter": _fighter_name(owner),
+            "picture": owner.get("avatar_url") or owner.get("picture"), "fight": tkt.public_fight(owner["next_fight"])}
+
+
+@api_router.post("/fights/{user_id}/ticket-click")
+async def count_ticket_click(user_id: str, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    if _rate_limited(f"ticket_click_any:{client_ip}", 30, 60):
+        raise HTTPException(429, "Too many requests — slow down")
+    owner = await _public_fight_owner(user_id)
+    if not _rate_limited(f"ticket_click:{client_ip}:{user_id}", 1, 1800):
+        await db.users.update_one({"user_id": owner["user_id"]}, {"$inc": {"next_fight.clicks": 1}})
+    return {"url": owner["next_fight"]["ticket_url"]}
 
 
 # ---- The Promoter: shop feeds for Instagram/Facebook and TikTok Shop (rules in promoter.py) ----
