@@ -3450,6 +3450,19 @@
       "start": "Start",
       "library": "Alle Übungen ansehen",
       "sidesNote": "Einseitige Übungen wechseln jede Runde die Seite."
+    },
+    "adminWaitlist": {
+      "back": "Zurück",
+      "title": "Warteliste",
+      "counts": "{{total}} gesamt · {{day}} in den letzten 24 Stunden · {{week}} diese Woche",
+      "forbidden": "Nur die Gründer können diese Liste sehen.",
+      "failed": "Die Liste konnte nicht geladen werden. Versuch es nochmal.",
+      "privacy": "Privat: Diese Menschen haben uns ihre Daten gegeben, um vom Start zu hören. Gib sie nicht weiter und füge sie keinen anderen Listen hinzu. Jeder Aufruf dieser Seite wird protokolliert.",
+      "search": "Name oder E-Mail suchen",
+      "noName": "Kein Name angegeben",
+      "founder": "Gründerplatz",
+      "unsubscribed": "Abgemeldet",
+      "none": "Niemand passt zu dieser Suche."
     }
   },
   "feedback": {

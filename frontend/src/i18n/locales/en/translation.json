@@ -3466,6 +3466,19 @@
       "start": "Start",
       "library": "See every exercise",
       "sidesNote": "Moves that work one side switch sides each round."
+    },
+    "adminWaitlist": {
+      "back": "Go back",
+      "title": "Waitlist",
+      "counts": "{{total}} total · {{day}} in the last 24 hours · {{week}} this week",
+      "forbidden": "Only the founders can see this list.",
+      "failed": "Couldn't load the list. Try again.",
+      "privacy": "Private: people gave us these details to hear about the launch. Don't share them or add them to other lists. Every look at this page is logged.",
+      "search": "Search name or email",
+      "noName": "No name given",
+      "founder": "Founder spot",
+      "unsubscribed": "Unsubscribed",
+      "none": "Nobody matches that search."
     }
   },
   "lib": {

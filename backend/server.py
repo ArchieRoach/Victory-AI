@@ -3027,6 +3027,38 @@ async def send_launch_emails(now: datetime) -> int:
         queued += len(batch)
 
 
+# Who joined the waitlist, for the founders only. Admins (ADMIN_EMAIL) can always see it; anyone
+# else needs their email in WAITLIST_VIEWERS (e.g. a co-founder), so they get this list and nothing
+# more. Every look is logged (GDPR accountability), and the list is read-only.
+WAITLIST_VIEWERS = {e.strip().lower() for e in os.environ.get("WAITLIST_VIEWERS", "").split(",") if e.strip()}
+
+
+async def can_view_waitlist(user: dict) -> bool:
+    if await is_admin(user):
+        return True
+    if not WAITLIST_VIEWERS:
+        return False
+    if (user.get("email") or "").strip().lower() in WAITLIST_VIEWERS:
+        return True
+    return bool(await _clerk_verified_emails(clerk_id_of(user)) & WAITLIST_VIEWERS)
+
+
+@api_router.get("/admin/waitlist")
+async def admin_waitlist(user: dict = Depends(get_current_user)):
+    if _rate_limited(f"admin_waitlist:{user['user_id']}", 20, 60):
+        raise HTTPException(429, "Too many requests — slow down")
+    if not await can_view_waitlist(user):
+        raise HTTPException(403, "Founders only")
+    rows = await db.waitlist.find({}, {"_id": 0, "email": 1, "name": 1, "phone": 1, "promo_code": 1,
+                                       "created_at": 1, "unsubscribed": 1}).sort("created_at", -1).to_list(20000)
+    await db.admin_audit.insert_one({"action": "view_waitlist", "user_id": user["user_id"], "rows": len(rows),
+                                     "at": datetime.now(timezone.utc).isoformat()})
+    entries = [{"name": r.get("name") or "", "email": r.get("email") or "", "phone": r.get("phone") or "",
+                "joined": r.get("created_at") or "", "founder": bool(r.get("promo_code")),
+                "unsubscribed": bool(r.get("unsubscribed"))} for r in rows]
+    return {"count": len(entries), "entries": entries, "signups": await waitlist_signups()}
+
+
 @api_router.post("/admin/waitlist/launch-email/test")
 async def test_launch_email(user: dict = Depends(get_current_user)):
     if not await is_admin(user):

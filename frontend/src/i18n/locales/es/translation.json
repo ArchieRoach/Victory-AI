@@ -3450,6 +3450,19 @@
       "start": "Empezar",
       "library": "Ver todos los ejercicios",
       "sidesNote": "Los ejercicios de un solo lado cambian de lado cada ronda."
+    },
+    "adminWaitlist": {
+      "back": "Volver",
+      "title": "Lista de espera",
+      "counts": "{{total}} en total · {{day}} en las últimas 24 horas · {{week}} esta semana",
+      "forbidden": "Solo los fundadores pueden ver esta lista.",
+      "failed": "No se pudo cargar la lista. Inténtalo de nuevo.",
+      "privacy": "Privado: estas personas nos dieron sus datos para saber del lanzamiento. No los compartas ni los añadas a otras listas. Cada visita a esta página queda registrada.",
+      "search": "Buscar nombre o email",
+      "noName": "Sin nombre",
+      "founder": "Plaza de fundador",
+      "unsubscribed": "Baja",
+      "none": "Nadie coincide con esa búsqueda."
     }
   },
   "feedback": {

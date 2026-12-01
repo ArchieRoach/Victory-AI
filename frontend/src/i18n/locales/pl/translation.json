@@ -3450,6 +3450,19 @@
       "start": "Start",
       "library": "Zobacz wszystkie ćwiczenia",
       "sidesNote": "Ćwiczenia na jedną stronę zmieniają stronę co rundę."
+    },
+    "adminWaitlist": {
+      "back": "Wróć",
+      "title": "Lista oczekujących",
+      "counts": "{{total}} łącznie · {{day}} w ostatnich 24 godzinach · {{week}} w tym tygodniu",
+      "forbidden": "Tylko założyciele mogą zobaczyć tę listę.",
+      "failed": "Nie udało się wczytać listy. Spróbuj ponownie.",
+      "privacy": "Prywatne: te osoby podały nam swoje dane, żeby dowiedzieć się o starcie. Nie udostępniaj ich i nie dodawaj do innych list. Każde wejście na tę stronę jest zapisywane.",
+      "search": "Szukaj imienia lub e-maila",
+      "noName": "Brak imienia",
+      "founder": "Miejsce założyciela",
+      "unsubscribed": "Wypisany",
+      "none": "Nikt nie pasuje do tego wyszukiwania."
     }
   },
   "feedback": {
