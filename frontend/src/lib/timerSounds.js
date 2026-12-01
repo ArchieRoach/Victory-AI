@@ -1,3 +1,4 @@
+import { preferPlayback } from "@/lib/audioSession";
 // Timer sounds: a recorded boxing ring bell and wooden clapper for "10 seconds" (public/sounds,
 // CC0), and a whistle for interval alerts. The bell files are tiny and load on the
 // Start tap; until they arrive (or on a dead signal) a bell made in the browser stands in.
@@ -51,9 +52,7 @@ function bell(key, at, fallback) {
 }
 
 export function unlockTimerSounds() {
-  try {
-    if (navigator.audioSession) navigator.audioSession.type = "playback";
-  } catch {}
+  preferPlayback();
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
