@@ -14,21 +14,25 @@ import promoter as prm
 import server
 
 server.db = AsyncMongoMockClient()["test"]
-server.LIVEPEER_API_KEY = "lp-test"
+server.os.environ["FRAMEWORKS_API_TOKEN"] = "fw-test"
 calls = []
 
 
-async def fake_livepeer(method, path, payload=None):
-    calls.append((method, path, payload))
-    if method == "POST":
-        return {"id": "lp1", "playbackId": "pb1", "streamKey": "sk1"}
-    return {}
+async def fake_create_stream(name, **k):
+    calls.append(("create", name))
+    return {"id": "fw1", "stream_key": "sk1", "playback_id": "pb1"}
+
+
+async def fake_set_push_targets(stream_id, targets, old_ids, **k):
+    calls.append(("push", stream_id, targets, old_ids))
+    return [f"pt{i}" for i, _ in enumerate(targets)]
 
 
 async def nothing(*a, **k):
     return None
 
-server._livepeer = fake_livepeer
+server.fw.create_stream = fake_create_stream
+server.fw.set_push_targets = fake_set_push_targets
 server._send_push = nothing
 current = {}
 server.app.dependency_overrides[server.get_current_user] = lambda: current["user"]
@@ -88,9 +92,10 @@ def test_going_live_sends_the_stream_to_switched_on_platforms_only():
     r = client.post("/api/streams/go-live", json={"audience": "public", "notify_squad": False})
     assert r.status_code == 200, r.text
     assert r.json()["also_live_on"] == ["youtube"]
-    patch = [c for c in calls if c[0] == "PATCH"][0]
-    urls = [t["spec"]["url"] for t in patch[2]["multistream"]["targets"]]
-    assert urls == ["rtmp://a.rtmp.youtube.com/live2/yt-key-SECRET-1111"], "TikTok was switched off"
+    push = [c for c in calls if c[0] == "push"][0]
+    assert push[1] == "fw1"
+    assert [t["url"] for t in push[2]] == ["rtmp://a.rtmp.youtube.com/live2/yt-key-SECRET-1111"], "TikTok was switched off"
+    assert run(server.db.streams.find_one({"video_stream_id": "fw1"}))["push_target_ids"] == ["pt0"]
 
 
 def test_squad_only_streams_never_go_out():
@@ -100,8 +105,16 @@ def test_squad_only_streams_never_go_out():
     r = client.post("/api/streams/go-live", json={"audience": "squad", "notify_squad": False})
     assert r.status_code == 200, r.text
     assert r.json()["also_live_on"] == []
-    patch = [c for c in calls if c[0] == "PATCH"][0]
-    assert patch[2]["multistream"]["targets"] == [], "the platforms are cleared for a squad-only stream"
+    assert not [c for c in calls if c[0] == "push" and c[2]], "a squad-only stream never goes out"
+
+
+def test_without_a_frameworks_token_going_live_says_streaming_is_paused():
+    saved = server.os.environ.pop("FRAMEWORKS_API_TOKEN")
+    try:
+        r = client.post("/api/streams/go-live", json={"audience": "public", "notify_squad": False})
+        assert r.status_code == 503 and "paused" in r.json()["detail"]
+    finally:
+        server.os.environ["FRAMEWORKS_API_TOKEN"] = saved
 
 
 def test_pros_get_catalogue_feeds_for_instagram_and_tiktok():

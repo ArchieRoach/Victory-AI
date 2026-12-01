@@ -29,12 +29,12 @@ box, save the confirmation date, move on.
 - [ ] Their DPA auto-binds when you accept Resend's Terms of Service — the executed copy is retrievable from your Resend dashboard, no separate acceptance step needed
 - [ ] Retrieve and file it
 
-## Livepeer Studio (live streaming/transcoding)
-- [ ] Confirmed via code: this app uses **Livepeer Studio** (`livepeer.studio/api`), the centralized
-  hosted product — not the raw decentralized network. A normal Art. 28 contract applies, no
-  specialist legal review needed on that specific question.
-- [ ] Their published `/dpa` path 404'd when checked — contact Livepeer Studio support for the current DPA link
-- [ ] Confirm via dashboard once located
+## FrameWorks (live streaming, recording, clips) — replaced Livepeer Studio, Dec 2026
+- [ ] Livepeer Studio was retired on 30 Nov 2026 (its API now answers 410); it no longer receives data.
+- [ ] The app now uses **FrameWorks** (`bridge.frameworks.network`, `backend/frameworks.py`): live video,
+  recordings for highlight clips, and restreaming to platforms the fighter switches on.
+- [ ] Find and sign FrameWorks' DPA (Art. 28); note where video is stored and for how long
+- [ ] Confirm sub-processors and any transfer outside the UK/EEA
 
 ## Cloudinary (video/image storage)
 - [ ] Dashboard → Account → Data Processing Agreement (no working self-serve link found on check — may require locating via account/billing section or contacting support)

@@ -223,11 +223,12 @@ def run_pipeline(asset_phases, upload_raises=False):
     calls = {"clip": [], "upload": [], "broadcast": [], "push": []}
     phases = iter(asset_phases)
 
-    async def fake_livepeer(method, path, payload=None):
-        if path == "/clip":
-            calls["clip"].append(payload)
-            return {"asset": {"id": "asset_1", "playbackId": "pb_clip"}}
-        return {"status": {"phase": next(phases)}, "playbackId": "pb_clip", "downloadUrl": "https://lp/dl.mp4"}
+    async def fake_create_clip(stream_id, start_unix, stop_unix, title, **k):
+        calls["clip"].append({"stream_id": stream_id, "start": start_unix, "stop": stop_unix})
+        return {"id": "clip_1", "playback_id": "pb_clip", "status": "queued"}
+
+    async def fake_clip_status(clip_id, **k):
+        return {"status": next(phases), "playback_id": "pb_clip", "error": "transcode broke"}
 
     def fake_upload(url, **kw):
         if upload_raises:
@@ -242,9 +243,11 @@ def run_pipeline(asset_phases, upload_raises=False):
     async def fake_push(uid, **kw):
         calls["push"].append(uid)
 
-    saved = {k: getattr(server, k) for k in ("db", "_livepeer", "ws_manager", "_send_push", "HIGHLIGHT_POLL_S")}
+    saved = {k: getattr(server, k) for k in ("db", "ws_manager", "_send_push", "HIGHLIGHT_POLL_S")}
+    saved_fw = (server.fw.create_clip, server.fw.clip_status)
+    server.fw.create_clip, server.fw.clip_status = fake_create_clip, fake_clip_status
     saved_upload, saved_client = server.cloudinary.uploader.upload, server.httpx.AsyncClient
-    server.db, server._livepeer, server.ws_manager, server._send_push = db, fake_livepeer, WS(), fake_push
+    server.db, server.ws_manager, server._send_push = db, WS(), fake_push
     server.HIGHLIGHT_POLL_S = 0
     server.cloudinary.uploader.upload = fake_upload
     server.httpx.AsyncClient = FakeHttp
@@ -253,7 +256,7 @@ def run_pipeline(asset_phases, upload_raises=False):
     try:
         async def go():
             await db.streams.insert_one({"stream_id": "st", "user_id": "streamer", "status": "live",
-                                         "playback_id": "pb_live", "title": "Sparring night", "user_name": "Mike"})
+                                         "playback_id": "pb_live", "video_stream_id": "fw_live", "title": "Sparring night", "user_name": "Mike"})
             await db.users.insert_one({"user_id": "streamer", "display_name": "Big Mike"})
             await server._start_auto_highlight("st", {"score": 20, "reaction_count": 42, "reactors": 7,
                                                       "at": server.time.time() - 60})
@@ -264,6 +267,7 @@ def run_pipeline(asset_phases, upload_raises=False):
         for k, v in saved.items():
             setattr(server, k, v)
         server.cloudinary.uploader.upload, server.httpx.AsyncClient = saved_upload, saved_client
+        server.fw.create_clip, server.fw.clip_status = saved_fw
     return hl, calls
 
 
@@ -272,9 +276,9 @@ def test_pipeline_happy_path():
     assert hl["status"] == "ready", hl
     assert hl["source"] == "auto" and hl["peak_reactions"] == 42
     clip = calls["clip"][0]
-    assert clip["playbackId"] == "pb_live"
-    assert 30_000 <= clip["endTime"] - clip["startTime"] <= 45_000
-    assert calls["upload"][0][0] == "https://lp/dl.mp4"
+    assert clip["stream_id"] == "fw_live"
+    assert 30 <= clip["stop"] - clip["start"] <= 46
+    assert calls["upload"][0][0] == "https://foghorn.frameworks.network/play/pb_clip.mp4"
     assert calls["upload"][0][1]["public_id"] == f"victory_highlights/{hl['highlight_id']}"
     assert "@Big_Mike" in unquote(hl["share_video_url"])
     types = [b["type"] for b in calls["broadcast"]]
@@ -284,7 +288,7 @@ def test_pipeline_happy_path():
 
 def test_pipeline_marks_failure():
     hl, calls = run_pipeline(["failed"])
-    assert hl["status"] == "failed" and "Livepeer" in hl["error"]
+    assert hl["status"] == "failed" and "transcode broke" in hl["error"]
     hl, calls = run_pipeline(["ready"], upload_raises=True)
     assert hl["status"] == "failed" and "cloudinary" in hl["error"]
     assert calls["push"] == []
