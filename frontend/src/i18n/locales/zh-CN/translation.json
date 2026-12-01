@@ -3519,12 +3519,33 @@
         "punches": "{{n}} 拳",
         "punchesLine": "每一拳都算数。下回合见。",
         "done": "训练完成",
-        "doneLine": "来了就是胜利。下回合见。"
+        "doneLine": "来了就是胜利。下回合见。",
+        "pbLine": "{{name}}：{{value}}（之前 {{prev}}）"
       },
       "todaysWin": "今天的收获",
       "fixNextFor": "接下来改进 · {{goal}}",
       "fixNext": "接下来改进",
-      "trainAgain": "再练一次"
+      "trainAgain": "再练一次",
+      "level": {
+        "title": "等级 {{level}}",
+        "toNext": "距离等级 {{next}} 还差 {{n}} 分"
+      },
+      "kind": {
+        "bag": "沙袋",
+        "shadowboxing": "空击",
+        "pads": "手靶",
+        "sparring": "实战",
+        "circuit": "循环训练",
+        "hiit": "HIIT",
+        "skipping": "跳绳",
+        "strength": "力量"
+      },
+      "best": {
+        "roundsOf": "{{kind}}最多回合",
+        "rounds": "单次最多回合",
+        "minutesOf": "最长{{kind}}训练（分钟）",
+        "minutes": "最长训练（分钟）"
+      }
     }
   },
   "feedback": {

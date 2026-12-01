@@ -3535,12 +3535,33 @@
         "punches": "{{n}} punches",
         "punchesLine": "Every one counts. See you next round.",
         "done": "Session done",
-        "doneLine": "Showing up is the win. See you next round."
+        "doneLine": "Showing up is the win. See you next round.",
+        "pbLine": "{{name}}: {{value}} (was {{prev}})"
       },
       "todaysWin": "Today's win",
       "fixNextFor": "Fix next · {{goal}}",
       "fixNext": "Fix next",
-      "trainAgain": "Train again"
+      "trainAgain": "Train again",
+      "level": {
+        "title": "Level {{level}}",
+        "toNext": "{{n}} points to level {{next}}"
+      },
+      "kind": {
+        "bag": "bag work",
+        "shadowboxing": "shadowboxing",
+        "pads": "pad work",
+        "sparring": "sparring",
+        "circuit": "circuits",
+        "hiit": "HIIT",
+        "skipping": "skipping",
+        "strength": "strength"
+      },
+      "best": {
+        "roundsOf": "Most rounds of {{kind}}",
+        "rounds": "Most rounds in a session",
+        "minutesOf": "Longest {{kind}} session (min)",
+        "minutes": "Longest session (min)"
+      }
     }
   },
   "lib": {

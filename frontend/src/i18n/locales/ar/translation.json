@@ -3519,12 +3519,33 @@
         "punches": "{{n}} لكمة",
         "punchesLine": "كل واحدة تُحسب. نراك في الجولة القادمة.",
         "done": "انتهت الحصة",
-        "doneLine": "الحضور هو الفوز. نراك في الجولة القادمة."
+        "doneLine": "الحضور هو الفوز. نراك في الجولة القادمة.",
+        "pbLine": "{{name}}: {{value}} (كان {{prev}})"
       },
       "todaysWin": "إنجاز اليوم",
       "fixNextFor": "حسّن تاليًا · {{goal}}",
       "fixNext": "حسّن تاليًا",
-      "trainAgain": "تدرّب مرة أخرى"
+      "trainAgain": "تدرّب مرة أخرى",
+      "level": {
+        "title": "المستوى {{level}}",
+        "toNext": "{{n}} نقطة للمستوى {{next}}"
+      },
+      "kind": {
+        "bag": "كيس الملاكمة",
+        "shadowboxing": "الملاكمة الوهمية",
+        "pads": "القفازات",
+        "sparring": "المنازلة",
+        "circuit": "الدوائر",
+        "hiit": "HIIT",
+        "skipping": "نط الحبل",
+        "strength": "القوة"
+      },
+      "best": {
+        "roundsOf": "أكثر جولات {{kind}}",
+        "rounds": "أكثر جولات في حصة",
+        "minutesOf": "أطول حصة {{kind}} (دقيقة)",
+        "minutes": "أطول حصة (دقيقة)"
+      }
     }
   },
   "feedback": {

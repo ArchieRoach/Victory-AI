@@ -99,6 +99,24 @@ export function todaysWin({ coachWin = "", dimensions = [], live = null, scoreDi
   return tx("ui.results.win.done", "Round done. That's the hardest part.");
 }
 
+const WORKOUT_LABELS = {
+  get bag() { return tx("ui.results.kind.bag", "bag work"); },
+  get shadowboxing() { return tx("ui.results.kind.shadowboxing", "shadowboxing"); },
+  get pads() { return tx("ui.results.kind.pads", "pad work"); },
+  get sparring() { return tx("ui.results.kind.sparring", "sparring"); },
+  get circuit() { return tx("ui.results.kind.circuit", "circuits"); },
+  get hiit() { return tx("ui.results.kind.hiit", "HIIT"); },
+  get skipping() { return tx("ui.results.kind.skipping", "skipping"); },
+  get strength() { return tx("ui.results.kind.strength", "strength"); },
+};
+
+export function bestName({ key }) {
+  const [what, kind] = String(key).split(/_(.+)/);
+  const label = kind && WORKOUT_LABELS[kind];
+  if (what === "rounds") return label ? tx("ui.results.best.roundsOf", "Most rounds of {{kind}}", { kind: label }) : tx("ui.results.best.rounds", "Most rounds in a session");
+  return label ? tx("ui.results.best.minutesOf", "Longest {{kind}} session (min)", { kind: label }) : tx("ui.results.best.minutes", "Longest session (min)");
+}
+
 // The last thing on the page: the biggest real moment of the session, never invented.
 export function peakMoment({ rewards = {}, newBelts = [], scoreDiff = null, streak = 0, live = null } = {}) {
   if (rewards?.boss?.beaten) return { kind: "boss", title: tx("ui.results.peak.boss", "Boss beaten!"), line: tx("ui.results.peak.bossLine", "You took the round off the boss.") };
@@ -106,8 +124,9 @@ export function peakMoment({ rewards = {}, newBelts = [], scoreDiff = null, stre
   if (unlocked) return { kind: "unlock", title: tx("ui.results.peak.unlock", "Unlocked: {{name}}", { name: unlocked.name }), line: unlocked.line || "" };
   if (newBelts?.length) return { kind: "belt", title: tx("ui.results.peak.belt", "New belt earned!"), line: tx("ui.results.peak.beltLine", "It's on your profile now.") };
   if (rewards?.status?.leveled_up) return { kind: "level", title: tx("ui.results.peak.level", "Level {{level}}!", { level: rewards.status.level }), line: tx("ui.results.peak.levelLine", "Your status went up, and it never goes down.") };
-  const pbs = rewards?.personal_bests?.new || [];
-  if (pbs.length) return { kind: "pb", title: tx("ui.results.peak.pb", "New personal best!"), line: pbs.map((b) => b.name).slice(0, 2).join(" · ") };
+  // Records are for training effort only (most rounds, longest session), never technique scores.
+  const best = (rewards?.training_bests || [])[0];
+  if (best) return { kind: "pb", title: tx("ui.results.peak.pb", "New personal best!"), line: tx("ui.results.peak.pbLine", "{{name}}: {{value}} (was {{prev}})", { name: bestName(best), value: best.value, prev: best.prev }) };
   if (rewards?.callouts_beaten?.length) return { kind: "callout", title: tx("ui.results.peak.callout", "Callout beaten!"), line: tx("ui.results.peak.calloutLine", "Go tell them.") };
   if (scoreDiff > 0) return { kind: "up", title: tx("ui.results.peak.up", "+{{points}} since last time", { points: scoreDiff.toFixed(1) }), line: tx("ui.results.peak.upLine", "You're getting better. The numbers say so.") };
   if (streak >= 2) return { kind: "streak", title: tx("ui.results.peak.streak", "{{count}}-day streak", { count: streak }), line: tx("ui.results.peak.streakLine", "Keep it alive tomorrow.") };
