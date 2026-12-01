@@ -19,6 +19,7 @@ import {
   buildTimeline, positionAt, cuesBetween, totalSeconds, clock, describe, spokenLine, allSpokenLines, newPreset,
 } from "@/lib/workoutTimer";
 import { tx } from "@/i18n/tx";
+import { getMedia } from "@/lib/audioSession";
 
 // The workout timer (reasoning in backend/workouts.py): saved round and circuit workouts, with the
 // clock, bells, voice and camera all on one screen, so nobody has to swap between a timer app and
@@ -216,7 +217,7 @@ function Runner({ run, onExit }) {
       let stream = null;
       for (const audio of [true, false]) {
         try {
-          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio });
+          stream = await getMedia({ video: { facingMode: facing }, audio });
           break;
         } catch {}
       }

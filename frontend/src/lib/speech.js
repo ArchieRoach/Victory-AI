@@ -1,3 +1,4 @@
+import { preferPlayback } from "@/lib/audioSession";
 // Spoken coaching (combo calls, Live Coach cues, round feedback).
 // Lines play as natural voice clips made once on the server (/voice/clips, reasoning next to it
 // in backend/server.py). Until a line's clip exists, the phone's own voice says it and the clip
@@ -89,9 +90,7 @@ export function hasClip(text) {
 export const clipFor = (text) => clips.get(text) || null;
 
 export function unlockSpeech() {
-  try {
-    if (navigator.audioSession) navigator.audioSession.type = "playback";
-  } catch {}
+  preferPlayback();
   try {
     if (!player && typeof Audio !== "undefined") {
       player = new Audio();

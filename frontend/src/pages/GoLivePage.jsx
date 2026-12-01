@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { BottomNav } from "@/components/BottomNav";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
+import { getMedia } from "@/lib/audioSession";
 
 async function waitForIce(pc, timeout = 4000) {
   return new Promise((resolve) => {
@@ -99,7 +100,7 @@ export default function GoLivePage() {
     // Step 1: Request camera + mic
     let localStream;
     try {
-      localStream = await navigator.mediaDevices.getUserMedia({
+      localStream = await getMedia({
         video: { width: { ideal: 1280 }, height: { ideal: 720 } },
         audio: true,
       });
