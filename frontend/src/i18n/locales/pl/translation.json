@@ -3159,7 +3159,9 @@
       "searching": "Stań tak, żeby barki i dłonie były w obrysie",
       "back2": "Wstecz",
       "startNow": "Zacznij teraz",
-      "mirror": "Widok lustrzany"
+      "mirror": "Widok lustrzany",
+      "loading": "Przygotowuję start bez rąk…",
+      "noAuto": "Start bez rąk nie działa na tym telefonie. Stuknij Zacznij teraz."
     },
     "shareRound": {
       "button": "Udostępnij rundę",

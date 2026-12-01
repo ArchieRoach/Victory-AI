@@ -87,3 +87,13 @@ test("the camera can be swapped and the mirror turned off before the round start
   expect(div.querySelector('[data-testid="framing-video"]').style.transform).toBe("");
   act(() => root.unmount());
 });
+
+test("while the body-spotter loads it says so, instead of asking you to stand in the outline", () => {
+  const div = document.createElement("div");
+  const root = createRoot(div);
+  act(() => root.render(<FramingCheck videoRef={{ current: null }} framing="searching" coachStatus="loading" onStart={() => {}} onCancel={() => {}} />));
+  expect(div.textContent).toContain("Getting hands-free start ready");
+  act(() => root.render(<FramingCheck videoRef={{ current: null }} framing="searching" coachStatus="error" onStart={() => {}} onCancel={() => {}} />));
+  expect(div.textContent).toContain("Tap Start now");
+  act(() => root.unmount());
+});

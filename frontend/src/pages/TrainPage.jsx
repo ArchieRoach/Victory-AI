@@ -343,10 +343,13 @@ export default function TrainPage() {
     earbudsConnected().then(setEarbuds).catch(() => setEarbuds(null));
   }, [isConfiguring]);
 
-  // Start loading the punch counter while the fighter is still on the setup screen.
+  // Start loading the pose model while the fighter is still on the setup screen. It also powers
+  // the hands-free start on the framing screen, so it loads whenever the camera will be on, not
+  // only with Live Coach (otherwise it downloads after "get in frame" and looks like it can't see you).
+  const cameraPlanned = liveCoach || kind === "boss" || (recordVideo && kind !== "freestyle");
   useEffect(() => {
-    if (isConfiguring && liveCoach) preloadLiveCoach();
-  }, [isConfiguring, liveCoach]);
+    if (isConfiguring && cameraPlanned) preloadLiveCoach();
+  }, [isConfiguring, cameraPlanned]);
 
   // Attach the live stream once the preview <video> actually exists — it only
   // mounts on the active-session screen, which appears after the stream is
@@ -701,7 +704,7 @@ export default function TrainPage() {
       ? createComboCaller({ level: startingLevel(user?.experience_level), floor: levelRange(user?.experience_level).floor, gapScale: CALL_PACES[pace] * (kind === "freestyle" ? 1.4 : 1), weekly: weeklyCombo?.label || null })
       : null;
     // Start once the punch counter and the coach's natural voice are ready (each waits a few seconds at most).
-    await Promise.all([liveCoach ? preloadLiveCoach() : null, voiceEnabled ? waitForVoice(10000) : null]);
+    await Promise.all([liveCoach || cameraOkRef.current ? preloadLiveCoach() : null, voiceEnabled ? waitForVoice(10000) : null]);
     if (liveCoach) {
       axios.get(`${API}/training/ghost`, { params: { round_duration: roundDuration } })
         .then((r) => setGhost(r.data?.timeline?.length ? r.data : null))
@@ -901,7 +904,7 @@ export default function TrainPage() {
           data-testid="pro-clip" />
       )}
       {framingStep && (
-        <FramingCheck videoRef={videoPreviewRef} stream={cameraStreamRef.current} framing={coach.status === "ready" ? coach.framing : "searching"}
+        <FramingCheck videoRef={videoPreviewRef} stream={cameraStreamRef.current} framing={coach.status === "ready" ? coach.framing : "searching"} coachStatus={coach.status}
           mirror={mirrored} portrait={shape !== "landscape"}
           facing={facing} onFlip={flipCamera} mirrorOn={mirrorPref} onMirror={toggleMirror}
           onStart={beginRound} onCancel={() => { setFramingStep(false); resetTimer(); }} />

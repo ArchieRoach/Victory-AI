@@ -30,7 +30,7 @@ const MESSAGES = {
   get searching() { return tx("ui.framingCheck.searching", "Stand where your shoulders and hands are in the outline"); },
 };
 
-export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel, facing, onFlip, mirrorOn, onMirror }) {
+export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel, coachStatus = "ready", facing, onFlip, mirrorOn, onMirror }) {
   const [count, setCount] = useState(null);
   const okSince = useRef(0);
   const framing = useSteady(rawFraming);
@@ -81,6 +81,13 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
   }, [count]);
 
   const ok = framing === "ok";
+  // Say plainly when the body-spotter is still loading or can't run, so "stand in the outline"
+  // never shows while nothing is actually looking.
+  const statusLine = coachStatus === "loading" || coachStatus === "off"
+    ? tx("ui.framingCheck.loading", "Getting hands-free start ready…")
+    : coachStatus === "error"
+      ? tx("ui.framingCheck.noAuto", "Hands-free start isn't working on this phone. Tap Start now.")
+      : MESSAGES[framing] || MESSAGES.searching;
   return (
     <div className="fixed inset-0 z-[70] bg-victory-bg flex flex-col items-center justify-center p-4 gap-4" data-testid="framing-check">
       <div className="relative h-[70vh] max-w-full rounded-3xl overflow-hidden bg-black" style={{ aspectRatio: portrait ? "9 / 16" : "16 / 9" }}>
@@ -101,7 +108,7 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
         <div className={`absolute top-4 inset-x-4 mx-auto w-fit max-w-[90%] px-4 py-2 rounded-full text-center font-heading font-bold flex items-center gap-2 ${
           ok ? "bg-victory-lime text-victory-bg" : "bg-black/70 text-white"}`} aria-live="polite" data-testid="framing-status">
           {ok && <Check className="w-5 h-5" />}
-          <span className={framing === "searching" ? "text-sm" : "text-lg"}>{MESSAGES[framing] || MESSAGES.searching}</span>
+          <span className={framing === "searching" ? "text-sm" : "text-lg"}>{statusLine}</span>
         </div>
         {/* Pick the camera before the round: front to watch yourself, back for the wider picture.
             Mirror only changes what you see; recordings are never flipped. */}

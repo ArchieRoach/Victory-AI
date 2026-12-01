@@ -3159,7 +3159,9 @@
       "searching": "Place-toi pour que tes épaules et tes mains soient dans la silhouette",
       "back2": "Retour",
       "startNow": "Commencer",
-      "mirror": "Vue miroir"
+      "mirror": "Vue miroir",
+      "loading": "Préparation du démarrage mains libres…",
+      "noAuto": "Le démarrage mains libres ne marche pas sur ce téléphone. Appuie sur Démarrer."
     },
     "shareRound": {
       "button": "Partage ton round",
