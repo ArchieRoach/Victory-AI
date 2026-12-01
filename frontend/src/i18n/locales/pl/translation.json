@@ -2101,7 +2101,13 @@
       "wins": "Wygrane",
       "losses": "Porażki",
       "draws": "Remisy",
-      "inviteFriends": "Zaproś znajomych"
+      "inviteFriends": "Zaproś znajomych",
+      "done": "Gotowe",
+      "editProfile": "Edytuj profil",
+      "yourBoxing": "Twój boks",
+      "fightStory": "Twoja historia walk",
+      "promoterTools": "Narzędzia zawodnika i streamera",
+      "account": "Konto"
     },
     "rateRoundPage": {
       "goBack": "Wróć",
@@ -2575,7 +2581,15 @@
       "dontShowAgain": "Nie pokazuj więcej",
       "styleShadow": "Fight Coach · Walka z cieniem",
       "styleBag": "Fight Coach · Worek",
-      "styleSparring": "Fight Coach · Sparing"
+      "styleSparring": "Fight Coach · Sparing",
+      "comboCallsShort": "Kombinacje na twoim poziomie",
+      "callsLikeWordsShort": "Komendy jak „{{example}}”",
+      "voiceShort": "Partner prowadzi cię przez trening",
+      "boostShort": "Cichszy gong, głośniejszy trener",
+      "recordShort": "Potrzebne do oceny AI",
+      "liveCoachShort": "Liczy ciosy na telefonie",
+      "creatorShortOn": "Wideo gotowe do publikacji",
+      "creatorShortOff": "Wszystkie dane na ekranie"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",

@@ -2101,7 +2101,13 @@
       "wins": "勝ち",
       "losses": "負け",
       "draws": "引き分け",
-      "inviteFriends": "友だちを招待"
+      "inviteFriends": "友だちを招待",
+      "done": "完了",
+      "editProfile": "プロフィールを編集",
+      "yourBoxing": "あなたのボクシング",
+      "fightStory": "あなたのファイトストーリー",
+      "promoterTools": "ファイター＆配信者ツール",
+      "account": "アカウント"
     },
     "rateRoundPage": {
       "goBack": "戻る",
@@ -2575,7 +2581,15 @@
       "dontShowAgain": "今後表示しない",
       "styleShadow": "ファイトコーチ・シャドー",
       "styleBag": "ファイトコーチ・サンドバッグ",
-      "styleSparring": "ファイトコーチ・スパーリング"
+      "styleSparring": "ファイトコーチ・スパーリング",
+      "comboCallsShort": "レベルに合わせたコンビネーション",
+      "callsLikeWordsShort": "「{{example}}」のようにコール",
+      "voiceShort": "パートナーが声で導きます",
+      "boostShort": "ゴングは小さく、コーチは大きく",
+      "recordShort": "AIスコアに必要",
+      "liveCoachShort": "スマホでパンチを数えます",
+      "creatorShortOn": "投稿できる動画",
+      "creatorShortOff": "全データを画面に表示"
     },
     "merchSheet": {
       "linkCopiedSendIt": "リンクをコピーしました：保護者に送ってください",

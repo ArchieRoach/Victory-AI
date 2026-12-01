@@ -1028,11 +1028,11 @@ export default function TrainPage() {
               <div className="victory-card p-4" data-testid="combo-calls-toggle">
                 <ToggleRow on={callsOn} iconOn={Megaphone} title={tx("ui.trainPage.comboCalls", "Combo calls")}
                   onToggle={(next) => { setCallsOn(next); try { localStorage.setItem(CALLS_KEY, next ? "1" : "0"); } catch {} }}
-                  description={kind === "freestyle" ? tx("ui.trainPage.looseCallsToRiff", "Loose calls to riff on.") : tx("ui.trainPage.yourCoachCallsCombos", "Your coach calls combos at your level. With Live Coach on, they get harder or easier to keep you in the zone.")} />
+                  description={kind === "freestyle" ? tx("ui.trainPage.looseCallsToRiff", "Loose calls to riff on.") : tx("ui.trainPage.comboCallsShort", "Combos called at your level")} />
                 {callsOn && (
                   <ToggleRow on={numbersOn} iconOn={Hash} title={tx("ui.trainPage.callNumbers", "Call numbers")}
                     onToggle={(next) => { setNumbersOn(next); setCallsNumbers(next); }}
-                    description={numbersOn ? tx("ui.trainPage.callsLike12", "Calls like \"1, 2, 3\".") : tx("ui.trainPage.callsLikeWords", "Calls like \"{{example}}\". Switch on if your coach taught you numbers.", { example: comboSpeech("1-2-3", stance, false) })} />
+                    description={numbersOn ? tx("ui.trainPage.callsLike12", "Calls like \"1, 2, 3\".") : tx("ui.trainPage.callsLikeWordsShort", "Calls like \"{{example}}\"", { example: comboSpeech("1-2-3", stance, false) })} />
                 )}
                 {callsOn && numbersOn && (
                   <div className="mt-3 rounded-xl bg-victory-card-highlight p-3" data-testid="numbers-legend">
@@ -1242,12 +1242,12 @@ export default function TrainPage() {
             {sessionMode === "private" && (
               <div className="victory-card p-4">
                 <ToggleRow on={voiceEnabled} onToggle={setVoiceEnabled} iconOn={Volume2} iconOff={VolumeX}
-                  title={t("train.voiceFeedback")} description={t("train.voiceDesc")} />
+                  title={t("train.voiceFeedback")} description={tx("ui.trainPage.voiceShort", "Your partner talks you through it")} />
                 {voiceEnabled && (
-                  <div className="mt-3">
+                  <div className="mt-4 pt-4 border-t border-victory-border">
                     <ToggleRow on={boost} onToggle={(next) => { setBoostState(next); setVoiceBoost(next); }} iconOn={Megaphone}
                       title={tx("ui.trainPage.boostVoice", "Boost the coach")}
-                      description={tx("ui.trainPage.boostVoiceDesc", "Turns the bell and other sounds down so the calls stand out. Earbuds work best in a loud gym.")} testId="boost-toggle" />
+                      description={tx("ui.trainPage.boostShort", "Quieter bell, louder coach")} testId="boost-toggle" />
                   </div>
                 )}
               </div>
@@ -1275,11 +1275,14 @@ export default function TrainPage() {
               </div>
             )}
 
+            {/* Law of uniform connectedness: the camera switches live in one card, one line each. */}
+            {sessionMode === "private" && ((kind !== "freestyle" && videoPref !== null) || kind !== "boss") && (
+            <div className="victory-card p-4 space-y-4 [&>*+*]:pt-4 [&>*+*]:border-t [&>*+*]:border-victory-border" data-testid="camera-settings">
             {sessionMode === "private" && kind !== "freestyle" && videoPref !== null && (
               <CoachMark id="train_video" block>
-              <div className="victory-card p-4">
+              <div>
                 <ToggleRow on={recordVideo} onToggle={chooseVideo} iconOn={Video} iconOff={VideoOff}
-                  title={t("train.recordVideo")} description={t("train.recordVideoDesc")} testId="video-toggle" />
+                  title={t("train.recordVideo")} description={tx("ui.trainPage.recordShort", "Needed for your AI score")} testId="video-toggle" />
                 {cameraError && (
                   <p className="text-victory-danger text-xs mt-2">{cameraError}</p>
                 )}
@@ -1293,20 +1296,20 @@ export default function TrainPage() {
             )}
 
             {sessionMode === "private" && kind !== "boss" && (
-              <div className="victory-card p-4" data-testid="live-coach-toggle">
+              <div data-testid="live-coach-toggle">
                 <ToggleRow on={liveCoach} onToggle={chooseLiveCoach} iconOn={ScanEye}
                   title={t("train.liveCoach", "Live Coach")}
-                  description={t("train.liveCoachDesc", "Counts punches, combos and guard drops as you go, and races your best round. Runs on your phone — nothing is uploaded.")} />
+                  description={tx("ui.trainPage.liveCoachShort", "Counts punches on your phone")} />
               </div>
             )}
 
             {sessionMode === "private" && (recordVideo || liveCoach) && (
-              <div className="victory-card p-4 space-y-3" data-testid="creator-settings">
+              <div className="space-y-3" data-testid="creator-settings">
                 <ToggleRow on={creator} onToggle={(next) => { setCreatorState(next); setCreatorMode(next); }} iconOn={Clapperboard}
                   title={tx("ui.trainPage.creatorMode", "Creator Mode")}
                   description={creator
-                    ? tx("ui.trainPage.creatorModeOn", "Big camera, combo at the bottom, punch count in the corner. Ready to share.")
-                    : tx("ui.trainPage.creatorModeOff", "Shows every live stat during the round, like a training dashboard.")} testId="creator-toggle" />
+                    ? tx("ui.trainPage.creatorShortOn", "Video ready to post")
+                    : tx("ui.trainPage.creatorShortOff", "Every stat on screen")} testId="creator-toggle" />
                 <div>
                   <p className="text-victory-text text-sm font-semibold">{tx("ui.trainPage.videoShape", "Video shape")}</p>
                   <div className="grid grid-cols-2 gap-2 mt-2" role="radiogroup" aria-label={tx("ui.trainPage.videoShape", "Video shape")}>
@@ -1322,6 +1325,9 @@ export default function TrainPage() {
               </div>
             )}
 
+            </div>
+            )}
+
             {sessionMode === "private" && voiceEnabled && earbudsTip && earbuds !== true && (
               <div className="flex items-center gap-3 rounded-2xl bg-victory-card-highlight px-4 py-3" data-testid="earbuds-tip">
                 <Headphones className="w-5 h-5 text-victory-teal flex-shrink-0" />
@@ -1332,10 +1338,8 @@ export default function TrainPage() {
               </div>
             )}
 
-            <div className="flex items-center justify-center gap-2 text-sm">
-              <span className="text-victory-muted">{t("train.total")}</span>
-              <span className="text-victory-lime font-bold font-mono">{getTotalWorkoutTime()}</span>
-            </div>
+            {/* Hick's law: one next step, always in reach, however far down the options go. */}
+            <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 px-4 pt-3 pb-2 bg-victory-bg border-t border-victory-border" data-testid="start-bar">
 
             <button onClick={startTraining} disabled={startingSession || (kind === "boss" && (!boss || boss.beaten || boss.attempts_left <= 0))} className="victory-btn-primary font-heading text-base tracking-wide disabled:opacity-60 flex items-center justify-center gap-2" data-testid="start-training-btn">
               {startingSession ? (
@@ -1343,7 +1347,9 @@ export default function TrainPage() {
               ) : (
                 sessionMode === "public" ? tx("ui.trainPage.goLive", "🔴 Go Live") : kind === "boss" ? tx("ui.trainPage.faceTheBoss", "💀 Face the boss") : `🥊 ${t("train.startBtn")}`
               )}
+              {!startingSession && <span className="font-mono text-sm opacity-70" data-testid="total-time">· {getTotalWorkoutTime()}</span>}
             </button>
+            </div>
           </div>
         </div>
 

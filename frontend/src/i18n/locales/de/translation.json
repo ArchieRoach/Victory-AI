@@ -2101,7 +2101,13 @@
       "wins": "Siege",
       "losses": "Niederlagen",
       "draws": "Unentschieden",
-      "inviteFriends": "Freunde einladen"
+      "inviteFriends": "Freunde einladen",
+      "done": "Fertig",
+      "editProfile": "Profil bearbeiten",
+      "yourBoxing": "Dein Boxen",
+      "fightStory": "Deine Fight Story",
+      "promoterTools": "Tools für Kämpfer & Streamer",
+      "account": "Konto"
     },
     "rateRoundPage": {
       "goBack": "Zurück",
@@ -2575,7 +2581,15 @@
       "dontShowAgain": "Nicht mehr anzeigen",
       "styleShadow": "Fight-Coach · Schattenboxen",
       "styleBag": "Fight-Coach · Sandsack",
-      "styleSparring": "Fight-Coach · Sparring"
+      "styleSparring": "Fight-Coach · Sparring",
+      "comboCallsShort": "Kombos auf deinem Level",
+      "callsLikeWordsShort": "Ansagen wie „{{example}}“",
+      "voiceShort": "Dein Partner führt dich durch",
+      "boostShort": "Leiserer Gong, lauterer Coach",
+      "recordShort": "Nötig für deine KI-Bewertung",
+      "liveCoachShort": "Zählt Schläge auf deinem Handy",
+      "creatorShortOn": "Video bereit zum Posten",
+      "creatorShortOff": "Alle Werte auf dem Bildschirm"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link kopiert: schick ihn einem Elternteil",

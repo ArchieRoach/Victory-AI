@@ -2101,7 +2101,13 @@
       "wins": "انتصارات",
       "losses": "هزائم",
       "draws": "تعادلات",
-      "inviteFriends": "ادعُ أصدقاءك"
+      "inviteFriends": "ادعُ أصدقاءك",
+      "done": "تم",
+      "editProfile": "تعديل الملف",
+      "yourBoxing": "ملاكمتك",
+      "fightStory": "قصة نزالاتك",
+      "promoterTools": "أدوات المقاتل وصانع البث",
+      "account": "الحساب"
     },
     "rateRoundPage": {
       "goBack": "رجوع",
@@ -2575,7 +2581,15 @@
       "dontShowAgain": "لا تعرض مجددًا",
       "styleShadow": "مدرب القتال · ملاكمة الظل",
       "styleBag": "مدرب القتال · الكيس",
-      "styleSparring": "مدرب القتال · السبارينغ"
+      "styleSparring": "مدرب القتال · السبارينغ",
+      "comboCallsShort": "تركيبات حسب مستواك",
+      "callsLikeWordsShort": "نداءات مثل \"{{example}}\"",
+      "voiceShort": "شريكك يرشدك بالصوت",
+      "boostShort": "جرس أخفض، مدرب أعلى",
+      "recordShort": "مطلوب لتقييم الذكاء الاصطناعي",
+      "liveCoachShort": "يعد اللكمات على هاتفك",
+      "creatorShortOn": "فيديو جاهز للنشر",
+      "creatorShortOff": "كل الأرقام على الشاشة"
     },
     "merchSheet": {
       "linkCopiedSendIt": "تم نسخ الرابط: أرسله لأحد والديك",
