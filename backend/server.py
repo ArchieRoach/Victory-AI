@@ -66,6 +66,7 @@ stripe_lib.default_http_client = stripe_lib.RequestsClient(timeout=20)
 from resilience import CircuitBreaker, CircuitOpen
 import gamification as gx
 import workouts as wk
+import attribution as attr
 import earnings as ern
 import jobs
 import launch_email as launch_mail
@@ -2896,6 +2897,7 @@ class WaitlistSignup(BaseModel):
     email: EmailStr
     name: Optional[str] = Field(None, max_length=100)
     phone: Optional[str] = Field(None, max_length=30)
+    source: Optional[Dict[str, Any]] = None  # which link they came from (attribution.py)
 
 @api_router.post("/waitlist/signup")
 async def waitlist_signup(request: Request, data: WaitlistSignup):
@@ -2923,6 +2925,7 @@ async def waitlist_signup(request: Request, data: WaitlistSignup):
         "name": data.name or "",
         "phone": (data.phone or "").strip() or None,
         "promo_code": promo_code_str,
+        "source": attr.clean_source(data.source),
         "created_at": datetime.now(timezone.utc).isoformat(),
     })
 
@@ -3049,14 +3052,17 @@ async def admin_waitlist(user: dict = Depends(get_current_user)):
         raise HTTPException(429, "Too many requests — slow down")
     if not await can_view_waitlist(user):
         raise HTTPException(403, "Founders only")
-    rows = await db.waitlist.find({}, {"_id": 0, "email": 1, "name": 1, "phone": 1, "promo_code": 1,
+    rows = await db.waitlist.find({}, {"_id": 0, "email": 1, "name": 1, "phone": 1, "promo_code": 1, "source": 1,
                                        "created_at": 1, "unsubscribed": 1}).sort("created_at", -1).to_list(20000)
     await db.admin_audit.insert_one({"action": "view_waitlist", "user_id": user["user_id"], "rows": len(rows),
                                      "at": datetime.now(timezone.utc).isoformat()})
     entries = [{"name": r.get("name") or "", "email": r.get("email") or "", "phone": r.get("phone") or "",
                 "joined": r.get("created_at") or "", "founder": bool(r.get("promo_code")),
-                "unsubscribed": bool(r.get("unsubscribed"))} for r in rows]
-    return {"count": len(entries), "entries": entries, "signups": await waitlist_signups()}
+                "unsubscribed": bool(r.get("unsubscribed")), "source": r.get("source") or {}} for r in rows]
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    return {"count": len(entries), "entries": entries, "signups": await waitlist_signups(),
+            "sources": {"all_time": attr.breakdown(rows),
+                        "last_7d": attr.breakdown([r for r in rows if (r.get("created_at") or "") >= week_ago])}}
 
 
 @api_router.post("/admin/waitlist/launch-email/test")
@@ -6724,7 +6730,13 @@ DAILY_REPORT_EMAILS = [e.strip() for e in os.environ.get("DAILY_REPORT_EMAILS", 
 DAILY_REPORT_AT = (8, 40)
 
 
-def daily_report_email(signups: dict, spots: dict, launch: dict, day: str) -> dict:
+async def recent_sources(days: int) -> list:
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    rows = await db.waitlist.find({"created_at": {"$gte": since}}, {"_id": 0, "source": 1}).to_list(20000)
+    return attr.breakdown(rows)
+
+
+def daily_report_email(signups: dict, spots: dict, launch: dict, day: str, sources_day=None, sources_week=None) -> dict:
     joined = signups["last_24h"]
     headline = f"{joined} {'person' if joined == 1 else 'people'} joined the waitlist in the last 24 hours."
     lines = [headline,
@@ -6734,6 +6746,10 @@ def daily_report_email(signups: dict, spots: dict, launch: dict, day: str) -> di
         lines.append(f"Launch is in {launch['days_to_go']} days.")
     if joined == 0:
         lines.append("Quiet day.")
+    if sources_day is not None:
+        lines.append(f"Where they came from (last 24 hours): {attr.summary_line(sources_day)}.")
+    if sources_week is not None:
+        lines.append(f"Where they came from (this week): {attr.summary_line(sources_week)}.")
     html = "".join(f"<p style='font-family:sans-serif;font-size:16px'>{line}</p>" for line in lines)
     html += f"<p style='font-family:sans-serif;font-size:13px;color:#666'>See who joined: {FRONTEND_URL}/admin/waitlist</p>"
     return {"from": RESEND_FROM, "to": DAILY_REPORT_EMAILS,
@@ -6754,7 +6770,8 @@ async def send_daily_report(now: datetime) -> bool:
                                      {"$set": {"day": day}}, upsert=True)
     except Exception:
         return False
-    await _queue_email(daily_report_email(await waitlist_signups(), await founder_spots(), launch_info(), day))
+    await _queue_email(daily_report_email(await waitlist_signups(), await founder_spots(), launch_info(), day,
+                                          await recent_sources(1), await recent_sources(7)))
     return True
 
 

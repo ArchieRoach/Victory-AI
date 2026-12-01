@@ -3462,7 +3462,12 @@
       "noName": "未填姓名",
       "founder": "创始名额",
       "unsubscribed": "已退订",
-      "none": "没有符合搜索的人。"
+      "none": "没有符合搜索的人。",
+      "sourcesWeek": "来源：本周",
+      "sourcesAll": "来源：全部",
+      "nobodyYet": "还没有人",
+      "from": "来源",
+      "unknownSource": "未知（在追踪前加入）"
     }
   },
   "feedback": {

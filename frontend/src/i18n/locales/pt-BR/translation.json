@@ -3462,7 +3462,12 @@
       "noName": "Sem nome",
       "founder": "Vaga de fundador",
       "unsubscribed": "Descadastrado",
-      "none": "Ninguém corresponde a essa busca."
+      "none": "Ninguém corresponde a essa busca.",
+      "sourcesWeek": "De onde vieram: esta semana",
+      "sourcesAll": "De onde vieram: desde o início",
+      "nobodyYet": "Ninguém ainda",
+      "from": "Origem",
+      "unknownSource": "desconhecida (entrou antes do rastreamento)"
     }
   },
   "feedback": {

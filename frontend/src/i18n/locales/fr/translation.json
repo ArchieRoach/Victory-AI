@@ -3462,7 +3462,12 @@
       "noName": "Aucun nom donné",
       "founder": "Place de fondateur",
       "unsubscribed": "Désinscrit",
-      "none": "Personne ne correspond à cette recherche."
+      "none": "Personne ne correspond à cette recherche.",
+      "sourcesWeek": "D'où ils viennent : cette semaine",
+      "sourcesAll": "D'où ils viennent : depuis le début",
+      "nobodyYet": "Personne pour l'instant",
+      "from": "Source",
+      "unknownSource": "inconnue (inscrit avant le suivi)"
     }
   },
   "feedback": {
