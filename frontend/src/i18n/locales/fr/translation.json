@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "Ta caméra et ton micro seront utilisés pour diffuser en direct.",
       "everyone": "Tout le monde",
       "squadOnly2": "Squad uniquement",
-      "alsoLiveOn": "Aussi en direct sur {{platforms}}"
+      "alsoLiveOn": "Aussi en direct sur {{platforms}}",
+      "streamingPaused": "Le direct est en pause pendant que nous passons à un nouveau service vidéo. Ton entraînement fonctionne normalement."
     },
     "highlightsPage": {
       "goLive": "Passer en direct",

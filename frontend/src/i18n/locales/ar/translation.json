@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "ستُستخدم الكاميرا والميكروفون للبث المباشر.",
       "everyone": "الجميع",
       "squadOnly2": "الفريق فقط",
-      "alsoLiveOn": "مباشر أيضًا على {{platforms}}"
+      "alsoLiveOn": "مباشر أيضًا على {{platforms}}",
+      "streamingPaused": "البث المباشر متوقف مؤقتًا أثناء انتقالنا إلى خدمة فيديو جديدة. تدريبك يعمل كالمعتاد."
     },
     "highlightsPage": {
       "goLive": "ابدأ البث",

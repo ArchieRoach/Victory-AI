@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "Deine Kamera und dein Mikrofon werden für die Liveübertragung genutzt.",
       "everyone": "Alle",
       "squadOnly2": "Nur Squad",
-      "alsoLiveOn": "Auch live auf {{platforms}}"
+      "alsoLiveOn": "Auch live auf {{platforms}}",
+      "streamingPaused": "Livestreaming ist pausiert, während wir zu einem neuen Videodienst wechseln. Dein Training funktioniert ganz normal."
     },
     "highlightsPage": {
       "goLive": "Live gehen",

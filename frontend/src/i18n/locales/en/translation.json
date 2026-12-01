@@ -2150,7 +2150,8 @@
       "yourCameraAndMicrophone": "Your camera and microphone will be used to broadcast live.",
       "everyone": "Everyone",
       "squadOnly2": "Squad only",
-      "alsoLiveOn": "Also live on {{platforms}}"
+      "alsoLiveOn": "Also live on {{platforms}}",
+      "streamingPaused": "Live streaming is paused while we move to a new video service. Your training still works as normal."
     },
     "gymDetailPage": {
       "goBack": "Go back",

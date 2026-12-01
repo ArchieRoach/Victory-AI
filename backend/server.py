@@ -8034,6 +8034,8 @@ async def _livepeer(method: str, path: str, payload: dict = None) -> dict:
             r = await c.patch(f"{LIVEPEER_BASE_URL}{path}", headers=headers, json=payload or {})
         else:
             raise ValueError(method)
+        if r.status_code == 410:
+            raise HTTPException(503, "Live streaming is paused while we move to a new video service")
         if not r.is_success:
             body = r.text[:300]
             raise HTTPException(502, f"Livepeer {r.status_code}: {body}")

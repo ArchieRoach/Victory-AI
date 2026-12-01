@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "Kamera i mikrofon będą używane do transmisji na żywo.",
       "everyone": "Wszyscy",
       "squadOnly2": "Tylko squad",
-      "alsoLiveOn": "Na żywo także na {{platforms}}"
+      "alsoLiveOn": "Na żywo także na {{platforms}}",
+      "streamingPaused": "Transmisje na żywo są wstrzymane, bo przenosimy się do nowej usługi wideo. Trening działa normalnie."
     },
     "highlightsPage": {
       "goLive": "Nadawaj na żywo",

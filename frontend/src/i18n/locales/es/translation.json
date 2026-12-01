@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "Se usarán tu cámara y micrófono para emitir en vivo.",
       "everyone": "Todos",
       "squadOnly2": "Solo squad",
-      "alsoLiveOn": "También en directo en {{platforms}}"
+      "alsoLiveOn": "También en directo en {{platforms}}",
+      "streamingPaused": "Las retransmisiones en directo están en pausa mientras cambiamos a un nuevo servicio de vídeo. Tu entrenamiento funciona con normalidad."
     },
     "highlightsPage": {
       "goLive": "Emitir en vivo",

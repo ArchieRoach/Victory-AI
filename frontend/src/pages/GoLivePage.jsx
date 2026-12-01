@@ -143,6 +143,8 @@ export default function GoLivePage() {
       const detail = err?.response?.data?.detail;
       if (detail && detail.toLowerCase().includes("squad")) {
         setErrorMsg(detail);
+      } else if (err?.response?.status === 503) {
+        setErrorMsg(tx("ui.goLivePage.streamingPaused", "Live streaming is paused while we move to a new video service. Your training still works as normal."));
       } else if (detail && detail.toLowerCase().includes("not configured")) {
         setErrorMsg("Streaming is not configured on the server. Please contact support.");
       } else if (detail) {
