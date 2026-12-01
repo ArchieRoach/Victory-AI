@@ -10,22 +10,38 @@ const POSE_MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmar
 export const CUES = { guard_drop: "Hands up", combo: "That's it" };
 
 let landmarkerPromise = null;
+let cpuPromise = null;
+
+async function makeLandmarker(delegate) {
+  const { FilesetResolver, PoseLandmarker } = await import(/* webpackIgnore: true */ `${MEDIAPIPE}/vision_bundle.mjs`);
+  const fileset = await FilesetResolver.forVisionTasks(`${MEDIAPIPE}/wasm`);
+  const lm = await PoseLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: POSE_MODEL, delegate },
+    runningMode: "VIDEO",
+    numPoses: 1,
+  });
+  lm.delegate = delegate;
+  return lm;
+}
 
 function loadLandmarker() {
   if (!landmarkerPromise) {
-    landmarkerPromise = (async () => {
-      const { FilesetResolver, PoseLandmarker } = await import(/* webpackIgnore: true */ `${MEDIAPIPE}/vision_bundle.mjs`);
-      const fileset = await FilesetResolver.forVisionTasks(`${MEDIAPIPE}/wasm`);
-      const make = (delegate) => PoseLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: POSE_MODEL, delegate },
-        runningMode: "VIDEO",
-        numPoses: 1,
-      });
-      try { return await make("GPU"); } catch { return make("CPU"); }
-    })().catch((err) => { landmarkerPromise = null; throw err; });
+    landmarkerPromise = makeLandmarker("GPU").catch(() => makeLandmarker("CPU"))
+      .catch((err) => { landmarkerPromise = null; throw err; });
   }
   return landmarkerPromise;
 }
+
+// Some iPhones load the GPU version but then fail every frame or never find a body. The CPU
+// version is slower but steady, and four checks a second is plenty for the framing screen.
+function loadCpuLandmarker() {
+  if (!cpuPromise) {
+    cpuPromise = makeLandmarker("CPU").then((lm) => { landmarkerPromise = Promise.resolve(lm); return lm; })
+      .catch((err) => { cpuPromise = null; throw err; });
+  }
+  return cpuPromise;
+}
+const GPU_GIVE_UP_MS = 6000;
 
 // Loading the pose model is heavy on a phone and can freeze the screen for a few seconds, so
 // TrainPage starts it on the setup screen and waits for it before the round clock starts.
@@ -70,6 +86,8 @@ export function useLiveCoach({ enabled, videoRef, running, voice, cues = CUES, o
     let lastNow = null;
     let lastVideoTime = -1;
     let lastPublish = 0;
+    let blindSince = 0;
+    let switching = false;
     const gate = createCueGate();
 
     setStatus("loading");
@@ -85,7 +103,20 @@ export function useLiveCoach({ enabled, videoRef, running, voice, cues = CUES, o
         const video = videoRef.current;
         if (!runningRef.current && checkFramingRef.current && video && video.readyState >= 2 && now - lastPublish > 250) {
           lastPublish = now;
-          try { setFraming(framingFrom(landmarker.detectForVideo(video, now).landmarks?.[0])); } catch {}
+          let found = false;
+          try {
+            const pose = landmarker.detectForVideo(video, now).landmarks?.[0];
+            found = !!pose?.length;
+            setFraming(framingFrom(pose));
+          } catch {}
+          if (found) blindSince = 0;
+          else if (!blindSince) blindSince = now;
+          else if (now - blindSince > GPU_GIVE_UP_MS && !switching && landmarker.delegate === "GPU") {
+            switching = true;
+            loadCpuLandmarker().then((lm) => { if (!cancelled) { landmarker = lm; blindSince = 0; } })
+              .catch(() => { if (!cancelled) setStatus("error"); })
+              .finally(() => { switching = false; });
+          }
         }
         if (runningRef.current && video && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
           lastVideoTime = video.currentTime;

@@ -3175,7 +3175,9 @@
       "searching": "Stand where your shoulders and hands are in the outline",
       "back2": "Back",
       "startNow": "Start now",
-      "mirror": "Mirror view"
+      "mirror": "Mirror view",
+      "loading": "Getting hands-free start ready…",
+      "noAuto": "Hands-free start isn't working on this phone. Tap Start now."
     },
     "shareRound": {
       "button": "Share your round",

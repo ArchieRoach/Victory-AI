@@ -3159,7 +3159,9 @@
       "searching": "Stell dich so hin, dass Schultern und Hände im Umriss sind",
       "back2": "Zurück",
       "startNow": "Jetzt starten",
-      "mirror": "Spiegelansicht"
+      "mirror": "Spiegelansicht",
+      "loading": "Freihändiger Start wird vorbereitet…",
+      "noAuto": "Freihändiger Start funktioniert auf diesem Handy nicht. Tippe auf Jetzt starten."
     },
     "shareRound": {
       "button": "Teile deine Runde",
