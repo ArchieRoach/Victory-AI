@@ -747,6 +747,10 @@ async def _enter_demo(request: Request, real_user: dict) -> dict:
     if not user:
         await seed_demo_account(real_user)
         user = await db.users.find_one({"user_id": uid}, {"_id": 0, "password": 0})
+    elif user.get("pro") and not user.get("avatar_url"):
+        # Accounts seeded before profiles were filled in get them on their next sign-in.
+        await _complete_demo_profiles(uid)
+        user = await db.users.find_one({"user_id": uid}, {"_id": 0, "password": 0})
     return user
 
 
@@ -14690,6 +14694,43 @@ async def migrate_square_partner_avatars():
 DEMO_PRO_ALIAS = os.environ.get("DEMO_PRO_ALIAS", "The Victory Kid").strip()[:30]
 DEMO_SQUAD = [("demo_bot_jay", "Jay Marsh"), ("demo_bot_mia", "Mia Kaur"), ("demo_bot_kofi", "Kofi Asante"),
               ("demo_bot_sam", "Sam Reyes")]
+# The filming account is a shop window, so its profile is filled in like a keen fighter's would be
+# (an empty profile in a promo video reads as an empty app). Only blank fields are filled, so
+# anything changed in the app on that account stays as it is.
+DEMO_STAR_NAME = os.environ.get("DEMO_STAR_NAME", "Marcus Hale").strip()[:40] or "Marcus Hale"
+DEMO_STAR_PROFILE = {
+    "bio": "Southside born. Fights behind the jab. Training every morning for the next title shot.",
+    "city": "London", "weight_class": "Super Lightweight", "weight_unit": "kg", "stance": "orthodox",
+    "experience_level": "3_plus_years", "primary_goal": "Win the next title",
+    "amateur_wins": 28, "amateur_losses": 6, "amateur_draws": 1,
+    "pro_wins": 12, "pro_losses": 1, "pro_draws": 0, "titles": ["Area Champion"],
+}
+DEMO_SQUAD_LOOKS = {"demo_bot_jay": "young man", "demo_bot_mia": "young woman",
+                    "demo_bot_kofi": "young man", "demo_bot_sam": "young woman"}
+
+
+def _demo_avatar(uid: str, look: str) -> str:
+    return pollinations_portrait(f"portrait photo of a {look} boxer in a boxing gym, head and shoulders, "
+                                 "natural light, friendly confident look, realistic photo", uid)
+
+
+async def _fill_demo_profile(uid: str, fields: dict) -> None:
+    user = await db.users.find_one({"user_id": uid}, {"_id": 0}) or {}
+    blank = (None, "", [], 0, "Fighter", "6_18_months", "Get fight-ready")
+    missing = {k: v for k, v in fields.items() if user.get(k) in blank}
+    if "display_name" in missing and (user.get("pro") or {}).get("ring_name") in (None, "", "Fighter", user.get("display_name")):
+        missing["pro.ring_name"] = missing["display_name"]
+    if missing:
+        await db.users.update_one({"user_id": uid}, {"$set": missing})
+
+
+async def _complete_demo_profiles(star_id: str) -> None:
+    avatar = _demo_avatar(star_id, "young man")
+    await _fill_demo_profile(star_id, {**DEMO_STAR_PROFILE, "name": DEMO_STAR_NAME, "display_name": DEMO_STAR_NAME,
+                                       "avatar_url": avatar, "picture": avatar})
+    for bot_id, _ in DEMO_SQUAD:
+        bot_avatar = _demo_avatar(bot_id, DEMO_SQUAD_LOOKS.get(bot_id, "young"))
+        await _fill_demo_profile(bot_id, {"avatar_url": bot_avatar, "picture": bot_avatar})
 DEMO_MERCH = [
     ("Fight Night Hoodie", 45.0, 4.5, "Heavyweight hoodie from fight night.", ["S", "M", "L", "XL"],
      "black boxing hoodie with lime green VICTORY lettering, product photo on plain grey background"),
@@ -14759,7 +14800,7 @@ async def seed_demo_account(real_user: dict) -> str:
     star_id = demo_mode.demo_id(real_user["user_id"])
     first_demo = (demo_mode.demo_emails() or [""])[0]
     is_star = (real_user.get("email") or "").strip().lower() == first_demo
-    name = real_user.get("display_name") or real_user.get("name") or "Fighter"
+    name = DEMO_STAR_NAME if is_star else (real_user.get("display_name") or real_user.get("name") or "Fighter")
 
     if not is_star:
         # A second filming phone: a fan with tokens to tip, who's in the squad.
@@ -14824,6 +14865,7 @@ async def seed_demo_account(real_user: dict) -> str:
             "order_id": f"demo_order_{i}", "seller_id": star_id, "buyer_id": "demo_bot_mia", "status": status,
             "title": DEMO_MERCH[i][0], "seller_gets_gbp": gbp, "transfer_id": "demo_transfer" if status == "received" else None,
             "created_at": (now - timedelta(days=4 + i)).isoformat()}}, upsert=True)
+    await _complete_demo_profiles(star_id)
     return star_id
 
 

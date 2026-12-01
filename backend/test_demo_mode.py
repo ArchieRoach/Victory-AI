@@ -117,6 +117,32 @@ def test_background_jobs_for_the_demo_account_use_the_demo_database():
     assert run(DEMO.jobs.find_one({"job_id": job_id})) and not run(REAL.jobs.find_one({"job_id": job_id}))
 
 
+def test_the_filming_account_has_a_finished_profile_and_the_squad_has_faces():
+    async def look():
+        await server._enter_demo(request(), STAR)
+        star = await DEMO.users.find_one({"user_id": demo_mode.demo_id(STAR["user_id"])})
+        bots = await DEMO.users.find({"user_id": {"$in": [b for b, _ in server.DEMO_SQUAD]}}).to_list(10)
+        return star, bots
+    star, bots = in_demo(look)
+    for field in ("display_name", "avatar_url", "bio", "weight_class", "stance", "city"):
+        assert star.get(field), f"promo profile missing {field}"
+    assert star["display_name"] == server.DEMO_STAR_NAME and star["pro"]["ring_name"] == server.DEMO_STAR_NAME
+    assert star["pro_wins"] == 12 and star["pro_losses"] == 1
+    assert all(b.get("avatar_url") for b in bots)
+
+
+def test_an_older_promo_account_gets_its_profile_filled_without_losing_edits():
+    async def older():
+        uid = demo_mode.demo_id(STAR["user_id"])
+        await DEMO.users.update_one({"user_id": uid}, {"$set": {"avatar_url": "", "picture": "", "bio": "",
+                                                                "city": "Leeds", "display_name": "Fighter"}})
+        await server._enter_demo(request(), STAR)
+        return await DEMO.users.find_one({"user_id": uid})
+    star = in_demo(older)
+    assert star["avatar_url"] and star["bio"] and star["display_name"] == server.DEMO_STAR_NAME
+    assert star["city"] == "Leeds"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]
     for t in tests:
