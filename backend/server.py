@@ -1057,6 +1057,23 @@ async def register_uploaded_video(video_data: RoundVideoUpload, user: dict = Dep
     await db.round_videos.insert_one(video_doc)
     return {"video_id": video_doc["video_id"], "message": "Video registered"}
 
+
+# The phone scores a small copy first (fast on weak signal), then sends the full-quality round
+# in the background for highlight clips. Only the fighter's own upload folder is accepted.
+@api_router.post("/videos/full")
+async def register_full_video(video_data: RoundVideoUpload, user: dict = Depends(get_current_user)):
+    uid = user["user_id"]
+    if not video_data.video_url.startswith("https://res.cloudinary.com/") or \
+            not video_data.public_id.startswith(f"victory_rounds/{uid}/"):
+        raise HTTPException(400, "That video isn't one of your uploads")
+    res = await db.round_videos.update_one(
+        {"user_id": uid, "session_id": video_data.session_id, "round_number": video_data.round_number},
+        {"$set": {"clip_url": video_data.video_url, "clip_public_id": video_data.public_id}},
+    )
+    if not res.matched_count:
+        raise HTTPException(404, "No scored round to attach this to")
+    return {"ok": True}
+
 # Most endpoints get the plain user doc, which doesn't carry has_subscription, so the credit
 # meter looks the subscription up itself; otherwise paying members were metered like free users.
 async def has_active_subscription(user: dict) -> bool:
@@ -1191,7 +1208,8 @@ def analysis_video_url(public_id: str) -> str:
 
 
 def video_analysis_prompt(round_number: int, partner_name: str, tone: str, focus_areas: List[str],
-                          combo: Optional[str] = None) -> str:
+                          combo: Optional[str] = None, goal: Optional[str] = None) -> str:
+    goal_line = f"The fighter's own goal is: {goal}. Pick the fix that matters most for that goal.\n" if goal else ""
     combo_line = (f"This week the fighter is drilling their own combination: {combo} (1 jab, 2 cross, 3 lead hook, "
                   "4 rear hook, 5 lead uppercut, 6 rear uppercut). If you see it, say in what_did_well or "
                   "what_to_improve how cleanly it landed, with the timestamp.\n") if combo else ""
@@ -1208,11 +1226,12 @@ def video_analysis_prompt(round_number: int, partner_name: str, tone: str, focus
         "For every skill, evidence names the timestamp(s) you based it on. "
         "Set boxer_visible false if no one is boxing on camera.\n"
         f"Pay extra attention to: {', '.join(focus_areas) or 'overall technique'}.\n"
-        f"{combo_line}"
-        "what_did_well: one specific moment, with its timestamp, and what it says about the fighter they're "
-        "becoming, e.g. 'At 0:42 you slipped and came straight back with the jab. That's a counter-puncher's "
-        "instinct.' Only praise what you actually saw. what_to_improve: one fix, framed as the next step "
-        "rather than a flaw. Speak to the fighter directly, one or two sentences each."
+        f"{combo_line}{goal_line}"
+        # Read on a phone straight after a round: one short line each, so it's taken in at a glance.
+        "what_did_well: one specific moment with its timestamp, in at most 15 words, e.g. 'At 0:42 you "
+        "slipped and came straight back with the jab.' Only praise what you actually saw. "
+        "what_to_improve: one fix as an instruction starting with a verb, at most 12 words, e.g. 'Bring your "
+        "rear hand back to your chin after the cross.' Speak to the fighter directly."
     )
 
 
@@ -1260,7 +1279,8 @@ async def _gemini_video_part(video_bytes: bytes):
 
 
 async def analyze_round_video(public_id: str, round_number: int, partner_name: str, tone: str,
-                              focus_areas: List[str], combo: Optional[str] = None) -> Optional[dict]:
+                              focus_areas: List[str], combo: Optional[str] = None,
+                              goal: Optional[str] = None) -> Optional[dict]:
     from google.genai import types, errors as genai_errors
     async with httpx.AsyncClient(timeout=90, follow_redirects=True) as http_client:
         res = await http_client.get(analysis_video_url(public_id))
@@ -1274,7 +1294,7 @@ async def analyze_round_video(public_id: str, round_number: int, partner_name: s
         media_resolution=getattr(types.MediaResolution, f"MEDIA_RESOLUTION_{GEMINI_MEDIA_RESOLUTION}",
                                  types.MediaResolution.MEDIA_RESOLUTION_LOW),
     )
-    contents = [video, video_analysis_prompt(round_number, partner_name, tone, focus_areas, combo)]
+    contents = [video, video_analysis_prompt(round_number, partner_name, tone, focus_areas, combo, goal)]
     response = await _score_with_retries(contents, config, genai_errors)
     return clean_video_analysis(json.loads(response.text))
 
@@ -1364,7 +1384,7 @@ async def analyze_video_with_vision(request: Request, user: dict = Depends(get_c
 
     job = {"user_id": user["user_id"], "video_url": video_url, "public_id": public_id, "round_number": round_number,
            "partner_name": partner_name, "tone": feedback_tone, "focus_areas": focus_areas,
-           "combo": (user.get("active_combo") or {}).get("label")}
+           "combo": (user.get("active_combo") or {}).get("label"), "goal": user.get("primary_goal")}
     if body.get("background"):
         # Scoring takes up to a minute: answer now and let the app check back, so a phone that
         # drops signal mid-wait doesn't lose the round's score.
@@ -1377,7 +1397,7 @@ async def _score_round_video(job: dict) -> dict:
     user = {"user_id": job["user_id"]}
     try:
         analysis = await analyze_round_video(job["public_id"], job["round_number"], job["partner_name"], job["tone"],
-                                             job["focus_areas"], combo=job.get("combo"))
+                                             job["focus_areas"], combo=job.get("combo"), goal=job.get("goal"))
     except Exception as e:
         logger.error(f"Video analysis error: {e}")
         analysis = None
@@ -9211,7 +9231,8 @@ async def create_training_highlight(session_id: str, data: TrainingHighlightCrea
         "source":           "training",
         "session_id":       session_id,
         "round_number":     round_number,
-        "source_public_id": video["public_id"],
+        # The full-quality copy when it has arrived; the small scoring copy otherwise.
+        "source_public_id": video.get("clip_public_id") or video["public_id"],
         "trim_start":       trim_start,
         "trim_duration":    trim_duration,
         "badge":            badge,

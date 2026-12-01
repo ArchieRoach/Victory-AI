@@ -3472,6 +3472,60 @@
       "nobodyYet": "Personne pour l'instant",
       "from": "Source",
       "unknownSource": "inconnue (inscrit avant le suivi)"
+    },
+    "results": {
+      "sending": "Envoi de ton round… {{percent}}%",
+      "watching": "Ton coach regarde ton round…",
+      "scoreDropsIn": "Ton score s'affichera ici tout seul.",
+      "tip": {
+        "jab": "Ramène vite le jab au menton",
+        "cross": "Pivote le pied arrière sur le direct",
+        "leftHook": "Crochet avant court et serré",
+        "rightHook": "Tourne les hanches dans le crochet arrière",
+        "uppercut": "Plie les genoux avant l'uppercut",
+        "combos": "Enchaîne : 1-2, puis 1-2-3",
+        "balance": "Utilise les deux mains, pas juste la forte",
+        "accuracy": "Vise une cible avant chaque coup",
+        "guard": "Mains au menton après chaque coup",
+        "head": "Bouge la tête après avoir frappé",
+        "slip": "Esquive petit : juste hors de l'axe",
+        "roll": "Plie les genoux pour rouler, pas le dos",
+        "parry": "Pare avec un petit geste de la main",
+        "body": "Reste léger : rebondis, ne te plante pas",
+        "footwork": "Fais des pas, ne croise pas les pieds",
+        "ring": "Tourne pour sortir du coin"
+      },
+      "win": {
+        "best": "Meilleure technique : {{skill}}, {{score}}/10",
+        "up": "+{{points}} par rapport à la dernière fois",
+        "combo": "Tu as placé un enchaînement de {{n}} coups",
+        "punches": "{{n}} coups portés",
+        "done": "Round terminé. C'est le plus dur."
+      },
+      "peak": {
+        "boss": "Boss battu !",
+        "bossLine": "Tu as pris le round au boss.",
+        "unlock": "Débloqué : {{name}}",
+        "belt": "Nouvelle ceinture !",
+        "beltLine": "Elle est sur ton profil.",
+        "level": "Niveau {{level}} !",
+        "levelLine": "Ton statut a monté, et il ne baisse jamais.",
+        "pb": "Nouveau record perso !",
+        "callout": "Défi relevé !",
+        "calloutLine": "Va leur dire.",
+        "up": "+{{points}} depuis la dernière fois",
+        "upLine": "Tu progresses. Les chiffres le prouvent.",
+        "streak": "Série de {{count}} jours",
+        "streakLine": "Garde-la vivante demain.",
+        "punches": "{{n}} coups",
+        "punchesLine": "Chacun compte. À la prochaine.",
+        "done": "Séance terminée",
+        "doneLine": "Être venu, c'est déjà gagner. À la prochaine."
+      },
+      "todaysWin": "Victoire du jour",
+      "fixNextFor": "À travailler · {{goal}}",
+      "fixNext": "À travailler",
+      "trainAgain": "S'entraîner encore"
     }
   },
   "feedback": {

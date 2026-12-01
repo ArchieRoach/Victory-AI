@@ -33,6 +33,8 @@ import { ComboDisplay } from "@/components/ComboDisplay";
 import { FramingCheck } from "@/components/FramingCheck";
 import { openTrainingCamera } from "@/lib/camera";
 import { creatorMode, setCreatorMode, videoShape, setVideoShape, voiceBoost, setVoiceBoost, earbudsTipHidden, hideEarbudsTip, mirrorView, setMirrorView } from "@/lib/trainingPrefs";
+import { startScoringRecorder } from "@/lib/scoringRecorder";
+import { setScoringProgress } from "@/lib/scoringProgress";
 import { saveRoundClip } from "@/lib/roundClips";
 import { earbudsConnected } from "@/lib/audioRoute";
 
@@ -48,7 +50,7 @@ const FIXED_ROUND_SECONDS = 180;
 const ROUND_VIDEO_BITRATE = 1_800_000;
 // Video scoring runs as a background job; check back every 2s for up to 90s, then carry on
 // without it (the score still lands on the round when the job finishes).
-const waitForJob = async (jobId, { everyMs = 2000, maxMs = 90_000 } = {}) => {
+const waitForJob = async (jobId, { everyMs = 1500, maxMs = 90_000 } = {}) => {
   const until = Date.now() + maxMs;
   while (Date.now() < until) {
     await new Promise((r) => setTimeout(r, everyMs));
@@ -261,6 +263,7 @@ export default function TrainPage() {
   const hypeTimerRef = useRef(null);
   const cameraStreamRef = useRef(null);
   const mediaRecorderRef = useRef(null);
+  const scoringRecorderRef = useRef(null);
   const recordedChunksRef = useRef([]);
   const recordedSizeRef = useRef(0);
   const recordedTypeRef = useRef("");
@@ -431,6 +434,8 @@ export default function TrainPage() {
       try { mediaRecorderRef.current.stop(); } catch {}
     }
     mediaRecorderRef.current = null;
+    scoringRecorderRef.current?.stop();
+    scoringRecorderRef.current = null;
     cameraStreamRef.current?.getTracks().forEach((track) => track.stop());
     cameraStreamRef.current = null;
     setCameraReady(false);
@@ -519,14 +524,21 @@ export default function TrainPage() {
       recorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunksRef.current.push(e.data); };
       recorder.start();
       mediaRecorderRef.current = recorder;
+      scoringRecorderRef.current?.stop();
+      scoringRecorderRef.current = startScoringRecorder(() => videoPreviewRef.current);
     } catch {
       mediaRecorderRef.current = null;
     }
   };
 
-  // Resolves the just-finished round's recording as a Blob, or null if nothing was recording.
+  // Resolves the just-finished round's full recording as a Blob (null if nothing was recording),
+  // and its small scoring copy (see lib/scoringRecorder.js) as scoringBlobRef.
+  const scoringBlobRef = useRef(null);
   const stopRoundRecording = () => new Promise((resolve) => {
     const recorder = mediaRecorderRef.current;
+    const scoring = scoringRecorderRef.current;
+    scoringRecorderRef.current = null;
+    scoringBlobRef.current = scoring ? scoring.stop() : Promise.resolve(null);
     if (!recorder || recorder.state === "inactive") { resolve(null); return; }
     recorder.onstop = () => {
       const blob = new Blob(recordedChunksRef.current, { type: recorder.mimeType || "video/webm" });
@@ -538,7 +550,7 @@ export default function TrainPage() {
     recorder.stop();
   });
 
-  const uploadRoundVideo = async (blob) => {
+  const uploadRoundVideo = async (blob, onProgress) => {
     const sigRes = await axios.get(`${API}/cloudinary/signature?resource_type=video&folder=victory_rounds`);
     const { cloud_name, api_key, signature, timestamp, folder } = sigRes.data;
     if (!cloud_name || !api_key) throw new Error("Cloudinary not configured");
@@ -549,7 +561,8 @@ export default function TrainPage() {
     formData.append("signature", signature);
     formData.append("folder", folder);
     const send = () => axios.post(`https://api.cloudinary.com/v1_1/${cloud_name}/video/upload`, formData,
-      { headers: { "Content-Type": "multipart/form-data" }, timeout: 120_000 });
+      { headers: { "Content-Type": "multipart/form-data" }, timeout: 120_000,
+        onUploadProgress: (e) => { if (e.total) onProgress?.(Math.round((e.loaded / e.total) * 100)); } });
     // One retry: a gym's Wi-Fi often drops for a moment.
     const uploadRes = await send().catch(() => send());
     return { video_url: uploadRes.data.secure_url, public_id: uploadRes.data.public_id };
@@ -592,7 +605,12 @@ export default function TrainPage() {
         if (!blob) { problem("no video recorded"); }
         else {
           stage = "upload";
-          const { video_url, public_id } = await uploadRoundVideo(blob);
+          // The small copy goes to the scorer; the full one stays on the phone for posting.
+          const small = await scoringBlobRef.current?.catch(() => null);
+          const progress = (next) => setScoringProgress({ sessionId, ...next });
+          progress({ stage: "sending", percent: 0 });
+          const { video_url, public_id } = await uploadRoundVideo(small || blob, (percent) => progress({ stage: "sending", percent }));
+          progress({ stage: "watching", percent: 100 });
           stage = "register";
           await axios.post(`${API}/videos/register`, {
             session_id: sessionId, round_number: roundNum, video_url, public_id,
@@ -601,13 +619,21 @@ export default function TrainPage() {
           const analysisRes = await axios.post(`${API}/ai/analyze-video`, {
             video_url, round_number: roundNum, background: true,
           }, { withCredentials: true });
+          if (small) {
+            // While the coach watches, send the full-quality round for highlight clips. Never blocks the score.
+            uploadRoundVideo(blob)
+              .then((full) => axios.post(`${API}/videos/full`, { session_id: sessionId, round_number: roundNum, ...full }))
+              .catch(() => {});
+          }
           videoAnalysis = analysisRes.data.job_id
             ? (await waitForJob(analysisRes.data.job_id))?.analysis
             : analysisRes.data.analysis;
           if (!videoAnalysis) problem("no analysis came back in time");
+          progress({ stage: videoAnalysis ? "done" : "failed" });
         }
       } catch (err) {
         const size = recordedSizeRef.current ? ` (${(recordedSizeRef.current / 1e6).toFixed(1)} MB, ${recordedTypeRef.current})` : "";
+        setScoringProgress({ sessionId, stage: "failed" });
         problem((err?.response ? `${err.response.status} ${JSON.stringify(err.response.data || "").slice(0, 200)}` : err?.message) + size);
       }
     }

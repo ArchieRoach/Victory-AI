@@ -3472,6 +3472,60 @@
       "nobodyYet": "Noch niemand",
       "from": "Von",
       "unknownSource": "unbekannt (vor dem Tracking beigetreten)"
+    },
+    "results": {
+      "sending": "Runde wird gesendet… {{percent}}%",
+      "watching": "Dein Coach schaut sich deine Runde an…",
+      "scoreDropsIn": "Dein Ergebnis erscheint hier von selbst.",
+      "tip": {
+        "jab": "Jab schnell zurück zum Kinn",
+        "cross": "Hinteren Fuß bei der Geraden drehen",
+        "leftHook": "Führhaken kurz und eng halten",
+        "rightHook": "Hüfte in den hinteren Haken drehen",
+        "uppercut": "Vor dem Aufwärtshaken in die Knie gehen",
+        "combos": "Schläge verbinden: 1-2, dann 1-2-3",
+        "balance": "Beide Hände nutzen, nicht nur die starke",
+        "accuracy": "Vor jedem Schlag ein Ziel wählen",
+        "guard": "Nach jedem Schlag Hände zurück zum Kinn",
+        "head": "Nach dem Schlagen den Kopf bewegen",
+        "slip": "Klein abtauchen: knapp neben die Mittellinie",
+        "roll": "Zum Abrollen die Knie beugen, nicht den Rücken",
+        "parry": "Mit kleiner Handbewegung parieren",
+        "body": "Leicht bleiben: federn, nicht festtreten",
+        "footwork": "Schritte setzen, Füße nicht kreuzen",
+        "ring": "Weg von der Ecke kreisen"
+      },
+      "win": {
+        "best": "Beste Technik heute: {{skill}}, {{score}}/10",
+        "up": "{{points}} besser als letztes Mal",
+        "combo": "Du hast eine {{n}}er-Kombination gelandet",
+        "punches": "{{n}} Schläge geschlagen",
+        "done": "Runde geschafft. Das ist das Schwerste."
+      },
+      "peak": {
+        "boss": "Boss besiegt!",
+        "bossLine": "Du hast dem Boss die Runde abgenommen.",
+        "unlock": "Freigeschaltet: {{name}}",
+        "belt": "Neuer Gürtel verdient!",
+        "beltLine": "Er ist jetzt auf deinem Profil.",
+        "level": "Level {{level}}!",
+        "levelLine": "Dein Status ist gestiegen und sinkt nie.",
+        "pb": "Neue Bestleistung!",
+        "callout": "Herausforderung geschlagen!",
+        "calloutLine": "Sag es ihnen.",
+        "up": "+{{points}} seit letztem Mal",
+        "upLine": "Du wirst besser. Die Zahlen beweisen es.",
+        "streak": "{{count}}-Tage-Serie",
+        "streakLine": "Halte sie morgen am Leben.",
+        "punches": "{{n}} Schläge",
+        "punchesLine": "Jeder zählt. Bis zur nächsten Runde.",
+        "done": "Session geschafft",
+        "doneLine": "Dabei sein ist der Sieg. Bis zur nächsten Runde."
+      },
+      "todaysWin": "Heutiger Erfolg",
+      "fixNextFor": "Als Nächstes verbessern · {{goal}}",
+      "fixNext": "Als Nächstes verbessern",
+      "trainAgain": "Nochmal trainieren"
     }
   },
   "feedback": {

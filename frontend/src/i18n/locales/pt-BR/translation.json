@@ -3472,6 +3472,60 @@
       "nobodyYet": "Ninguém ainda",
       "from": "Origem",
       "unknownSource": "desconhecida (entrou antes do rastreamento)"
+    },
+    "results": {
+      "sending": "Enviando seu round… {{percent}}%",
+      "watching": "Seu treinador está assistindo seu round…",
+      "scoreDropsIn": "Sua nota aparece aqui sozinha.",
+      "tip": {
+        "jab": "Volte o jab rápido para o queixo",
+        "cross": "Gire o pé de trás no direto",
+        "leftHook": "Gancho da frente curto e fechado",
+        "rightHook": "Gire o quadril no gancho de trás",
+        "uppercut": "Dobre os joelhos antes do uppercut",
+        "combos": "Junte socos: 1-2, depois 1-2-3",
+        "balance": "Use as duas mãos, não só a forte",
+        "accuracy": "Escolha um alvo antes de cada soco",
+        "guard": "Mãos de volta ao queixo após cada soco",
+        "head": "Mexa a cabeça depois de socar",
+        "slip": "Esquiva curta: só fora da linha",
+        "roll": "Dobre os joelhos para rolar, não as costas",
+        "parry": "Apare com um toque pequeno da mão",
+        "body": "Fique leve: quique, não trave",
+        "footwork": "Dê passos, não cruze os pés",
+        "ring": "Circule para longe do canto"
+      },
+      "win": {
+        "best": "Melhor técnica hoje: {{skill}}, {{score}}/10",
+        "up": "{{points}} acima da última vez",
+        "combo": "Você acertou uma combinação de {{n}} socos",
+        "punches": "{{n}} socos dados",
+        "done": "Round feito. Essa é a parte mais difícil."
+      },
+      "peak": {
+        "boss": "Chefe derrotado!",
+        "bossLine": "Você tomou o round do chefe.",
+        "unlock": "Desbloqueado: {{name}}",
+        "belt": "Nova faixa conquistada!",
+        "beltLine": "Já está no seu perfil.",
+        "level": "Nível {{level}}!",
+        "levelLine": "Seu status subiu, e nunca desce.",
+        "pb": "Novo recorde pessoal!",
+        "callout": "Desafio vencido!",
+        "calloutLine": "Vai lá contar.",
+        "up": "+{{points}} desde a última vez",
+        "upLine": "Você está melhorando. Os números mostram.",
+        "streak": "Sequência de {{count}} dias",
+        "streakLine": "Mantenha amanhã.",
+        "punches": "{{n}} socos",
+        "punchesLine": "Cada um conta. Até o próximo round.",
+        "done": "Sessão feita",
+        "doneLine": "Aparecer já é vencer. Até o próximo round."
+      },
+      "todaysWin": "Vitória de hoje",
+      "fixNextFor": "Melhorar agora · {{goal}}",
+      "fixNext": "Melhorar agora",
+      "trainAgain": "Treinar de novo"
     }
   },
   "feedback": {

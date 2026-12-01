@@ -3472,6 +3472,60 @@
       "nobodyYet": "还没有人",
       "from": "来源",
       "unknownSource": "未知（在追踪前加入）"
+    },
+    "results": {
+      "sending": "正在发送你的回合… {{percent}}%",
+      "watching": "教练正在看你的回合…",
+      "scoreDropsIn": "分数会自动出现在这里。",
+      "tip": {
+        "jab": "刺拳打完马上收回下巴",
+        "cross": "直拳时转动后脚",
+        "leftHook": "前手勾拳要短而紧",
+        "rightHook": "后手勾拳时转动髋部",
+        "uppercut": "上勾拳前先屈膝",
+        "combos": "连起来打：1-2，再 1-2-3",
+        "balance": "两只手都用，不只用强手",
+        "accuracy": "每拳出手前先选目标",
+        "guard": "每拳之后双手回到下巴",
+        "head": "出拳后移动头部",
+        "slip": "闪躲要小：刚离开中线就好",
+        "roll": "下潜靠屈膝，不是弯腰",
+        "parry": "用手的小动作拍挡",
+        "body": "保持轻盈：弹跳，别站死",
+        "footwork": "迈步走，别交叉双脚",
+        "ring": "绕圈离开角落"
+      },
+      "win": {
+        "best": "今天最好：{{skill}}，{{score}}/10",
+        "up": "比上次高 {{points}}",
+        "combo": "你打出了 {{n}} 拳组合",
+        "punches": "打出 {{n}} 拳",
+        "done": "回合完成。最难的已经过去。"
+      },
+      "peak": {
+        "boss": "击败首领！",
+        "bossLine": "你从首领手里拿下了这一回合。",
+        "unlock": "已解锁：{{name}}",
+        "belt": "获得新腰带！",
+        "beltLine": "已显示在你的主页。",
+        "level": "等级 {{level}}！",
+        "levelLine": "你的地位提升了，而且永远不会下降。",
+        "pb": "新的个人最佳！",
+        "callout": "挑战成功！",
+        "calloutLine": "去告诉他们吧。",
+        "up": "比上次 +{{points}}",
+        "upLine": "你在进步，数字为证。",
+        "streak": "连续 {{count}} 天",
+        "streakLine": "明天继续保持。",
+        "punches": "{{n}} 拳",
+        "punchesLine": "每一拳都算数。下回合见。",
+        "done": "训练完成",
+        "doneLine": "来了就是胜利。下回合见。"
+      },
+      "todaysWin": "今天的收获",
+      "fixNextFor": "接下来改进 · {{goal}}",
+      "fixNext": "接下来改进",
+      "trainAgain": "再练一次"
     }
   },
   "feedback": {

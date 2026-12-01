@@ -3472,6 +3472,60 @@
       "nobodyYet": "Nadie todavía",
       "from": "Desde",
       "unknownSource": "desconocido (se unió antes del seguimiento)"
+    },
+    "results": {
+      "sending": "Enviando tu asalto… {{percent}}%",
+      "watching": "Tu entrenador está viendo tu asalto…",
+      "scoreDropsIn": "Tu puntuación aparecerá aquí sola.",
+      "tip": {
+        "jab": "Devuelve el jab rápido a la barbilla",
+        "cross": "Gira el pie de atrás en el directo",
+        "leftHook": "Gancho de delante corto y cerrado",
+        "rightHook": "Gira la cadera en el gancho de atrás",
+        "uppercut": "Flexiona las rodillas antes del uppercut",
+        "combos": "Encadena golpes: 1-2, luego 1-2-3",
+        "balance": "Usa las dos manos, no solo la buena",
+        "accuracy": "Elige un objetivo antes de cada golpe",
+        "guard": "Manos a la barbilla tras cada golpe",
+        "head": "Mueve la cabeza después de golpear",
+        "slip": "Esquiva corto: justo fuera de la línea",
+        "roll": "Flexiona las rodillas para rolar, no la espalda",
+        "parry": "Para con un pequeño giro de mano",
+        "body": "Mantente ligero: rebota, no te plantes",
+        "footwork": "Da pasos, no cruces los pies",
+        "ring": "Gira alejándote de la esquina"
+      },
+      "win": {
+        "best": "Mejor técnica hoy: {{skill}}, {{score}}/10",
+        "up": "{{points}} más que la última vez",
+        "combo": "Conectaste una combinación de {{n}} golpes",
+        "punches": "{{n}} golpes lanzados",
+        "done": "Asalto hecho. Eso es lo más difícil."
+      },
+      "peak": {
+        "boss": "¡Jefe derrotado!",
+        "bossLine": "Le ganaste el asalto al jefe.",
+        "unlock": "Desbloqueado: {{name}}",
+        "belt": "¡Nuevo cinturón!",
+        "beltLine": "Ya está en tu perfil.",
+        "level": "¡Nivel {{level}}!",
+        "levelLine": "Tu estatus subió, y nunca baja.",
+        "pb": "¡Nueva marca personal!",
+        "callout": "¡Reto superado!",
+        "calloutLine": "Ve a decírselo.",
+        "up": "+{{points}} desde la última vez",
+        "upLine": "Estás mejorando. Los números lo dicen.",
+        "streak": "Racha de {{count}} días",
+        "streakLine": "Mantenla viva mañana.",
+        "punches": "{{n}} golpes",
+        "punchesLine": "Cada uno cuenta. Hasta el próximo asalto.",
+        "done": "Sesión hecha",
+        "doneLine": "Presentarte es la victoria. Hasta el próximo asalto."
+      },
+      "todaysWin": "Logro de hoy",
+      "fixNextFor": "Mejora ahora · {{goal}}",
+      "fixNext": "Mejora ahora",
+      "trainAgain": "Entrenar otra vez"
     }
   },
   "feedback": {

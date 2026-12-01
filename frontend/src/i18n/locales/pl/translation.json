@@ -3472,6 +3472,60 @@
       "nobodyYet": "Jeszcze nikt",
       "from": "Źródło",
       "unknownSource": "nieznane (dołączył przed śledzeniem)"
+    },
+    "results": {
+      "sending": "Wysyłam twoją rundę… {{percent}}%",
+      "watching": "Trener ogląda twoją rundę…",
+      "scoreDropsIn": "Wynik pojawi się tu sam.",
+      "tip": {
+        "jab": "Szybko wracaj z prostym do brody",
+        "cross": "Obracaj tylną stopę przy prostym",
+        "leftHook": "Sierp z przodu krótko i ciasno",
+        "rightHook": "Obróć biodra w tylnym sierpie",
+        "uppercut": "Ugnij kolana przed podbródkowym",
+        "combos": "Łącz ciosy: 1-2, potem 1-2-3",
+        "balance": "Używaj obu rąk, nie tylko lepszej",
+        "accuracy": "Wybierz cel przed każdym ciosem",
+        "guard": "Ręce do brody po każdym ciosie",
+        "head": "Ruszaj głową po ciosie",
+        "slip": "Unik krótki: tuż obok linii",
+        "roll": "Do skrętu uginaj kolana, nie plecy",
+        "parry": "Paruj małym ruchem dłoni",
+        "body": "Bądź lekki: sprężynuj, nie stój",
+        "footwork": "Krok, nie krzyżuj nóg",
+        "ring": "Odchodź łukiem z narożnika"
+      },
+      "win": {
+        "best": "Najlepsza technika: {{skill}}, {{score}}/10",
+        "up": "{{points}} lepiej niż ostatnio",
+        "combo": "Trafiłeś kombinację {{n}} ciosów",
+        "punches": "{{n}} ciosów",
+        "done": "Runda zrobiona. To najtrudniejsze."
+      },
+      "peak": {
+        "boss": "Boss pokonany!",
+        "bossLine": "Wygrałeś rundę z bossem.",
+        "unlock": "Odblokowano: {{name}}",
+        "belt": "Nowy pas!",
+        "beltLine": "Jest już na twoim profilu.",
+        "level": "Poziom {{level}}!",
+        "levelLine": "Twój status wzrósł i nigdy nie spada.",
+        "pb": "Nowy rekord!",
+        "callout": "Wyzwanie pokonane!",
+        "calloutLine": "Daj im znać.",
+        "up": "+{{points}} od ostatniego razu",
+        "upLine": "Robisz postępy. Liczby to pokazują.",
+        "streak": "Seria {{count}} dni",
+        "streakLine": "Utrzymaj ją jutro.",
+        "punches": "{{n}} ciosów",
+        "punchesLine": "Każdy się liczy. Do następnej rundy.",
+        "done": "Trening zrobiony",
+        "doneLine": "Przyjście to już wygrana. Do następnej rundy."
+      },
+      "todaysWin": "Dzisiejszy sukces",
+      "fixNextFor": "Popraw teraz · {{goal}}",
+      "fixNext": "Popraw teraz",
+      "trainAgain": "Trenuj ponownie"
     }
   },
   "feedback": {
