@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
 import { Wifi, WifiOff } from "lucide-react";
 import { tx } from "@/i18n/tx";
+import { hlsUrl } from "@/lib/liveVideo";
 
 export default function LivePlayer({ playbackId, autoPlay = true, className = "" }) {
   const videoRef = useRef(null);
@@ -9,9 +10,7 @@ export default function LivePlayer({ playbackId, autoPlay = true, className = ""
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const src = playbackId
-    ? `https://livepeercdn.studio/hls/${playbackId}/index.m3u8`
-    : null;
+  const src = hlsUrl(playbackId);
 
   useEffect(() => {
     const video = videoRef.current;

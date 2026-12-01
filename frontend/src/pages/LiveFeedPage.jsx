@@ -6,6 +6,7 @@ import { API } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { Radio, Users, Volume2, VolumeX, Plus, Tv, Swords } from "lucide-react";
 import { tx } from "@/i18n/tx";
+import { hlsUrl } from "@/lib/liveVideo";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function fmtViewers(n = 0) {
@@ -42,7 +43,7 @@ function StreamCard({ stream, muted, onToggleMute }) {
   const startHls = useCallback(() => {
     const video = videoRef.current;
     if (!video || !stream.playback_id) return;
-    const src = `https://livepeercdn.studio/hls/${stream.playback_id}/index.m3u8`;
+    const src = hlsUrl(stream.playback_id);
     setError(false);
 
     if (Hls.isSupported()) {

@@ -66,16 +66,15 @@ def public_destination(d: dict) -> dict:
             "key_hint": f"•••• {key[-4:]}" if key else "", "enabled": bool(d.get("enabled"))}
 
 
-def multistream_targets(destinations: List[dict]) -> List[dict]:
-    """Livepeer multistream targets for the destinations switched on (source quality, sound on)."""
+def push_targets(destinations: List[dict]) -> List[dict]:
+    """Restream targets (platform, name, full RTMP URL with key) for the destinations switched on."""
     out = []
     for d in destinations:
         key = unseal(d.get("key_sealed") or "")
         if not d.get("enabled") or not key:
             continue
         url = d["url"] if d["url"].endswith("/") else f"{d['url']}/"
-        out.append({"profile": "source", "videoOnly": False,
-                    "spec": {"name": f"victory-{d['platform']}", "url": f"{url}{key}"}})
+        out.append({"platform": d["platform"], "name": f"victory-{d['platform']}", "url": f"{url}{key}"})
     return out
 
 

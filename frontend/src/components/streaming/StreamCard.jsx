@@ -4,8 +4,8 @@ import Hls from "hls.js";
 import { Radio, Users } from "lucide-react";
 import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { tx } from "@/i18n/tx";
+import { hlsUrl } from "@/lib/liveVideo";
 
-const HLS_BASE = "https://livepeercdn.studio/hls";
 
 function buildRecord(stream) {
   if (stream.pro_wins > 0 || stream.pro_losses > 0) {
@@ -38,7 +38,7 @@ export function StreamCard({ stream }) {
     const video = videoRef.current;
     if (!video) return;
 
-    const src = `${HLS_BASE}/${stream.playback_id}/index.m3u8`;
+    const src = hlsUrl(stream.playback_id);
 
     if (Hls.isSupported()) {
       const hls = new Hls({ lowLatencyMode: true, startLevel: 1 });

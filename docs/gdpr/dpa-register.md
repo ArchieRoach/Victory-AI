@@ -10,7 +10,7 @@ Each row should cite back to a processing activity in `ropa.md`.
 | 2 | OpenAI | AI round-feedback generation | Session/performance text | #4 | US — DPF / SCC [confirm] | ☐ Not started | | | Confirm API data excluded from model training in org Data Controls |
 | 3 | ElevenLabs | Text-to-speech | Feedback text submitted for synthesis | #5 | [confirm] | ☐ Not started | | | DPA may require Business/Enterprise tier or a support request |
 | 4 | Resend | Transactional email (feedback notifications, etc.) | Name, email, message content | #9 | [confirm] | ☐ Not started | | | |
-| 5 | Livepeer Studio | Live video streaming/transcoding | Video/audio (faces, voice) | #6 | [confirm] | ☐ Not started | | | Confirmed: this integration uses Livepeer Studio's hosted API (`LIVEPEER_BASE_URL = livepeer.studio/api`), the centralized SaaS product — not the raw decentralized network. A normal Art. 28 contract applies; their `/dpa` page 404'd on check, contact support for the current link |
+| 5 | FrameWorks (replaced Livepeer Studio, Dec 2026) | Live video streaming, recording, clips, restreaming | Video/audio (faces, voice) | #6 | [confirm] | ☐ Not started | | | `backend/frameworks.py` calls `bridge.frameworks.network`. Livepeer Studio was retired 30 Nov 2026 and no longer receives data. Find their Art. 28 DPA |
 | 6 | Cloudinary | Video/image storage (thumbnails, clips) | Video/image content | #6, #7 | [confirm] | ☐ Not started | | | |
 | 7 | MongoDB Atlas | Primary database | All categories — full personal data at rest | All | [confirm cluster region] | ☐ Not started | | | Standard DPA part of Atlas Customer Agreement |
 | 8 | Vercel | Frontend hosting | Request/IP logs | All (transit) | [confirm] | ☐ Not started | | | |
@@ -32,8 +32,8 @@ Each row should cite back to a processing activity in `ropa.md`.
    requires your awareness of subprocessor changes.
 
 ## Rows needing resolution before "Confirmed" is even the right target
-- **#5 Livepeer Studio** — now clarified in code, but the vendor's own current DPA link still
-  needs locating (their published `/dpa` path returned 404 on check) — contact their support.
+- **#5 FrameWorks** (replaced Livepeer Studio, retired 30 Nov 2026) — locate and sign their DPA;
+  record where streams, recordings and clips are stored and for how long.
 
 > ⚠️ Informational, not legal advice. Treat "Confirmed" status as a tracking convenience, not proof
 > of compliance — a qualified DPO/lawyer should review the underlying agreements, especially any

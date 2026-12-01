@@ -66,6 +66,7 @@ stripe_lib.default_http_client = stripe_lib.RequestsClient(timeout=20)
 from resilience import CircuitBreaker, CircuitOpen
 import gamification as gx
 import workouts as wk
+import frameworks as fw
 import attribution as attr
 import earnings as ern
 import jobs
@@ -173,7 +174,6 @@ OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
 OPENAI_VOICE_ON = os.environ.get('OPENAI_VOICE', '').strip() == '1'
 
 # Livepeer
-LIVEPEER_API_KEY = os.environ.get('LIVEPEER_API_KEY', '')
 
 # ── Token economy ─────────────────────────────────────────────────────────────
 TOKEN_PACKAGES = {
@@ -239,7 +239,6 @@ AD_PACKAGES = {
     "pro":      {"days": 30, "price": 149.00, "label": "Pro",      "description": "30-day run · reach up to 10,000 live viewers"},
     "champion": {"days": 90, "price": 349.00, "label": "Champion", "description": "90-day run · maximum exposure · best value"},
 }
-LIVEPEER_BASE_URL = "https://livepeer.studio/api"
 # This server's own public address, for links other services fetch (e.g. shop feeds).
 BACKEND_PUBLIC_URL = os.environ.get("BACKEND_PUBLIC_URL", "https://victory-ai-backend-production.up.railway.app").rstrip("/")
 
@@ -8043,27 +8042,7 @@ async def validate_access(user: dict = Depends(get_current_user)):
 
     return {"access_granted": True, "subscription_active": True}
 
-# ─── Livepeer Streaming ───────────────────────────────────────────────────────
-
-async def _livepeer(method: str, path: str, payload: dict = None) -> dict:
-    headers = {"Authorization": f"Bearer {LIVEPEER_API_KEY}", "Content-Type": "application/json"}
-    async with httpx.AsyncClient(timeout=15) as c:
-        if method == "GET":
-            r = await c.get(f"{LIVEPEER_BASE_URL}{path}", headers=headers)
-        elif method == "POST":
-            r = await c.post(f"{LIVEPEER_BASE_URL}{path}", headers=headers, json=payload or {})
-        elif method == "DELETE":
-            r = await c.delete(f"{LIVEPEER_BASE_URL}{path}", headers=headers)
-        elif method == "PATCH":
-            r = await c.patch(f"{LIVEPEER_BASE_URL}{path}", headers=headers, json=payload or {})
-        else:
-            raise ValueError(method)
-        if r.status_code == 410:
-            raise HTTPException(503, "Live streaming is paused while we move to a new video service")
-        if not r.is_success:
-            body = r.text[:300]
-            raise HTTPException(502, f"Livepeer {r.status_code}: {body}")
-        return r.json() if r.content else {}
+# ─── Live streaming (video provider calls live in frameworks.py) ─────────────
 
 
 class ConnectionManager:
@@ -8356,7 +8335,7 @@ async def _create_highlight(stream: dict, *, source: str, start_ms: int, end_ms:
         "peak_reactions": peak_reactions,
         "peak_reactors":  peak_reactors,
         "status":         "processing" if asset_id else "clipping",
-        "livepeer_asset_id": asset_id,
+        "clip_id": asset_id,
         "post_id":        post_id,
         "share_count":    0,
         "created_at":     now_iso,
@@ -8364,7 +8343,7 @@ async def _create_highlight(stream: dict, *, source: str, start_ms: int, end_ms:
     }
     await db.highlights.insert_one(doc)
     doc.pop("_id", None)
-    _highlight_jobs[doc["highlight_id"]] = _spawn(_run_highlight(doc["highlight_id"], stream["playback_id"]))
+    _highlight_jobs[doc["highlight_id"]] = _spawn(_run_highlight(doc["highlight_id"]))
     return doc
 
 
@@ -8381,47 +8360,34 @@ async def _set_highlight(highlight_id: str, **fields):
     await db.highlights.update_one({"highlight_id": highlight_id}, {"$set": fields})
 
 
-async def _livepeer_clip_download_url(hl: dict, playback_id: Optional[str]) -> str:
+async def _live_clip_download_url(hl: dict) -> str:
     highlight_id = hl["highlight_id"]
-    asset_id = hl.get("livepeer_asset_id")
-    if not asset_id:
+    clip_id = hl.get("clip_id")
+    if not clip_id:
         wait_s = hl["end_ms"] / 1000 - time.time()
         if wait_s > 0:
             await asyncio.sleep(wait_s)
-        if not playback_id:
-            stream = await db.streams.find_one({"stream_id": hl["stream_id"]}, {"playback_id": 1})
-            playback_id = (stream or {}).get("playback_id")
-        if not playback_id:
-            raise RuntimeError("stream has no playback id")
-        clip = await _livepeer("POST", "/clip", {
-            "playbackId": playback_id,
-            "startTime":  hl["start_ms"],
-            "endTime":    hl["end_ms"],
-            "name":       f"Highlight – {hl.get('stream_title') or 'stream'}",
-        })
-        asset = clip.get("asset") or {}
-        asset_id = asset.get("id")
-        if not asset_id:
-            raise RuntimeError("Livepeer returned no asset")
-        await _set_highlight(highlight_id, status="processing", livepeer_asset_id=asset_id,
-                             livepeer_playback_id=asset.get("playbackId", ""))
+        stream = await db.streams.find_one({"stream_id": hl["stream_id"]}, {"video_stream_id": 1})
+        video_stream_id = (stream or {}).get("video_stream_id")
+        if not video_stream_id:
+            raise RuntimeError("stream has no video id")
+        clip = await fw.create_clip(video_stream_id, hl["start_ms"] // 1000, -(-hl["end_ms"] // 1000),
+                                    f"Highlight – {hl.get('stream_title') or 'stream'}")
+        clip_id = clip["id"]
+        await _set_highlight(highlight_id, status="processing", clip_id=clip_id,
+                             clip_playback_id=clip.get("playback_id") or "")
 
     for _ in range(HIGHLIGHT_ASSET_TRIES):
-        asset = await _livepeer("GET", f"/asset/{asset_id}")
-        phase = (asset.get("status") or {}).get("phase")
-        if phase == "failed":
-            raise RuntimeError(f"Livepeer asset failed: {(asset.get('status') or {}).get('errorMessage', '')}")
-        if phase == "ready":
-            url = asset.get("downloadUrl") or (
-                f"https://livepeercdn.studio/asset/{asset['playbackId']}/video" if asset.get("playbackId") else None
-            )
-            if url:
-                return url
+        state = await fw.clip_status(clip_id)
+        if state["status"] == "failed":
+            raise RuntimeError(f"Clip failed: {state.get('error') or ''}")
+        if state["status"] == "ready" and state.get("playback_id"):
+            return fw.mp4_url(state["playback_id"])
         await asyncio.sleep(HIGHLIGHT_POLL_S)
-    raise RuntimeError("Livepeer asset never became ready")
+    raise RuntimeError("Clip never became ready")
 
 
-async def _run_highlight(highlight_id: str, playback_id: Optional[str] = None):
+async def _run_highlight(highlight_id: str):
     try:
         hl = await db.highlights.find_one({"highlight_id": highlight_id}, {"_id": 0})
         if not hl:
@@ -8438,7 +8404,7 @@ async def _run_highlight(highlight_id: str, playback_id: Optional[str] = None):
             source_url = training_source_url(hl["source_public_id"], hl.get("trim_start") or 0, hl.get("trim_duration"))
             badge = hl.get("badge")
         else:
-            source_url = await _livepeer_clip_download_url(hl, playback_id)
+            source_url = await _live_clip_download_url(hl)
             badge = reactions_badge(hl.get("peak_reactions", 0)) if hl["source"] == "auto" else None
         urls = highlight_share_urls(public_id, handle, badge)
         await asyncio.to_thread(
@@ -8525,35 +8491,20 @@ class StreamUpdate(BaseModel):
 
 @api_router.post("/streams")
 async def create_stream(data: StreamCreate, user: dict = Depends(get_current_user)):
-    if not LIVEPEER_API_KEY:
+    if not fw.configured():
         raise HTTPException(500, "Streaming not configured")
     if _rate_limited(f"stream_create:{user['user_id']}", 10, 60):
         raise HTTPException(429, "Too many streams — slow down")
     if await is_content_flagged(data.title) or await is_content_flagged(data.description):
         raise HTTPException(400, "Stream title/description violates community guidelines")
-    try:
-        lp = await _livepeer("POST", "/stream", {
-            "name": f"{user.get('name', 'Fighter')} - {data.title}",
-            "profiles": [
-                {"name": "720p", "bitrate": 2000000, "fps": 30, "width": 1280, "height": 720},
-                {"name": "480p", "bitrate": 1000000, "fps": 30, "width": 854, "height": 480},
-                {"name": "360p", "bitrate": 500000, "fps": 30, "width": 640, "height": 360},
-            ],
-            "record": True,
-        })
-    except Exception as e:
-        logger.error(f"Livepeer create stream: {e}")
-        raise HTTPException(502, "Failed to create stream")
+    video = await _new_video_stream(f"{user.get('name', 'Fighter')} - {data.title}")
     stream_id = f"str_{uuid.uuid4().hex[:12]}"
     doc = {
         "stream_id": stream_id,
         "user_id": user["user_id"],
         "user_name": user.get("name") or "Fighter",
         "user_avatar": user.get("avatar_url") or "",
-        "livepeer_id": lp["id"],
-        "playback_id": lp["playbackId"],
-        "stream_key": lp["streamKey"],
-        "rtmp_url": "rtmp://rtmp.livepeer.studio/live",
+        **video,
         "title": data.title,
         "description": data.description or "",
         "type": data.type,
@@ -8623,20 +8574,32 @@ async def remove_destination(platform: str, user: dict = Depends(get_current_use
     return {"ok": True}
 
 
-async def _send_to_platforms(user: dict, livepeer_id: str, public: bool) -> List[str]:
-    """Points the Livepeer stream at the fighter's other platforms (or none for squad-only and
+async def _send_to_platforms(user: dict, stream: dict, public: bool) -> List[str]:
+    """Points the stream at the fighter's other platforms (or none for squad-only and
     under-18 streams). Best effort: a platform problem never stops the stream itself."""
     fresh = await db.users.find_one({"user_id": user["user_id"]}, {"stream_destinations": 1, "birth_date": 1}) or {}
     dests = fresh.get("stream_destinations") or []
-    targets = prm.multistream_targets(dests) if public and not _is_minor({**user, **fresh}) else []
-    if not targets and not dests:
+    targets = prm.push_targets(dests) if public and not _is_minor({**user, **fresh}) else []
+    old_ids = stream.get("push_target_ids") or []
+    if not targets and not old_ids:
         return []
     try:
-        await _livepeer("PATCH", f"/stream/{livepeer_id}", {"multistream": {"targets": targets}})
+        ids = await fw.set_push_targets(stream["video_stream_id"], targets, old_ids)
     except Exception as e:
         logger.error(f"Multistream setup failed: {e}")
         return []
-    return [t["spec"]["name"].removeprefix("victory-") for t in targets]
+    await db.streams.update_one({"stream_id": stream["stream_id"]}, {"$set": {"push_target_ids": ids}})
+    return [t["platform"] for t in targets]
+
+
+async def _new_video_stream(name: str) -> dict:
+    try:
+        made = await fw.create_stream(name)
+    except Exception as e:
+        logger.error(f"FrameWorks create stream: {e}")
+        raise HTTPException(502, "Failed to create stream")
+    return {"provider": "frameworks", "video_stream_id": made["id"], "playback_id": made["playback_id"],
+            "stream_key": made["stream_key"], "rtmp_url": fw.RTMP_URL}
 
 
 class GoLiveOptions(BaseModel):
@@ -8664,8 +8627,8 @@ async def _ping_squad_live(user: dict, stream_id: str, mate_ids: List[str], squa
 
 @api_router.post("/streams/go-live")
 async def go_live(options: Optional[GoLiveOptions] = None, user: dict = Depends(get_current_user)):
-    if not LIVEPEER_API_KEY:
-        raise HTTPException(500, "Streaming not configured")
+    if not fw.configured():
+        raise HTTPException(503, "Live streaming is paused while we move to a new video service")
     options = options or GoLiveOptions()
     mate_ids = await _squad_mate_ids(user["user_id"])
     squad_only = options.audience == "squad"
@@ -8686,6 +8649,7 @@ async def go_live(options: Optional[GoLiveOptions] = None, user: dict = Depends(
         {
             "user_id": user["user_id"],
             "status": "idle",
+            "provider": "frameworks",
             "created_at": {"$gt": (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()},
         },
         {"_id": 0},
@@ -8720,34 +8684,17 @@ async def go_live(options: Optional[GoLiveOptions] = None, user: dict = Depends(
             "playback_id": existing["playback_id"],
             "stream_key": existing["stream_key"],
             "title": existing["title"],
-            "also_live_on": await _send_to_platforms(user, existing["livepeer_id"], public=not squad_only),
+            "also_live_on": await _send_to_platforms(user, existing, public=not squad_only),
         }
-    # Create a fresh Livepeer stream
     title = f"{stream_meta['display_name']} — Live"
-    try:
-        lp = await _livepeer("POST", "/stream", {
-            "name": title,
-            "profiles": [
-                {"name": "720p", "bitrate": 2000000, "fps": 30, "width": 1280, "height": 720},
-                {"name": "480p", "bitrate": 1000000, "fps": 30, "width": 854, "height": 480},
-            ],
-            "record": True,
-        })
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"Livepeer go-live: {e}")
-        raise HTTPException(502, f"Failed to create stream: {e}")
+    video = await _new_video_stream(title)
     stream_id = f"str_{uuid.uuid4().hex[:12]}"
     now = datetime.now(timezone.utc).isoformat()
     doc = {
         "stream_id": stream_id,
         "user_id": user["user_id"],
         **stream_meta,
-        "livepeer_id": lp["id"],
-        "playback_id": lp["playbackId"],
-        "stream_key": lp["streamKey"],
-        "rtmp_url": "rtmp://rtmp.livepeer.studio/live",
+        **video,
         "title": title,
         "description": "",
         "type": "training",
@@ -8766,7 +8713,7 @@ async def go_live(options: Optional[GoLiveOptions] = None, user: dict = Depends(
         "playback_id": doc["playback_id"],
         "stream_key": doc["stream_key"],
         "title": doc["title"],
-        "also_live_on": await _send_to_platforms(user, lp["id"], public=not squad_only),
+        "also_live_on": await _send_to_platforms(user, doc, public=not squad_only),
     }
 
 
@@ -8779,9 +8726,10 @@ async def whip_proxy(stream_id: str, request: Request, user: dict = Depends(get_
         raise HTTPException(403, "Not your stream")
     sdp_offer = await request.body()
     try:
+        # The stream key stays on the server; the edge may redirect to the nearest node (RFC 9725).
         async with httpx.AsyncClient(timeout=15, follow_redirects=True) as c:
             resp = await c.post(
-                f"https://livepeer.studio/webrtc/{stream['stream_key']}",
+                fw.whip_url(stream["stream_key"]),
                 content=sdp_offer,
                 headers={"Content-Type": "application/sdp"},
             )
@@ -8789,8 +8737,8 @@ async def whip_proxy(stream_id: str, request: Request, user: dict = Depends(get_
         logger.error(f"WHIP proxy: {e}")
         raise HTTPException(502, "WHIP negotiation failed")
     if resp.status_code not in (200, 201):
-        logger.error(f"WHIP Livepeer: {resp.status_code} {resp.text[:200]}")
-        raise HTTPException(502, f"Livepeer rejected WHIP offer: {resp.status_code}")
+        logger.error(f"WHIP FrameWorks: {resp.status_code} {resp.text[:200]}")
+        raise HTTPException(502, f"The video server rejected the stream: {resp.status_code}")
     return Response(content=resp.content, media_type="application/sdp")
 
 
@@ -8875,11 +8823,11 @@ async def delete_stream(stream_id: str, user: dict = Depends(get_current_user)):
         raise HTTPException(404, "Stream not found")
     if stream["user_id"] != user["user_id"]:
         raise HTTPException(403, "Not your stream")
-    if stream.get("livepeer_id"):
+    if stream.get("video_stream_id"):
         try:
-            await _livepeer("DELETE", f"/stream/{stream['livepeer_id']}")
+            await fw.delete_stream(stream["video_stream_id"])
         except Exception as e:
-            logger.warning(f"Livepeer delete: {e}")
+            logger.warning(f"FrameWorks delete: {e}")
     await db.streams.delete_one({"stream_id": stream_id})
     await db.chat_messages.delete_many({"stream_id": stream_id})
     return {"ok": True}
@@ -8911,28 +8859,23 @@ async def create_clip(
             raise HTTPException(403, "You can't clip this stream")
         if stream.get("status") != "live":
             raise HTTPException(400, "Stream isn't live")
-    if not stream.get("playback_id"):
-        raise HTTPException(400, "No playback ID")
+    if not stream.get("video_stream_id"):
+        raise HTTPException(400, "This stream can't be clipped")
     now_ms = int(time.time() * 1000)
     if not (0 < end_time - start_time <= MAX_CLIP_MS) or end_time > now_ms + 5_000:
         raise HTTPException(400, "Clips must be up to 60 seconds of what's already streamed")
     if await is_content_flagged(caption):
         raise HTTPException(400, "Caption violates community guidelines")
     try:
-        clip_resp = await _livepeer("POST", "/clip", {
-            "playbackId": stream["playback_id"],
-            "startTime": start_time,
-            "endTime": end_time,
-            "name": f"Clip – {stream['title']}",
-        })
+        clip = await fw.create_clip(stream["video_stream_id"], start_time // 1000, -(-end_time // 1000),
+                                    f"Clip – {stream['title']}")
     except Exception as e:
-        logger.error(f"Livepeer clip: {e}")
+        logger.error(f"FrameWorks clip: {e}")
         raise HTTPException(502, "Clip failed")
 
-    asset      = clip_resp.get("asset") or {}
-    playback_id = asset.get("playbackId") or ""
-    asset_id    = asset.get("id") or ""
-    video_url   = f"https://livepeercdn.studio/hls/{playback_id}/index.m3u8" if playback_id else ""
+    playback_id = clip.get("playback_id") or ""
+    asset_id    = clip["id"]
+    video_url   = fw.hls_url(playback_id)
 
     # Save clip as a shareable post in the DB
     post_id = f"clip_{uuid.uuid4().hex[:12]}"
@@ -8942,8 +8885,8 @@ async def create_clip(
         "user_id":            user["user_id"],
         "post_type":          "clip",
         "video_url":          video_url,
-        "livepeer_asset_id":  asset_id,
-        "livepeer_playback_id": playback_id,
+        "clip_id":  asset_id,
+        "clip_playback_id": playback_id,
         "caption":            caption or f"Clip from: {stream.get('title', 'stream')}",
         "tags":               ["clip", stream.get("type", "training")],
         "stream_id_ref":      stream_id,
@@ -9049,7 +8992,7 @@ async def retry_highlight(highlight_id: str, user: dict = Depends(get_current_us
         raise HTTPException(400, "Only failed highlights can be retried")
     if _rate_limited(f"highlight_retry:{user['user_id']}", 5, 60):
         raise HTTPException(429, "Too many retries — give it a minute")
-    resumes_at = "processing" if hl.get("livepeer_asset_id") or hl["source"] == "training" else "clipping"
+    resumes_at = "processing" if hl.get("clip_id") or hl["source"] == "training" else "clipping"
     await _set_highlight(highlight_id, status=resumes_at, error=None)
     _highlight_jobs[highlight_id] = _spawn(_run_highlight(highlight_id))
     return {"status": "processing"}
@@ -9072,17 +9015,17 @@ async def publish_highlight(highlight_id: str, data: HighlightPublish, user: dic
     caption = data.caption.strip()[:500]
     if await is_content_flagged(caption):
         raise HTTPException(400, "Caption violates community guidelines")
-    playback_id = hl.get("livepeer_playback_id") or ""
+    playback_id = hl.get("clip_playback_id") or ""
     post_id = f"clip_{uuid.uuid4().hex[:12]}"
     post_doc = {
         "post_id":              post_id,
         "user_id":              user["user_id"],
         "post_type":            "clip",
-        "video_url":            f"https://livepeercdn.studio/hls/{playback_id}/index.m3u8" if playback_id else hl["share_video_url"],
+        "video_url":            fw.hls_url(playback_id) or hl["share_video_url"],
         "share_video_url":      hl["share_video_url"],
         "thumbnail_url":        hl.get("thumbnail_url"),
-        "livepeer_asset_id":    hl.get("livepeer_asset_id"),
-        "livepeer_playback_id": playback_id,
+        "clip_id":    hl.get("clip_id"),
+        "clip_playback_id": playback_id,
         "highlight_id":         highlight_id,
         "is_highlight":         hl["source"] == "auto",
         "is_training_clip":     hl["source"] == "training",

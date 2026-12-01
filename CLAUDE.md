@@ -73,7 +73,7 @@ first sessions must build that feeling, not test it.
 - **Backend:** FastAPI + Motor (async MongoDB). Deployed to **Railway**. Entry: `backend/server.py`.
 - **Auth:** Clerk JWT. All pages import `{ API, useAuth } from "@/App"`; a global axios interceptor
   injects the Bearer token (no `withCredentials`).
-- **Other:** Pollinations.ai images, Livepeer streaming, Stripe payments, token economy on
+- **Other:** Pollinations.ai images, FrameWorks live streaming (`backend/frameworks.py`; Livepeer Studio was retired Nov 2026), Stripe payments, token economy on
   `token_balance`, web-push (VAPID).
 
 ## Deploy
@@ -84,7 +84,7 @@ first sessions must build that feeling, not test it.
   (`.github/workflows/backend-tests.yml`, every `backend/test_*.py`) passes.
 
 ## Deploy gotchas (learned the hard way)
-- **Railway env vars** (`DB_NAME`, `MONGO_URL`, `STRIPE_*`, `LIVEPEER_*`) must be set in Railway's
+- **Railway env vars** (`DB_NAME`, `MONGO_URL`, `STRIPE_*`, `FRAMEWORKS_API_TOKEN`) must be set in Railway's
   Variables tab. A repeated `KeyError: 'DB_NAME'` = missing var, not a code bug.
 - **Dockerfile `CMD`** must use `sh -c "uvicorn ... --port $PORT"` so `$PORT` expands (JSON-array
   form leaves it literal → "invalid integer").
@@ -99,7 +99,7 @@ first sessions must build that feeling, not test it.
 - No code comments unless they explain a non-obvious **why**; no docstrings.
 - Backend: use the `safe_user()` helper when returning user data in public endpoints.
 - Token debits must be atomic (guarded `$inc` with `{"token_balance": {"$gte": amount}}`).
-- Livepeer WHIP proxy needs `httpx.AsyncClient(follow_redirects=True)` — the 307 is normal.
+- FrameWorks WHIP proxy needs `httpx.AsyncClient(follow_redirects=True)`: the edge may redirect to the nearest node.
 - Pollinations image URLs: always `&nologo=true`; emotes use `&model=flux&transparent=true`.
 
 ## Environment
