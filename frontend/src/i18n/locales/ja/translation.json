@@ -3158,7 +3158,8 @@
       "closer": "もう少し近づいて",
       "searching": "肩と手が枠の中に入る位置に立ってください",
       "back2": "戻る",
-      "startNow": "今すぐ開始"
+      "startNow": "今すぐ開始",
+      "mirror": "ミラー表示"
     },
     "shareRound": {
       "button": "ラウンドをシェア",
