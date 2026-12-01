@@ -5,7 +5,10 @@ import { toast } from "sonner";
 import {
   Timer, Play, Pause, SkipForward, Square, Plus, Minus, Trash2, Video, VideoOff, Volume2, VolumeX,
   Pencil, X, RefreshCw, Download, Flame,
+  Trophy,
 } from "lucide-react";
+import { LevelBar } from "@/components/LevelBar";
+import { bestName } from "@/lib/resultsSummary";
 import { API } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { BottomSheet } from "@/components/BottomSheet";
@@ -270,13 +273,17 @@ function Runner({ run, onExit }) {
     streamRef.current?.getTracks().forEach((t) => t.stop());
     let streak = null;
     let logged = false;
+    let level = null;
+    let bests = [];
     try {
       const { data } = await axios.post(`${API}/workouts/complete`, { name: preset.name, type: preset.type, seconds_trained: trained, rounds_done: roundsDone });
       streak = data.streak;
       logged = data.logged;
+      level = data.level || null;
+      bests = data.training_bests || [];
     } catch {}
     analytics.capture("workout_finished", { type: preset.type, seconds: trained, filmed: !!blob, complete: endedAt >= total });
-    setResult({ trained, roundsDone, blob, streak, logged, complete: endedAt >= total });
+    setResult({ trained, roundsDone, blob, streak, logged, level, bests, complete: endedAt >= total });
   }, [preset, timeline, total, stopRecording]);
 
   // The clock. Time comes from performance.now, so a slow frame never drifts it.
@@ -369,6 +376,16 @@ function Runner({ run, onExit }) {
         {result.logged && line && (
           <p className="text-victory-text text-sm mt-4 flex items-center gap-1.5"><Flame className="w-4 h-4 text-victory-orange" /> {line.text}</p>
         )}
+        {/* Peak-end: a training record (effort, never a score), then the level bar. */}
+        {result.bests?.[0] && (
+          <div className="mt-5 victory-card p-4 border-victory-lime/50 bg-victory-lime/10 w-full max-w-sm" data-testid="timer-best">
+            <p className="font-heading font-extrabold text-victory-text text-xl flex items-center justify-center gap-2">
+              <Trophy className="w-5 h-5 text-victory-lime" /> {tx("ui.results.peak.pb", "New personal best!")}
+            </p>
+            <p className="text-victory-muted text-sm">{tx("ui.results.peak.pbLine", "{{name}}: {{value}} (was {{prev}})", { name: bestName(result.bests[0]), value: result.bests[0].value, prev: result.bests[0].prev })}</p>
+          </div>
+        )}
+        {result.logged && result.level && <div className="w-full max-w-sm"><LevelBar level={result.level} /></div>}
         {!result.logged && <p className="text-victory-muted text-xs mt-4">{tx("ui.timerPage.underAMinuteSo", "Under a minute, so it isn't saved to your week.")}</p>}
         <div className="w-full max-w-sm space-y-2 mt-8">
           {result.blob && (

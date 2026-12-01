@@ -3519,12 +3519,33 @@
         "punches": "{{n}} ciosów",
         "punchesLine": "Każdy się liczy. Do następnej rundy.",
         "done": "Trening zrobiony",
-        "doneLine": "Przyjście to już wygrana. Do następnej rundy."
+        "doneLine": "Przyjście to już wygrana. Do następnej rundy.",
+        "pbLine": "{{name}}: {{value}} (wcześniej {{prev}})"
       },
       "todaysWin": "Dzisiejszy sukces",
       "fixNextFor": "Popraw teraz · {{goal}}",
       "fixNext": "Popraw teraz",
-      "trainAgain": "Trenuj ponownie"
+      "trainAgain": "Trenuj ponownie",
+      "level": {
+        "title": "Poziom {{level}}",
+        "toNext": "{{n}} pkt do poziomu {{next}}"
+      },
+      "kind": {
+        "bag": "worek",
+        "shadowboxing": "walka z cieniem",
+        "pads": "tarcze",
+        "sparring": "sparing",
+        "circuit": "obwody",
+        "hiit": "HIIT",
+        "skipping": "skakanka",
+        "strength": "siła"
+      },
+      "best": {
+        "roundsOf": "Najwięcej rund: {{kind}}",
+        "rounds": "Najwięcej rund w treningu",
+        "minutesOf": "Najdłuższy trening: {{kind}} (min)",
+        "minutes": "Najdłuższy trening (min)"
+      }
     }
   },
   "feedback": {

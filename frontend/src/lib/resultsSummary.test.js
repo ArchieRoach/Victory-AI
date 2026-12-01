@@ -45,7 +45,9 @@ test("the win is real: coach's moment first, then the best skill, then counts", 
 
 test("the page ends on the biggest real moment, and never invents one", () => {
   expect(peakMoment({ rewards: { status: { leveled_up: true, level: 4 } } }).kind).toBe("level");
-  expect(peakMoment({ rewards: { personal_bests: { new: [{ name: "Jab" }] } } }).kind).toBe("pb");
+  expect(peakMoment({ rewards: { training_bests: [{ key: "rounds_bag", value: 12, prev: 8 }] } }).line).toBe("Most rounds of bag work: 12 (was 8)");
+  // A technique score record is not celebrated; only training effort is.
+  expect(peakMoment({ rewards: { personal_bests: { new: [{ name: "Jab" }] } } }).kind).toBe("done");
   expect(peakMoment({ scoreDiff: 0.4 }).kind).toBe("up");
   expect(peakMoment({ streak: 3 }).kind).toBe("streak");
   expect(peakMoment({}).kind).toBe("done");

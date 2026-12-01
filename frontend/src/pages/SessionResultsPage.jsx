@@ -1,24 +1,17 @@
 import { useState, useEffect, useRef } from "react";
-import { ShareRound } from "@/components/ShareRound";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
-import { DrillCard } from "@/components/DrillCard";
 import { Confetti } from "@/components/Confetti";
 import { BeltCelebration } from "@/components/BeltCelebration";
-import { ArrowUp, ArrowDown, Share2, Home, Target, Swords, Shield, Footprints, ChevronDown, Film, ChevronRight, Check, Trophy } from "lucide-react";
+import { ArrowUp, ArrowDown, Share2, Home, Target, Swords, Shield, Footprints, Check, Trophy } from "lucide-react";
+import { LevelBar } from "@/components/LevelBar";
 import { fixNext, todaysWin, peakMoment } from "@/lib/resultsSummary";
 import { normaliseGoal, goalLabel } from "@/lib/goals";
 import { ScoreComing } from "@/components/ScoreComing";
-import { HighlightShareSheet } from "@/components/HighlightShareSheet";
-import { SessionRewards } from "@/components/SessionRewards";
-import { BookNextRound } from "@/components/BookNextRound";
-import { LiveSessionStats } from "@/components/LiveCoachPanel";
-import { analytics } from "@/lib/analytics";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { usePalette } from "@/hooks/useColorScheme";
 import { dark as SHARE_CARD } from "@/theme/theme";
 import { tx } from "@/i18n/tx";
 
@@ -38,7 +31,6 @@ export default function SessionResultsPage() {
   const { user } = useAuth();
   const { sessionId: routeSessionId } = useParams();
   const { t } = useTranslation();
-  const p = usePalette();
   const [sessions, setSessions] = useState([]);
   const [showConfetti, setShowConfetti] = useState(false);
   const [beltQueue, setBeltQueue] = useState([]);
@@ -71,8 +63,6 @@ export default function SessionResultsPage() {
   const coachNotes = location.state?.coachNotes
     || (lastAnalysis && { what_to_tighten: lastAnalysis.what_to_improve, what_you_did_well: lastAnalysis.what_did_well, partner_name: lastAnalysis.partner_name });
   const navButtonsRef = useRef(null);
-  const [roundClip,     setRoundClip]     = useState(null);
-  const [clipStarting,  setClipStarting]  = useState(false);
 
   // Tesler's Law: the results screen only worked before for a fighter who never
   // refreshes, backgrounds the tab, or reopens a saved link — real people do all
@@ -166,38 +156,6 @@ export default function SessionResultsPage() {
   const getScoreDifference = () => {
     if (!previousSession || !isScored) return null;
     return session.overall_score - previousSession.overall_score;
-  };
-
-  const getDimensionChange = (dimensionName) => {
-    if (!previousSession) return null;
-    const current = session.dimension_scores.find((d) => d.dimension_name === dimensionName)?.score;
-    const previous = previousSession.dimension_scores.find((d) => d.dimension_name === dimensionName)?.score;
-    // Guard against undefined (dimension missing from a prior session) → avoids a NaN "change".
-    if (current == null || previous == null) return null;
-    return current - previous;
-  };
-
-  const getLowestDimensions = () => {
-    if (!session) return [];
-    return session.dimension_scores
-      .filter((d) => d.score !== null)
-      .sort((a, b) => (a.score || 0) - (b.score || 0))
-      .slice(0, 3);
-  };
-
-  const handleRoundClip = async () => {
-    const id = session?.session_id || routeSessionId;
-    if (!id || clipStarting) return;
-    setClipStarting(true);
-    try {
-      const res = await axios.post(`${API}/sessions/${id}/highlight`, {});
-      setRoundClip(res.data);
-      analytics.capture("training_clip_started", { round: res.data.round_number });
-    } catch (err) {
-      toast.error(err?.response?.data?.detail || t("results.roundClipFailed", "Couldn't make your clip — try again"));
-    } finally {
-      setClipStarting(false);
-    }
   };
 
   const handleShare = async () => {
@@ -358,7 +316,6 @@ export default function SessionResultsPage() {
   if (!session) return null;
 
   const scoreDiff = getScoreDifference();
-  const lowestDimensions = getLowestDimensions();
   const isFirstSession = sessions.length <= 1;
   const goal = normaliseGoal(user?.primary_goal);
   const fixes = fixNext({
@@ -369,6 +326,7 @@ export default function SessionResultsPage() {
     live: session.live_stats,
   });
   const win = todaysWin({ coachWin: coachNotes?.what_you_did_well, dimensions: session.dimension_scores || [], live: session.live_stats, scoreDiff });
+  const level = session.rewards?.level;
   const peak = peakMoment({ rewards: session.rewards, newBelts: session.new_belts, scoreDiff, streak: currentStreak, live: session.live_stats });
 
   return (
@@ -457,134 +415,13 @@ export default function SessionResultsPage() {
           )}
         </section>
 
-        {/* Everything else is real, but one tap away, so the page stays short. */}
-        <details className="victory-card p-3 group" data-testid="all-numbers">
-          <summary className="text-sm text-victory-muted cursor-pointer min-h-[44px] flex items-center justify-between">
-            {tx("ui.sessionRewards.seeAllYourNumbers", "See all your numbers")}
-            <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
-          </summary>
-          <div className="space-y-6 mt-3">
-            <ShareRound sessionId={session.session_id} score={isScored ? session.overall_score : null} />
-            <SessionRewards rewards={session.rewards} scoutingReport={scoreComing ? false : session.scouting_report} overall={session.overall_score} liveStats={session.live_stats} sessionId={session.session_id} calls={location.state?.calls} />
-            <LiveSessionStats stats={session.live_stats} records={session.live_records} />
-
-            {isScored && (
-            <section className="grid grid-cols-3 gap-3" data-testid="results-categories">
-              {CATEGORY_GROUPS.map(({ key, label, icon: Icon, tone, dims }) => {
-                const avg = getCategoryAverage(dims);
-                const color = p[tone];
-                const circumference = 2 * Math.PI * 28;
-                return (
-                  <div key={key} className="victory-card p-3 flex flex-col items-center text-center">
-                    <div className="relative w-16 h-16 mb-2">
-                      <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 64 64">
-                        <circle cx="32" cy="32" r="28" fill="none" className="stroke-victory-border" strokeWidth="5" />
-                        <circle
-                          cx="32" cy="32" r="28" fill="none" stroke={color} strokeWidth="5" strokeLinecap="round"
-                          strokeDasharray={`${((avg || 0) / 10) * circumference} ${circumference}`}
-                        />
-                      </svg>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Icon className="w-6 h-6" style={{ color }} />
-                      </div>
-                    </div>
-                    <p className="font-mono font-bold text-xl text-victory-text">{avg?.toFixed(1) ?? "—"}</p>
-                    <p className="text-victory-muted text-xs">{label}</p>
-                  </div>
-                );
-              })}
-            </section>
-            )}
-
-            {!scoreComing && !session.dimension_scores?.some((d) => d.score !== null) && (
-              <div className="victory-card p-4" data-testid="breakdown-empty">
-                <p className="text-victory-text text-sm font-semibold">{tx("ui.sessionResultsPage.noScoresForThis", "No scores for this session")}</p>
-                <p className="text-victory-muted text-xs mt-1">
-                  {session.record_video
-                    ? tx("ui.sessionResultsPage.yourVideoDidnT", "Your video didn't get scored this time, so there's nothing honest to show. Your next filmed round will fill this in.")
-                    : tx("ui.sessionResultsPage.theBreakdownComesFrom", "The breakdown comes from your round videos. Turn on video next session and the AI scores 16 parts of your boxing.")}
-                </p>
-              </div>
-            )}
-            {CATEGORY_GROUPS.map(({ key, label, dims }) => {
-              const groupScores = (session.dimension_scores || []).filter((d) => dims.includes(d.dimension_name) && d.score !== null);
-              if (!groupScores.length) return null;
-              return (
-                <div key={key} className="victory-card p-4">
-                  <p className="text-victory-muted text-xs uppercase tracking-wider font-semibold mb-3">{label}</p>
-                  <div className="space-y-3">
-                    {groupScores.map((dim) => {
-                      const change = getDimensionChange(dim.dimension_name);
-                      return (
-                        <div key={dim.dimension_name} className="flex items-center gap-3" data-testid={`dimension-${dim.dimension_name}`}>
-                          <span className="text-victory-text text-sm w-28 flex-shrink-0 truncate">{dim.dimension_name}</span>
-                          <div className="flex-1 h-2 bg-victory-border rounded-full overflow-hidden">
-                            <div className="h-full bg-victory-lime rounded-full" style={{ width: `${(dim.score / 10) * 100}%` }} />
-                          </div>
-                          <span className="font-mono text-sm font-semibold text-victory-lime w-5 text-right flex-shrink-0">{dim.score}</span>
-                          {change !== null && change !== 0 && (
-                            change > 0
-                              ? <ArrowUp className="w-3.5 h-3.5 text-victory-lime flex-shrink-0" />
-                              : <ArrowDown className="w-3.5 h-3.5 text-victory-orange flex-shrink-0" />
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-
-            {lowestDimensions.length > 0 && (
-              <section>
-                <p className="section-label mb-3">{t("results.homework")}</p>
-                <div className="space-y-3">
-                  {lowestDimensions.map((dim) => (
-                    <DrillCard key={dim.dimension_name} dimension={dim.dimension_name} score={dim.score} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {session.rounds?.some((r) => r.video_url) && (
-              <button
-                onClick={handleRoundClip}
-                disabled={clipStarting}
-                className="w-full victory-card p-4 flex items-center gap-3 border-victory-lime/30 bg-victory-lime/5 active:scale-[0.99] transition-transform text-left disabled:opacity-60"
-                data-testid="round-clip-btn"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
-                  <Film className="w-5 h-5 text-victory-lime" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-victory-text font-heading font-bold text-sm">
-                    {t("results.roundClipTitle", "Post your best round")}
-                  </p>
-                  <p className="text-victory-muted text-xs">
-                    {clipStarting
-                      ? t("results.roundClipStarting", "Cutting your clip…")
-                      : t("results.roundClipBody", "30s vertical clip with your AI score on it, ready for TikTok and Reels")}
-                  </p>
-                </div>
-                <ChevronRight className="w-4 h-4 text-victory-muted" />
-              </button>
-            )}
-
-            <BookNextRound
-              focusOptions={[
-                ...(session.scouting_report?.type === "weakness" ? [session.scouting_report.dimension] : []),
-                ...getLowestDimensions().map((d) => d.dimension_name),
-              ].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3)}
-            />
-          </div>
-        </details>
-
-        {/* Peak-end rule: the last thing on the page is the biggest real moment of the session. */}
+        {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar. */}
         <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 animate-scale-in ${
           peak.kind === "done" ? "" : "border-victory-lime/50 bg-victory-lime/10"}`} data-testid="peak-moment">
           <Trophy className="w-8 h-8 text-victory-lime mx-auto mb-1" />
           <p className="font-heading font-extrabold text-2xl text-victory-text">{peak.title}</p>
           {peak.line && <p className="text-victory-muted text-sm">{peak.line}</p>}
+          {level && <LevelBar level={level} />}
           {isScored && (
             <button onClick={handleShare} className="victory-btn-secondary w-full mt-3 flex items-center justify-center gap-2" data-testid="share-btn">
               <Share2 className="w-5 h-5" /> {t("results.shareBtn")}
@@ -612,13 +449,6 @@ export default function SessionResultsPage() {
         </div>
       </main>
 
-      {roundClip && (
-        <HighlightShareSheet
-          highlightId={roundClip.highlight_id}
-          initial={roundClip}
-          onClose={() => setRoundClip(null)}
-        />
-      )}
 
       <BottomNav />
     </div>

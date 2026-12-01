@@ -3519,12 +3519,33 @@
         "punches": "{{n}} socos",
         "punchesLine": "Cada um conta. Até o próximo round.",
         "done": "Sessão feita",
-        "doneLine": "Aparecer já é vencer. Até o próximo round."
+        "doneLine": "Aparecer já é vencer. Até o próximo round.",
+        "pbLine": "{{name}}: {{value}} (antes {{prev}})"
       },
       "todaysWin": "Vitória de hoje",
       "fixNextFor": "Melhorar agora · {{goal}}",
       "fixNext": "Melhorar agora",
-      "trainAgain": "Treinar de novo"
+      "trainAgain": "Treinar de novo",
+      "level": {
+        "title": "Nível {{level}}",
+        "toNext": "{{n}} pontos para o nível {{next}}"
+      },
+      "kind": {
+        "bag": "saco",
+        "shadowboxing": "sombra",
+        "pads": "manopla",
+        "sparring": "sparring",
+        "circuit": "circuitos",
+        "hiit": "HIIT",
+        "skipping": "pular corda",
+        "strength": "força"
+      },
+      "best": {
+        "roundsOf": "Mais rounds de {{kind}}",
+        "rounds": "Mais rounds numa sessão",
+        "minutesOf": "Sessão de {{kind}} mais longa (min)",
+        "minutes": "Sessão mais longa (min)"
+      }
     }
   },
   "feedback": {

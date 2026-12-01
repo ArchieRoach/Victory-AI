@@ -9752,6 +9752,7 @@ SEASON_RANKS = [
 ]
 SESSION_POINTS = 10
 PB_POINTS = 15
+TIMER_POINTS_PER_DAY = 3
 
 
 def current_season(today: Optional[date] = None) -> dict:
@@ -9981,6 +9982,29 @@ async def apply_boss_reward(uid: str, boss: Optional[dict]) -> Optional[dict]:
     return {**boss, "line": f"You beat {boss['name']}!", "status": gx.BOSS_STATUS if won.modified_count else 0}
 
 
+async def apply_training_bests(uid: str, kind: str, label: str, rounds: int, seconds: int) -> list:
+    fresh = await db.users.find_one({"user_id": uid}, {"training_bests": 1}) or {}
+    changes = gx.training_best_changes(fresh.get("training_bests") or {},
+                                       gx.training_best_entries(kind, label, rounds, seconds))
+    if changes["store"]:
+        await db.users.update_one({"user_id": uid}, {"$max": {f"training_bests.{k}": v for k, v in changes["store"].items()}})
+    return changes["new"]
+
+
+async def level_now(uid: str, status: Optional[dict]) -> dict:
+    # Every session ends showing the level and how close the next one is (goal-gradient effect).
+    if status and status.get("total") is not None:
+        return {**gx.level_progress(status["total"]), "earned": status.get("earned", 0),
+                "leveled_up": bool(status.get("leveled_up"))}
+    fresh = await db.users.find_one({"user_id": uid}, {"status_points": 1}) or {}
+    return {**gx.level_progress(fresh.get("status_points", 0)), "earned": 0, "leveled_up": False}
+
+
+def _session_effort(session: dict) -> tuple:
+    rounds = len([r for r in session.get("rounds") or [] if r]) or int((session.get("training_config") or {}).get("total_rounds") or 0)
+    return rounds, rounds * int(_round_seconds(session) or 0)
+
+
 async def apply_session_rewards(user: dict, session: dict, trusted_scores: bool) -> dict:
     if session.get("kind") == "freestyle":
         return await apply_freestyle_rewards(user, session)
@@ -10031,7 +10055,9 @@ async def apply_session_rewards(user: dict, session: dict, trusted_scores: bool)
     else:
         gloves = {"counted": False, "reason": "unverified", "seconds": 0}
     boss = await apply_boss_reward(uid, session.get("boss"))
-    won = bool((status or {}).get("leveled_up") or pb["new"] or callouts_beaten or ranked_up
+    rounds_done, seconds_done = _session_effort(session)
+    training_bests = await apply_training_bests(uid, "", "", rounds_done, seconds_done)
+    won = bool((status or {}).get("leveled_up") or pb["new"] or training_bests or callouts_beaten or ranked_up
                or (boss or {}).get("beaten") or gloves.get("just_earned")
                or any(q.get("just_completed") for q in quests or []))
     epic = None
@@ -10051,6 +10077,8 @@ async def apply_session_rewards(user: dict, session: dict, trusted_scores: bool)
         "quests": quests,
         "identity": identity,
         "callouts_beaten": callouts_beaten,
+        "training_bests": training_bests,
+        "level": await level_now(uid, status),
         "personal_bests": {"new": pb["new"], "near": pb["near"], "baselines": pb["baselines"]},
         "season": {**season, **rank, "points": total, "earned": pts, "ranked_up": ranked_up},
         "scouting_report": report,
@@ -12392,7 +12420,7 @@ async def award_status(uid: str, pts: int, *, session: bool = False, boostable: 
             {"user_id": uid, "week_id": gx.week_id()},
             {"$inc": {"points": pts, "sessions": 1 if session else 0}}, upsert=True)
     after = before + earned
-    return {"earned": earned, "base": pts, "booster": used["label"] if used else None,
+    return {**gx.level_progress(after), "earned": earned, "base": pts, "booster": used["label"] if used else None,
             "total": after, "level": gx.level_for(after),
             "leveled_up": gx.level_for(after) > gx.level_for(before),
             "unlocked": gx.newly_unlocked(before, after)}
@@ -13726,7 +13754,20 @@ async def complete_workout(data: WorkoutDoneIn, user: dict = Depends(get_current
             "created_at": now, "completed_at": now,
         })
         await _complete_bookings_for(user["user_id"])
-    return {"logged": logged, "streak": await weekly_streak_for(user["user_id"])}
+    uid = user["user_id"]
+    status, bests = None, []
+    if logged:
+        bests = await apply_training_bests(uid, data.type, wk.WORKOUT_TYPES[data.type], data.rounds_done, data.seconds_trained)
+        # The same base points as a camera session, for the first few timer sessions a day.
+        today = datetime.now(timezone.utc).date().isoformat()
+        counted = await db.users.update_one(
+            {"user_id": uid, "$or": [{f"timer_points.{today}": {"$exists": False}},
+                                     {f"timer_points.{today}": {"$lt": TIMER_POINTS_PER_DAY}}]},
+            {"$inc": {f"timer_points.{today}": 1}})
+        if counted.modified_count:
+            status = await award_status(uid, SESSION_POINTS, session=True)
+    return {"logged": logged, "streak": await weekly_streak_for(uid),
+            "training_bests": bests, "level": await level_now(uid, status)}
 
 
 # ---- Boss Round (rules and reasoning in gamification.py) ----

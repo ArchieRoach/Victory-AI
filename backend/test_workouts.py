@@ -66,6 +66,26 @@ def test_a_few_seconds_is_not_a_workout():
     assert run(server.db.sessions.count_documents({"user_id": "u2"})) == 0
 
 
+def test_beating_your_most_bag_rounds_is_a_record_and_every_session_shows_a_level():
+    u = {"user_id": "u3"}
+    run(server.db.users.insert_one({"user_id": "u3"}))
+    first = run(server.complete_workout(server.WorkoutDoneIn(name="Bag work", type="bag", seconds_trained=8 * 180, rounds_done=8), user=u))
+    assert first["training_bests"] == []  # the first time only sets the mark
+    assert first["level"]["level"] >= 1 and first["level"]["earned"] == server.SESSION_POINTS
+    out = run(server.complete_workout(server.WorkoutDoneIn(name="Bag work", type="bag", seconds_trained=12 * 180, rounds_done=12), user=u))
+    names = [b["name"] for b in out["training_bests"]]
+    assert "Most rounds of bag work" in names and "Most rounds in a session" in names
+    assert next(b for b in out["training_bests"] if b["key"] == "rounds_bag")["prev"] == 8
+
+
+def test_timer_points_stop_after_a_few_sessions_a_day():
+    u = {"user_id": "u4"}
+    run(server.db.users.insert_one({"user_id": "u4"}))
+    earned = [run(server.complete_workout(server.WorkoutDoneIn(name="Skip", type="skipping", seconds_trained=300, rounds_done=1), user=u))["level"]["earned"]
+              for _ in range(server.TIMER_POINTS_PER_DAY + 2)]
+    assert earned.count(server.SESSION_POINTS) == server.TIMER_POINTS_PER_DAY and earned[-1] == 0
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]
     for t in tests:

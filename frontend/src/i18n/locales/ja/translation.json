@@ -3519,12 +3519,33 @@
         "punches": "{{n}}発",
         "punchesLine": "全部カウント。また次のラウンドで。",
         "done": "セッション完了",
-        "doneLine": "来ただけで勝ち。また次のラウンドで。"
+        "doneLine": "来ただけで勝ち。また次のラウンドで。",
+        "pbLine": "{{name}}：{{value}}（前回 {{prev}}）"
       },
       "todaysWin": "今日の成果",
       "fixNextFor": "次に直すこと · {{goal}}",
       "fixNext": "次に直すこと",
-      "trainAgain": "もう一度トレーニング"
+      "trainAgain": "もう一度トレーニング",
+      "level": {
+        "title": "レベル{{level}}",
+        "toNext": "レベル{{next}}まであと{{n}}ポイント"
+      },
+      "kind": {
+        "bag": "サンドバッグ",
+        "shadowboxing": "シャドー",
+        "pads": "ミット",
+        "sparring": "スパーリング",
+        "circuit": "サーキット",
+        "hiit": "HIIT",
+        "skipping": "縄跳び",
+        "strength": "筋トレ"
+      },
+      "best": {
+        "roundsOf": "{{kind}}の最多ラウンド",
+        "rounds": "1回の最多ラウンド",
+        "minutesOf": "{{kind}}の最長セッション（分）",
+        "minutes": "最長セッション（分）"
+      }
     }
   },
   "feedback": {

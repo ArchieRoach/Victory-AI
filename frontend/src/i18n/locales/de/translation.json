@@ -3519,12 +3519,33 @@
         "punches": "{{n}} Schläge",
         "punchesLine": "Jeder zählt. Bis zur nächsten Runde.",
         "done": "Session geschafft",
-        "doneLine": "Dabei sein ist der Sieg. Bis zur nächsten Runde."
+        "doneLine": "Dabei sein ist der Sieg. Bis zur nächsten Runde.",
+        "pbLine": "{{name}}: {{value}} (vorher {{prev}})"
       },
       "todaysWin": "Heutiger Erfolg",
       "fixNextFor": "Als Nächstes verbessern · {{goal}}",
       "fixNext": "Als Nächstes verbessern",
-      "trainAgain": "Nochmal trainieren"
+      "trainAgain": "Nochmal trainieren",
+      "level": {
+        "title": "Level {{level}}",
+        "toNext": "Noch {{n}} Punkte bis Level {{next}}"
+      },
+      "kind": {
+        "bag": "Sandsack",
+        "shadowboxing": "Schattenboxen",
+        "pads": "Pratzen",
+        "sparring": "Sparring",
+        "circuit": "Zirkeltraining",
+        "hiit": "HIIT",
+        "skipping": "Seilspringen",
+        "strength": "Kraft"
+      },
+      "best": {
+        "roundsOf": "Meiste Runden {{kind}}",
+        "rounds": "Meiste Runden in einer Session",
+        "minutesOf": "Längste {{kind}}-Session (Min.)",
+        "minutes": "Längste Session (Min.)"
+      }
     }
   },
   "feedback": {

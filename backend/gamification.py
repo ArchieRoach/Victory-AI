@@ -1297,3 +1297,42 @@ def crew_moments(name: str, rewards: dict) -> List[dict]:
     if not out:
         out.append({"kind": "trained", "text": f"{name} trained today"})
     return out
+
+
+# ---- Training bests: personal records for effort, not technique scores ----
+# Goal: visible progress every fighter can earn by turning up (permission to show off).
+# Psychology: records for effort are fully in the fighter's control (self-efficacy); a technique
+#   score PB can fall for reasons they can't see, so it's kept in the numbers, not celebrated.
+# Design: most rounds and longest session, overall and per kind of training ("Most rounds of bag
+#   work: 12"). The first time just sets the mark; beating it is the record.
+def training_best_entries(kind: str, label: str, rounds: int, seconds: int) -> list:
+    out = []
+    if rounds > 0:
+        out.append(("rounds", "Most rounds in a session", rounds))
+        if kind:
+            out.append((f"rounds_{kind}", f"Most rounds of {label.lower()}", rounds))
+    minutes = seconds // 60
+    if minutes > 0:
+        out.append(("minutes", "Longest session (minutes)", minutes))
+        if kind:
+            out.append((f"minutes_{kind}", f"Longest {label.lower()} session (minutes)", minutes))
+    return out
+
+
+def training_best_changes(previous: dict, entries: list) -> dict:
+    """New records (beat an earlier mark) and the values to store."""
+    new, store = [], {}
+    for key, name, value in entries:
+        prev = (previous or {}).get(key)
+        if prev is None or value > prev:
+            store[key] = value
+        if prev is not None and value > prev:
+            new.append({"key": key, "name": name, "value": value, "prev": prev})
+    return {"new": new, "store": store}
+
+
+def level_progress(total: int) -> dict:
+    level = level_for(total)
+    floor, nxt = level_floor(level), level_floor(level + 1)
+    return {"level": level, "total": total, "floor": floor, "next_at": nxt,
+            "to_next": max(0, nxt - total), "pct": round(100 * (total - floor) / max(1, nxt - floor))}
