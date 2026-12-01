@@ -31,3 +31,40 @@ test("out of frame never starts by itself", () => {
   act(() => root.unmount());
   jest.useRealTimers();
 });
+
+test("the live camera is attached to this screen's video (muted, inline) and the shared ref points at it", () => {
+  jest.useFakeTimers();
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const div = document.createElement("div");
+  const root = createRoot(div);
+  const stream = { id: "cam" };
+  const ref = { current: null };
+  const play = jest.fn(() => Promise.resolve());
+  Object.defineProperty(HTMLMediaElement.prototype, "play", { configurable: true, value: play });
+  act(() => root.render(<FramingCheck videoRef={ref} stream={stream} framing="searching" onStart={() => {}} onCancel={() => {}} />));
+  const v = div.querySelector("[data-testid=framing-video]");
+  expect(ref.current).toBe(v);
+  expect(v.srcObject).toBe(stream);
+  expect(v.muted).toBe(true);
+  expect(v.hasAttribute("playsinline")).toBe(true);
+  expect(play).toHaveBeenCalled();
+  act(() => root.unmount());
+  jest.useRealTimers();
+});
+
+test("the message doesn't flick between lines while the pose model wobbles", () => {
+  jest.useFakeTimers();
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const div = document.createElement("div");
+  const root = createRoot(div);
+  const draw = (f) => root.render(<FramingCheck videoRef={{ current: null }} framing={f} onStart={() => {}} onCancel={() => {}} />);
+  act(() => draw("searching"));
+  for (let i = 0; i < 10; i += 1) {
+    act(() => { draw(i % 2 ? "back" : "searching"); jest.advanceTimersByTime(100); });
+  }
+  expect(div.querySelector("[data-testid=framing-status]").textContent).toContain("Stand where");
+  act(() => { draw("back"); jest.advanceTimersByTime(600); });
+  expect(div.querySelector("[data-testid=framing-status]").textContent).toContain("Step back");
+  act(() => root.unmount());
+  jest.useRealTimers();
+});

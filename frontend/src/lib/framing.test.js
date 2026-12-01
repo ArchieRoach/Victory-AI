@@ -19,3 +19,12 @@ test("nobody seen yet means still looking", () => {
   expect(framingFrom(null)).toBe("searching");
   expect(framingFrom(pose({ 11: { x: 0.6, y: 0.3, visibility: 0.1 } }))).toBe("searching");
 });
+
+test("gloves hiding the wrists still count as in frame when the elbows are clearly seen", () => {
+  const gloved = pose({ 11: { x: 0.62, y: 0.3 }, 12: { x: 0.38, y: 0.3 }, 13: { x: 0.66, y: 0.42 }, 14: { x: 0.34, y: 0.42 },
+    15: { x: 0.55, y: 0.25, visibility: 0.2 }, 16: { x: 0.45, y: 0.25, visibility: 0.1 } });
+  expect(framingFrom(gloved)).toBe("ok");
+  const armOut = pose({ 11: { x: 0.62, y: 0.3 }, 12: { x: 0.38, y: 0.3 }, 13: { x: 0.99, y: 0.42 }, 14: { x: 0.34, y: 0.42 },
+    15: { x: 0.55, y: 0.25, visibility: 0.2 }, 16: { x: 0.45, y: 0.25, visibility: 0.1 } });
+  expect(framingFrom(armOut)).toBe("back");
+});
