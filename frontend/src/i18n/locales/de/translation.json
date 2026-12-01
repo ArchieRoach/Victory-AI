@@ -3462,7 +3462,12 @@
       "noName": "Kein Name angegeben",
       "founder": "Gründerplatz",
       "unsubscribed": "Abgemeldet",
-      "none": "Niemand passt zu dieser Suche."
+      "none": "Niemand passt zu dieser Suche.",
+      "sourcesWeek": "Woher sie kamen: diese Woche",
+      "sourcesAll": "Woher sie kamen: insgesamt",
+      "nobodyYet": "Noch niemand",
+      "from": "Von",
+      "unknownSource": "unbekannt (vor dem Tracking beigetreten)"
     }
   },
   "feedback": {

@@ -3462,7 +3462,12 @@
       "noName": "名前なし",
       "founder": "ファウンダー枠",
       "unsubscribed": "配信停止",
-      "none": "該当する人はいません。"
+      "none": "該当する人はいません。",
+      "sourcesWeek": "流入元：今週",
+      "sourcesAll": "流入元：これまでの合計",
+      "nobodyYet": "まだいません",
+      "from": "流入元",
+      "unknownSource": "不明（計測開始前に登録）"
     }
   },
   "feedback": {

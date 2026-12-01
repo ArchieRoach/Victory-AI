@@ -61,6 +61,23 @@ export default function AdminWaitlistPage() {
           <>
             <p className="text-victory-muted text-xs flex gap-2"><Lock className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               {tx("ui.adminWaitlist.privacy", "Private: people gave us these details to hear about the launch. Don't share them or add them to other lists. Every look at this page is logged.")}</p>
+            {data.sources && (
+              <div className="grid grid-cols-2 gap-3" data-testid="admin-waitlist-sources">
+                {[["last_7d", tx("ui.adminWaitlist.sourcesWeek", "Where they came from: this week")],
+                  ["all_time", tx("ui.adminWaitlist.sourcesAll", "Where they came from: all time")]].map(([k, label]) => (
+                  <div key={k} className="victory-card p-3">
+                    <p className="section-label mb-2">{label}</p>
+                    {(data.sources[k] || []).length === 0 && <p className="text-victory-muted text-sm">{tx("ui.adminWaitlist.nobodyYet", "Nobody yet")}</p>}
+                    {(data.sources[k] || []).map((r) => (
+                      <div key={r.channel} className="flex justify-between text-sm py-0.5">
+                        <span className="text-victory-text truncate">{r.channel}</span>
+                        <span className="text-victory-lime font-mono font-bold">{r.count}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="flex gap-2">
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("ui.adminWaitlist.search", "Search name or email")}
                 className="victory-input flex-1" data-testid="admin-waitlist-search" />
@@ -74,6 +91,10 @@ export default function AdminWaitlistPage() {
                   <div className="min-w-0">
                     <p className="text-victory-text font-semibold truncate">{e.name || tx("ui.adminWaitlist.noName", "No name given")}</p>
                     <p className="text-victory-muted text-sm truncate">{e.email}{e.phone ? ` · ${e.phone}` : ""}</p>
+                    <p className="text-victory-teal text-xs truncate">
+                      {tx("ui.adminWaitlist.from", "From")}: {e.source?.channel || tx("ui.adminWaitlist.unknownSource", "unknown (joined before tracking)")}
+                      {e.source?.utm_campaign ? ` · ${e.source.utm_campaign}` : ""}
+                    </p>
                   </div>
                   <div className="text-right flex-shrink-0">
                     <p className="text-victory-muted text-xs font-mono">{e.joined.slice(0, 10)}</p>

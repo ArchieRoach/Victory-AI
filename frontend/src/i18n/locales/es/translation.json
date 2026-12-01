@@ -3462,7 +3462,12 @@
       "noName": "Sin nombre",
       "founder": "Plaza de fundador",
       "unsubscribed": "Baja",
-      "none": "Nadie coincide con esa búsqueda."
+      "none": "Nadie coincide con esa búsqueda.",
+      "sourcesWeek": "De dónde vinieron: esta semana",
+      "sourcesAll": "De dónde vinieron: desde el inicio",
+      "nobodyYet": "Nadie todavía",
+      "from": "Desde",
+      "unknownSource": "desconocido (se unió antes del seguimiento)"
     }
   },
   "feedback": {

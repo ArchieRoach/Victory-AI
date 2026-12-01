@@ -3478,7 +3478,12 @@
       "noName": "No name given",
       "founder": "Founder spot",
       "unsubscribed": "Unsubscribed",
-      "none": "Nobody matches that search."
+      "none": "Nobody matches that search.",
+      "sourcesWeek": "Where they came from: this week",
+      "sourcesAll": "Where they came from: all time",
+      "nobodyYet": "Nobody yet",
+      "from": "From",
+      "unknownSource": "unknown (joined before tracking)"
     }
   },
   "lib": {
