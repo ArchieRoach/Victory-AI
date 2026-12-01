@@ -3,10 +3,12 @@
 // has is used (the 0.5x ultra-wide on the back, the widest zoom on the front), so the whole body
 // fits at 1.5-2 m instead of 3-4 m: a closer phone is louder and frames better.
 
-export function cameraConstraints(facingMode, shape = "portrait", deviceId = null) {
+// The chosen side is a must (exact): as a mere preference Safari weighs it against the resolution
+// asked for and picks the sharper back camera, so "front" silently opened the back one.
+export function cameraConstraints(facingMode, shape = "portrait", deviceId = null, strict = true) {
   const portrait = shape !== "landscape";
   return {
-    ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode }),
+    ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: strict ? { exact: facingMode } : facingMode }),
     width: { ideal: portrait ? 1080 : 1920 },
     height: { ideal: portrait ? 1920 : 1080 },
     aspectRatio: { ideal: portrait ? 9 / 16 : 16 / 9 },
@@ -35,7 +37,14 @@ export async function widestZoom(stream) {
 
 export async function openTrainingCamera(facingMode, shape = "portrait") {
   const gum = (c) => navigator.mediaDevices.getUserMedia({ video: c, audio: false });
-  let stream = await gum(cameraConstraints(facingMode, shape));
+  let stream;
+  try {
+    stream = await gum(cameraConstraints(facingMode, shape));
+  } catch (e) {
+    // Laptops and some Androids don't say which way a camera faces: fall back to a preference.
+    if (e?.name !== "OverconstrainedError" && e?.name !== "NotFoundError") throw e;
+    stream = await gum(cameraConstraints(facingMode, shape, null, false));
+  }
   if (facingMode === "environment") {
     try {
       const id = ultraWideId(await navigator.mediaDevices.enumerateDevices());

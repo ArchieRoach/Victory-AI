@@ -1,4 +1,4 @@
-import { cameraConstraints, ultraWideId } from "./camera";
+import { cameraConstraints, ultraWideId, openTrainingCamera } from "./camera";
 import { creatorMode, setCreatorMode, videoShape, setVideoShape } from "./trainingPrefs";
 
 test("rounds record in portrait 9:16 unless landscape is chosen", () => {
@@ -29,4 +29,30 @@ test("Creator Mode and portrait are the defaults and only change when chosen", (
   expect(creatorMode()).toBe(false);
   expect(videoShape()).toBe("landscape");
   localStorage.clear();
+});
+
+test("the chosen side is a must, so the front camera never silently opens the back one", async () => {
+  expect(cameraConstraints("user").facingMode).toEqual({ exact: "user" });
+  expect(cameraConstraints("user", "portrait", null, false).facingMode).toBe("user");
+  const track = { stop: jest.fn(), getSettings: () => ({}), getCapabilities: () => ({}) };
+  const stream = { getVideoTracks: () => [track], getTracks: () => [track] };
+  const asked = [];
+  navigator.mediaDevices = { getUserMedia: jest.fn(async ({ video }) => { asked.push(video.facingMode); return stream; }) };
+  await openTrainingCamera("user");
+  expect(asked).toEqual([{ exact: "user" }]);
+});
+
+test("a camera that can't say which way it faces falls back to a preference", async () => {
+  const track = { stop: jest.fn(), getSettings: () => ({}), getCapabilities: () => ({}) };
+  const stream = { getVideoTracks: () => [track], getTracks: () => [track] };
+  const asked = [];
+  navigator.mediaDevices = { getUserMedia: jest.fn(async ({ video }) => {
+    asked.push(video.facingMode);
+    if (typeof video.facingMode === "object") { const e = new Error("no"); e.name = "OverconstrainedError"; throw e; }
+    return stream;
+  }) };
+  await openTrainingCamera("user");
+  expect(asked).toEqual([{ exact: "user" }, "user"]);
+  navigator.mediaDevices.getUserMedia = jest.fn(async () => { const e = new Error("denied"); e.name = "NotAllowedError"; throw e; });
+  await expect(openTrainingCamera("user")).rejects.toThrow("denied");
 });
