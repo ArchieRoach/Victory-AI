@@ -2101,7 +2101,13 @@
       "wins": "Победы",
       "losses": "Поражения",
       "draws": "Ничьи",
-      "inviteFriends": "Пригласить друзей"
+      "inviteFriends": "Пригласить друзей",
+      "done": "Готово",
+      "editProfile": "Редактировать профиль",
+      "yourBoxing": "Твой бокс",
+      "fightStory": "Твоя история боёв",
+      "promoterTools": "Инструменты бойца и стримера",
+      "account": "Аккаунт"
     },
     "rateRoundPage": {
       "goBack": "Назад",
@@ -2575,7 +2581,15 @@
       "dontShowAgain": "Больше не показывать",
       "styleShadow": "Тренер по боксу · Бой с тенью",
       "styleBag": "Тренер по боксу · Мешок",
-      "styleSparring": "Тренер по боксу · Спарринг"
+      "styleSparring": "Тренер по боксу · Спарринг",
+      "comboCallsShort": "Комбинации под твой уровень",
+      "callsLikeWordsShort": "Команды вроде «{{example}}»",
+      "voiceShort": "Партнёр ведёт тебя",
+      "boostShort": "Гонг тише, тренер громче",
+      "recordShort": "Нужно для оценки ИИ",
+      "liveCoachShort": "Считает удары на телефоне",
+      "creatorShortOn": "Видео готово к публикации",
+      "creatorShortOff": "Все данные на экране"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Ссылка скопирована: отправь её родителю",

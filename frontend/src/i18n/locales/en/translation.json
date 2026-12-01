@@ -2505,7 +2505,13 @@
       "wins": "Wins",
       "losses": "Losses",
       "draws": "Draws",
-      "inviteFriends": "Invite friends"
+      "inviteFriends": "Invite friends",
+      "done": "Done",
+      "editProfile": "Edit profile",
+      "yourBoxing": "Your boxing",
+      "fightStory": "Your Fight Story",
+      "promoterTools": "Fighter & streamer tools",
+      "account": "Account"
     },
     "publicProfilePage": {
       "couldnTUnfollowTry": "Couldn't unfollow. Try again.",
@@ -2917,7 +2923,15 @@
       "dontShowAgain": "Don't show again",
       "styleShadow": "Fight Coach · Shadowboxing",
       "styleBag": "Fight Coach · Bag work",
-      "styleSparring": "Fight Coach · Sparring"
+      "styleSparring": "Fight Coach · Sparring",
+      "comboCallsShort": "Combos called at your level",
+      "callsLikeWordsShort": "Calls like \"{{example}}\"",
+      "voiceShort": "Your partner talks you through it",
+      "boostShort": "Quieter bell, louder coach",
+      "recordShort": "Needed for your AI score",
+      "liveCoachShort": "Counts punches on your phone",
+      "creatorShortOn": "Video ready to post",
+      "creatorShortOff": "Every stat on screen"
     },
     "trendingClipsPage": {
       "viral": "VIRAL",

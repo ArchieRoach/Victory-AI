@@ -2101,7 +2101,13 @@
       "wins": "胜",
       "losses": "负",
       "draws": "平",
-      "inviteFriends": "邀请好友"
+      "inviteFriends": "邀请好友",
+      "done": "完成",
+      "editProfile": "编辑资料",
+      "yourBoxing": "你的拳击",
+      "fightStory": "你的拳击故事",
+      "promoterTools": "拳手与主播工具",
+      "account": "账户"
     },
     "rateRoundPage": {
       "goBack": "返回",
@@ -2575,7 +2581,15 @@
       "dontShowAgain": "不再显示",
       "styleShadow": "格斗教练 · 空击",
       "styleBag": "格斗教练 · 沙袋",
-      "styleSparring": "格斗教练 · 实战"
+      "styleSparring": "格斗教练 · 实战",
+      "comboCallsShort": "按你的水平喊组合",
+      "callsLikeWordsShort": "像“{{example}}”这样喊",
+      "voiceShort": "搭档全程语音带你",
+      "boostShort": "铃声小一点，教练声大一点",
+      "recordShort": "AI 评分需要",
+      "liveCoachShort": "在手机上数出拳",
+      "creatorShortOn": "视频可直接发布",
+      "creatorShortOff": "屏幕显示全部数据"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",

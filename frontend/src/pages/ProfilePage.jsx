@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
+import { MenuGroup } from "@/components/MenuGroup";
 import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { Progress } from "@/components/ui/progress";
 import { LanguageSelector } from "@/components/LanguageSelector";
@@ -112,6 +113,7 @@ export default function ProfilePage() {
     avatar_url: user?.avatar_url || "",
   });
   const [savingExtended, setSavingExtended] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [tab, setTab] = useState("settings"); // "settings" | "clips" | "schedule"
   const [beltCatalogue, setBeltCatalogue] = useState([]);
   const [titleInput, setTitleInput] = useState("");
@@ -324,9 +326,13 @@ export default function ProfilePage() {
               <h2 className="font-heading font-bold text-victory-text">{t("profile.myProfile")}</h2>
               <p className="text-victory-muted text-sm">{user?.email}</p>
             </div>
+            <button type="button" onClick={() => setEditing((v) => !v)} aria-expanded={editing}
+              className="ml-auto victory-btn-ghost w-auto min-h-[40px] px-4 text-sm" data-testid="edit-profile-btn">
+              {editing ? tx("ui.profilePage.done", "Done") : tx("ui.profilePage.editProfile", "Edit profile")}
+            </button>
           </div>
 
-          <div className="space-y-4">
+          {editing && <div className="space-y-4">
             <div>
               <label className="victory-label">{t("profile.nameLabel")}</label>
               <input
@@ -384,7 +390,7 @@ export default function ProfilePage() {
             >
               {loading ? t("profile.saving") : t("profile.save")}
             </button>
-          </div>
+          </div>}
         </section>
 
         {/* Stats Summary */}
@@ -437,8 +443,8 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* Fighter Profile — real world + virtual record */}
-        <section className="victory-card p-4 space-y-4">
+        {/* Fighter Profile — real world + virtual record. Edited rarely, so it opens with "Edit profile". */}
+        {editing && <section className="victory-card p-4 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-heading font-bold text-victory-text flex items-center gap-2">
               <Trophy className="w-5 h-5 text-victory-lime" />
@@ -703,22 +709,11 @@ export default function ProfilePage() {
           <button onClick={handleSaveExtended} disabled={savingExtended} className="victory-btn-primary w-full">
             {savingExtended ? t("common.saving") : t("common.save")}
           </button>
-        </section>
+        </section>}
 
         {user?.user_id && <PinnedBrand brand={user.brand} isOwn ticketPage={(daysUntil(user.next_fight?.date) ?? -1) >= 0 ? ticketPage(user.user_id) : null} />}
         {user?.user_id && <FightFilm userId={user.user_id} isOwn />}
         {user?.user_id && <ThenVsNow />}
-        {user?.user_id && (
-          <button className="victory-btn-ghost flex items-center justify-center gap-2" onClick={() => navigate("/fight-story")} data-testid="fight-story-link">
-            {tx("ui.profilePage.yourFightStoryEverything", "Your Fight Story: everything you've built, yours to keep")}
-          </button>
-        )}
-        {user?.user_id && (
-          <div className="grid grid-cols-2 gap-2">
-            <button className="victory-btn-ghost text-sm min-h-[48px]" onClick={() => navigate("/pro/dashboard")} data-testid="pro-dashboard-link">{tx("ui.profilePage.proBoxerFighterCard", "Pro boxer? Fighter Card")}</button>
-            <button className="victory-btn-ghost text-sm min-h-[48px]" onClick={() => navigate("/orders")}>{tx("ui.profilePage.yourOrders", "Your orders")}</button>
-          </div>
-        )}
         {user?.user_id && <TrophyShelf userId={user.user_id} isMe />}
         <WalletCard />
         {user?.user_id && <HoursLadder />}
@@ -853,100 +848,31 @@ export default function ProfilePage() {
           )}
         </section>
 
-        {/* About */}
-        <section className="victory-card p-4">
-          <h2 className="font-heading font-bold text-victory-text mb-3">{t("profile.about")}</h2>
-          <p className="text-victory-muted text-sm leading-relaxed">{t("profile.aboutText")}</p>
-        </section>
+        {/* Uniform connectedness: related links sit together in one card each, like phone Settings,
+            instead of fifteen same-looking buttons in a row. */}
+        <MenuGroup title={tx("ui.profilePage.yourBoxing", "Your boxing")} items={[
+          { icon: CalendarDays, label: tx("ui.profilePage.myBoxingRecordFights", "My boxing: record, fights & camp"), to: "/camp" },
+          user?.user_id && { icon: Trophy, label: tx("ui.profilePage.fightStory", "Your Fight Story"), to: "/fight-story", testId: "fight-story-link" },
+          { icon: Users, label: t("squads.title"), to: "/squads" },
+          { icon: GraduationCap, label: t("schools.title"), to: "/schools" },
+          { icon: QrCode, label: tx("ui.profilePage.inviteFriends", "Invite friends"), to: "/invite", testId: "profile-invite" },
+        ]} />
+        <MenuGroup title={tx("ui.profilePage.promoterTools", "Fighter & streamer tools")} items={[
+          { icon: Trophy, label: tx("ui.profilePage.proBoxerFighterCard", "Pro boxer? Fighter Card"), to: "/pro/dashboard", testId: "pro-dashboard-link" },
+          { icon: CreditCard, label: tx("ui.profilePage.yourOrders", "Your orders"), to: "/orders" },
+          { icon: TrendingUp, label: tx("ui.profilePage.streamerDashboard", "Streamer Dashboard"), to: "/dashboard" },
+          { icon: Swords, label: tx("ui.profilePage.emoteStudio", "Emote Studio"), to: "/emotes" },
+        ]} />
+        <MenuGroup title={tx("ui.profilePage.account", "Account")} items={[
+          user?.has_subscription && { icon: CreditCard, label: tx("ui.profilePage.subscription", "Subscription"), to: "/billing", testId: "billing-link" },
+          !isNativeShell() && { icon: Zap, label: tx("ui.profilePage.buyTokens", "Buy Tokens"), to: "/tokens", state: { returnPath: "/profile" } },
+          { icon: Ban, label: tx("ui.profilePage.blockedAccounts", "Blocked Accounts"), to: "/blocked-accounts" },
+          { icon: Shield, label: t("profile.privacyPolicy"), to: "/privacy", testId: "privacy-policy-btn" },
+          { icon: Shield, label: t("profile.termsOfService"), to: "/terms", testId: "terms-of-service-btn" },
+          { icon: Download, label: exportingData ? t("common.loading", "Loading…") : t("profile.downloadMyData"), onClick: handleExportData, testId: "export-data-btn" },
+        ]} />
 
-        {/* Tokens */}
-        {user?.has_subscription && (
-          <button
-            onClick={() => navigate("/billing")}
-            className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-            data-testid="billing-link"
-          >
-            <CreditCard className="w-5 h-5" />
-            {tx("ui.profilePage.subscription", "Subscription")}
-          </button>
-        )}
-
-        {!isNativeShell() && (
-          <button
-            onClick={() => navigate("/tokens", { state: { returnPath: "/profile" } })}
-            className="victory-btn-ghost w-full flex items-center justify-center gap-2 border-victory-lime/30 text-victory-lime hover:bg-victory-lime/10"
-          >
-            <Zap className="w-5 h-5" />
-            {tx("ui.profilePage.buyTokens", "Buy Tokens")}
-          </button>
-        )}
-
-        {/* Squads — free, no subscription gate (unlike Gyms) since this is the core
-            free social/motivation loop for an audience unlikely to hold a paid plan. */}
-        <button
-          onClick={() => navigate("/squads")}
-          className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-        >
-          <Users className="w-5 h-5" />
-          {t("squads.title")}
-        </button>
-
-        <button
-          onClick={() => navigate("/invite")}
-          className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-          data-testid="profile-invite"
-        >
-          <QrCode className="w-5 h-5" />
-          {tx("ui.profilePage.inviteFriends", "Invite friends")}
-        </button>
-
-        {/* School leaderboard — aggregate-only, see the privacy note on the school-name
-            field above and the endpoint's own docstring for why. */}
-        <button
-          onClick={() => navigate("/schools")}
-          className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-        >
-          <GraduationCap className="w-5 h-5" />
-          {t("schools.title")}
-        </button>
-
-        <button
-          onClick={() => navigate("/camp")}
-          className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-        >
-          <CalendarDays className="w-5 h-5" />
-          {tx("ui.profilePage.myBoxingRecordFights", "My boxing: record, fights & camp")}
-        </button>
-
-        {/* Streamer tools */}
-        <button
-          onClick={() => navigate("/dashboard")}
-          className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-        >
-          <TrendingUp className="w-5 h-5" />
-          {tx("ui.profilePage.streamerDashboard", "Streamer Dashboard")}
-        </button>
-        <button
-          onClick={() => navigate("/emotes")}
-          className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-        >
-          <Swords className="w-5 h-5" />
-          {tx("ui.profilePage.emoteStudio", "Emote Studio")}
-        </button>
-
-        {/* Blocked Accounts — the only way to undo a block from the UI, since a blocked
-            profile 403s if you try to revisit it directly. */}
-        <button
-          onClick={() => navigate("/blocked-accounts")}
-          className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-        >
-          <Ban className="w-5 h-5" />
-          {tx("ui.profilePage.blockedAccounts", "Blocked Accounts")}
-        </button>
-
-        {/* Sign Out — kept visually neutral, reversible in one tap. Danger styling
-            is reserved for Delete Account below, which is not (Von Restorff: the
-            two shouldn't carry the same visual weight). */}
+        {/* Sign Out stays neutral and reversible; only Delete Account carries danger styling (Von Restorff). */}
         <button
           onClick={handleLogout}
           disabled={loggingOut}
@@ -962,56 +888,21 @@ export default function ProfilePage() {
             </>
           )}
         </button>
-
-        {/* Privacy & data controls (GDPR Art. 13-15, 17, 20) */}
-        <div className="pt-4 mt-2 border-t border-victory-border space-y-3">
-          <button
-            onClick={() => navigate("/privacy")}
-            className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-            data-testid="privacy-policy-btn"
-          >
-            <Shield className="w-5 h-5" />
-            {t("profile.privacyPolicy")}
-          </button>
-          <button
-            onClick={() => navigate("/terms")}
-            className="victory-btn-ghost w-full flex items-center justify-center gap-2"
-            data-testid="terms-of-service-btn"
-          >
-            <Shield className="w-5 h-5" />
-            {t("profile.termsOfService")}
-          </button>
-          <button
-            onClick={handleExportData}
-            disabled={exportingData}
-            className="victory-btn-ghost w-full flex items-center justify-center gap-2 disabled:opacity-60"
-            data-testid="export-data-btn"
-          >
-            {exportingData ? (
-              <span className="w-5 h-5 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
-            ) : (
-              <>
-                <Download className="w-5 h-5" />
-                {t("profile.downloadMyData")}
-              </>
-            )}
-          </button>
-          <button
-            onClick={handleDeleteAccount}
-            disabled={deletingAccount}
-            className="victory-btn-ghost w-full flex items-center justify-center gap-2 text-victory-danger border-victory-danger bg-victory-danger/10 disabled:opacity-60"
-            data-testid="delete-account-btn"
-          >
-            {deletingAccount ? (
-              <span className="w-5 h-5 border-2 border-victory-danger border-t-transparent rounded-full animate-spin" />
-            ) : (
-              <>
-                <Trash2 className="w-5 h-5" />
-                {t("profile.deleteAccount")}
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          onClick={handleDeleteAccount}
+          disabled={deletingAccount}
+          className="w-full min-h-[44px] text-sm text-victory-danger flex items-center justify-center gap-2 disabled:opacity-60"
+          data-testid="delete-account-btn"
+        >
+          {deletingAccount ? (
+            <span className="w-5 h-5 border-2 border-victory-danger border-t-transparent rounded-full animate-spin" />
+          ) : (
+            <>
+              <Trash2 className="w-4 h-4" />
+              {t("profile.deleteAccount")}
+            </>
+          )}
+        </button>
       </main>
       )} {/* end settings tab */}
 
