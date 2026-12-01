@@ -6717,6 +6717,57 @@ async def release_due_orders(now: Optional[datetime] = None) -> int:
     return released
 
 
+# ---- Daily waitlist report email to the founders (08:40 London) ----
+# Real counts only (waitlist_signups). Claimed once per London day in `counters`, so a restart or a
+# second server never sends it twice.
+DAILY_REPORT_EMAILS = [e.strip() for e in os.environ.get("DAILY_REPORT_EMAILS", "director@victoryai.co.uk").split(",") if e.strip()]
+DAILY_REPORT_AT = (8, 40)
+
+
+def daily_report_email(signups: dict, spots: dict, launch: dict, day: str) -> dict:
+    joined = signups["last_24h"]
+    headline = f"{joined} {'person' if joined == 1 else 'people'} joined the waitlist in the last 24 hours."
+    lines = [headline,
+             f"{signups['last_7d']} joined this week. {signups['total']} people are on the waitlist in total.",
+             f"{spots.get('remaining', 0)} founder spots left out of {spots.get('limit', 0)}."]
+    if launch.get("days_to_go") is not None:
+        lines.append(f"Launch is in {launch['days_to_go']} days.")
+    if joined == 0:
+        lines.append("Quiet day.")
+    html = "".join(f"<p style='font-family:sans-serif;font-size:16px'>{line}</p>" for line in lines)
+    html += f"<p style='font-family:sans-serif;font-size:13px;color:#666'>See who joined: {FRONTEND_URL}/admin/waitlist</p>"
+    return {"from": RESEND_FROM, "to": DAILY_REPORT_EMAILS,
+            "subject": f"Victory AI waitlist {day}: +{joined} today, {signups['total']} total",
+            "html": html, "text": "\n".join(lines + [f"See who joined: {FRONTEND_URL}/admin/waitlist"])}
+
+
+async def send_daily_report(now: datetime) -> bool:
+    from zoneinfo import ZoneInfo
+    local = now.astimezone(ZoneInfo("Europe/London"))
+    if not DAILY_REPORT_EMAILS or not RESEND_API_KEY or (local.hour, local.minute) < DAILY_REPORT_AT:
+        return False
+    day = local.strftime("%Y-%m-%d")
+    # Upsert on "not today yet": if today's report is already claimed the filter misses and the insert
+    # hits the same _id, which fails — so only one send per day.
+    try:
+        await db.counters.update_one({"_id": "daily_waitlist_report", "day": {"$ne": day}},
+                                     {"$set": {"day": day}}, upsert=True)
+    except Exception:
+        return False
+    await _queue_email(daily_report_email(await waitlist_signups(), await founder_spots(), launch_info(), day))
+    return True
+
+
+async def _daily_report_loop():
+    import asyncio as _aio
+    while True:
+        try:
+            await send_daily_report(datetime.now(timezone.utc))
+        except Exception as e:
+            logger.error(f"Daily report error: {e}")
+        await _aio.sleep(300)
+
+
 async def _merch_release_loop():
     import asyncio as _aio
     while True:
@@ -14787,6 +14838,7 @@ async def startup():
     await run_once_migrations()
     _aio.create_task(ensure_indexes())
     _aio.create_task(_merch_release_loop())
+    _aio.create_task(_daily_report_loop())
     jobs.start_workers(db, int(os.environ.get("JOB_WORKERS", "2")))
     if demo_mode.demo_emails():
         _aio.create_task(_demo_job_worker())
