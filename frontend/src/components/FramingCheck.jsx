@@ -8,6 +8,20 @@ import { tx } from "@/i18n/tx";
 // Design: the camera with a body outline. Once shoulders and hands are in the picture for a
 //   moment, a 3-2-1 starts the round by itself. "Step back" / "Step closer" otherwise.
 const HOLD_MS = 1200;
+const STEADY_MS = 500;
+
+// The pose model updates many times a second, so the message could flick between two lines.
+// Only show a new state once it has held for half a second ("ok" counts straight away).
+function useSteady(value) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (value === shown) return undefined;
+    if (value === "ok") { setShown(value); return undefined; }
+    const id = setTimeout(() => setShown(value), STEADY_MS);
+    return () => clearTimeout(id);
+  }, [value, shown]);
+  return shown;
+}
 
 const MESSAGES = {
   get ok() { return tx("ui.framingCheck.ok", "You're in frame"); },
@@ -16,9 +30,31 @@ const MESSAGES = {
   get searching() { return tx("ui.framingCheck.searching", "Stand where your shoulders and hands are in the outline"); },
 };
 
-export function FramingCheck({ videoRef, framing, mirror, portrait = true, onStart, onCancel }) {
+export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel }) {
   const [count, setCount] = useState(null);
   const okSince = useRef(0);
+  const framing = useSteady(rawFraming);
+  const ownVideo = useRef(null);
+
+  // This screen has its own <video>. iPhones can leave a camera stream black when it moves to a
+  // new element, so attach it here (muted + inline, as iOS needs for autoplay) and keep nudging
+  // play until frames show. The shared ref still points here, so the pose model reads this video.
+  useEffect(() => {
+    const v = ownVideo.current;
+    if (!v || !stream) return undefined;
+    v.muted = true;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("muted", "");
+    if (v.srcObject !== stream) v.srcObject = stream;
+    const kick = () => { if (v.paused || v.readyState < 2) v.play?.().catch(() => {}); };
+    kick();
+    const id = setInterval(kick, 500);
+    return () => clearInterval(id);
+  }, [stream]);
+  const setVideo = (el) => {
+    ownVideo.current = el;
+    if (typeof videoRef === "function") videoRef(el); else if (videoRef) videoRef.current = el;
+  };
 
   useEffect(() => {
     if (framing !== "ok") { okSince.current = 0; if (count !== null && count > 0) setCount(null); return undefined; }
@@ -48,7 +84,7 @@ export function FramingCheck({ videoRef, framing, mirror, portrait = true, onSta
   return (
     <div className="fixed inset-0 z-[70] bg-victory-bg flex flex-col items-center justify-center p-4 gap-4" data-testid="framing-check">
       <div className="relative h-[70vh] max-w-full rounded-3xl overflow-hidden bg-black" style={{ aspectRatio: portrait ? "9 / 16" : "16 / 9" }}>
-        <video ref={videoRef} autoPlay muted playsInline className="w-full h-full object-cover"
+        <video ref={setVideo} autoPlay muted playsInline className="w-full h-full object-cover" data-testid="framing-video"
           style={mirror ? { transform: "scaleX(-1)" } : undefined} />
         <svg viewBox="0 0 90 160" className={`absolute inset-0 w-full h-full pointer-events-none ${ok ? "text-victory-lime" : "text-white/70"}`} aria-hidden="true">
           <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray={ok ? "0" : "3 2"}>

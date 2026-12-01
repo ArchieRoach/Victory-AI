@@ -263,7 +263,9 @@ export default function TrainPage() {
   const videoPreviewRef = useRef(null);
 
   const coach = useLiveCoach({
-    enabled: liveCoach && cameraReady && !isConfiguring,
+    // The pose model also runs for the pre-round framing check, so the round starts by itself when
+    // you're in frame even with Live Coach off (no tapping the screen with gloves on).
+    enabled: (liveCoach || framingStep) && cameraReady && !isConfiguring,
     videoRef: videoPreviewRef,
     running: !isPaused && !isResting && !isComplete && !isConfiguring && !framingStep,
     voice: voiceEnabled,
@@ -711,7 +713,7 @@ export default function TrainPage() {
     setIsComplete(false);
     setFeedback(null);
     // With the camera watching, check the framing first; the clock (and the recording) start after.
-    if (watching && cameraOkRef.current) {
+    if (cameraOkRef.current) {
       setIsPaused(true);
       setFramingStep(true);
       return;
@@ -895,7 +897,7 @@ export default function TrainPage() {
           data-testid="pro-clip" />
       )}
       {framingStep && (
-        <FramingCheck videoRef={videoPreviewRef} framing={coach.status === "ready" ? coach.framing : "searching"}
+        <FramingCheck videoRef={videoPreviewRef} stream={cameraStreamRef.current} framing={coach.status === "ready" ? coach.framing : "searching"}
           mirror={facing === "user"} portrait={shape !== "landscape"}
           onStart={beginRound} onCancel={() => { setFramingStep(false); resetTimer(); }} />
       )}
