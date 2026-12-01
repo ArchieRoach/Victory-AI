@@ -2817,7 +2817,16 @@ async def waitlist_stats(request: Request):
     client_ip = request.client.host if request.client else "unknown"
     if _rate_limited(f"waitlist_stats:{client_ip}", 60, 60):
         raise HTTPException(429, "Too many requests — slow down")
-    return {**await founder_spots(), "launch": launch_info()}
+    return {**await founder_spots(), "launch": launch_info(), "signups": await waitlist_signups()}
+
+
+# Real sign-up counts for the owner's daily waitlist report (the site only shows a counter from 100).
+async def waitlist_signups() -> dict:
+    now = datetime.now(timezone.utc)
+    since = lambda days: {"created_at": {"$gte": (now - timedelta(days=days)).isoformat()}}
+    return {"total": await db.waitlist.count_documents({}),
+            "last_24h": await db.waitlist.count_documents(since(1)),
+            "last_7d": await db.waitlist.count_documents(since(7))}
 
 
 _fx_cache: Dict[str, Any] = {"at": 0.0, "data": None}
