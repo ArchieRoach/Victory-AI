@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "Камера и микрофон будут использоваться для прямого эфира.",
       "everyone": "Все",
       "squadOnly2": "Только команда",
-      "alsoLiveOn": "Также в эфире: {{platforms}}"
+      "alsoLiveOn": "Также в эфире: {{platforms}}",
+      "streamingPaused": "Прямые эфиры приостановлены, пока мы переходим на новый видеосервис. Тренировки работают как обычно."
     },
     "highlightsPage": {
       "goLive": "Выйти в эфир",

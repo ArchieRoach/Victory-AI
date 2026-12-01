@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "ライブ配信にカメラとマイクを使用します。",
       "everyone": "全員",
       "squadOnly2": "スクワッド限定",
-      "alsoLiveOn": "{{platforms}}でも配信中"
+      "alsoLiveOn": "{{platforms}}でも配信中",
+      "streamingPaused": "新しい動画サービスへの移行中のため、ライブ配信は一時停止しています。トレーニングは通常どおり使えます。"
     },
     "highlightsPage": {
       "goLive": "ライブ配信",

@@ -873,7 +873,8 @@
       "yourCameraAndMicrophone": "将使用你的摄像头和麦克风进行直播。",
       "everyone": "所有人",
       "squadOnly2": "仅限小队",
-      "alsoLiveOn": "同时在{{platforms}}直播"
+      "alsoLiveOn": "同时在{{platforms}}直播",
+      "streamingPaused": "我们正在更换新的视频服务，直播暂时停止。训练功能照常可用。"
     },
     "highlightsPage": {
       "goLive": "开始直播",
