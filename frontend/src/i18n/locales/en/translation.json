@@ -3488,6 +3488,60 @@
       "nobodyYet": "Nobody yet",
       "from": "From",
       "unknownSource": "unknown (joined before tracking)"
+    },
+    "results": {
+      "sending": "Sending your round… {{percent}}%",
+      "watching": "Your coach is watching your round…",
+      "scoreDropsIn": "Your score drops in here by itself.",
+      "tip": {
+        "jab": "Snap the jab straight back to your chin",
+        "cross": "Turn your back foot on the cross",
+        "leftHook": "Keep the lead hook short and tight",
+        "rightHook": "Pivot your hips into the rear hook",
+        "uppercut": "Dip your knees before the uppercut",
+        "combos": "Link punches: 1-2, then 1-2-3",
+        "balance": "Use both hands, not just your favourite",
+        "accuracy": "Pick a target before every punch",
+        "guard": "Hands back to your chin after every punch",
+        "head": "Move your head after you throw",
+        "slip": "Slip small: just off the centre line",
+        "roll": "Bend your knees to roll, not your back",
+        "parry": "Parry with a small hand flick",
+        "body": "Stay light: bounce, don't plant",
+        "footwork": "Step, don't cross your feet",
+        "ring": "Circle away from the corner"
+      },
+      "win": {
+        "best": "Best skill today: {{skill}}, {{score}}/10",
+        "up": "Up {{points}} on last time",
+        "combo": "You landed a {{n}}-punch combination",
+        "punches": "{{n}} punches thrown",
+        "done": "Round done. That's the hardest part."
+      },
+      "peak": {
+        "boss": "Boss beaten!",
+        "bossLine": "You took the round off the boss.",
+        "unlock": "Unlocked: {{name}}",
+        "belt": "New belt earned!",
+        "beltLine": "It's on your profile now.",
+        "level": "Level {{level}}!",
+        "levelLine": "Your status went up, and it never goes down.",
+        "pb": "New personal best!",
+        "callout": "Callout beaten!",
+        "calloutLine": "Go tell them.",
+        "up": "+{{points}} since last time",
+        "upLine": "You're getting better. The numbers say so.",
+        "streak": "{{count}}-day streak",
+        "streakLine": "Keep it alive tomorrow.",
+        "punches": "{{n}} punches",
+        "punchesLine": "Every one counts. See you next round.",
+        "done": "Session done",
+        "doneLine": "Showing up is the win. See you next round."
+      },
+      "todaysWin": "Today's win",
+      "fixNextFor": "Fix next · {{goal}}",
+      "fixNext": "Fix next",
+      "trainAgain": "Train again"
     }
   },
   "lib": {
