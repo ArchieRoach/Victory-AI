@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, FlipHorizontal2, SwitchCamera } from "lucide-react";
 import { tx } from "@/i18n/tx";
 
 // Goal: set up in under 10 seconds, in frame, and never told mid-round to move.
@@ -30,7 +30,7 @@ const MESSAGES = {
   get searching() { return tx("ui.framingCheck.searching", "Stand where your shoulders and hands are in the outline"); },
 };
 
-export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel }) {
+export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel, facing, onFlip, mirrorOn, onMirror }) {
   const [count, setCount] = useState(null);
   const okSince = useRef(0);
   const framing = useSteady(rawFraming);
@@ -103,6 +103,27 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
           {ok && <Check className="w-5 h-5" />}
           <span className={framing === "searching" ? "text-sm" : "text-lg"}>{MESSAGES[framing] || MESSAGES.searching}</span>
         </div>
+        {/* Pick the camera before the round: front to watch yourself, back for the wider picture.
+            Mirror only changes what you see; recordings are never flipped. */}
+        {(onFlip || (onMirror && facing === "user")) && (
+          <div className="absolute bottom-4 right-4 flex flex-col gap-2">
+            {onMirror && facing === "user" && (
+              <button type="button" onClick={onMirror} data-testid="framing-mirror" aria-pressed={!!mirrorOn}
+                aria-label={tx("ui.framingCheck.mirror", "Mirror view")}
+                className={`w-12 h-12 rounded-full backdrop-blur-sm flex items-center justify-center active:scale-90 transition-transform ${
+                  mirrorOn ? "bg-victory-lime text-victory-bg" : "bg-black/60 text-white"}`}>
+                <FlipHorizontal2 className="w-6 h-6" />
+              </button>
+            )}
+            {onFlip && (
+              <button type="button" onClick={onFlip} data-testid="framing-flip"
+                aria-label={facing === "user" ? tx("ui.trainPage.useBackCamera", "Use back camera") : tx("ui.trainPage.useFrontCamera", "Use front camera")}
+                className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform">
+                <SwitchCamera className="w-6 h-6" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
       <div className="flex gap-3 w-full max-w-sm">
         <button type="button" onClick={onCancel} className="victory-btn-ghost flex-1">{tx("ui.framingCheck.back2", "Back")}</button>

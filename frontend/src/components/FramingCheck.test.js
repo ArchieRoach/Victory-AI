@@ -68,3 +68,22 @@ test("the message doesn't flick between lines while the pose model wobbles", () 
   act(() => root.unmount());
   jest.useRealTimers();
 });
+
+test("the camera can be swapped and the mirror turned off before the round starts", () => {
+  const div = document.createElement("div");
+  const root = createRoot(div);
+  const onFlip = jest.fn();
+  const onMirror = jest.fn();
+  act(() => root.render(<FramingCheck videoRef={{ current: null }} framing="searching" facing="user" mirror mirrorOn
+    onFlip={onFlip} onMirror={onMirror} onStart={() => {}} onCancel={() => {}} />));
+  act(() => { div.querySelector('[data-testid="framing-flip"]').click(); });
+  act(() => { div.querySelector('[data-testid="framing-mirror"]').click(); });
+  expect(onFlip).toHaveBeenCalledTimes(1);
+  expect(onMirror).toHaveBeenCalledTimes(1);
+  expect(div.querySelector('[data-testid="framing-video"]').style.transform).toBe("scaleX(-1)");
+  act(() => root.render(<FramingCheck videoRef={{ current: null }} framing="searching" facing="environment"
+    onFlip={onFlip} onMirror={onMirror} onStart={() => {}} onCancel={() => {}} />));
+  expect(div.querySelector('[data-testid="framing-mirror"]')).toBeNull();
+  expect(div.querySelector('[data-testid="framing-video"]').style.transform).toBe("");
+  act(() => root.unmount());
+});

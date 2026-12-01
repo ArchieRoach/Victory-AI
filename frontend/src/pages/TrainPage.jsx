@@ -6,7 +6,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { toast } from "sonner";
 import {
   Pause, Play, SkipForward, Square, CheckCircle,
-  Volume2, VolumeX, Lock, Radio, Zap, Video, VideoOff, Target, ScanEye, Skull, Music, Megaphone, Swords, Hash, SwitchCamera, Clapperboard, Headphones,
+  Volume2, VolumeX, Lock, Radio, Zap, Video, VideoOff, Target, ScanEye, Skull, Music, Megaphone, Swords, Hash, SwitchCamera, FlipHorizontal2, Clapperboard, Headphones,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Progress } from "@/components/ui/progress";
@@ -32,7 +32,7 @@ import { CornerOrb } from "@/components/CornerOrb";
 import { ComboDisplay } from "@/components/ComboDisplay";
 import { FramingCheck } from "@/components/FramingCheck";
 import { openTrainingCamera } from "@/lib/camera";
-import { creatorMode, setCreatorMode, videoShape, setVideoShape, voiceBoost, setVoiceBoost, earbudsTipHidden, hideEarbudsTip } from "@/lib/trainingPrefs";
+import { creatorMode, setCreatorMode, videoShape, setVideoShape, voiceBoost, setVoiceBoost, earbudsTipHidden, hideEarbudsTip, mirrorView, setMirrorView } from "@/lib/trainingPrefs";
 import { saveRoundClip } from "@/lib/roundClips";
 import { earbudsConnected } from "@/lib/audioRoute";
 
@@ -214,7 +214,11 @@ export default function TrainPage() {
   const [ghost,         setGhost]         = useState(null);
   const [lastLiveRound, setLastLiveRound] = useState(null);
   const [cameraReady,   setCameraReady]   = useState(false);
+  // Always starts on the front camera (the one on the screen side), whatever was used last time.
   const [facing,        setFacing]        = useState("user");
+  const [mirrorPref,    setMirrorPref]    = useState(mirrorView);
+  const mirrored = facing === "user" && mirrorPref;
+  const toggleMirror = () => setMirrorPref((on) => { setMirrorView(!on); return !on; });
   const [cameraError,   setCameraError]   = useState(null);
   const [startingSession, setStartingSession] = useState(false);
   // Creator Mode (on unless switched off), portrait video, voice boost: lib/trainingPrefs.js.
@@ -898,7 +902,8 @@ export default function TrainPage() {
       )}
       {framingStep && (
         <FramingCheck videoRef={videoPreviewRef} stream={cameraStreamRef.current} framing={coach.status === "ready" ? coach.framing : "searching"}
-          mirror={facing === "user"} portrait={shape !== "landscape"}
+          mirror={mirrored} portrait={shape !== "landscape"}
+          facing={facing} onFlip={flipCamera} mirrorOn={mirrorPref} onMirror={toggleMirror}
           onStart={beginRound} onCancel={() => { setFramingStep(false); resetTimer(); }} />
       )}
       {finishing && (
@@ -1342,8 +1347,16 @@ export default function TrainPage() {
                   muted
                   playsInline
                   className="w-full h-full object-cover"
-                  style={facing === "user" ? { transform: "scaleX(-1)" } : undefined}
+                  style={mirrored ? { transform: "scaleX(-1)" } : undefined}
                 />
+                {facing === "user" && (
+                  <button type="button" onClick={toggleMirror} data-testid="mirror-toggle" aria-pressed={mirrorPref}
+                    aria-label={tx("ui.framingCheck.mirror", "Mirror view")}
+                    className={`absolute top-14 right-2 w-10 h-10 rounded-full backdrop-blur-sm flex items-center justify-center active:scale-90 transition-transform ${
+                      mirrorPref ? "bg-victory-lime text-victory-bg" : "bg-black/60 text-white"}`}>
+                    <FlipHorizontal2 className="w-5 h-5" />
+                  </button>
+                )}
                 <button type="button" onClick={flipCamera} data-testid="flip-camera"
                   aria-label={facing === "user" ? tx("ui.trainPage.useBackCamera", "Use back camera") : tx("ui.trainPage.useFrontCamera", "Use front camera")}
                   className="absolute top-2 right-2 w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform">
