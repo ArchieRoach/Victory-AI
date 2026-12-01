@@ -23,9 +23,3 @@ export const setVoiceBoost = (on) => write(BOOST_KEY, on ? "1" : "0");
 export const EARBUDS_TIP_KEY = "victory_earbuds_tip_hidden";
 export const earbudsTipHidden = () => read(EARBUDS_TIP_KEY) === "1";
 export const hideEarbudsTip = () => write(EARBUDS_TIP_KEY, "1");
-
-// Front-camera picture shown like a mirror (how people expect a selfie view). Recordings are never
-// flipped either way; this only changes what the fighter sees.
-export const MIRROR_KEY = "victory_mirror_view";
-export const mirrorView = () => read(MIRROR_KEY) !== "0";
-export const setMirrorView = (on) => write(MIRROR_KEY, on ? "1" : "0");
