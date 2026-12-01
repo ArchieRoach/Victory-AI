@@ -3450,6 +3450,19 @@
       "start": "Démarrer",
       "library": "Voir tous les exercices",
       "sidesNote": "Les exercices d'un seul côté changent de côté à chaque round."
+    },
+    "adminWaitlist": {
+      "back": "Retour",
+      "title": "Liste d'attente",
+      "counts": "{{total}} au total · {{day}} ces dernières 24 heures · {{week}} cette semaine",
+      "forbidden": "Seuls les fondateurs peuvent voir cette liste.",
+      "failed": "Impossible de charger la liste. Réessaie.",
+      "privacy": "Privé : ces personnes nous ont donné leurs coordonnées pour être informées du lancement. Ne les partage pas et ne les ajoute pas à d'autres listes. Chaque consultation de cette page est enregistrée.",
+      "search": "Rechercher un nom ou un e-mail",
+      "noName": "Aucun nom donné",
+      "founder": "Place de fondateur",
+      "unsubscribed": "Désinscrit",
+      "none": "Personne ne correspond à cette recherche."
     }
   },
   "feedback": {

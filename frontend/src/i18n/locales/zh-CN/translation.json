@@ -3450,6 +3450,19 @@
       "start": "开始",
       "library": "查看全部动作",
       "sidesNote": "单侧动作每轮换一侧。"
+    },
+    "adminWaitlist": {
+      "back": "返回",
+      "title": "候补名单",
+      "counts": "共 {{total}} 人 · 最近 24 小时 {{day}} 人 · 本周 {{week}} 人",
+      "forbidden": "只有创始人能查看这个名单。",
+      "failed": "无法加载名单，请重试。",
+      "privacy": "私密：这些人留下信息是为了获知上线消息。请勿分享，也不要加入其他名单。每次查看此页面都会被记录。",
+      "search": "搜索姓名或邮箱",
+      "noName": "未填姓名",
+      "founder": "创始名额",
+      "unsubscribed": "已退订",
+      "none": "没有符合搜索的人。"
     }
   },
   "feedback": {
