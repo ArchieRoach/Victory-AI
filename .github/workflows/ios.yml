@@ -39,6 +39,17 @@ jobs:
       ENABLE_LIVE_ACTIVITIES: "true"
     steps:
       - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        # Apple wants the newest SDK (ITMS-90725: iOS 27 SDK / Xcode 27 from April 2027). The runner's
+        # default Xcode can lag behind, so pick the newest full release installed (never a beta).
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -1)
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE/Contents/Developer"; fi
+          xcodebuild -version
+          SDK=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK $SDK"
+          case "$SDK" in 2[0-6].*) echo "::warning::Building with iOS SDK $SDK. Apple needs the iOS 27 SDK (Xcode 27) from April 2027.";; esac
+
       - name: Generate Xcode project
         run: |
           brew install xcodegen
@@ -138,6 +149,17 @@ jobs:
           # Later steps read one name, whichever way the profiles were made.
           echo "APP_PROFILE=${CI_APP_PROFILE:-$IOS_PROFILE_NAME}" >> "$GITHUB_ENV"
           echo "WIDGET_PROFILE=${CI_WIDGET_PROFILE:-$WIDGET_PROFILE_NAME}" >> "$GITHUB_ENV"
+
+      - name: Use the newest Xcode
+        # Apple wants the newest SDK (ITMS-90725: iOS 27 SDK / Xcode 27 from April 2027). The runner's
+        # default Xcode can lag behind, so pick the newest full release installed (never a beta).
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -1)
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE/Contents/Developer"; fi
+          xcodebuild -version
+          SDK=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK $SDK"
+          case "$SDK" in 2[0-6].*) echo "::warning::Building with iOS SDK $SDK. Apple needs the iOS 27 SDK (Xcode 27) from April 2027.";; esac
 
       - name: Generate Xcode project
         run: |
