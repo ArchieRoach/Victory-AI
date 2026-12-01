@@ -208,7 +208,14 @@ def test_founder_spots_are_capped_and_counted_live():
         late = client.post("/api/waitlist/signup", json={"email": "c2@example.com"}).json()
         assert late["founder"] is False and late["promo_code"] is None, "after the cap: on the waitlist, no code"
         assert run(server.db.waitlist.find_one({"email": "c2@example.com"})) is not None
-        assert client.get("/api/waitlist/stats").json()["remaining"] == 0
+        stats = client.get("/api/waitlist/stats").json()
+        assert stats["remaining"] == 0
+        before = stats["signups"]
+        assert before["last_24h"] >= 2  # c1 and c2 just signed up
+        run(server.db.waitlist.insert_one({"email": "old@example.com", "created_at": "2020-01-01T00:00:00+00:00"}))
+        after = client.get("/api/waitlist/stats").json()["signups"]
+        assert after["total"] == before["total"] + 1, after
+        assert (after["last_24h"], after["last_7d"]) == (before["last_24h"], before["last_7d"]), after
     finally:
         server.httpx.AsyncClient = real
         server.FOUNDER_SPOTS_LIMIT = 1000
