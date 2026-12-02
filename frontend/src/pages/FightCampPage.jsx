@@ -66,20 +66,16 @@ export default function FightCampPage() {
           <BuddyPrompt key={m.msg_id} msg={m} name={me.partner_name} open={panel} setOpen={setPanel} fight={me.upcoming.concat(me.history).find((f) => f.fight_id === m.fight_id)} onDone={done} />
         ))}
 
-        <RecordCard record={me.record} editing={panel === "record"} onEdit={() => setPanel(panel === "record" ? null : "record")} onDone={done} />
-
+        {/* Serial position: the next fight (the thing they're training for) comes first. */}
         <section className="space-y-2">
           <p className="section-label">{tx("ui.fightCampPage.nextFight", "Next fight")}</p>
           {fight ? (
             <NextFight fight={fight} isMinor={me.is_minor} onCheckin={() => setPanel({ checkin: fight.fight_id })} onDone={done} />
           ) : panel !== "fight" ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center px-6 victory-card">
-              <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
-                <CalendarDays className="w-8 h-8 text-victory-lime/60" />
-              </div>
-              <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.fightCampPage.noFightBooked", "No fight booked")}</p>
-              <p className="text-victory-muted text-sm">{tx("ui.fightCampPage.tell", "Tell")} {me.partner_name} {tx("ui.fightCampPage.whenItIsAnd", "when it is, and they'll help you through camp.")}</p>
-              <button className="mt-4 victory-btn-primary w-auto px-6" onClick={() => setPanel("fight")}>{tx("ui.fightCampPage.addMyNextFight", "Add my next fight")}</button>
+            <div className="victory-card p-4 flex items-center gap-3">
+              <CalendarDays className="w-6 h-6 text-victory-lime flex-shrink-0" />
+              <p className="text-victory-text text-sm flex-1">{tx("ui.fightCampPage.noFightBooked", "No fight booked")}</p>
+              <button className="victory-btn-primary w-auto px-4 min-h-[44px] text-sm" onClick={() => setPanel("fight")}>{tx("ui.fightCampPage.addMyNextFight", "Add my next fight")}</button>
             </div>
           ) : null}
           {panel === "fight" && <FightForm isMinor={me.is_minor} onCancel={() => setPanel(null)} onDone={done} />}
@@ -91,15 +87,18 @@ export default function FightCampPage() {
           )}
         </section>
 
-        {me.checkins.length > 0 && <CampLog checkins={me.checkins} />}
+        <RecordCard record={me.record} editing={panel === "record"} onEdit={() => setPanel(panel === "record" ? null : "record")} onDone={done} />
+
+        {/* Miller's law: the latest three of each list; the rest is old news. */}
+        {me.checkins.length > 0 && <CampLog checkins={me.checkins.slice(0, 3)} />}
+
+        {me.history.length > 0 && <History fights={me.history.slice(0, 3)} />}
 
         <GymCard gym={me.gym} isOwner={me.is_gym_owner} />
 
         <PartnersCard openTo={me.open_to} options={me.open_to_options} onChange={load} />
 
-        {me.history.length > 0 && <History fights={me.history} />}
-
-        <BuddyLog messages={me.messages.filter((m) => m.done).slice(0, 8)} name={me.partner_name} />
+        <BuddyLog messages={me.messages.filter((m) => m.done).slice(0, 3)} name={me.partner_name} />
       </main>
       <BottomNav />
     </div>

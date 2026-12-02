@@ -7,7 +7,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { toast } from "sonner";
 import {
-  ArrowLeft, Trophy, Swords, Target, Building2,
+  ArrowLeft, Trophy, Swords, Building2,
   Clapperboard, CalendarDays, Radio, Play, Clock, X, Share2, Flame, Users,
   MoreVertical, Flag, Ban,
 } from "lucide-react";
@@ -782,14 +782,10 @@ export default function PublicProfilePage() {
           <FightFilm userId={userId} isOwn={isOwn} />
           <TrophyShelf key={shelfKey} userId={userId} isMe={isOwn} />
 
-          {/* Stats */}
-          <section className="victory-card p-4">
-            <h2 className="font-heading font-bold text-victory-text mb-3 flex items-center gap-2">
-              <Target className="w-5 h-5 text-victory-lime" />
-              {t("publicProfile.appStats")}
-            </h2>
+          {/* Uniform connectedness: training numbers and fight records in one card, not three. */}
+          <section className="victory-card p-4 space-y-3" data-testid="profile-record">
             {profile.current_streak > 0 && (
-              <div className="bg-orange-500/10 border border-orange-400/30 rounded-lg px-3 py-3 mb-3 space-y-3">
+              <div className="bg-orange-500/10 border border-orange-400/30 rounded-lg px-3 py-3 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2 min-w-0">
                     <Flame className="w-5 h-5 text-orange-400 flex-shrink-0" />
@@ -820,58 +816,32 @@ export default function PublicProfilePage() {
                 <p className="text-victory-muted text-xs">{t("publicProfile.bestScore")}</p>
               </div>
             </div>
+            {(hasRealRecord || hasVirtRecord) && (
+              <div className="pt-3 border-t border-victory-border space-y-2">
+                {hasRealRecord && (
+                  <div className="flex items-center justify-between gap-3" data-testid="amateur-line">
+                    <span className="text-victory-muted text-sm flex items-center gap-2"><Trophy className="w-4 h-4 text-victory-lime" />{t("publicProfile.amateurRecord")}</span>
+                    <span className="text-right">
+                      <span className="font-mono font-bold text-victory-text">{profile.amateur_wins}-{profile.amateur_losses}-{profile.amateur_draws}</span>
+                      <span className={`block text-[11px] ${profile.amateur_verified_by ? "text-victory-teal" : "text-victory-muted"}`}>
+                        {profile.amateur_verified_by ? tx("ui.publicProfilePage.verifiedBy", "Verified by {{amateur_verified_by}}", { amateur_verified_by: profile.amateur_verified_by }) : tx("ui.publicProfilePage.selfReported", "Self-reported")}
+                      </span>
+                    </span>
+                  </div>
+                )}
+                {hasVirtRecord && (
+                  <div className="flex items-center justify-between gap-3" data-testid="virtual-line">
+                    <span className="text-victory-muted text-sm flex items-center gap-2"><Swords className="w-4 h-4 text-victory-lime" />{t("publicProfile.virtualRecord")}</span>
+                    <span className="font-mono font-bold text-victory-text">{profile.competition_wins}-{profile.competition_losses}</span>
+                  </div>
+                )}
+              </div>
+            )}
           </section>
-
-          {/* Amateur record */}
-          {hasRealRecord && (
-            <section className="victory-card p-4">
-              <h2 className="font-heading font-bold text-victory-text mb-3 flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-victory-lime" />
-                {t("publicProfile.amateurRecord")}
-              </h2>
-              <div className="flex justify-center gap-8">
-                <div className="text-center">
-                  <p className="font-mono font-bold text-3xl text-victory-lime">{profile.amateur_wins}</p>
-                  <p className="text-victory-muted text-xs mt-1">{t("publicProfile.wins")}</p>
-                </div>
-                <div className="text-center">
-                  <p className="font-mono font-bold text-3xl text-victory-muted">{profile.amateur_losses}</p>
-                  <p className="text-victory-muted text-xs mt-1">{t("publicProfile.losses")}</p>
-                </div>
-                <div className="text-center">
-                  <p className="font-mono font-bold text-3xl text-victory-text">{profile.amateur_draws}</p>
-                  <p className="text-victory-muted text-xs mt-1">{t("publicProfile.draws")}</p>
-                </div>
-              </div>
-              <p className={`text-center text-[11px] mt-3 ${profile.amateur_verified_by ? "text-victory-teal" : "text-victory-muted"}`}>
-                {profile.amateur_verified_by ? tx("ui.publicProfilePage.verifiedBy", "Verified by {{amateur_verified_by}}", { amateur_verified_by: profile.amateur_verified_by }) : tx("ui.publicProfilePage.selfReported", "Self-reported")}
-              </p>
-            </section>
-          )}
-
-          {/* Virtual record */}
-          {hasVirtRecord && (
-            <section className="victory-card p-4">
-              <h2 className="font-heading font-bold text-victory-text mb-3 flex items-center gap-2">
-                <Swords className="w-5 h-5 text-victory-lime" />
-                {t("publicProfile.virtualRecord")}
-              </h2>
-              <div className="flex justify-center gap-8">
-                <div className="text-center">
-                  <p className="font-mono font-bold text-3xl text-victory-lime">{profile.competition_wins}</p>
-                  <p className="text-victory-muted text-xs mt-1">{t("publicProfile.wins")}</p>
-                </div>
-                <div className="text-center">
-                  <p className="font-mono font-bold text-3xl text-victory-muted">{profile.competition_losses}</p>
-                  <p className="text-victory-muted text-xs mt-1">{t("publicProfile.losses")}</p>
-                </div>
-              </div>
-            </section>
-          )}
 
           {/* Belts */}
           {profile.belts?.length > 0 && (
-            <section className="px-4 pb-4">
+            <section className="victory-card p-4">
               <h2 className="text-victory-text font-bold text-sm mb-3 flex items-center gap-2">
                 <span className="text-base">🏆</span> {tx("ui.publicProfilePage.beltsTitles", "Belts & Titles")}
               </h2>
