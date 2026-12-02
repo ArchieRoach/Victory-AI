@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         </button>
         <div>
           <h1 className="text-victory-text font-heading font-extrabold text-base leading-tight">Privacy Policy</h1>
-          <p className="text-victory-muted text-xs">Last updated 11 September 2026</p>
+          <p className="text-victory-muted text-xs">Last updated 2 December 2026</p>
         </div>
       </div>
 
@@ -37,6 +37,7 @@ export default function PrivacyPolicyPage() {
         <Section title="What we collect">
           <p><strong className="text-victory-text">Account data:</strong> email, name, and authentication identifiers (via Clerk).</p>
           <p><strong className="text-victory-text">Training data:</strong> session recordings, round videos, AI feedback scores, and your onboarding answers (including date of birth, to verify you meet our minimum age).</p>
+          <p><strong className="text-victory-text">Live Coach:</strong> it watches your camera on your phone to time combo calls and spot guard and head movement. Those camera frames stay on your phone and are never uploaded; only the round's summary counts are saved to your account. A round video is uploaded only when you turn on recording.</p>
           <p><strong className="text-victory-text">Content:</strong> posts, comments, live-stream chat messages, and gym/competition activity you choose to share.</p>
           <p><strong className="text-victory-text">Payment data:</strong> handled directly by Stripe — we never see or store your card details.</p>
           <p><strong className="text-victory-text">Device data:</strong> push-notification tokens and basic technical/log data (IP address, request metadata) for security and abuse prevention. We also record when you last opened the app, used only to time reminder notifications (see below) and never shown to other users.</p>
@@ -54,7 +55,7 @@ export default function PrivacyPolicyPage() {
 
         <Section title="Who we share it with">
           <p>We use the following processors to run the service. Each only receives the data it needs to perform its function:</p>
-          <p>Clerk (authentication), Stripe (payments), Cloudinary (media storage), Livepeer (live streaming), ElevenLabs (voice/TTS feedback), OpenAI (AI training feedback and content moderation), Resend (transactional email), MongoDB Atlas (database hosting), Featurebase (feedback &amp; support — your name and email, so any feedback, votes, or messages you send there are attributed to your real account rather than showing up anonymous), PostHog (product analytics — receives only a pseudonymous account ID and in-app events, no name or email).</p>
+          <p>Clerk (authentication), Stripe (payments on the web), Apple and RevenueCat (subscriptions bought in the iPhone app — RevenueCat receives your app account ID and purchase records, never your card details), Cloudinary (media storage), FrameWorks (live streaming, stream recordings and highlight clips), Google Gemini (scores your filmed rounds — it receives the round video), ElevenLabs (voice/TTS feedback), OpenAI (AI training feedback and content moderation), Resend (transactional email), MongoDB Atlas (database hosting), Featurebase (feedback &amp; support — your name and email, so any feedback, votes, or messages you send there are attributed to your real account rather than showing up anonymous), PostHog (product analytics — receives only a pseudonymous account ID and in-app events, no name or email).</p>
           <p>Most of these providers are based in the United States. Transfers rely on the EU-US Data Privacy Framework and/or Standard Contractual Clauses as the transfer safeguard.</p>
           <p>We do not sell your personal data.</p>
         </Section>

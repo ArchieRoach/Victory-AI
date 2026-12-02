@@ -19,7 +19,7 @@ export default function TermsOfServicePage() {
         </button>
         <div>
           <h1 className="text-victory-text font-heading font-extrabold text-base leading-tight">Terms of Service</h1>
-          <p className="text-victory-muted text-xs">Last updated 11 September 2026</p>
+          <p className="text-victory-muted text-xs">Last updated 2 December 2026</p>
         </div>
       </div>
 
@@ -66,6 +66,15 @@ export default function TermsOfServicePage() {
             cancellation takes effect at the end of the current period. Except where required by
             law, payments are non-refundable. If you purchased through a platform app store, that
             store's billing, cancellation and refund rules apply instead.
+          </p>
+          <p>
+            <strong>Buying in the iPhone app.</strong> If you subscribe in the Victory AI app for iPhone,
+            payment is charged to your Apple ID when you confirm the purchase (or when the free trial
+            ends). The subscription renews automatically for the same period and price unless you turn
+            off auto-renew at least 24 hours before the end of the current period; your Apple ID is
+            charged for the renewal within the 24 hours before that. You can manage or cancel it any
+            time in your iPhone's Settings → your name → Subscriptions. Any unused part of a free trial
+            ends when you buy a subscription. Refunds for App Store purchases are handled by Apple.
           </p>
         </Section>
 
