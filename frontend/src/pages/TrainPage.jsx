@@ -17,7 +17,6 @@ import { analytics } from "@/lib/analytics";
 import { FirstUseTip } from "@/components/FirstUseTip";
 import { CoachMark } from "@/components/CoachMark";
 import { useLiveCoach, preloadLiveCoach, CUES as COACH_CUES } from "@/hooks/useLiveCoach";
-import { ghostCount } from "@/lib/liveCoach";
 import { LiveCoachOverlay, LiveRoundSummary } from "@/components/LiveCoachPanel";
 import { nativeRound } from "@/lib/nativeBridge";
 import { createComboCaller, sayCombo, saveLevel, startingLevel, levelRange, comboWords, comboSpeech, numberLegend, callsNumbers, setCallsNumbers, callPace, setCallPace, CALL_PACES, CALL_LEVELS } from "@/lib/comboCaller";
@@ -33,8 +32,10 @@ import { ComboDisplay } from "@/components/ComboDisplay";
 import { FramingCheck } from "@/components/FramingCheck";
 import { openTrainingCamera } from "@/lib/camera";
 import { creatorMode, setCreatorMode, videoShape, setVideoShape, voiceBoost, setVoiceBoost, earbudsTipHidden, hideEarbudsTip } from "@/lib/trainingPrefs";
+import { roundStyle, setRoundStyle } from "@/lib/trainingPrefs";
 import { startScoringRecorder } from "@/lib/scoringRecorder";
 import { setScoringProgress } from "@/lib/scoringProgress";
+import { saveSession } from "@/lib/sessionSave";
 import { saveRoundClip } from "@/lib/roundClips";
 import { earbudsConnected } from "@/lib/audioRoute";
 
@@ -127,7 +128,10 @@ export default function TrainPage() {
   const [searchParams] = useSearchParams();
   const focus = searchParams.get("focus");
   // Picked on the Fight Coach's screen: shadowboxing, bag work or sparring (no calls in sparring).
-  const style = ["shadow", "bag", "sparring"].includes(searchParams.get("style")) ? searchParams.get("style") : null;
+  const urlStyle = ["shadow", "bag", "sparring"].includes(searchParams.get("style")) ? searchParams.get("style") : null;
+  // Remembered quietly so Live Coach uses the bag rules when you hit the bag (it steers the combo calls).
+  const [style] = useState(() => urlStyle || roundStyle());
+  useEffect(() => { if (urlStyle) setRoundStyle(urlStyle); }, [urlStyle]);
   // "/train?quick=1" is the Just One Round button; "/train?mode=boss|freestyle" picks a round type.
   const quick = searchParams.get("quick") === "1";
   // New fighters get a simple setup; round types, combo calls and going live arrive as they
@@ -213,7 +217,6 @@ export default function TrainPage() {
   const [videoPref,     setVideoPrefState] = useState(() => getVideoPref());
   const [recordVideo,   setRecordVideo]   = useState(() => getVideoPref() === "on");
   const [liveCoach,     setLiveCoach]     = useState(readLiveCoach);
-  const [ghost,         setGhost]         = useState(null);
   const [lastLiveRound, setLastLiveRound] = useState(null);
   const [cameraReady,   setCameraReady]   = useState(false);
   // Always starts on the front camera (the one on the screen side), whatever was used last time.
@@ -245,7 +248,6 @@ export default function TrainPage() {
   const [isResting,         setIsResting]          = useState(false);
   const [isPaused,          setIsPaused]           = useState(true);
   const [isComplete,        setIsComplete]         = useState(false);
-  const [finishing,         setFinishing]          = useState(false);
   const [flashClass,        setFlashClass]         = useState("");
   const [showTenSecWarning, setShowTenSecWarning]  = useState(false);
   const [currentHype,       setCurrentHype]        = useState(null);
@@ -262,6 +264,7 @@ export default function TrainPage() {
   const cameraStreamRef = useRef(null);
   const mediaRecorderRef = useRef(null);
   const scoringRecorderRef = useRef(null);
+  const sessionPunchesRef = useRef(0);
   const recordedChunksRef = useRef([]);
   const recordedSizeRef = useRef(0);
   const recordedTypeRef = useRef("");
@@ -276,6 +279,7 @@ export default function TrainPage() {
     voice: voiceEnabled,
     cues: kind === "freestyle" ? FREESTYLE_CUES : undefined,
     checkFraming: framingStep,
+    bag: style === "bag",
     onEvent: (e) => {
       if (e !== "punch") return;
       callerRef.current?.punch(performance.now());
@@ -570,12 +574,14 @@ export default function TrainPage() {
   const saveLiveRound = (roundNum) => {
     if (!liveCoach) return;
     const snap = coach.takeRound();
+    sessionPunchesRef.current += snap.punches || 0;
     setLastLiveRound(snap);
     if (!sessionId) return;
     axios.post(`${API}/training/${sessionId}/live-round`, {
       round_number: roundNum, punches: snap.punches, left: snap.left, right: snap.right,
       best_combo: snap.bestCombo, guard_drops: snap.guardDrops, guard_pct: snap.guardPct,
       head_moves: snap.headMoves, airpods: coach.airpods, timeline: snap.timeline,
+      frames: snap.seen?.frames || 0, arm_frames: snap.seen?.armFrames || 0, max_angle: Math.min(180, snap.seen?.maxAngle || 0), style,
     }).catch(() => {});
   };
 
@@ -600,7 +606,7 @@ export default function TrainPage() {
             calls: [...callLogRef.current], punches: [...punchLogRef.current], facing });
         }
         recStartRef.current = 0;
-        if (!blob) { problem("no video recorded"); }
+        if (!blob) { setScoringProgress({ sessionId, stage: "not_recorded" }); problem("no video recorded"); }
         else {
           stage = "upload";
           // The small copy goes to the scorer; the full one stays on the phone for posting.
@@ -626,14 +632,19 @@ export default function TrainPage() {
           videoAnalysis = analysisRes.data.job_id
             ? (await waitForJob(analysisRes.data.job_id))?.analysis
             : analysisRes.data.analysis;
+          // Still scoring after the wait: the results page keeps checking the server, which knows for sure.
           if (!videoAnalysis) problem("no analysis came back in time");
-          progress({ stage: videoAnalysis ? "done" : "failed" });
+          progress({ stage: videoAnalysis ? "done" : "watching" });
         }
       } catch (err) {
         const size = recordedSizeRef.current ? ` (${(recordedSizeRef.current / 1e6).toFixed(1)} MB, ${recordedTypeRef.current})` : "";
-        setScoringProgress({ sessionId, stage: "failed" });
+        setScoringProgress({ sessionId, stage: stage === "upload" ? "send_failed" : "failed" });
         problem((err?.response ? `${err.response.status} ${JSON.stringify(err.response.data || "").slice(0, 200)}` : err?.message) + size);
       }
+    } else if (recordVideo && sessionId) {
+      // Video was on but the phone never started recording: say so, never promise a score.
+      setScoringProgress({ sessionId, stage: "not_recorded" });
+      axios.post(`${API}/training/${sessionId}/video-problem`, { round_number: roundNum, stage: "record", detail: "recorder never started" }).catch(() => {});
     }
 
     try {
@@ -682,6 +693,7 @@ export default function TrainPage() {
   // ── Start training ───────────────────────────────────────────────────────────
   const startTraining = async () => {
     unlockTimerSounds();
+    sessionPunchesRef.current = 0;
     if (voiceEnabled) unlockSpeech();
     saveConfig();
 
@@ -727,13 +739,8 @@ export default function TrainPage() {
     callerRef.current = callsOn && canCall && kind !== "boss"
       ? createComboCaller({ level: startingLevel(user?.experience_level), floor: levelRange(user?.experience_level).floor, gapScale: CALL_PACES[pace] * (kind === "freestyle" ? 1.4 : 1), weekly: weeklyCombo?.label || null })
       : null;
-    // Start once the punch counter and the coach's natural voice are ready (each waits a few seconds at most).
+    // Start once Live Coach and the coach's natural voice are ready (each waits a few seconds at most).
     await Promise.all([liveCoach || cameraOkRef.current ? preloadLiveCoach() : null, voiceEnabled ? waitForVoice(10000) : null]);
-    if (liveCoach) {
-      axios.get(`${API}/training/ghost`, { params: { round_duration: roundDuration } })
-        .then((r) => setGhost(r.data?.timeline?.length ? r.data : null))
-        .catch(() => setGhost(null));
-    }
 
     finishedRef.current = false;
     setStartingSession(false);
@@ -830,24 +837,23 @@ export default function TrainPage() {
     nativeRound("end");
     const caller = callerRef.current;
     const calls = caller ? caller.summary() : null;
-    if (caller && kind === "standard" && calls.checked > 0) saveLevel(caller.level());
+    // A round where the camera saw no punches says nothing about the fighter's level, so it never moves it.
+    if (caller && kind === "standard" && calls.checked > 0 && sessionPunchesRef.current > 0) saveLevel(caller.level());
     stopHypeCycle();
     // Doherty threshold: people leave when an app makes them wait. The results open straight
     // away; the last round's video keeps uploading and scoring in the background, and the
     // server adds the score to the saved session when it lands (the results page checks back).
-    const scoring = !!roundWorkRef.current && recordVideo;
+    // A filmed round: the results page follows the upload live (lib/scoringProgress.js) and the
+    // server's scoring state, so it shows the score, or exactly why there isn't one.
+    const scoring = recordVideo && filmingRef.current;
     finishedRef.current = true;
     roundWorkRef.current = null;
-    setFinishing(true);
     stopCamera();
     if (sessionId) {
-      try {
-        const res = await axios.post(`${API}/training/${sessionId}/complete`, calls ? { calls } : {}, { withCredentials: true });
-        navigate(`/score/results/${res.data.session_id}`, { state: { session: res.data, fromTraining: true, calls, pendingScore: scoring && !res.data.scored } });
-        return;
-      } catch {
-        toast.error(t("train.failedSave"));
-      }
+      // The save runs in the background; the results page opens now and fills in when it lands.
+      saveSession(API, sessionId, calls ? { calls } : {});
+      navigate(`/score/results/${sessionId}`, { state: { saving: true, fromTraining: true, calls, pendingScore: scoring } });
+      return;
     }
     // No session was saved (offline / failed start or complete) — don't strand the user on a
     // frozen 0:00 screen; return them home.
@@ -912,6 +918,9 @@ export default function TrainPage() {
   // One cue at a time keeps the fighter in flow: the call in big colour-coded numbers
   // (components/ComboDisplay.jsx). In Creator Mode it sits over the bottom third of the camera.
   const comboOverlay = showCam && creator;
+  // Creator Mode, mid-round: the camera fills the whole screen (ready to screen-record for Reels);
+  // timer and combo sit small on top. Pausing or resting brings the full controls back.
+  const fullFrame = comboOverlay && shape !== "landscape" && !isResting && !isPaused && !framingStep;
   const comboCaption = kind === "freestyle" ? tx("ui.trainPage.riffOnIt", "Riff on it") : currentCall ? `${currentCall.levelName}${adaptiveCalls ? ` · ${tx("ui.trainPage.adaptsToYou", "adapts to you")}` : ""}` : "";
   const comboCall = (!isResting && !isPaused && currentCall && (
     <ComboDisplay key={`${currentCall.combo}-${callStartedAt}`} combo={currentCall.combo} stance={stance} startedAt={callStartedAt}
@@ -932,12 +941,6 @@ export default function TrainPage() {
           mirror={mirrored} portrait={shape !== "landscape"}
           facing={facing} onFlip={flipCamera}
           onStart={beginRound} onCancel={() => { setFramingStep(false); resetTimer(); }} />
-      )}
-      {finishing && (
-        <div className="fixed inset-0 z-50 bg-victory-bg/95 flex flex-col items-center justify-center gap-4 p-6 text-center" data-testid="finishing-session" aria-live="polite">
-          <div className="w-10 h-10 rounded-full border-2 border-victory-border border-t-victory-lime animate-spin" />
-          <p className="text-victory-text font-heading font-bold">{tx("ui.trainPage.savingYourSession", "Saving your session")}</p>
-        </div>
       )}
 
       {isConfiguring ? (
@@ -1299,7 +1302,7 @@ export default function TrainPage() {
               <div data-testid="live-coach-toggle">
                 <ToggleRow on={liveCoach} onToggle={chooseLiveCoach} iconOn={ScanEye}
                   title={t("train.liveCoach", "Live Coach")}
-                  description={tx("ui.trainPage.liveCoachShort", "Counts punches on your phone")} />
+                  description={tx("ui.trainPage.liveCoachShortCalls", "Combo calls adapt to you, on your phone")} />
               </div>
             )}
 
@@ -1371,9 +1374,9 @@ export default function TrainPage() {
                 screen. Mirrored like a gym mirror; visibly on so recording is never
                 a surprise. */}
             {showCam && !framingStep && (
-              <div className="relative max-w-full rounded-2xl overflow-hidden bg-black mb-3"
-                style={{ aspectRatio: shape === "landscape" ? "16 / 9" : "9 / 16", height: shape === "landscape" ? undefined : creator ? "66vh" : "46vh", width: shape === "landscape" ? "100%" : undefined }}
-                data-testid="camera-box">
+              <div className={fullFrame ? "fixed inset-0 z-50 overflow-hidden bg-black" : "relative max-w-full rounded-2xl overflow-hidden bg-black mb-3"}
+                style={fullFrame ? undefined : { aspectRatio: shape === "landscape" ? "16 / 9" : "9 / 16", height: shape === "landscape" ? undefined : creator ? "66vh" : "46vh", width: shape === "landscape" ? "100%" : undefined }}
+                data-testid="camera-box" data-full-frame={fullFrame ? "1" : undefined}>
                 <video
                   ref={videoPreviewRef}
                   autoPlay
@@ -1404,8 +1407,23 @@ export default function TrainPage() {
                     stats={coach.stats}
                     airpods={coach.airpods}
                     minimal={creator}
-                    ghost={ghost ? ghostCount(ghost.timeline, roundDuration - timeLeft) : null}
                   />
+                )}
+                {fullFrame && (
+                  <>
+                    <div className="absolute top-[max(0.5rem,env(safe-area-inset-top))] inset-x-0 flex flex-col items-center gap-1 pointer-events-none" data-testid="full-frame-timer">
+                      <span className="bg-black/55 backdrop-blur-sm rounded-full px-3 py-1 font-mono font-bold text-xl text-white">
+                        {formatTime(timeLeft)} <span className="text-white/60 text-sm">· {currentRound}/{totalRounds}</span>
+                      </span>
+                      {currentRound === totalRounds && <span className="text-victory-lime text-[11px] font-bold bg-black/55 rounded-full px-2 py-0.5">{t("train.finalRound")}</span>}
+                      {showTenSecWarning && <span className="text-victory-lime text-[11px] font-bold bg-black/55 rounded-full px-2 py-0.5">{tx("ui.trainPage.last10Short", "Last 10 — finish strong!")}</span>}
+                    </div>
+                    <button type="button" onClick={togglePause} data-testid="full-frame-pause"
+                      aria-label={tx("ui.trainPage.pause", "Pause")}
+                      className="absolute top-14 right-2 w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform">
+                      <Pause className="w-5 h-5" />
+                    </button>
+                  </>
                 )}
                 {comboOverlay && comboCall}
               </div>
@@ -1510,7 +1528,7 @@ export default function TrainPage() {
             {/* ── Rest period: AI feedback card ──────────────────────────────── */}
             {isResting && (
               <div className="w-full max-w-md">
-                {liveCoach && <LiveRoundSummary round={lastLiveRound} ghostPunches={ghost?.punches ?? null} />}
+                {liveCoach && <LiveRoundSummary round={lastLiveRound} />}
                 <div className="victory-card p-4">
                   {/* Partner header */}
                   <div className="flex items-center gap-3 mb-4">

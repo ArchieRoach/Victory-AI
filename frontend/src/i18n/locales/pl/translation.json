@@ -2589,7 +2589,9 @@
       "recordShort": "Potrzebne do oceny AI",
       "liveCoachShort": "Liczy ciosy na telefonie",
       "creatorShortOn": "Wideo gotowe do publikacji",
-      "creatorShortOff": "Wszystkie dane na ekranie"
+      "creatorShortOff": "Wszystkie dane na ekranie",
+      "liveCoachShortCalls": "Kombinacje dopasowują się do ciebie, na telefonie",
+      "last10Short": "Ostatnie 10, daj z siebie wszystko!"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",
@@ -3513,7 +3515,8 @@
         "up": "{{points}} lepiej niż ostatnio",
         "combo": "Trafiłeś kombinację {{n}} ciosów",
         "punches": "{{n}} ciosów",
-        "done": "Runda zrobiona. To najtrudniejsze."
+        "done": "Runda zrobiona. To najtrudniejsze.",
+        "guard": "Garda w górze przez {{pct}}% rundy"
       },
       "peak": {
         "boss": "Boss pokonany!",
@@ -3559,7 +3562,21 @@
         "rounds": "Najwięcej rund w treningu",
         "minutesOf": "Najdłuższy trening: {{kind}} (min)",
         "minutes": "Najdłuższy trening (min)"
-      }
+      },
+      "fail": {
+        "notRecorded": "Ta runda nie została nagrana, więc nie ma oceny AI. Sprawdź, czy wideo jest włączone, i zezwól na kamerę.",
+        "sendFailed": "Nie udało się wysłać rundy: sygnał zniknął. Jest zapisana w telefonie.",
+        "notVisible": "Trener nie widział cię wystarczająco wyraźnie. Stań 1,5–2 m od telefonu, z całym tułowiem w kadrze.",
+        "timeout": "Ocena trwa za długo.",
+        "service": "Usługa oceny jest teraz zajęta.",
+        "title": "Nie udało się ocenić tej rundy",
+        "retry": "Spróbuj ponownie"
+      },
+      "noVideoToScore": "Nie ma nagrania tej rundy do oceny.",
+      "retryFailed": "Nie udało się ponownie uruchomić oceny. Spróbuj za minutę.",
+      "compareLine": "Obejrzyj tę rundę obok rundy zawodowca.",
+      "saveFailed": "Nie udało się jeszcze zapisać treningu: sygnał zniknął.",
+      "savingInline": "Zapisuję trening…"
     }
   },
   "feedback": {

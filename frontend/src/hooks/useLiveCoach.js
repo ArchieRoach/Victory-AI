@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createTracker, createCueGate } from "@/lib/liveCoach";
+import { createTracker, createCueGate, BAG } from "@/lib/liveCoach";
 import { say } from "@/lib/speech";
 import { framingFrom } from "@/lib/framing";
 
@@ -60,14 +60,17 @@ const speak = (text) => say(text);
 // `cues` swaps the spoken lines (freestyle rounds only praise); `onEvent` lets the combo
 // caller hear each punch as it lands.
 // `checkFraming` (before the round starts) reports whether shoulders and hands are in the picture.
-export function useLiveCoach({ enabled, videoRef, running, voice, cues = CUES, onEvent, checkFraming = false }) {
+export function useLiveCoach({ enabled, videoRef, running, voice, cues = CUES, onEvent, checkFraming = false, bag = false }) {
+  const trackerOpts = bag ? BAG : undefined;
+  const optsRef = useRef(trackerOpts);
+  optsRef.current = trackerOpts;
   const [status, setStatus] = useState("off");
   const [framing, setFraming] = useState("searching");
   const checkFramingRef = useRef(checkFraming);
   checkFramingRef.current = checkFraming;
   const [stats, setStats] = useState(null);
   const [airpods, setAirpods] = useState(false);
-  const trackerRef = useRef(createTracker());
+  const trackerRef = useRef(createTracker(trackerOpts));
   const runningRef = useRef(running);
   const voiceRef = useRef(voice);
   const cuesRef = useRef(cues);
@@ -156,10 +159,15 @@ export function useLiveCoach({ enabled, videoRef, running, voice, cues = CUES, o
     };
   }, [enabled, videoRef]);
 
+  // Switching between Bag work and shadowboxing before the round swaps the counting rules.
+  useEffect(() => {
+    if (!runningRef.current) trackerRef.current = createTracker(optsRef.current);
+  }, [bag]);
+
   // Ends the current round's count and starts a fresh one for the next round.
   const takeRound = useCallback(() => {
     const snap = trackerRef.current.snapshot();
-    trackerRef.current = createTracker();
+    trackerRef.current = createTracker(optsRef.current);
     setStats(null);
     return snap;
   }, []);

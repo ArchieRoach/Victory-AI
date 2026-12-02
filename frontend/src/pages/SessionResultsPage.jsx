@@ -5,11 +5,13 @@ import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { Confetti } from "@/components/Confetti";
 import { BeltCelebration } from "@/components/BeltCelebration";
-import { ArrowUp, ArrowDown, Share2, Home, Target, Swords, Shield, Footprints, Check, Trophy } from "lucide-react";
+import { ArrowUp, ArrowDown, Share2, Home, Target, Swords, Shield, Footprints, Check, Trophy, Columns2, ChevronRight } from "lucide-react";
 import { LevelBar } from "@/components/LevelBar";
 import { fixNext, todaysWin, peakMoment } from "@/lib/resultsSummary";
 import { normaliseGoal, goalLabel } from "@/lib/goals";
 import { ScoreComing } from "@/components/ScoreComing";
+import { getScoringProgress, subscribeScoringProgress } from "@/lib/scoringProgress";
+import { saveSession, pendingSave } from "@/lib/sessionSave";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { dark as SHARE_CARD } from "@/theme/theme";
@@ -38,26 +40,63 @@ export default function SessionResultsPage() {
   const [currentStreak, setCurrentStreak] = useState(0);
   const [session, setSession] = useState(location.state?.session || null);
   const [sessionNotFound, setSessionNotFound] = useState(false);
-  const [scoreComing, setScoreComing] = useState(!!location.state?.pendingScore);
+  // Where this session's AI score is: null (none expected), "pending", or a failure with a reason.
+  // Never a silent wait and never a self-score form instead: a failure says why and offers a retry.
+  const [score, setScore] = useState(() => (location.state?.pendingScore || location.state?.session?.video_scoring === "pending"
+    ? { state: "pending" } : location.state?.session?.video_scoring === "failed"
+      ? { state: "failed", reason: location.state.session.video_scoring_reason } : null));
+  const scoreComing = score?.state === "pending";
+  const [retrying, setRetrying] = useState(false);
 
-  // Doherty threshold: the results open the moment the round ends, and the last round's
-  // score drops in here when the video is done (checked every few seconds, up to 3 minutes).
+  // The phone's own upload: a round that was never recorded or never sent fails straight away.
   useEffect(() => {
-    if (!scoreComing || !session?.session_id) return;
+    if (!scoreComing || !session?.session_id) return undefined;
+    const check = (p) => {
+      if (p.sessionId !== session.session_id) return;
+      if (p.stage === "not_recorded") setScore({ state: "failed", reason: "not_recorded" });
+      if (p.stage === "send_failed") setScore({ state: "failed", reason: "send_failed" });
+    };
+    check(getScoringProgress());
+    return subscribeScoringProgress(check);
+  }, [scoreComing, session?.session_id]);
+
+  // Doherty threshold: the results open the moment the round ends and the score drops in here
+  // (checked every 3 s). After 4 minutes with no answer it's treated as failed, with a retry.
+  useEffect(() => {
+    if (!scoreComing || !session?.session_id) return undefined;
     let tries = 0;
     const id = setInterval(() => {
       tries += 1;
       axios.get(`${API}/sessions/${session.session_id}`, { withCredentials: true })
         .then((res) => {
-          if (!res.data?.scored) return;
-          setSession((s) => ({ ...s, ...res.data, rewards: s.rewards, new_belts: s.new_belts }));
-          setScoreComing(false);
+          const d = res.data || {};
+          if (d.scored || d.video_scoring === "done") {
+            setSession((s) => ({ ...s, ...d, rewards: s.rewards, new_belts: s.new_belts }));
+            setScore(null);
+          } else if (d.video_scoring === "failed") {
+            setSession((s) => ({ ...s, ...d, rewards: s.rewards, new_belts: s.new_belts }));
+            setScore({ state: "failed", reason: d.video_scoring_reason || "service" });
+          }
         })
         .catch(() => {});
-      if (tries >= 60) setScoreComing(false);
+      if (tries >= 80) setScore({ state: "failed", reason: "timeout" });
     }, 3000);
     return () => clearInterval(id);
   }, [scoreComing, session?.session_id]);
+
+  const retryScore = async () => {
+    setRetrying(true);
+    try {
+      await axios.post(`${API}/sessions/${session.session_id}/score-again`);
+      setScore({ state: "pending" });
+    } catch (err) {
+      toast.error(err?.response?.status === 404
+        ? tx("ui.results.noVideoToScore", "There's no video of this round to score.")
+        : tx("ui.results.retryFailed", "Couldn't start scoring again. Try in a minute."));
+    } finally {
+      setRetrying(false);
+    }
+  };
 
   const lastAnalysis = [...(session?.rounds || [])].reverse().find((r) => r?.analysis)?.analysis;
   const coachNotes = location.state?.coachNotes
@@ -69,12 +108,28 @@ export default function SessionResultsPage() {
   // three. If we didn't arrive with the session already in route state (the
   // normal "just finished training" path), refetch the real, durable record by
   // ID instead of silently bouncing home.
+  // Straight from training the save may still be running (lib/sessionSave.js): wait for it here,
+  // not on a full-screen spinner. If it fails, say so and offer to try again.
+  const [saveFailed, setSaveFailed] = useState(false);
+  const fromSave = location.state?.saving && routeSessionId;
   useEffect(() => {
     if (session || !routeSessionId) return;
+    const saving = fromSave ? pendingSave(routeSessionId) : null;
+    if (saving) {
+      saving.then((data) => setSession(data)).catch(() => setSaveFailed(true));
+      return;
+    }
     axios.get(`${API}/sessions/${routeSessionId}`, { withCredentials: true })
       .then((res) => setSession(res.data))
       .catch(() => setSessionNotFound(true));
-  }, [session, routeSessionId]);
+  }, [session, routeSessionId, fromSave]);
+
+  const retrySave = () => {
+    setSaveFailed(false);
+    saveSession(API, routeSessionId, location.state?.calls ? { calls: location.state.calls } : {})
+      .then((data) => setSession(data))
+      .catch(() => setSaveFailed(true));
+  };
 
   useEffect(() => {
     if (session?.new_belts?.length) setBeltQueue(session.new_belts);
@@ -147,7 +202,25 @@ export default function SessionResultsPage() {
   );
 
   const getCategoryAverage = (dims) => {
-    if (!session) return null;
+    if (!session) {
+    if (!fromSave) return null;
+    return (
+      <div className="min-h-screen bg-victory-bg pb-nav" data-testid="session-results-page">
+        <main className="p-4 space-y-4">
+          {saveFailed ? (
+            <section className="victory-card p-4 space-y-3 border-victory-orange/40" role="alert" data-testid="save-failed">
+              <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.results.saveFailed", "Couldn't save your session yet: the signal dropped.")}</p>
+              <button type="button" onClick={retrySave} className="victory-btn-primary w-full">{tx("ui.results.fail.retry", "Try again")}</button>
+            </section>
+          ) : (
+            <p className="text-center text-victory-muted text-sm pt-8" aria-live="polite" data-testid="saving-inline">{tx("ui.results.savingInline", "Saving your session…")}</p>
+          )}
+          {location.state?.pendingScore && <ScoreComing sessionId={routeSessionId} />}
+        </main>
+        <BottomNav />
+      </div>
+    );
+  }
     const scores = session.dimension_scores.filter((d) => dims.includes(d.dimension_name) && d.score !== null).map((d) => d.score);
     if (!scores.length) return null;
     return scores.reduce((a, b) => a + b, 0) / scores.length;
@@ -327,6 +400,8 @@ export default function SessionResultsPage() {
   });
   const win = todaysWin({ coachWin: coachNotes?.what_you_did_well, dimensions: session.dimension_scores || [], live: session.live_stats, scoreDiff });
   const level = session.rewards?.level;
+  const lastRound = [...(session.rounds || [])].reverse().find((r) => r?.clip_url || r?.video_url);
+  const roundVideo = lastRound?.clip_url || lastRound?.video_url || null;
   const peak = peakMoment({ rewards: session.rewards, newBelts: session.new_belts, scoreDiff, streak: currentStreak, live: session.live_stats });
 
   return (
@@ -387,7 +462,7 @@ export default function SessionResultsPage() {
           </p>
         )}
 
-        {scoreComing && <ScoreComing sessionId={session.session_id} />}
+        {score && <ScoreComing sessionId={session.session_id} state={score.state} reason={score.reason} onRetry={retryScore} retrying={retrying} />}
 
         {/* The whole result in five seconds: one win, up to three fixes for the fighter's goal. */}
         <section className="victory-card p-4 space-y-4" data-testid="results-summary">
@@ -414,6 +489,43 @@ export default function SessionResultsPage() {
             </div>
           )}
         </section>
+
+        {/* The AI breakdown in three chunks (Miller's law) rather than sixteen rows. */}
+        {isScored && (
+          <section className="grid grid-cols-3 gap-3" data-testid="results-categories">
+            {CATEGORY_GROUPS.map(({ key, label, icon: Icon, tone, dims }) => {
+              const avg = getCategoryAverage(dims);
+              const circumference = 2 * Math.PI * 28;
+              return (
+                <div key={key} className={`victory-card p-3 flex flex-col items-center text-center text-victory-${tone}`}>
+                  <div className="relative w-14 h-14 mb-1">
+                    <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 64 64">
+                      <circle cx="32" cy="32" r="28" fill="none" className="stroke-victory-border" strokeWidth="5" />
+                      <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"
+                        strokeDasharray={`${((avg || 0) / 10) * circumference} ${circumference}`} />
+                    </svg>
+                    <div className="absolute inset-0 flex items-center justify-center"><Icon className="w-5 h-5" /></div>
+                  </div>
+                  <p className="font-mono font-bold text-lg text-victory-text">{avg?.toFixed(1) ?? "—"}</p>
+                  <p className="text-victory-muted text-xs">{label}</p>
+                </div>
+              );
+            })}
+          </section>
+        )}
+
+        {/* Side by side with a pro: the round they just did, next to a fighter they look up to. */}
+        {roundVideo && (
+          <button type="button" onClick={() => navigate(`/compare?video=${encodeURIComponent(roundVideo)}`)} data-testid="side-by-side-btn"
+            className="w-full victory-card p-4 flex items-center gap-3 text-left active:scale-[0.99] transition-transform">
+            <Columns2 className="w-5 h-5 text-victory-teal flex-shrink-0" />
+            <span className="flex-1">
+              <span className="block text-victory-text font-heading font-bold text-sm">{tx("ui.fightHub.compare", "Side by side with a pro")}</span>
+              <span className="block text-victory-muted text-xs">{tx("ui.results.compareLine", "Watch this round next to a pro's.")}</span>
+            </span>
+            <ChevronRight className="w-4 h-4 text-victory-muted" />
+          </button>
+        )}
 
         {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar. */}
         <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 animate-scale-in ${

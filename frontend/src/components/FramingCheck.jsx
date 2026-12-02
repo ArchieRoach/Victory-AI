@@ -110,12 +110,13 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
           {ok && <Check className="w-5 h-5" />}
           <span className={framing === "searching" ? "text-sm" : "text-lg"}>{statusLine}</span>
         </div>
-        {/* Pick the camera before the round: front to watch yourself, back for the wider picture. */}
+        {/* Pick the camera before the round. A labelled button, not a small icon: in a gym nobody
+            should have to hunt for it. */}
         {onFlip && (
           <button type="button" onClick={onFlip} data-testid="framing-flip"
-            aria-label={facing === "user" ? tx("ui.trainPage.useBackCamera", "Use back camera") : tx("ui.trainPage.useFrontCamera", "Use front camera")}
-            className="absolute bottom-4 right-4 w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform">
-            <SwitchCamera className="w-6 h-6" />
+            className="absolute bottom-4 right-4 min-h-[48px] px-4 rounded-full bg-black/70 backdrop-blur-sm text-white text-sm font-semibold flex items-center gap-2 active:scale-95 transition-transform">
+            <SwitchCamera className="w-5 h-5" />
+            {facing === "user" ? tx("ui.trainPage.useBackCamera", "Use back camera") : tx("ui.trainPage.useFrontCamera", "Use front camera")}
           </button>
         )}
       </div>

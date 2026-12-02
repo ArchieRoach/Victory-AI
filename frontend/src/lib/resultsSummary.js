@@ -94,8 +94,7 @@ export function todaysWin({ coachWin = "", dimensions = [], live = null, scoreDi
   const best = dimensions.filter((d) => typeof d?.score === "number").sort((a, b) => b.score - a.score)[0];
   if (best && best.score >= 6) return tx("ui.results.win.best", "Best skill today: {{skill}}, {{score}}/10", { skill: best.dimension_name, score: best.score });
   if (scoreDiff > 0) return tx("ui.results.win.up", "Up {{points}} on last time", { points: scoreDiff.toFixed(1) });
-  if (live?.best_combo >= 3) return tx("ui.results.win.combo", "You landed a {{n}}-punch combination", { n: live.best_combo });
-  if (live?.punches) return tx("ui.results.win.punches", "{{n}} punches thrown", { n: live.punches });
+  if (live?.guard_pct >= 80) return tx("ui.results.win.guard", "Guard up {{pct}}% of the round", { pct: live.guard_pct });
   return tx("ui.results.win.done", "Round done. That's the hardest part.");
 }
 
@@ -130,6 +129,5 @@ export function peakMoment({ rewards = {}, newBelts = [], scoreDiff = null, stre
   if (rewards?.callouts_beaten?.length) return { kind: "callout", title: tx("ui.results.peak.callout", "Callout beaten!"), line: tx("ui.results.peak.calloutLine", "Go tell them.") };
   if (scoreDiff > 0) return { kind: "up", title: tx("ui.results.peak.up", "+{{points}} since last time", { points: scoreDiff.toFixed(1) }), line: tx("ui.results.peak.upLine", "You're getting better. The numbers say so.") };
   if (streak >= 2) return { kind: "streak", title: tx("ui.results.peak.streak", "{{count}}-day streak", { count: streak }), line: tx("ui.results.peak.streakLine", "Keep it alive tomorrow.") };
-  if (live?.punches) return { kind: "punches", title: tx("ui.results.peak.punches", "{{n}} punches", { n: live.punches }), line: tx("ui.results.peak.punchesLine", "Every one counts. See you next round.") };
   return { kind: "done", title: tx("ui.results.peak.done", "Session done"), line: tx("ui.results.peak.doneLine", "Showing up is the win. See you next round.") };
 }

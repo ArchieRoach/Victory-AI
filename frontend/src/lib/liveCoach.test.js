@@ -1,4 +1,4 @@
-import { createTracker, elbowAngle, ghostCount, createCueGate } from "./liveCoach";
+import { createTracker, elbowAngle, ghostCount, createCueGate, BAG } from "./liveCoach";
 
 // A fighter facing the camera: shoulders level at y=0.4, hands at chin height.
 const pose = ({ leftArm = "guard", rightArm = "guard", noseX = 0.5, handsY = 0.38 } = {}) => {
@@ -84,9 +84,60 @@ test("AirPods take over head counting", () => {
 test("nothing counts when the fighter is out of frame", () => {
   const tr = createTracker();
   const p = pose({ leftArm: "punch" });
-  p.image[11].visibility = 0.1;
+  p.image.forEach((pt) => { pt.visibility = 0.1; });
   tr.update(p.image, p.world, 0);
   expect(tr.snapshot()).toMatchObject({ punches: 0, inFrame: false });
+});
+
+// Side-on to the phone with a bag in front: the far shoulder and arm are hidden, and the near arm
+// punches across the picture. The near arm bends to `angle` degrees.
+const sideOn = (angle) => {
+  const image = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, z: 0, visibility: 0.1 }));
+  image[0] = { x: 0.5, y: 0.3, visibility: 0.9 };
+  image[11] = { x: 0.5, y: 0.4, visibility: 0.95 };   // near shoulder
+  image[12] = { x: 0.51, y: 0.4, visibility: 0.15 };  // far shoulder, hidden
+  image[13] = { x: 0.58, y: 0.45, visibility: 0.6 };
+  image[15] = { x: 0.66, y: 0.42, visibility: 0.4 };  // gloved wrist: low certainty
+  const world = Array.from({ length: 33 }, () => ({ x: 0, y: 0, z: 0 }));
+  const rad = (angle * Math.PI) / 180;
+  world[11] = { x: 0, y: -0.5, z: 0 };
+  world[13] = { x: 0.28, y: -0.5, z: 0 };
+  world[15] = { x: 0.28 - 0.26 * Math.cos(rad), y: -0.5 + 0.26 * Math.sin(rad), z: 0 };
+  return { image, world };
+};
+
+test("a side-on bag round counts the near arm's punches, even with the far shoulder hidden", () => {
+  const tr = createTracker(BAG);
+  [90, 140, 95, 142, 90, 138, 92].forEach((a, i) => {
+    const p = sideOn(a);
+    tr.update(p.image, p.world, i * 300);
+  });
+  const s = tr.snapshot();
+  expect(s.punches).toBe(3);
+  expect(s.inFrame).toBe(true);
+  expect(s.seen.armFrames).toBe(7);
+  expect(s.seen.maxAngle).toBeGreaterThanOrEqual(141);
+});
+
+test("bag punches land before lockout: 140 degrees counts in Bag work, not in shadowboxing", () => {
+  const bag = createTracker(BAG);
+  const shadow = createTracker();
+  [90, 140, 90].forEach((a, i) => {
+    const p = sideOn(a);
+    bag.update(p.image, p.world, i * 300);
+    shadow.update(p.image, p.world, i * 300);
+  });
+  expect(bag.snapshot().punches).toBe(1);
+  expect(shadow.snapshot().punches).toBe(0);
+});
+
+test("side-on, swapping shoulders in the picture never fakes head movement", () => {
+  const tr = createTracker();
+  const p = sideOn(90);
+  p.image[12].visibility = 0.9;
+  p.image[0].x = 0.7;
+  tr.update(p.image, p.world, 0);
+  expect(tr.snapshot().headMoves).toBe(0);
 });
 
 test("ghost count is punches thrown by that second of the best round", () => {

@@ -40,7 +40,8 @@ test("before the video score lands, fixes come from what the phone measured", ()
 test("the win is real: coach's moment first, then the best skill, then counts", () => {
   expect(todaysWin({ coachWin: "At 0:42 you slipped and countered. Lovely." })).toBe("At 0:42 you slipped and countered.");
   expect(todaysWin({ dimensions: dims })).toContain("Cross");
-  expect(todaysWin({ live: { punches: 88 } })).toContain("88");
+  expect(todaysWin({ live: { punches: 88 } })).not.toContain("88");
+  expect(todaysWin({ live: { guard_pct: 90 } })).toContain("90%");
 });
 
 test("the page ends on the biggest real moment, and never invents one", () => {

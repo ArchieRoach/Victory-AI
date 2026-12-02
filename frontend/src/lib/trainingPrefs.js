@@ -23,3 +23,10 @@ export const setVoiceBoost = (on) => write(BOOST_KEY, on ? "1" : "0");
 export const EARBUDS_TIP_KEY = "victory_earbuds_tip_hidden";
 export const earbudsTipHidden = () => read(EARBUDS_TIP_KEY) === "1";
 export const hideEarbudsTip = () => write(EARBUDS_TIP_KEY, "1");
+
+// What the fighter is doing this round: shadowboxing, bag work or sparring. Remembered, because
+// picking the wrong one used to mean a bag round counted with the shadowboxing rules.
+export const STYLE_KEY = "victory_round_style";
+const STYLES = ["shadow", "bag", "sparring"];
+export const roundStyle = () => (STYLES.includes(read(STYLE_KEY)) ? read(STYLE_KEY) : "shadow");
+export const setRoundStyle = (style) => { if (STYLES.includes(style)) write(STYLE_KEY, style); };

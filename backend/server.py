@@ -1071,7 +1071,39 @@ async def register_full_video(video_data: RoundVideoUpload, user: dict = Depends
     )
     if not res.matched_count:
         raise HTTPException(404, "No scored round to attach this to")
+    await rescore_session(video_data.session_id, uid)
     return {"ok": True}
+
+
+# "Try again" on the results page when a round couldn't be scored: re-queues the rounds that
+# failed (or have been stuck for 5+ minutes). Never falls back to a self-score form.
+@api_router.post("/sessions/{session_id}/score-again")
+async def score_session_again(session_id: str, user: dict = Depends(get_current_user)):
+    uid = user["user_id"]
+    if _rate_limited(f"score_again:{uid}", 6, 3600):
+        raise HTTPException(429, "Too many tries. Give it a few minutes.")
+    if not GEMINI_API_KEY:
+        raise HTTPException(503, "Scoring isn't available right now")
+    stale = (datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat()
+    videos = await db.round_videos.find({"session_id": session_id, "user_id": uid, "analyzed": {"$ne": True},
+                                         "public_id": {"$exists": True, "$ne": ""}}, {"_id": 0}).to_list(50)
+    videos = [v for v in videos if v.get("scoring_state") != "pending" or (v.get("created_at") or "") < stale]
+    if not videos:
+        raise HTTPException(404, "No rounds left to score")
+    partner = user.get("training_partner") or {}
+    queued = 0
+    for v in videos:
+        quota = await check_and_consume_ai_tokens(user, "analyze_video")
+        if not quota["allowed"]:
+            raise HTTPException(402, "ai_quota_exceeded")
+        job = {"user_id": uid, "video_url": v["video_url"], "public_id": v["public_id"], "round_number": v.get("round_number", 1),
+               "partner_name": partner.get("name", "Coach"), "tone": partner.get("feedback_tone", "encouraging"),
+               "focus_areas": partner.get("focus_areas", ["Guard Position", "Head Movement"]),
+               "combo": (user.get("active_combo") or {}).get("label"), "goal": user.get("primary_goal")}
+        await _set_scoring_state(job, "pending")
+        await jobs.enqueue(db, "analyze_video", job, owner_id=uid)
+        queued += 1
+    return {"queued": queued}
 
 # Most endpoints get the plain user doc, which doesn't carry has_subscription, so the credit
 # meter looks the subscription up itself; otherwise paying members were metered like free users.
@@ -1387,33 +1419,49 @@ async def analyze_video_with_vision(request: Request, user: dict = Depends(get_c
     if body.get("background"):
         # Scoring takes up to a minute: answer now and let the app check back, so a phone that
         # drops signal mid-wait doesn't lose the round's score.
+        await _set_scoring_state(job, "pending")
         return {"job_id": await jobs.enqueue(db, "analyze_video", job, owner_id=user["user_id"]), "status": "queued"}
     return await _score_round_video(job)
+
+
+# Each filmed round says where its AI score is ("pending", "done" or "failed" with a reason), and
+# the session carries the overall state. The results page then shows the score, or a clear
+# "couldn't score this round" with a retry, instead of waiting for ever.
+async def _set_scoring_state(job: dict, state: str, reason: Optional[str] = None) -> None:
+    await db.round_videos.update_one({"video_url": job["video_url"], "user_id": job["user_id"]},
+                                     {"$set": {"scoring_state": state, "scoring_reason": reason}})
+    video = await db.round_videos.find_one({"video_url": job["video_url"], "user_id": job["user_id"]}, {"session_id": 1})
+    if video and video.get("session_id"):
+        await rescore_session(video["session_id"], job["user_id"])
 
 
 @jobs.handler("analyze_video")
 async def _score_round_video(job: dict) -> dict:
     user = {"user_id": job["user_id"]}
+    reason = None
     try:
         analysis = await analyze_round_video(job["public_id"], job["round_number"], job["partner_name"], job["tone"],
                                              job["focus_areas"], combo=job.get("combo"), goal=job.get("goal"))
     except Exception as e:
         logger.error(f"Video analysis error: {e}")
-        analysis = None
+        analysis, reason = None, "service"
         await db.video_scoring_errors.insert_one({"at": datetime.now(timezone.utc).isoformat(),
                                                   "error": f"{type(e).__name__}: {str(e)[:200]}"})
     else:
         if not analysis:
+            reason = "not_visible"
             await db.video_scoring_errors.insert_one({"at": datetime.now(timezone.utc).isoformat(),
                                                       "error": "The AI gave no usable result"})
     if not analysis:
         # An unscored round shouldn't cost the fighter anything.
         await refund_ai_tokens(user, "analyze_video")
+        await _set_scoring_state(job, "failed", reason)
         return generate_simulated_analysis(job["round_number"], job["partner_name"], job["focus_areas"])
 
     await db.round_videos.update_one(
         {"video_url": job["video_url"], "user_id": job["user_id"]},
         {"$set": {"analyzed": True, "analysis_results": analysis, "analyzed_at": datetime.now(timezone.utc).isoformat(),
+                  "scoring_state": "done", "scoring_reason": None,
                   # The real length from the video host, not the phone, so verified hours can't be inflated.
                   "video_seconds": await _video_seconds(job["public_id"])}}
     )
@@ -1446,9 +1494,15 @@ async def rescore_session(session_id: str, user_id: str) -> Optional[dict]:
         return None
     videos = await db.round_videos.find({"session_id": session_id, "user_id": user_id}, {"_id": 0}).to_list(100)
     dims, overall = aggregate_round_scores(videos)
+    states = [v.get("scoring_state") for v in videos]
+    failed = [v for v in videos if v.get("scoring_state") == "failed"]
     update = {"dimension_scores": dims, "overall_score": overall, "scored": overall is not None,
-              "rounds": [{"round_number": v["round_number"], "video_url": v["video_url"], "analysis": v.get("analysis_results"),
-                          "seconds": v.get("video_seconds")} for v in videos]}
+              "video_scoring": ("pending" if "pending" in states else "done" if overall is not None
+                                else "failed" if failed else None),
+              "video_scoring_reason": failed[-1].get("scoring_reason") if failed else None,
+              "rounds": [{"round_number": v["round_number"], "video_url": v["video_url"], "clip_url": v.get("clip_url"),
+                          "analysis": v.get("analysis_results"), "seconds": v.get("video_seconds"),
+                          "scoring_state": v.get("scoring_state")} for v in videos]}
     if overall is not None:
         update["scouting_report"] = build_scouting_report(dims, session_id, None, filmed=True)
         update["scored_late_at"] = datetime.now(timezone.utc).isoformat()
@@ -1577,6 +1631,10 @@ class LiveRound(BaseModel):
     head_moves: int = Field(0, ge=0, le=2000)
     airpods: bool = False
     timeline: List[float] = Field(default_factory=list, max_length=3000)
+    frames: int = Field(0, ge=0, le=500_000)
+    arm_frames: int = Field(0, ge=0, le=500_000)
+    max_angle: int = Field(0, ge=0, le=180)
+    style: Optional[Literal["shadow", "bag", "sparring"]] = None
 
 
 @api_router.post("/training/{session_id}/live-round")
@@ -3463,9 +3521,22 @@ async def health_video_scoring(request: Request):
     statuses = {}
     async for j in db.jobs.find({"kind": "analyze_video", "created_at": {"$gte": since}}, {"_id": 0, "status": 1}):
         statuses[j.get("status")] = statuses.get(j.get("status"), 0) + 1
+    # The promo filming account lives in its own database (demo_mode.py); count its jobs too.
+    demo_statuses, demo_phone = {}, []
+    if demo_mode.demo_emails():
+        token = demo_mode.enter(True)
+        try:
+            async for j in db.jobs.find({"kind": "analyze_video", "created_at": {"$gte": since}}, {"_id": 0, "status": 1}):
+                demo_statuses[j.get("status")] = demo_statuses.get(j.get("status"), 0) + 1
+            async for s in db.training_sessions.find({"video_problems.0": {"$exists": True}}, {"_id": 0, "video_problems": 1}).sort("created_at", -1).limit(5):
+                demo_phone.extend({k: p.get(k) for k in ("stage", "detail", "at")} for p in s.get("video_problems", []))
+        finally:
+            demo_mode.leave(token)
     ranked = await _gemini_models() if GEMINI_API_KEY else {"full": [], "lite": []}
     return {"phone_steps": sorted(phone, key=lambda p: p.get("at") or "", reverse=True)[:5],
             "ai_errors": ai, "scoring_jobs_last_2_days": statuses,
+            "demo_account": {"scoring_jobs_last_2_days": demo_statuses,
+                             "phone_steps": sorted(demo_phone, key=lambda p: p.get("at") or "", reverse=True)[:5]},
             "models": {"scoring_plan": [m for m, _ in ai_models.video_plan(ranked, GEMINI_VIDEO_MODEL or None)],
                        "chat": ai_models.chat_model(ranked, GEMINI_HELP_MODEL or None),
                        "available": ranked["full"][:6] + ranked["lite"][:3]}}
