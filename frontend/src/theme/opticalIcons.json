@@ -54,7 +54,6 @@
   "FlipHorizontal",
   "Footprints",
   "Gavel",
-  "Ghost",
   "Gift",
   "Globe",
   "GraduationCap",
@@ -227,10 +226,6 @@
   "lucide-flask-conical": [
    0,
    -6
-  ],
-  "lucide-ghost": [
-   0,
-   -4.8
   ],
   "lucide-graduation-cap": [
    -3.1,

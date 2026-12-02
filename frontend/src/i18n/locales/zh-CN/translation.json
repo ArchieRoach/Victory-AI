@@ -2589,7 +2589,9 @@
       "recordShort": "AI 评分需要",
       "liveCoachShort": "在手机上数出拳",
       "creatorShortOn": "视频可直接发布",
-      "creatorShortOff": "屏幕显示全部数据"
+      "creatorShortOff": "屏幕显示全部数据",
+      "liveCoachShortCalls": "组合口令会根据你调整，在手机上完成",
+      "last10Short": "最后10秒，全力以赴！"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",
@@ -3513,7 +3515,8 @@
         "up": "比上次高 {{points}}",
         "combo": "你打出了 {{n}} 拳组合",
         "punches": "打出 {{n}} 拳",
-        "done": "回合完成。最难的已经过去。"
+        "done": "回合完成。最难的已经过去。",
+        "guard": "本回合 {{pct}}% 的时间护住了"
       },
       "peak": {
         "boss": "击败首领！",
@@ -3559,7 +3562,21 @@
         "rounds": "单次最多回合",
         "minutesOf": "最长{{kind}}训练（分钟）",
         "minutes": "最长训练（分钟）"
-      }
+      },
+      "fail": {
+        "notRecorded": "这一回合没有录像，所以没有 AI 评分。请确认视频已打开并允许使用相机。",
+        "sendFailed": "回合没能发送：信号断了。它已保存在你的手机上。",
+        "notVisible": "教练没能看清你。请站在离手机 1.5–2 米处，让整个上半身入镜。",
+        "timeout": "评分时间太长了。",
+        "service": "评分服务现在很忙。",
+        "title": "这一回合无法评分",
+        "retry": "再试一次"
+      },
+      "noVideoToScore": "这一回合没有可评分的视频。",
+      "retryFailed": "无法重新开始评分，请一分钟后再试。",
+      "compareLine": "把这一回合和职业选手的放在一起看。",
+      "saveFailed": "训练还没能保存：信号断了。",
+      "savingInline": "正在保存训练…"
     }
   },
   "feedback": {

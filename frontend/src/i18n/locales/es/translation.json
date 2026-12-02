@@ -2589,7 +2589,9 @@
       "recordShort": "Necesario para tu nota de IA",
       "liveCoachShort": "Cuenta golpes en tu móvil",
       "creatorShortOn": "Vídeo listo para publicar",
-      "creatorShortOff": "Todos los datos en pantalla"
+      "creatorShortOff": "Todos los datos en pantalla",
+      "liveCoachShortCalls": "Las combinaciones se adaptan a ti, en tu móvil",
+      "last10Short": "Últimos 10, ¡a tope!"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Enlace copiado: envíaselo a un padre o madre",
@@ -3513,7 +3515,8 @@
         "up": "{{points}} más que la última vez",
         "combo": "Conectaste una combinación de {{n}} golpes",
         "punches": "{{n}} golpes lanzados",
-        "done": "Asalto hecho. Eso es lo más difícil."
+        "done": "Asalto hecho. Eso es lo más difícil.",
+        "guard": "Guardia arriba el {{pct}}% del asalto"
       },
       "peak": {
         "boss": "¡Jefe derrotado!",
@@ -3559,7 +3562,21 @@
         "rounds": "Más asaltos en una sesión",
         "minutesOf": "Sesión de {{kind}} más larga (min)",
         "minutes": "Sesión más larga (min)"
-      }
+      },
+      "fail": {
+        "notRecorded": "Este asalto no se grabó, así que no hay nota de IA. Comprueba que el vídeo está activado y permite la cámara.",
+        "sendFailed": "No se pudo enviar tu asalto: se cortó la señal. Está guardado en tu móvil.",
+        "notVisible": "Tu entrenador no te vio con suficiente claridad. Ponte a 1,5–2 m del móvil con todo el torso en imagen.",
+        "timeout": "La puntuación está tardando demasiado.",
+        "service": "El servicio de puntuación está ocupado ahora.",
+        "title": "No pudimos puntuar este asalto",
+        "retry": "Intentar de nuevo"
+      },
+      "noVideoToScore": "No hay vídeo de este asalto para puntuar.",
+      "retryFailed": "No se pudo volver a puntuar. Inténtalo en un minuto.",
+      "compareLine": "Mira este asalto junto al de un profesional.",
+      "saveFailed": "Aún no se pudo guardar tu sesión: se cortó la señal.",
+      "savingInline": "Guardando tu sesión…"
     }
   },
   "feedback": {

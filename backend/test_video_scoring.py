@@ -157,6 +157,43 @@ def test_a_score_that_arrives_after_the_results_page_lands_on_the_saved_session(
     assert saved["rounds"][0]["analysis"]["dimension_scores"]
 
 
+def test_a_round_that_cant_be_scored_says_so_and_can_be_tried_again():
+    # Never a silent wait: the saved session says "failed" with a reason, and Try again re-queues it.
+    current["user"] = {"user_id": "u8", "training_partner": {"name": "Coach K"}, "has_subscription": True}
+    url = "https://res.cloudinary.com/victorycloud/video/upload/rounds/fail.mp4"
+    run(server.db.sessions.insert_one({"session_id": "train_fail", "user_id": "u8", "scored": False, "overall_score": None,
+                                       "record_video": True, "kind": "standard", "dimension_scores": []}))
+    client.post("/api/videos/register", json={"session_id": "train_fail", "round_number": 1, "video_url": url,
+                                              "public_id": "rounds/fail"})
+    use_gemini(RuntimeError("model down"))
+    client.post("/api/ai/analyze-video", json={"video_url": url, "round_number": 1, "background": True})
+    assert client.get("/api/sessions/train_fail").json()["video_scoring"] == "pending"
+    run(server.jobs.drain(server.db))
+    saved = client.get("/api/sessions/train_fail").json()
+    assert saved["video_scoring"] == "failed" and saved["video_scoring_reason"] == "service"
+    assert saved["rounds"][0]["video_url"] == url, "the round is still there for side by side"
+
+    use_gemini(GOOD)
+    r = client.post("/api/sessions/train_fail/score-again")
+    assert r.status_code == 200 and r.json()["queued"] == 1
+    run(server.jobs.drain(server.db))
+    saved = client.get("/api/sessions/train_fail").json()
+    assert saved["video_scoring"] == "done" and saved["scored"] is True
+    assert client.post("/api/sessions/train_fail/score-again").status_code == 404, "nothing left to score"
+
+
+def test_a_video_the_coach_cant_see_fails_with_a_clear_reason():
+    current["user"] = {"user_id": "u9", "training_partner": {"name": "Coach K"}, "has_subscription": True}
+    url = "https://res.cloudinary.com/victorycloud/video/upload/rounds/dark.mp4"
+    run(server.db.sessions.insert_one({"session_id": "train_dark", "user_id": "u9", "scored": False, "overall_score": None,
+                                       "record_video": True, "kind": "standard", "dimension_scores": []}))
+    client.post("/api/videos/register", json={"session_id": "train_dark", "round_number": 1, "video_url": url, "public_id": "rounds/dark"})
+    use_gemini({**GOOD, "boxer_visible": False})
+    client.post("/api/ai/analyze-video", json={"video_url": url, "round_number": 1, "background": True})
+    run(server.jobs.drain(server.db))
+    assert client.get("/api/sessions/train_dark").json()["video_scoring_reason"] == "not_visible"
+
+
 def test_competition_judge_reads_our_cloudinary_videos_only():
     assert cloudinary_video_public_id("https://res.cloudinary.com/victorycloud/video/upload/v1712/victory/comp/abc.mp4") == "victory/comp/abc"
     assert cloudinary_video_public_id("https://res.cloudinary.com/someoneelse/video/upload/v1/x.mp4") is None

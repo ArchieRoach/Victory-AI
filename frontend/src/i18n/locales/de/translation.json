@@ -2589,7 +2589,9 @@
       "recordShort": "Nötig für deine KI-Bewertung",
       "liveCoachShort": "Zählt Schläge auf deinem Handy",
       "creatorShortOn": "Video bereit zum Posten",
-      "creatorShortOff": "Alle Werte auf dem Bildschirm"
+      "creatorShortOff": "Alle Werte auf dem Bildschirm",
+      "liveCoachShortCalls": "Kombo-Ansagen passen sich dir an, auf deinem Handy",
+      "last10Short": "Letzte 10 – gib alles!"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link kopiert: schick ihn einem Elternteil",
@@ -3513,7 +3515,8 @@
         "up": "{{points}} besser als letztes Mal",
         "combo": "Du hast eine {{n}}er-Kombination gelandet",
         "punches": "{{n}} Schläge geschlagen",
-        "done": "Runde geschafft. Das ist das Schwerste."
+        "done": "Runde geschafft. Das ist das Schwerste.",
+        "guard": "Deckung oben in {{pct}}% der Runde"
       },
       "peak": {
         "boss": "Boss besiegt!",
@@ -3559,7 +3562,21 @@
         "rounds": "Meiste Runden in einer Session",
         "minutesOf": "Längste {{kind}}-Session (Min.)",
         "minutes": "Längste Session (Min.)"
-      }
+      },
+      "fail": {
+        "notRecorded": "Diese Runde wurde nicht aufgenommen, daher gibt es keine KI-Bewertung. Prüfe, ob Video an ist, und erlaube die Kamera.",
+        "sendFailed": "Deine Runde konnte nicht gesendet werden: das Signal ist abgebrochen. Sie ist auf deinem Handy gespeichert.",
+        "notVisible": "Dein Coach konnte dich nicht deutlich genug sehen. Stell dich 1,5 bis 2 m vor das Handy, mit dem ganzen Oberkörper im Bild.",
+        "timeout": "Die Bewertung dauert zu lange.",
+        "service": "Der Bewertungsdienst ist gerade ausgelastet.",
+        "title": "Wir konnten diese Runde nicht bewerten",
+        "retry": "Nochmal versuchen"
+      },
+      "noVideoToScore": "Von dieser Runde gibt es kein Video zum Bewerten.",
+      "retryFailed": "Bewertung konnte nicht neu gestartet werden. Versuch es gleich nochmal.",
+      "compareLine": "Sieh dir diese Runde neben der eines Profis an.",
+      "saveFailed": "Deine Session konnte noch nicht gespeichert werden: das Signal ist abgebrochen.",
+      "savingInline": "Deine Session wird gespeichert…"
     }
   },
   "feedback": {

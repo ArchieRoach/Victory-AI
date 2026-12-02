@@ -7,11 +7,17 @@ const L_SHOULDER = 11, R_SHOULDER = 12, L_ELBOW = 13, R_ELBOW = 14, L_WRIST = 15
 
 const EXTENDED_DEG = 150;   // elbow this straight = a punch landing
 const RETRACTED_DEG = 115;  // and back to this bent = hand returned
+// On a bag the glove lands before the arm locks out, so a punch counts at a less straight elbow.
+export const BAG = { extendedDeg: 135, retractedDeg: 105 };
 const COMBO_GAP_MS = 800;
 const GUARD_DROP_MS = 400;
 const HEAD_OUT = 0.35;      // nose off the shoulder midline, in shoulder widths
 const HEAD_BACK = 0.15;
 const MIN_VISIBILITY = 0.5;
+// Gloves blur the wrist and side-on the far arm is half hidden, so arm points need less certainty
+// than shoulders. Without this a side-on bag round counted nothing at all.
+const ARM_VISIBILITY = 0.3;
+const SIDE_ON_WIDTH = 0.05; // shoulders this close together in the picture = side-on to the camera
 
 const sub = (a, b) => [a.x - b.x, a.y - b.y, (a.z || 0) - (b.z || 0)];
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
@@ -24,9 +30,9 @@ export function elbowAngle(shoulder, elbow, wrist) {
   return (Math.acos(Math.max(-1, Math.min(1, dot(a, b) / d))) * 180) / Math.PI;
 }
 
-const visible = (p) => p && (p.visibility == null || p.visibility >= MIN_VISIBILITY);
+const visible = (p, min = MIN_VISIBILITY) => p && (p.visibility == null || p.visibility >= min);
 
-export function createTracker() {
+export function createTracker({ extendedDeg = EXTENDED_DEG, retractedDeg = RETRACTED_DEG } = {}) {
   const hands = { left: { extended: false }, right: { extended: false } };
   const guard = { downSince: null, counted: false };
   const head = { out: false };
@@ -36,27 +42,30 @@ export function createTracker() {
   let cameraHead = true;
 
   const stats = { punches: 0, left: 0, right: 0, bestCombo: 0, guardDrops: 0, headMoves: 0, guardPct: null, inFrame: false, timeline: [] };
+  // What the camera could actually see, so a round with no punches can say why (never a silent 0%).
+  const seen = { frames: 0, armFrames: 0, maxAngle: 0 };
 
   // image: normalised landmarks; world: metres. t: ms since round start. Returns events
   // ("punch", "combo", "guard_drop", "head_move") for cues.
   function update(image, world, t) {
     const events = [];
-    if (!image || !world || !visible(image[L_SHOULDER]) || !visible(image[R_SHOULDER])) {
+    if (image && world) seen.frames += 1;
+    const arms = [["left", L_SHOULDER, L_ELBOW, L_WRIST], ["right", R_SHOULDER, R_ELBOW, R_WRIST]]
+      .filter(([, s, e, w]) => image && world && visible(image[s], ARM_VISIBILITY) && visible(image[e], ARM_VISIBILITY) && visible(image[w], ARM_VISIBILITY));
+    const bothShoulders = image && world && visible(image[L_SHOULDER]) && visible(image[R_SHOULDER]);
+    if (!arms.length && !bothShoulders) {
       stats.inFrame = false;
       return events;
     }
     stats.inFrame = true;
-    framesSeen += 1;
-
-    const shoulderW = Math.abs(image[L_SHOULDER].x - image[R_SHOULDER].x) || 0.0001;
-    const shoulderY = (image[L_SHOULDER].y + image[R_SHOULDER].y) / 2;
+    if (arms.length) seen.armFrames += 1;
     let anyExtended = false;
 
-    for (const [side, s, e, w] of [["left", L_SHOULDER, L_ELBOW, L_WRIST], ["right", R_SHOULDER, R_ELBOW, R_WRIST]]) {
-      if (!visible(image[w]) || !visible(image[e])) continue;
+    for (const [side, s, e, w] of arms) {
       const angle = elbowAngle(world[s], world[e], world[w]);
+      if (angle > seen.maxAngle) seen.maxAngle = Math.round(angle);
       const hand = hands[side];
-      if (!hand.extended && angle >= EXTENDED_DEG) {
+      if (!hand.extended && angle >= extendedDeg) {
         hand.extended = true;
         stats.punches += 1;
         stats[side] += 1;
@@ -66,11 +75,17 @@ export function createTracker() {
         if (combo > stats.bestCombo) stats.bestCombo = combo;
         events.push("punch");
         if (combo === 4) events.push("combo");
-      } else if (hand.extended && angle <= RETRACTED_DEG) {
+      } else if (hand.extended && angle <= retractedDeg) {
         hand.extended = false;
       }
       if (hand.extended) anyExtended = true;
     }
+
+    // Guard and head movement need both shoulders in view (front-on); side-on they're skipped.
+    if (!bothShoulders) return events;
+    framesSeen += 1;
+    const shoulderW = Math.abs(image[L_SHOULDER].x - image[R_SHOULDER].x) || 0.0001;
+    const shoulderY = (image[L_SHOULDER].y + image[R_SHOULDER].y) / 2;
 
     // Guard: both wrists at or above shoulder height while not punching.
     const wristsSeen = visible(image[L_WRIST]) && visible(image[R_WRIST]);
@@ -90,7 +105,7 @@ export function createTracker() {
     }
     if (framesSeen) stats.guardPct = Math.round((framesGuardUp / framesSeen) * 100);
 
-    if (cameraHead && visible(image[NOSE])) {
+    if (cameraHead && shoulderW >= SIDE_ON_WIDTH && visible(image[NOSE])) {
       const mid = (image[L_SHOULDER].x + image[R_SHOULDER].x) / 2;
       const off = Math.abs(image[NOSE].x - mid) / shoulderW;
       if (!head.out && off >= HEAD_OUT) {
@@ -111,7 +126,7 @@ export function createTracker() {
     stats.headMoves += 1;
   }
 
-  const snapshot = () => ({ ...stats, timeline: [...stats.timeline] });
+  const snapshot = () => ({ ...stats, timeline: [...stats.timeline], seen: { ...seen } });
   return { update, addHeadMove, snapshot };
 }
 

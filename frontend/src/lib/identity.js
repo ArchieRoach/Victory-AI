@@ -1,21 +1,15 @@
 // Between rounds the fighter gets one specific, earned line about the round they just did,
 // framed as who they are rather than what they did (self-perception: we believe what
 // we've seen ourselves do). Only live counts are used, and nothing is said without evidence.
-export function roundPraise(round, ghostPunches = null) {
-  if (!round || !round.punches) return null;
-  if (ghostPunches != null && round.punches > ghostPunches) {
-    return `${round.punches} punches, beating your best round (${ghostPunches}). Your engine's getting bigger.`;
-  }
+export function roundPraise(round) {
+  if (!round) return null;
   if (round.guardPct != null && round.guardPct >= 80) {
     return `Guard up ${round.guardPct}% of that round. You keep your hands home.`;
-  }
-  if (round.bestCombo >= 5) {
-    return `A ${round.bestCombo}-punch combination in there. You punch in bunches.`;
   }
   if (round.headMoves >= 15) {
     return `${round.headMoves} head movements. You're making yourself hard to hit.`;
   }
-  return `${round.punches} punches thrown. That's work in the bank.`;
+  return null;
 }
 
 export const ordinal = (n) => {

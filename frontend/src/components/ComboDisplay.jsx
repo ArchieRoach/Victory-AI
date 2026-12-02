@@ -42,24 +42,24 @@ export function ComboDisplay({ combo, stance, startedAt, getPunches, overlay = f
   return (
     <div
       className={overlay
-        ? "absolute inset-x-0 bottom-0 pt-10 pb-3 px-2 text-center bg-gradient-to-t from-black/80 via-black/50 to-transparent"
+        ? "absolute inset-x-0 bottom-0 pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-2 text-center bg-gradient-to-t from-black/75 via-black/40 to-transparent"
         : "w-full text-center"}
       data-testid="combo-call" aria-live="polite" aria-label={tokens.map((t) => t.name).join(", ")}
     >
-      <p className={`font-mono font-extrabold leading-none flex flex-wrap items-end justify-center gap-x-1 ${overlay ? "text-5xl" : "text-7xl"}`}>
+      <p className={`font-mono font-extrabold leading-none flex flex-wrap items-end justify-center gap-x-1 ${overlay ? "text-3xl" : "text-7xl"}`}>
         {tokens.map((tk, i) => (
           <span key={tk.key} className="flex items-end whitespace-nowrap">
             {i > 0 && <span className="text-victory-muted/60 px-0.5">-</span>}
             <span className={`${colour(tk)} inline-block origin-bottom motion-safe:transition-transform motion-safe:duration-150 ${
               i === idx ? "scale-125" : i < idx ? "opacity-35" : "opacity-80"
-            } ${tk.punch ? "" : overlay ? "text-2xl" : "text-4xl"}`}>
+            } ${tk.punch ? "" : overlay ? "text-lg" : "text-4xl"}`}>
               {tk.punch ? tk.label : tk.label.toUpperCase()}
             </span>
           </span>
         ))}
       </p>
       {cur && (
-        <p className={`font-heading font-extrabold mt-3 ${colour(cur)} ${overlay ? "text-xl" : "text-3xl"}`} data-testid="combo-now">{cur.name}</p>
+        <p className={`font-heading font-extrabold ${overlay ? "mt-1" : "mt-3"} ${colour(cur)} ${overlay ? "text-base" : "text-3xl"}`} data-testid="combo-now">{cur.name}</p>
       )}
       <p className={`text-victory-muted mt-1 ${overlay ? "text-xs text-white/80" : "text-base"}`} data-testid="combo-next">
         {!next ? tx("ui.comboDisplay.last", "Last one")

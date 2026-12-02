@@ -2589,7 +2589,9 @@
       "recordShort": "Nécessaire pour ton score IA",
       "liveCoachShort": "Compte les coups sur ton téléphone",
       "creatorShortOn": "Vidéo prête à publier",
-      "creatorShortOff": "Toutes les stats à l'écran"
+      "creatorShortOff": "Toutes les stats à l'écran",
+      "liveCoachShortCalls": "Les enchaînements s'adaptent à toi, sur ton téléphone",
+      "last10Short": "10 dernières secondes, à fond !"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Lien copié : envoie-le à un parent",
@@ -3513,7 +3515,8 @@
         "up": "+{{points}} par rapport à la dernière fois",
         "combo": "Tu as placé un enchaînement de {{n}} coups",
         "punches": "{{n}} coups portés",
-        "done": "Round terminé. C'est le plus dur."
+        "done": "Round terminé. C'est le plus dur.",
+        "guard": "Garde haute {{pct}}% du round"
       },
       "peak": {
         "boss": "Boss battu !",
@@ -3559,7 +3562,21 @@
         "rounds": "Le plus de rounds en une séance",
         "minutesOf": "Plus longue séance de {{kind}} (min)",
         "minutes": "Plus longue séance (min)"
-      }
+      },
+      "fail": {
+        "notRecorded": "Ce round n'a pas été filmé, donc pas de score IA. Vérifie que la vidéo est activée et autorise la caméra.",
+        "sendFailed": "Ton round n'a pas pu être envoyé : le signal a coupé. Il est enregistré sur ton téléphone.",
+        "notVisible": "Ton coach ne t'a pas vu assez clairement. Place-toi à 1,5–2 m du téléphone, tout le haut du corps dans l'image.",
+        "timeout": "Le score prend trop de temps.",
+        "service": "Le service de score est occupé pour l'instant.",
+        "title": "Impossible de noter ce round",
+        "retry": "Réessayer"
+      },
+      "noVideoToScore": "Il n'y a pas de vidéo de ce round à noter.",
+      "retryFailed": "Impossible de relancer le score. Réessaie dans une minute.",
+      "compareLine": "Regarde ce round à côté de celui d'un pro.",
+      "saveFailed": "Ta séance n'a pas encore pu être enregistrée : le signal a coupé.",
+      "savingInline": "Enregistrement de ta séance…"
     }
   },
   "feedback": {

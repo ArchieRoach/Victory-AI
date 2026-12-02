@@ -2931,7 +2931,9 @@
       "recordShort": "Needed for your AI score",
       "liveCoachShort": "Counts punches on your phone",
       "creatorShortOn": "Video ready to post",
-      "creatorShortOff": "Every stat on screen"
+      "creatorShortOff": "Every stat on screen",
+      "liveCoachShortCalls": "Combo calls adapt to you, on your phone",
+      "last10Short": "Last 10 — finish strong!"
     },
     "trendingClipsPage": {
       "viral": "VIRAL",
@@ -3529,7 +3531,8 @@
         "up": "Up {{points}} on last time",
         "combo": "You landed a {{n}}-punch combination",
         "punches": "{{n}} punches thrown",
-        "done": "Round done. That's the hardest part."
+        "done": "Round done. That's the hardest part.",
+        "guard": "Guard up {{pct}}% of the round"
       },
       "peak": {
         "boss": "Boss beaten!",
@@ -3575,7 +3578,21 @@
         "rounds": "Most rounds in a session",
         "minutesOf": "Longest {{kind}} session (min)",
         "minutes": "Longest session (min)"
-      }
+      },
+      "fail": {
+        "notRecorded": "This round wasn't recorded, so there's no AI score. Check video is on and allow the camera.",
+        "sendFailed": "Your round couldn't be sent: the signal dropped. It's saved on your phone.",
+        "notVisible": "Your coach couldn't see you clearly enough to score. Stand 1.5 to 2 m from the phone with your whole upper body in shot.",
+        "timeout": "Scoring is taking too long.",
+        "service": "The scoring service is busy right now.",
+        "title": "We couldn't score this round",
+        "retry": "Try again"
+      },
+      "noVideoToScore": "There's no video of this round to score.",
+      "retryFailed": "Couldn't start scoring again. Try in a minute.",
+      "compareLine": "Watch this round next to a pro's.",
+      "saveFailed": "Couldn't save your session yet: the signal dropped.",
+      "savingInline": "Saving your session…"
     }
   },
   "lib": {

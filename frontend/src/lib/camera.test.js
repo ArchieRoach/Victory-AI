@@ -56,3 +56,22 @@ test("a camera that can't say which way it faces falls back to a preference", as
   navigator.mediaDevices.getUserMedia = jest.fn(async () => { const e = new Error("denied"); e.name = "NotAllowedError"; throw e; });
   await expect(openTrainingCamera("user")).rejects.toThrow("denied");
 });
+
+test("if the phone hands over the back camera when the front was asked for, it switches to the front lens", async () => {
+  const { openTrainingCamera } = require("./camera");
+  const stop = jest.fn();
+  const fake = (facingMode, label) => ({ getTracks: () => [{ stop }], getVideoTracks: () => [{ label, getSettings: () => ({ facingMode }), getCapabilities: () => ({}) }] });
+  const asked = [];
+  navigator.mediaDevices.getUserMedia = jest.fn(async ({ video }) => {
+    asked.push(video.deviceId || video.facingMode);
+    return video.deviceId ? fake("user", "Front Camera") : fake("environment", "Back Camera");
+  });
+  navigator.mediaDevices.enumerateDevices = jest.fn(async () => [
+    { kind: "videoinput", deviceId: "back1", label: "Back Camera" },
+    { kind: "videoinput", deviceId: "front1", label: "Front Camera" },
+  ]);
+  const stream = await openTrainingCamera("user");
+  expect(asked[1]).toEqual({ exact: "front1" });
+  expect(stream.getVideoTracks()[0].getSettings().facingMode).toBe("user");
+  expect(stop).toHaveBeenCalled();
+});

@@ -2589,7 +2589,9 @@
       "recordShort": "Necessário para sua nota de IA",
       "liveCoachShort": "Conta socos no seu celular",
       "creatorShortOn": "Vídeo pronto para postar",
-      "creatorShortOff": "Todos os dados na tela"
+      "creatorShortOff": "Todos os dados na tela",
+      "liveCoachShortCalls": "Os combos se adaptam a você, no seu celular",
+      "last10Short": "Últimos 10, com tudo!"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link copiado: envie para um responsável",
@@ -3513,7 +3515,8 @@
         "up": "{{points}} acima da última vez",
         "combo": "Você acertou uma combinação de {{n}} socos",
         "punches": "{{n}} socos dados",
-        "done": "Round feito. Essa é a parte mais difícil."
+        "done": "Round feito. Essa é a parte mais difícil.",
+        "guard": "Guarda alta em {{pct}}% do round"
       },
       "peak": {
         "boss": "Chefe derrotado!",
@@ -3559,7 +3562,21 @@
         "rounds": "Mais rounds numa sessão",
         "minutesOf": "Sessão de {{kind}} mais longa (min)",
         "minutes": "Sessão mais longa (min)"
-      }
+      },
+      "fail": {
+        "notRecorded": "Este round não foi gravado, então não há nota de IA. Veja se o vídeo está ligado e permita a câmera.",
+        "sendFailed": "Não deu para enviar seu round: o sinal caiu. Ele está salvo no seu celular.",
+        "notVisible": "Seu treinador não te viu com clareza. Fique a 1,5–2 m do celular com o tronco inteiro na imagem.",
+        "timeout": "A nota está demorando demais.",
+        "service": "O serviço de notas está ocupado agora.",
+        "title": "Não conseguimos avaliar este round",
+        "retry": "Tentar de novo"
+      },
+      "noVideoToScore": "Não há vídeo deste round para avaliar.",
+      "retryFailed": "Não deu para avaliar de novo. Tente em um minuto.",
+      "compareLine": "Veja este round ao lado do de um profissional.",
+      "saveFailed": "Ainda não deu para salvar sua sessão: o sinal caiu.",
+      "savingInline": "Salvando sua sessão…"
     }
   },
   "feedback": {
