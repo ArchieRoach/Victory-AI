@@ -202,25 +202,6 @@ export default function SessionResultsPage() {
   );
 
   const getCategoryAverage = (dims) => {
-    if (!session) {
-    if (!fromSave) return null;
-    return (
-      <div className="min-h-screen bg-victory-bg pb-nav" data-testid="session-results-page">
-        <main className="p-4 space-y-4">
-          {saveFailed ? (
-            <section className="victory-card p-4 space-y-3 border-victory-orange/40" role="alert" data-testid="save-failed">
-              <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.results.saveFailed", "Couldn't save your session yet: the signal dropped.")}</p>
-              <button type="button" onClick={retrySave} className="victory-btn-primary w-full">{tx("ui.results.fail.retry", "Try again")}</button>
-            </section>
-          ) : (
-            <p className="text-center text-victory-muted text-sm pt-8" aria-live="polite" data-testid="saving-inline">{tx("ui.results.savingInline", "Saving your session…")}</p>
-          )}
-          {location.state?.pendingScore && <ScoreComing sessionId={routeSessionId} />}
-        </main>
-        <BottomNav />
-      </div>
-    );
-  }
     const scores = session.dimension_scores.filter((d) => dims.includes(d.dimension_name) && d.score !== null).map((d) => d.score);
     if (!scores.length) return null;
     return scores.reduce((a, b) => a + b, 0) / scores.length;
@@ -386,7 +367,28 @@ export default function SessionResultsPage() {
     toast.success(tx("ui.sessionResultsPage.scorecardSaved", "Scorecard saved!"));
   };
 
-  if (!session) return null;
+  // Straight from training the save can take a few seconds. Never a blank screen: say the session
+  // is done straight away, and show the save and the score on their way.
+  if (!session) {
+    if (!fromSave) return null;
+    return (
+      <div className="min-h-screen bg-victory-bg pb-nav" data-testid="session-results-page">
+        <main className="p-4 space-y-4">
+          <h1 className="text-2xl font-heading font-extrabold text-victory-text text-center pt-6">{t("results.sessionComplete")}</h1>
+          {saveFailed ? (
+            <section className="victory-card p-4 space-y-3 border-victory-orange/40" role="alert" data-testid="save-failed">
+              <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.results.saveFailed", "Couldn't save your session yet: the signal dropped.")}</p>
+              <button type="button" onClick={retrySave} className="victory-btn-primary w-full">{tx("ui.results.fail.retry", "Try again")}</button>
+            </section>
+          ) : (
+            <p className="text-center text-victory-muted text-sm" aria-live="polite" data-testid="saving-inline">{tx("ui.results.savingInline", "Saving your session…")}</p>
+          )}
+          {location.state?.pendingScore && <ScoreComing sessionId={routeSessionId} />}
+        </main>
+        <BottomNav />
+      </div>
+    );
+  }
 
   const scoreDiff = getScoreDifference();
   const isFirstSession = sessions.length <= 1;
