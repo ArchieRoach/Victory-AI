@@ -414,23 +414,27 @@ export default function SessionResultsPage() {
       <main className="p-4 space-y-6">
         {/* Header Message */}
         <section className="text-center py-2">
-          <div className="relative inline-flex items-center justify-center w-32 h-32 mb-4">
-            <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 128 128">
-              <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-lime/10" strokeWidth="6"/>
-              <circle
-                cx="64" cy="64" r="56"
-                fill="none" className="stroke-victory-lime" strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={`${((isScored ? session.overall_score : 0) / 10) * 351.86} 351.86`}
-              />
-            </svg>
-            <div>
-              <p className={`font-heading font-extrabold text-4xl leading-none ${isScored ? "text-victory-lime" : "text-victory-muted"}`}>
-                {isScored ? session.overall_score.toFixed(1) : "—"}
-              </p>
-              <p className="text-victory-muted text-[10px] text-center font-mono">{isScored ? "/10" : tx("ui.sessionResultsPage.logged", "logged")}</p>
+          {/* The ring only appears once there's a score to put in it; an empty ring is space
+              that says nothing (the score-on-its-way card below covers the wait). */}
+          {isScored && (
+            <div className="relative inline-flex items-center justify-center w-32 h-32 mb-4" data-testid="score-ring">
+              <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 128 128">
+                <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-lime/10" strokeWidth="6"/>
+                <circle
+                  cx="64" cy="64" r="56"
+                  fill="none" className="stroke-victory-lime" strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={`${(session.overall_score / 10) * 351.86} 351.86`}
+                />
+              </svg>
+              <div>
+                <p className="font-heading font-extrabold text-4xl leading-none text-victory-lime">
+                  {session.overall_score.toFixed(1)}
+                </p>
+                <p className="text-victory-muted text-[10px] text-center font-mono">/10</p>
+              </div>
             </div>
-          </div>
+          )}
           {isFirstSession ? (
             <>
               <h1 className="text-2xl font-heading font-extrabold text-victory-text mb-2">
