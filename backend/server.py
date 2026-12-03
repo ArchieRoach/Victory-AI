@@ -3522,7 +3522,7 @@ async def health_video_scoring(request: Request):
     async for j in db.jobs.find({"kind": "analyze_video", "created_at": {"$gte": since}}, {"_id": 0, "status": 1}):
         statuses[j.get("status")] = statuses.get(j.get("status"), 0) + 1
     # The promo filming account lives in its own database (demo_mode.py); count its jobs too.
-    demo_statuses, demo_phone = {}, []
+    demo_statuses, demo_phone, demo_ai = {}, [], []
     if demo_mode.demo_emails():
         token = demo_mode.enter(True)
         try:
@@ -3530,12 +3530,13 @@ async def health_video_scoring(request: Request):
                 demo_statuses[j.get("status")] = demo_statuses.get(j.get("status"), 0) + 1
             async for s in db.training_sessions.find({"video_problems.0": {"$exists": True}}, {"_id": 0, "video_problems": 1}).sort("created_at", -1).limit(5):
                 demo_phone.extend({k: p.get(k) for k in ("stage", "detail", "at")} for p in s.get("video_problems", []))
+            demo_ai = await db.video_scoring_errors.find({}, {"_id": 0}).sort("at", -1).to_list(5)
         finally:
             demo_mode.leave(token)
     ranked = await _gemini_models() if GEMINI_API_KEY else {"full": [], "lite": []}
     return {"phone_steps": sorted(phone, key=lambda p: p.get("at") or "", reverse=True)[:5],
             "ai_errors": ai, "scoring_jobs_last_2_days": statuses,
-            "demo_account": {"scoring_jobs_last_2_days": demo_statuses,
+            "demo_account": {"scoring_jobs_last_2_days": demo_statuses, "ai_errors": demo_ai,
                              "phone_steps": sorted(demo_phone, key=lambda p: p.get("at") or "", reverse=True)[:5]},
             "models": {"scoring_plan": [m for m, _ in ai_models.video_plan(ranked, GEMINI_VIDEO_MODEL or None)],
                        "chat": ai_models.chat_model(ranked, GEMINI_HELP_MODEL or None),
