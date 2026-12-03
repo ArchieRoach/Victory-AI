@@ -3177,7 +3177,9 @@
       "back2": "Zurück",
       "startNow": "Jetzt starten",
       "loading": "Freihändiger Start wird vorbereitet…",
-      "noAuto": "Freihändiger Start funktioniert auf diesem Handy nicht. Tippe auf Jetzt starten."
+      "noAuto": "Freihändiger Start funktioniert auf diesem Handy nicht. Tippe auf Jetzt starten.",
+      "okSpoken": "Du bist im Bild. Halt still.",
+      "searchingSpoken": "Stell dich so hin, dass die Kamera dich sieht."
     },
     "shareRound": {
       "button": "Teile deine Runde",

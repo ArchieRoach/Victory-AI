@@ -3193,7 +3193,9 @@
       "back2": "Back",
       "startNow": "Start now",
       "loading": "Getting hands-free start ready…",
-      "noAuto": "Hands-free start isn't working on this phone. Tap Start now."
+      "noAuto": "Hands-free start isn't working on this phone. Tap Start now.",
+      "okSpoken": "You're in frame. Hold still.",
+      "searchingSpoken": "Stand where the camera can see you."
     },
     "shareRound": {
       "button": "Share your round",
