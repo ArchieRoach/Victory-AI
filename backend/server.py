@@ -1445,6 +1445,17 @@ async def _score_round_video(job: dict) -> dict:
     except Exception as e:
         logger.error(f"Video analysis error: {e}")
         analysis, reason = None, "service"
+        if ai_out_of_credit(e):
+            reason = "billing"
+            await alert_founders(
+                "gemini_credit", "Victory AI: round scoring has stopped (Google AI credit ran out)",
+                "<p>Google's AI (Gemini) refused to score a round because the prepaid credit is used up. "
+                "Until it's topped up, <b>no filmed round can be scored</b>; fighters see "
+                "\"Scoring is paused right now\" with a Try again button.</p>"
+                "<p><b>Fix:</b> go to <a href=\"https://ai.studio/projects\">ai.studio/projects</a> → the Victory AI "
+                "project → Billing, top up, and switch on auto-reload so it doesn't run dry again.</p>"
+                f"<p style=\"color:#888\">Google said: {html.escape(str(e)[:300])}</p>"
+                f"<p style=\"color:#888\">You'll get at most one of these every {ALERT_COOLDOWN_HOURS} hours.</p>")
         await db.video_scoring_errors.insert_one({"at": datetime.now(timezone.utc).isoformat(),
                                                   "error": f"{type(e).__name__}: {str(e)[:200]}"})
     else:
@@ -6868,6 +6879,32 @@ async def send_daily_report(now: datetime) -> bool:
     await _queue_email(daily_report_email(await waitlist_signups(), await founder_spots(), launch_info(), day,
                                           await recent_sources(1), await recent_sources(7)))
     return True
+
+
+# A paid service running dry (e.g. Google's AI prepaid credit) stops every user's scoring at once,
+# so the founders hear about it straight away: one email, then at most one per cooldown window.
+ALERT_COOLDOWN_HOURS = 6
+
+
+async def alert_founders(key: str, subject: str, html_body: str) -> bool:
+    if not DAILY_REPORT_EMAILS or not RESEND_API_KEY:
+        return False
+    now = datetime.now(timezone.utc)
+    cutoff = (now - timedelta(hours=ALERT_COOLDOWN_HOURS)).isoformat()
+    try:
+        # Claims the alert only if none was sent within the cooldown; otherwise the upsert hits the
+        # existing _id and fails, so two failing jobs can't both send.
+        await db.counters.update_one({"_id": f"alert:{key}", "at": {"$lt": cutoff}}, {"$set": {"at": now.isoformat()}}, upsert=True)
+    except Exception:
+        return False
+    for to in DAILY_REPORT_EMAILS:
+        await _send_email(to, subject, html_body)
+    return True
+
+
+def ai_out_of_credit(err: Exception) -> bool:
+    text = str(err).lower()
+    return getattr(err, "code", None) == 402 or "prepayment credits" in text or ("billing" in text and "exhaust" in text)
 
 
 async def _daily_report_loop():

@@ -3570,7 +3570,8 @@
         "timeout": "Le score prend trop de temps.",
         "service": "Le service de score est occupé pour l'instant.",
         "title": "Impossible de noter ce round",
-        "retry": "Réessayer"
+        "retry": "Réessayer",
+        "billing": "La notation est en pause pour le moment. On est prévenus et on répare ça, alors réessaie un peu plus tard."
       },
       "noVideoToScore": "Il n'y a pas de vidéo de ce round à noter.",
       "retryFailed": "Impossible de relancer le score. Réessaie dans une minute.",

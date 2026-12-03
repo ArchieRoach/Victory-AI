@@ -12,6 +12,7 @@ const FAILURES = {
   get not_visible() { return { line: tx("ui.results.fail.notVisible", "Your coach couldn't see you clearly enough to score. Stand 1.5 to 2 m from the phone with your whole upper body in shot."), retry: true }; },
   get timeout() { return { line: tx("ui.results.fail.timeout", "Scoring is taking too long."), retry: true }; },
   get service() { return { line: tx("ui.results.fail.service", "The scoring service is busy right now."), retry: true }; },
+  get billing() { return { line: tx("ui.results.fail.billing", "Scoring is paused right now. We've been told and we're fixing it, so try again a bit later."), retry: true }; },
 };
 
 export function ScoreComing({ sessionId, state = "pending", reason, onRetry, retrying = false }) {
