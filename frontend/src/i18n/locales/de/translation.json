@@ -3570,7 +3570,8 @@
         "timeout": "Die Bewertung dauert zu lange.",
         "service": "Der Bewertungsdienst ist gerade ausgelastet.",
         "title": "Wir konnten diese Runde nicht bewerten",
-        "retry": "Nochmal versuchen"
+        "retry": "Nochmal versuchen",
+        "billing": "Die Bewertung ist gerade pausiert. Wir wissen Bescheid und beheben es, versuch es also etwas später noch mal."
       },
       "noVideoToScore": "Von dieser Runde gibt es kein Video zum Bewerten.",
       "retryFailed": "Bewertung konnte nicht neu gestartet werden. Versuch es gleich nochmal.",

@@ -194,6 +194,33 @@ def test_a_video_the_coach_cant_see_fails_with_a_clear_reason():
     assert client.get("/api/sessions/train_dark").json()["video_scoring_reason"] == "not_visible"
 
 
+def test_when_google_runs_out_of_credit_the_founders_get_one_email_and_fighters_see_paused():
+    class OutOfCredit(Exception):
+        code = 402
+    sent = []
+    saved = (server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY, server._queue_email)
+    server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY = ["founder@example.com"], "re_test"
+    server._queue_email = lambda payload: asyncio.sleep(0, result=sent.append(payload))
+    try:
+        current["user"] = {"user_id": "u10", "training_partner": {"name": "Coach K"}, "has_subscription": True}
+        run(server.db.counters.delete_many({"_id": "alert:gemini_credit"}))
+        for n in (1, 2):
+            url = f"https://res.cloudinary.com/victorycloud/video/upload/rounds/credit{n}.mp4"
+            run(server.db.sessions.insert_one({"session_id": f"train_credit{n}", "user_id": "u10", "scored": False, "overall_score": None,
+                                               "record_video": True, "kind": "standard", "dimension_scores": []}))
+            client.post("/api/videos/register", json={"session_id": f"train_credit{n}", "round_number": 1, "video_url": url,
+                                                      "public_id": f"rounds/credit{n}"})
+            use_gemini(OutOfCredit("402 RESOURCE_EXHAUSTED. Your prepayment credits are depleted."))
+            client.post("/api/ai/analyze-video", json={"video_url": url, "round_number": 1, "background": True})
+            run(server.jobs.drain(server.db))
+            assert client.get(f"/api/sessions/train_credit{n}").json()["video_scoring_reason"] == "billing"
+        assert len(sent) == 1, "one email, not one per failed round"
+        assert sent[0]["to"] == ["founder@example.com"] and "credit" in sent[0]["subject"].lower()
+        assert "ai.studio" in sent[0]["html"]
+    finally:
+        server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY, server._queue_email = saved
+
+
 def test_competition_judge_reads_our_cloudinary_videos_only():
     assert cloudinary_video_public_id("https://res.cloudinary.com/victorycloud/video/upload/v1712/victory/comp/abc.mp4") == "victory/comp/abc"
     assert cloudinary_video_public_id("https://res.cloudinary.com/someoneelse/video/upload/v1/x.mp4") is None

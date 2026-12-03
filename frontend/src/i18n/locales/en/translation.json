@@ -3586,7 +3586,8 @@
         "timeout": "Scoring is taking too long.",
         "service": "The scoring service is busy right now.",
         "title": "We couldn't score this round",
-        "retry": "Try again"
+        "retry": "Try again",
+        "billing": "Scoring is paused right now. We've been told and we're fixing it, so try again a bit later."
       },
       "noVideoToScore": "There's no video of this round to score.",
       "retryFailed": "Couldn't start scoring again. Try in a minute.",

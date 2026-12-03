@@ -3570,7 +3570,8 @@
         "timeout": "Ocena trwa za długo.",
         "service": "Usługa oceny jest teraz zajęta.",
         "title": "Nie udało się ocenić tej rundy",
-        "retry": "Spróbuj ponownie"
+        "retry": "Spróbuj ponownie",
+        "billing": "Ocenianie jest teraz wstrzymane. Wiemy o tym i to naprawiamy, więc spróbuj ponownie trochę później."
       },
       "noVideoToScore": "Nie ma nagrania tej rundy do oceny.",
       "retryFailed": "Nie udało się ponownie uruchomić oceny. Spróbuj za minutę.",

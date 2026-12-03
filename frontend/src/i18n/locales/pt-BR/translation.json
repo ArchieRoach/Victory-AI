@@ -3570,7 +3570,8 @@
         "timeout": "A nota está demorando demais.",
         "service": "O serviço de notas está ocupado agora.",
         "title": "Não conseguimos avaliar este round",
-        "retry": "Tentar de novo"
+        "retry": "Tentar de novo",
+        "billing": "A pontuação está pausada agora. Já fomos avisados e estamos corrigindo, então tente de novo daqui a pouco."
       },
       "noVideoToScore": "Não há vídeo deste round para avaliar.",
       "retryFailed": "Não deu para avaliar de novo. Tente em um minuto.",
