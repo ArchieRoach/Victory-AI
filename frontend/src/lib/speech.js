@@ -195,6 +195,18 @@ export function say(text, { rate = 1.05, interrupt = false } = {}) {
   primeVoice([text]);
 }
 
+// Short mid-round asides ("That's it", "Hands up"): extras, never worth a pause in the combos.
+// Played only as a ready natural clip while the coach is quiet; otherwise dropped. Never queued
+// behind a call, and never the phone's own voice: on iPhone, switching between the phone voice
+// and the clip player mid-round can stall the next calls.
+export function sayAside(text) {
+  if (!text || !player || !clips.has(text)) return false;
+  if (!player.paused && !player.ended && player.src !== SILENT) return false;
+  try { if (window.speechSynthesis?.speaking) return false; } catch {}
+  playClip(text, 1);
+  return true;
+}
+
 // For lines that aren't timed to the round (feedback between rounds): wait briefly for the
 // natural clip rather than reading it in the phone's voice.
 // Natural clips are made one short line at a time (the server takes up to 160 letters), so a long

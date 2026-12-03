@@ -68,6 +68,38 @@ describe("natural voice clips", () => {
     expect(source).toHaveBeenCalledWith(["Hands up"]);
   });
 
+  test("a mid-round aside ('That's it') never waits for, talks over, or uses the phone voice instead of a call", async () => {
+    const { sayAside } = require("./speech");
+    setVoiceSource(async (texts) => ({ clips: Object.fromEntries(texts.map((t) => [t, `https://cdn/${t}.mp3`])) }));
+    await primeVoice(["That's it", "1, 2"]);
+    unlockSpeech();
+    const spokenBefore = window.speechSynthesis.speak.mock.calls.length;
+
+    expect(sayAside("That's it")).toBe(true);
+    expect(played.length).toBeGreaterThan(0);
+
+    expect(sayAside("Never ready")).toBe(false);
+    expect(window.speechSynthesis.speak.mock.calls.length).toBe(spokenBefore);
+  });
+
+  test("an aside is skipped while the coach is calling a combo", async () => {
+    const { sayAside } = require("./speech");
+    global.Audio = function () {
+      this.paused = true;
+      this.ended = false;
+      this.addEventListener = () => {};
+      this.play = () => { this.paused = false; played.push(this.src); return Promise.resolve(); };
+      this.pause = () => { this.paused = true; };
+    };
+    setVoiceSource(async (texts) => ({ clips: Object.fromEntries(texts.map((t) => [t, `https://cdn/${t}.mp3`])) }));
+    await primeVoice(["That's it", "1, 2, 3"]);
+    unlockSpeech();
+    say("1, 2, 3", { interrupt: true });
+    const before = played.length;
+    expect(sayAside("That's it")).toBe(false);
+    expect(played.length).toBe(before);
+  });
+
   test("the fallback prefers enhanced, deeper English voices", () => {
     const v = pickFallbackVoice([
       { name: "Samantha", lang: "en-US" },
