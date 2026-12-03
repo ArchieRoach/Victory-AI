@@ -143,6 +143,21 @@ def test_an_older_promo_account_gets_its_profile_filled_without_losing_edits():
     assert star["city"] == "Leeds"
 
 
+def test_promo_accounts_are_always_pro_and_never_hit_the_free_limit():
+    async def check():
+        user = await server._enter_demo(request(), FAN)
+        await DEMO.subscriptions.delete_many({"user_id": user["user_id"]})
+        fresh = dict(user)
+        fresh.pop("has_subscription", None)
+        allowed = await server.check_and_consume_ai_tokens(fresh, "analyze_video")
+        sub = await DEMO.subscriptions.find_one({"user_id": user["user_id"]})
+        return allowed, sub
+    allowed, sub = in_demo(check)
+    assert allowed["allowed"] is True and allowed["tokens_remaining"] == -1
+    assert sub["status"] == "active" and sub["plan_id"] == "pro_demo"
+    assert run(REAL.subscriptions.count_documents({})) == 0, "the Pro row stays in the demo database"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]
     for t in tests:

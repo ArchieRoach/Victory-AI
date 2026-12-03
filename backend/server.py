@@ -8049,12 +8049,15 @@ APP_REVIEW_EMAILS = {e.strip().lower() for e in os.environ.get("APP_REVIEW_EMAIL
 
 async def grant_review_access(user: dict) -> bool:
     email = (user.get("email") or "").strip().lower()
-    if not email or email not in APP_REVIEW_EMAILS:
+    # The promo filming accounts (demo_mode.py) are always Pro too, so a filming day never stops on
+    # a free-plan limit. Their subscription row lives in the demo database only.
+    demo = demo_mode.active() and (demo_mode.is_demo_id(user.get("user_id")) or demo_mode.is_demo_email(email))
+    if not demo and (not email or email not in APP_REVIEW_EMAILS):
         return False
     await db.subscriptions.update_one(
-        {"user_id": user["user_id"], "source": "app_review"},
-        {"$set": {"subscription_id": f"review_{user['user_id']}", "status": "active", "subscription_active": True,
-                  "plan_id": "pro_review"},
+        {"user_id": user["user_id"], "source": "demo" if demo else "app_review"},
+        {"$set": {"subscription_id": f"{'demo' if demo else 'review'}_{user['user_id']}", "status": "active",
+                  "subscription_active": True, "plan_id": "pro_demo" if demo else "pro_review"},
          "$setOnInsert": {"created_at": datetime.now(timezone.utc).isoformat()}},
         upsert=True,
     )
