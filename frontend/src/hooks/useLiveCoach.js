@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createTracker, createCueGate, BAG } from "@/lib/liveCoach";
-import { say } from "@/lib/speech";
+import { sayAside } from "@/lib/speech";
 import { framingFrom } from "@/lib/framing";
 
 // Pinned so a library update can never change what counts as a punch mid-season.
@@ -53,7 +53,8 @@ export function preloadLiveCoach(waitMs = 8000) {
 
 const nativeMotion =(action) => window.webkit?.messageHandlers?.victoryMotion?.postMessage({ action });
 
-const speak = (text) => say(text);
+// Cues are asides: they never hold up a combo call (lib/speech.js sayAside).
+const speak = (text) => sayAside(text);
 
 // Watches the camera preview on the phone itself — no frame is uploaded — and counts
 // punches, combos, guard drops and head movement while `running`.
