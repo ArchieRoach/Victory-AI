@@ -221,6 +221,25 @@ def test_when_google_runs_out_of_credit_the_founders_get_one_email_and_fighters_
         server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY, server._queue_email = saved
 
 
+def test_when_cloudinary_locks_the_account_the_founders_get_one_email():
+    sent = []
+    saved = (server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY, server._queue_email)
+    server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY = ["founder@example.com"], "re_test"
+    server._queue_email = lambda payload: asyncio.sleep(0, result=sent.append(payload))
+    try:
+        current["user"] = {"user_id": "u11", "has_subscription": True}
+        run(server.db.counters.delete_many({"_id": "alert:cloudinary_locked"}))
+        run(server.db.training_sessions.insert_one({"session_id": "locked1", "user_id": "u11"}))
+        locked = '401 {"error":{"message":"action is disabled for cloudname"}} (12.5 MB, video/mp4)'
+        for _ in range(2):
+            client.post("/api/training/locked1/video-problem", json={"round_number": 1, "stage": "upload", "detail": locked})
+        client.post("/api/training/locked1/video-problem", json={"round_number": 1, "stage": "upload", "detail": "Network Error"})
+        assert len(sent) == 1 and "cloudinary" in sent[0]["subject"].lower()
+        assert not server.storage_locked("Network Error")
+    finally:
+        server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY, server._queue_email = saved
+
+
 def test_competition_judge_reads_our_cloudinary_videos_only():
     assert cloudinary_video_public_id("https://res.cloudinary.com/victorycloud/video/upload/v1712/victory/comp/abc.mp4") == "victory/comp/abc"
     assert cloudinary_video_public_id("https://res.cloudinary.com/someoneelse/video/upload/v1/x.mp4") is None
