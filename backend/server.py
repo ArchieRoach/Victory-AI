@@ -1316,7 +1316,10 @@ async def analyze_round_video(public_id: str, round_number: int, partner_name: s
     async with httpx.AsyncClient(timeout=90, follow_redirects=True) as http_client:
         res = await http_client.get(analysis_video_url(public_id))
     if res.status_code != 200 or not res.content:
-        raise ValueError(f"Cloudinary video fetch failed ({res.status_code})")
+        why = res.headers.get("x-cld-error", "")
+        if storage_locked(why):
+            await alert_storage_locked(why)
+        raise ValueError(f"Cloudinary video fetch failed ({res.status_code}) {why[:120]}".strip())
     video = await _gemini_video_part(res.content)
     config = types.GenerateContentConfig(
         temperature=0,
@@ -3567,6 +3570,8 @@ async def report_video_problem(session_id: str, data: VideoProblem, user: dict =
     if _rate_limited(f"videoproblem:{user['user_id']}", 20, 3600):
         return {"ok": True}
     logger.warning(f"Round video problem: session={session_id} round={data.round_number} stage={data.stage} detail={data.detail}")
+    if storage_locked(data.detail):
+        await alert_storage_locked(data.detail)
     await db.training_sessions.update_one({"session_id": session_id, "user_id": user["user_id"]},
                                           {"$push": {"video_problems": {"round": data.round_number, "stage": data.stage,
                                                                         "detail": data.detail,
@@ -6900,6 +6905,23 @@ async def alert_founders(key: str, subject: str, html_body: str) -> bool:
     for to in DAILY_REPORT_EMAILS:
         await _send_email(to, subject, html_body)
     return True
+
+
+def storage_locked(text: str) -> bool:
+    text = (text or "").lower()
+    return "action is disabled" in text or "account is disabled" in text or "account has been disabled" in text
+
+
+async def alert_storage_locked(detail: str) -> bool:
+    return await alert_founders(
+        "cloudinary_locked", "Victory AI: round videos are blocked (Cloudinary has locked the account)",
+        "<p>Cloudinary, where round videos are stored, is refusing uploads and downloads, so rounds can't be scored.</p>"
+        "<p>Log in at cloudinary.com and read the banner at the top. If it says <b>prohibited content was detected</b>, "
+        "open <b>Manage prohibited content</b>, remove the flagged files (or explain it's boxing training if it's a "
+        "false alarm), then <b>request a review</b>. If it says credits are used up, upgrade under <b>Billing</b>. "
+        "Scoring starts again by itself once it's unlocked.</p>"
+        f"<p>What Cloudinary said: <code>{html.escape((detail or '')[:300])}</code></p>"
+        f"<p>You'll get this at most once every {ALERT_COOLDOWN_HOURS} hours.</p>")
 
 
 def ai_out_of_credit(err: Exception) -> bool:
