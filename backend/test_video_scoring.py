@@ -240,6 +240,60 @@ def test_when_cloudinary_locks_the_account_the_founders_get_one_email():
         server.DAILY_REPORT_EMAILS, server.RESEND_API_KEY, server._queue_email = saved
 
 
+WEBM = b"\x1aE\xdf\xa3" + b"0" * 30_000
+
+
+def test_the_scoring_copy_goes_straight_to_us_so_cloudinary_cant_stop_a_score():
+    current["user"] = {"user_id": "u12", "training_partner": {"name": "Coach K"}, "has_subscription": True}
+    run(server.db.sessions.insert_one({"session_id": "train_direct", "user_id": "u12", "scored": False, "overall_score": None,
+                                       "record_video": True, "kind": "standard", "dimension_scores": []}))
+    fetched = len(FakeHttp.urls)
+    models = use_gemini(GOOD)
+    r = client.post("/api/videos/score-copy", data={"session_id": "train_direct", "round_number": "1"},
+                    files={"file": ("round.webm", WEBM, "video/webm")})
+    assert r.status_code == 200, r.text
+    assert client.get("/api/sessions/train_direct").json()["video_scoring"] == "pending"
+    run(server.jobs.drain(server.db))
+    saved = client.get("/api/sessions/train_direct").json()
+    assert saved["video_scoring"] == "done" and saved["scored"] is True
+    sent = models.calls[-1].contents[0].inline_data
+    assert sent.data == WEBM and sent.mime_type == "video/webm", "the AI watches exactly what the phone sent"
+    assert len(FakeHttp.urls) == fetched, "Cloudinary was never asked for the video"
+
+    full = "https://res.cloudinary.com/victorycloud/video/upload/victory_rounds/u12/full.mp4"
+    r = client.post("/api/videos/full", json={"session_id": "train_direct", "round_number": 1, "video_url": full,
+                                              "public_id": "victory_rounds/u12/full"})
+    assert r.status_code == 200, r.text
+    assert client.get("/api/sessions/train_direct").json()["rounds"][0]["video_url"] == full, "side by side still works"
+    assert any(x["video_url"] == full for x in client.get("/api/compare/my-rounds").json()["rounds"])
+
+
+def test_a_direct_round_can_be_tried_again_until_its_copy_expires():
+    current["user"] = {"user_id": "u13", "training_partner": {"name": "Coach K"}, "has_subscription": True}
+    run(server.db.sessions.insert_one({"session_id": "train_retry", "user_id": "u13", "scored": False, "overall_score": None,
+                                       "record_video": True, "kind": "standard", "dimension_scores": []}))
+    use_gemini(RuntimeError("model down"))
+    client.post("/api/videos/score-copy", data={"session_id": "train_retry", "round_number": "1"},
+                files={"file": ("round.mp4", WEBM, "video/mp4")})
+    run(server.jobs.drain(server.db))
+    assert client.get("/api/sessions/train_retry").json()["video_scoring_reason"] == "service"
+
+    run(server.db.score_copies.delete_many({"user_id": "u13"}))
+    use_gemini(GOOD)
+    assert client.post("/api/sessions/train_retry/score-again").json()["queued"] == 1
+    run(server.jobs.drain(server.db))
+    saved = client.get("/api/sessions/train_retry").json()
+    assert saved["video_scoring"] == "failed" and saved["video_scoring_reason"] == "expired"
+
+
+def test_score_copies_are_refused_when_empty_or_too_big_and_deleted_after_3_days():
+    current["user"] = {"user_id": "u14", "has_subscription": True}
+    r = client.post("/api/videos/score-copy", data={"session_id": "s", "round_number": "1"},
+                    files={"file": ("round.mp4", b"tiny", "video/mp4")})
+    assert r.status_code == 400
+    assert server._RETENTION_POLICIES["score_copies"] == ("created_at", 3)
+
+
 def test_competition_judge_reads_our_cloudinary_videos_only():
     assert cloudinary_video_public_id("https://res.cloudinary.com/victorycloud/video/upload/v1712/victory/comp/abc.mp4") == "victory/comp/abc"
     assert cloudinary_video_public_id("https://res.cloudinary.com/someoneelse/video/upload/v1/x.mp4") is None

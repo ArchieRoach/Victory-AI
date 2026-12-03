@@ -6,6 +6,8 @@
 export const SCORING_LONG_SIDE = 512;
 export const SCORING_FPS = 8;
 export const SCORING_BITRATE = 200_000;
+// Matches SCORE_COPY_MAX_BYTES in backend/server.py: bigger copies go through Cloudinary instead.
+export const SCORE_COPY_MAX_BYTES = 15 * 1024 * 1024;
 
 export function scoringSize(width, height, longSide = SCORING_LONG_SIDE) {
   if (!width || !height) return { width: 288, height: 512 };

@@ -33,7 +33,7 @@ import { FramingCheck } from "@/components/FramingCheck";
 import { openTrainingCamera } from "@/lib/camera";
 import { creatorMode, setCreatorMode, videoShape, setVideoShape, voiceBoost, setVoiceBoost, earbudsTipHidden, hideEarbudsTip } from "@/lib/trainingPrefs";
 import { roundStyle, setRoundStyle } from "@/lib/trainingPrefs";
-import { startScoringRecorder } from "@/lib/scoringRecorder";
+import { startScoringRecorder, SCORE_COPY_MAX_BYTES } from "@/lib/scoringRecorder";
 import { setScoringProgress } from "@/lib/scoringProgress";
 import { saveSession } from "@/lib/sessionSave";
 import { saveRoundClip } from "@/lib/roundClips";
@@ -552,6 +552,17 @@ export default function TrainPage() {
     recorder.stop();
   });
 
+  const sendScoreCopy = async (sid, roundNum, small, onProgress) => {
+    const form = new FormData();
+    form.append("session_id", sid);
+    form.append("round_number", String(roundNum));
+    form.append("file", small, /mp4/.test(small.type) ? "round.mp4" : "round.webm");
+    const send = () => axios.post(`${API}/videos/score-copy`, form, { timeout: 120_000,
+      onUploadProgress: (e) => { if (e.total) onProgress?.(Math.round((e.loaded / e.total) * 100)); } });
+    // One retry on a dropped connection; a real refusal (4xx) is not retried.
+    return send().catch((err) => { if (err?.response?.status < 500) throw err; return send(); });
+  };
+
   const uploadRoundVideo = async (blob, onProgress) => {
     const sigRes = await axios.get(`${API}/cloudinary/signature?resource_type=video&folder=victory_rounds`);
     const { cloud_name, api_key, signature, timestamp, folder } = sigRes.data;
@@ -613,16 +624,31 @@ export default function TrainPage() {
           const small = await scoringBlobRef.current?.catch(() => null);
           const progress = (next) => setScoringProgress({ sessionId, ...next });
           progress({ stage: "sending", percent: 0 });
-          const { video_url, public_id } = await uploadRoundVideo(small || blob, (percent) => progress({ stage: "sending", percent }));
+          const onSend = (percent) => progress({ stage: "sending", percent });
+          // The scoring copy goes straight to our server, so a video-host outage can't stop the score.
+          // Only if that fails do we go the old way, through Cloudinary.
+          let analysisRes = small && small.size <= SCORE_COPY_MAX_BYTES
+            ? await sendScoreCopy(sessionId, roundNum, small, onSend).catch((err) => {
+                const status = err?.response?.status;
+                if (status && status < 500 && status !== 413) { stage = "scoring"; throw err; }
+                problem(`direct send failed, trying Cloudinary: ${err?.response?.status || err?.message}`);
+                return null;
+              })
+            : null;
+          if (!analysisRes) {
+            const { video_url, public_id } = await uploadRoundVideo(small || blob, onSend);
+            progress({ stage: "watching", percent: 100 });
+            stage = "register";
+            await axios.post(`${API}/videos/register`, {
+              session_id: sessionId, round_number: roundNum, video_url, public_id,
+            }, { withCredentials: true });
+            stage = "scoring";
+            analysisRes = await axios.post(`${API}/ai/analyze-video`, {
+              video_url, round_number: roundNum, background: true,
+            }, { withCredentials: true });
+          }
           progress({ stage: "watching", percent: 100 });
-          stage = "register";
-          await axios.post(`${API}/videos/register`, {
-            session_id: sessionId, round_number: roundNum, video_url, public_id,
-          }, { withCredentials: true });
           stage = "scoring";
-          const analysisRes = await axios.post(`${API}/ai/analyze-video`, {
-            video_url, round_number: roundNum, background: true,
-          }, { withCredentials: true });
           if (small) {
             // While the coach watches, send the full-quality round for highlight clips. Never blocks the score.
             uploadRoundVideo(blob)

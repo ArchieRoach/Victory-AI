@@ -13,6 +13,8 @@ const FAILURES = {
   get timeout() { return { line: tx("ui.results.fail.timeout", "Scoring is taking too long."), retry: true }; },
   get service() { return { line: tx("ui.results.fail.service", "The scoring service is busy right now."), retry: true }; },
   get billing() { return { line: tx("ui.results.fail.billing", "Scoring is paused right now. We've been told and we're fixing it, so try again a bit later."), retry: true }; },
+  get paused() { return FAILURES.billing; },
+  get expired() { return { line: tx("ui.results.fail.expired", "This round's video was only kept for 3 days, so it can't be scored now. Film a new round and your coach will score it."), retry: false }; },
 };
 
 export function ScoreComing({ sessionId, state = "pending", reason, onRetry, retrying = false }) {

@@ -3571,7 +3571,8 @@
         "service": "Le service de score est occupé pour l'instant.",
         "title": "Impossible de noter ce round",
         "retry": "Réessayer",
-        "billing": "La notation est en pause pour le moment. On est prévenus et on répare ça, alors réessaie un peu plus tard."
+        "billing": "La notation est en pause pour le moment. On est prévenus et on répare ça, alors réessaie un peu plus tard.",
+        "expired": "La vidéo de ce round n'était gardée que 3 jours, elle ne peut donc plus être notée. Filme un nouveau round et ton coach le notera."
       },
       "noVideoToScore": "Il n'y a pas de vidéo de ce round à noter.",
       "retryFailed": "Impossible de relancer le score. Réessaie dans une minute.",

@@ -3571,7 +3571,8 @@
         "service": "O serviço de notas está ocupado agora.",
         "title": "Não conseguimos avaliar este round",
         "retry": "Tentar de novo",
-        "billing": "A pontuação está pausada agora. Já fomos avisados e estamos corrigindo, então tente de novo daqui a pouco."
+        "billing": "A pontuação está pausada agora. Já fomos avisados e estamos corrigindo, então tente de novo daqui a pouco.",
+        "expired": "O vídeo deste round só ficava guardado por 3 dias, então não dá mais para pontuar. Grave um round novo e seu treinador vai pontuar."
       },
       "noVideoToScore": "Não há vídeo deste round para avaliar.",
       "retryFailed": "Não deu para avaliar de novo. Tente em um minuto.",

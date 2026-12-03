@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Depends, Response, Request, Query, File, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Response, Request, Query, File, Form, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -1071,8 +1071,55 @@ async def register_full_video(video_data: RoundVideoUpload, user: dict = Depends
     )
     if not res.matched_count:
         raise HTTPException(404, "No scored round to attach this to")
+    secs = await _video_seconds(video_data.public_id)
+    if secs:
+        await db.round_videos.update_one(
+            {"user_id": uid, "session_id": video_data.session_id, "round_number": video_data.round_number,
+             "video_seconds": None}, {"$set": {"video_seconds": secs}})
     await rescore_session(video_data.session_id, uid)
     return {"ok": True}
+
+
+# Goal: a round always gets scored, even when the video host is down or has locked the account.
+# Psychology: a broken promise ("your score drops in here") costs more trust than no promise.
+# Design: the phone sends its tiny scoring copy (~1.5 MB a minute) straight to us; we keep it for
+# 3 days so "Try again" works, and hand it to the AI ourselves. Cloudinary only holds the
+# full-quality copy for clips and side-by-side, so a Cloudinary problem can't stop scoring.
+SCORE_COPY_MAX_BYTES = 15 * 1024 * 1024
+
+
+@api_router.post("/videos/score-copy")
+async def upload_score_copy(session_id: str = Form(..., max_length=100), round_number: int = Form(1),
+                            file: UploadFile = File(...), user: dict = Depends(get_current_user)):
+    uid = user["user_id"]
+    if _rate_limited(f"score_copy:{uid}", 60, 3600):
+        raise HTTPException(429, "Too many rounds sent. Give it a few minutes.")
+    data = await file.read(SCORE_COPY_MAX_BYTES + 1)
+    if len(data) > SCORE_COPY_MAX_BYTES:
+        raise HTTPException(413, "Round video is too big")
+    if len(data) < 20_000:
+        raise HTTPException(400, "Round video is empty")
+    now = datetime.now(timezone.utc).isoformat()
+    copy_id = f"copy_{uuid.uuid4().hex[:16]}"
+    await db.score_copies.insert_one({"copy_id": copy_id, "user_id": uid, "data": data, "created_at": now,
+                                      "mime": "video/webm" if "webm" in (file.content_type or "") else "video/mp4"})
+    video_id = f"vid_{uuid.uuid4().hex[:12]}"
+    await db.round_videos.insert_one({"video_id": video_id, "user_id": uid, "session_id": session_id,
+                                      "round_number": round_number, "video_url": "", "public_id": "", "copy_id": copy_id,
+                                      "analyzed": False, "analysis_results": None, "video_seconds": None, "created_at": now})
+    if not GEMINI_API_KEY:
+        return {"video_id": video_id, "job_id": None}
+    quota = await check_and_consume_ai_tokens(user, "analyze_video")
+    if not quota["allowed"]:
+        raise HTTPException(402, "ai_quota_exceeded")
+    partner = user.get("training_partner") or {}
+    job = {"user_id": uid, "video_id": video_id, "copy_id": copy_id, "video_url": "", "public_id": "",
+           "round_number": round_number, "partner_name": partner.get("name", "Coach"),
+           "tone": partner.get("feedback_tone", "encouraging"),
+           "focus_areas": partner.get("focus_areas", ["Guard Position", "Head Movement"]),
+           "combo": (user.get("active_combo") or {}).get("label"), "goal": user.get("primary_goal")}
+    await _set_scoring_state(job, "pending")
+    return {"video_id": video_id, "job_id": await jobs.enqueue(db, "analyze_video", job, owner_id=uid), "status": "queued"}
 
 
 # "Try again" on the results page when a round couldn't be scored: re-queues the rounds that
@@ -1086,7 +1133,8 @@ async def score_session_again(session_id: str, user: dict = Depends(get_current_
         raise HTTPException(503, "Scoring isn't available right now")
     stale = (datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat()
     videos = await db.round_videos.find({"session_id": session_id, "user_id": uid, "analyzed": {"$ne": True},
-                                         "public_id": {"$exists": True, "$ne": ""}}, {"_id": 0}).to_list(50)
+                                         "$or": [{"public_id": {"$nin": [None, ""]}}, {"copy_id": {"$nin": [None, ""]}}]},
+                                        {"_id": 0}).to_list(50)
     videos = [v for v in videos if v.get("scoring_state") != "pending" or (v.get("created_at") or "") < stale]
     if not videos:
         raise HTTPException(404, "No rounds left to score")
@@ -1096,7 +1144,8 @@ async def score_session_again(session_id: str, user: dict = Depends(get_current_
         quota = await check_and_consume_ai_tokens(user, "analyze_video")
         if not quota["allowed"]:
             raise HTTPException(402, "ai_quota_exceeded")
-        job = {"user_id": uid, "video_url": v["video_url"], "public_id": v["public_id"], "round_number": v.get("round_number", 1),
+        job = {"user_id": uid, "video_id": v.get("video_id"), "copy_id": v.get("copy_id"), "video_url": v.get("video_url") or "",
+               "public_id": v.get("public_id") or "", "round_number": v.get("round_number", 1),
                "partner_name": partner.get("name", "Coach"), "tone": partner.get("feedback_tone", "encouraging"),
                "focus_areas": partner.get("focus_areas", ["Guard Position", "Head Movement"]),
                "combo": (user.get("active_combo") or {}).get("label"), "goal": user.get("primary_goal")}
@@ -1291,14 +1340,14 @@ def clean_video_analysis(raw: dict) -> Optional[dict]:
     }
 
 
-async def _gemini_video_part(video_bytes: bytes):
+async def _gemini_video_part(video_bytes: bytes, mime: str = "video/mp4"):
     from google.genai import types
     meta = types.VideoMetadata(fps=GEMINI_VIDEO_FPS, end_offset=f"{VIDEO_ANALYSIS_MAX_SECONDS}s")
     if len(video_bytes) <= GEMINI_INLINE_MAX_BYTES:
-        return types.Part(inline_data=types.Blob(data=video_bytes, mime_type="video/mp4"), video_metadata=meta)
+        return types.Part(inline_data=types.Blob(data=video_bytes, mime_type=mime), video_metadata=meta)
     import io
     client = _gemini()
-    f = await client.aio.files.upload(file=io.BytesIO(video_bytes), config=types.UploadFileConfig(mime_type="video/mp4"))
+    f = await client.aio.files.upload(file=io.BytesIO(video_bytes), config=types.UploadFileConfig(mime_type=mime))
     for _ in range(30):
         if f.state and f.state.name == "ACTIVE":
             break
@@ -1306,21 +1355,36 @@ async def _gemini_video_part(video_bytes: bytes):
             raise ValueError("Gemini could not process the video")
         await asyncio.sleep(2)
         f = await client.aio.files.get(name=f.name)
-    return types.Part(file_data=types.FileData(file_uri=f.uri, mime_type="video/mp4"), video_metadata=meta)
+    return types.Part(file_data=types.FileData(file_uri=f.uri, mime_type=mime), video_metadata=meta)
+
+
+class ScoreCopyGone(Exception):
+    pass
+
+
+async def _round_video_bytes(public_id: str, copy_id: Optional[str]) -> tuple:
+    if copy_id:
+        copy = await db.score_copies.find_one({"copy_id": copy_id}, {"_id": 0, "data": 1, "mime": 1})
+        if copy:
+            return bytes(copy["data"]), copy.get("mime") or "video/mp4"
+        if not public_id:
+            raise ScoreCopyGone("the round's scoring copy has expired")
+    async with httpx.AsyncClient(timeout=90, follow_redirects=True) as http_client:
+        res = await http_client.get(analysis_video_url(public_id))
+    if res.status_code != 200 or not res.content:
+        why = (getattr(res, "headers", None) or {}).get("x-cld-error", "")
+        if storage_locked(why):
+            await alert_storage_locked(why)
+        raise ValueError(f"Cloudinary video fetch failed ({res.status_code}) {why[:120]}".strip())
+    return res.content, "video/mp4"
 
 
 async def analyze_round_video(public_id: str, round_number: int, partner_name: str, tone: str,
                               focus_areas: List[str], combo: Optional[str] = None,
-                              goal: Optional[str] = None) -> Optional[dict]:
+                              goal: Optional[str] = None, copy_id: Optional[str] = None) -> Optional[dict]:
     from google.genai import types, errors as genai_errors
-    async with httpx.AsyncClient(timeout=90, follow_redirects=True) as http_client:
-        res = await http_client.get(analysis_video_url(public_id))
-    if res.status_code != 200 or not res.content:
-        why = res.headers.get("x-cld-error", "")
-        if storage_locked(why):
-            await alert_storage_locked(why)
-        raise ValueError(f"Cloudinary video fetch failed ({res.status_code}) {why[:120]}".strip())
-    video = await _gemini_video_part(res.content)
+    content, mime = await _round_video_bytes(public_id, copy_id)
+    video = await _gemini_video_part(content, mime)
     config = types.GenerateContentConfig(
         temperature=0,
         response_mime_type="application/json",
@@ -1430,10 +1494,15 @@ async def analyze_video_with_vision(request: Request, user: dict = Depends(get_c
 # Each filmed round says where its AI score is ("pending", "done" or "failed" with a reason), and
 # the session carries the overall state. The results page then shows the score, or a clear
 # "couldn't score this round" with a retry, instead of waiting for ever.
+def _video_filter(job: dict) -> dict:
+    if job.get("video_id"):
+        return {"video_id": job["video_id"], "user_id": job["user_id"]}
+    return {"video_url": job["video_url"], "user_id": job["user_id"]}
+
+
 async def _set_scoring_state(job: dict, state: str, reason: Optional[str] = None) -> None:
-    await db.round_videos.update_one({"video_url": job["video_url"], "user_id": job["user_id"]},
-                                     {"$set": {"scoring_state": state, "scoring_reason": reason}})
-    video = await db.round_videos.find_one({"video_url": job["video_url"], "user_id": job["user_id"]}, {"session_id": 1})
+    await db.round_videos.update_one(_video_filter(job), {"$set": {"scoring_state": state, "scoring_reason": reason}})
+    video = await db.round_videos.find_one(_video_filter(job), {"session_id": 1})
     if video and video.get("session_id"):
         await rescore_session(video["session_id"], job["user_id"])
 
@@ -1444,11 +1513,16 @@ async def _score_round_video(job: dict) -> dict:
     reason = None
     try:
         analysis = await analyze_round_video(job["public_id"], job["round_number"], job["partner_name"], job["tone"],
-                                             job["focus_areas"], combo=job.get("combo"), goal=job.get("goal"))
+                                             job["focus_areas"], combo=job.get("combo"), goal=job.get("goal"),
+                                             copy_id=job.get("copy_id"))
     except Exception as e:
         logger.error(f"Video analysis error: {e}")
         analysis, reason = None, "service"
-        if ai_out_of_credit(e):
+        if isinstance(e, ScoreCopyGone):
+            reason = "expired"
+        elif storage_locked(str(e)):
+            reason = "paused"
+        elif ai_out_of_credit(e):
             reason = "billing"
             await alert_founders(
                 "gemini_credit", "Victory AI: round scoring has stopped (Google AI credit ran out)",
@@ -1472,14 +1546,14 @@ async def _score_round_video(job: dict) -> dict:
         await _set_scoring_state(job, "failed", reason)
         return generate_simulated_analysis(job["round_number"], job["partner_name"], job["focus_areas"])
 
-    await db.round_videos.update_one(
-        {"video_url": job["video_url"], "user_id": job["user_id"]},
-        {"$set": {"analyzed": True, "analysis_results": analysis, "analyzed_at": datetime.now(timezone.utc).isoformat(),
-                  "scoring_state": "done", "scoring_reason": None,
-                  # The real length from the video host, not the phone, so verified hours can't be inflated.
-                  "video_seconds": await _video_seconds(job["public_id"])}}
-    )
-    video = await db.round_videos.find_one({"video_url": job["video_url"], "user_id": job["user_id"]}, {"session_id": 1})
+    done = {"analyzed": True, "analysis_results": analysis, "analyzed_at": datetime.now(timezone.utc).isoformat(),
+            "scoring_state": "done", "scoring_reason": None}
+    if job.get("public_id"):
+        # The real length from the video host, not the phone, so verified hours can't be inflated.
+        # A round scored from its phone copy gets this when its full-quality copy arrives.
+        done["video_seconds"] = await _video_seconds(job["public_id"])
+    await db.round_videos.update_one(_video_filter(job), {"$set": done})
+    video = await db.round_videos.find_one(_video_filter(job), {"session_id": 1})
     if video and video.get("session_id"):
         await rescore_session(video["session_id"], job["user_id"])
     return {"analysis": analysis, "partner_name": job["partner_name"]}
@@ -1514,7 +1588,8 @@ async def rescore_session(session_id: str, user_id: str) -> Optional[dict]:
               "video_scoring": ("pending" if "pending" in states else "done" if overall is not None
                                 else "failed" if failed else None),
               "video_scoring_reason": failed[-1].get("scoring_reason") if failed else None,
-              "rounds": [{"round_number": v["round_number"], "video_url": v["video_url"], "clip_url": v.get("clip_url"),
+              "rounds": [{"round_number": v["round_number"], "video_url": v.get("video_url") or v.get("clip_url") or "",
+                          "clip_url": v.get("clip_url"),
                           "analysis": v.get("analysis_results"), "seconds": v.get("video_seconds"),
                           "scoring_state": v.get("scoring_state")} for v in videos]}
     if overall is not None:
@@ -3270,6 +3345,7 @@ async def delete_account(user: dict = Depends(get_current_user)):
     await db.comments.delete_many({"user_id": user_id})
     await db.sessions.delete_many({"user_id": user_id})
     await db.round_videos.delete_many({"user_id": user_id})
+    await db.score_copies.delete_many({"user_id": user_id})
     await db.follows.delete_many({"$or": [{"follower_id": user_id}, {"following_id": user_id}]})
     await db.blocks.delete_many({"$or": [{"blocker_id": user_id}, {"blocked_id": user_id}]})
     # Squads: hand ownership to another member rather than deleting a group of people
@@ -3895,8 +3971,8 @@ async def get_session_replay(session_id: str, user: dict = Depends(get_current_u
 
         rounds.append({
             "round_number": video["round_number"],
-            "video_url": video.get("video_url"),
-            "public_id": video.get("public_id"),
+            "video_url": video.get("video_url") or video.get("clip_url"),
+            "public_id": video.get("public_id") or video.get("clip_public_id"),
             "dimension_scores": dimension_scores,
             "what_did_well": analysis.get("what_did_well", ""),
             "what_to_improve": analysis.get("what_to_improve", ""),
@@ -5482,11 +5558,13 @@ async def delete_fighter_clip(clip_doc_id: str, user: dict = Depends(get_current
 
 @api_router.get("/compare/my-rounds")
 async def my_compare_rounds(user: dict = Depends(get_current_user)):
-    videos = await db.round_videos.find({"user_id": user["user_id"], "video_url": {"$nin": [None, ""]}},
+    videos = await db.round_videos.find({"user_id": user["user_id"],
+                                         "$or": [{"video_url": {"$nin": [None, ""]}}, {"clip_url": {"$nin": [None, ""]}}]},
                                         {"_id": 0, "video_id": 1, "session_id": 1, "round_number": 1, "video_url": 1,
-                                         "created_at": 1}).sort("created_at", -1).to_list(30)
+                                         "clip_url": 1, "created_at": 1}).sort("created_at", -1).to_list(30)
     return {"rounds": [{"video_id": v.get("video_id"), "session_id": v.get("session_id"), "round_number": v.get("round_number"),
-                        "video_url": v["video_url"], "date": (v.get("created_at") or "")[:10]} for v in videos]}
+                        "video_url": v.get("video_url") or v.get("clip_url"), "date": (v.get("created_at") or "")[:10]}
+                       for v in videos]}
 
 # ============== SQUAD CHALLENGES ==============
 # A squad is a lightweight, free friend group (max 8) with a real weekly leaderboard —
@@ -9252,11 +9330,12 @@ async def create_training_highlight(session_id: str, data: TrainingHighlightCrea
     if not session:
         raise HTTPException(404, "Session not found")
     videos = await db.round_videos.find(
-        {"session_id": session_id, "user_id": uid, "public_id": {"$exists": True, "$ne": ""}}, {"_id": 0},
+        {"session_id": session_id, "user_id": uid,
+         "$or": [{"public_id": {"$nin": [None, ""]}}, {"clip_public_id": {"$nin": [None, ""]}}]}, {"_id": 0},
     ).to_list(50)
     # public_id is client-supplied at registration; only accept videos in this user's own
     # upload folder so nobody can watermark someone else's footage with their handle.
-    videos = [v for v in videos if v["public_id"].startswith(f"victory_rounds/{uid}/")]
+    videos = [v for v in videos if (v.get("clip_public_id") or v["public_id"]).startswith(f"victory_rounds/{uid}/")]
     if not videos:
         raise HTTPException(400, "No round videos were recorded for this session")
     if data.round_number is not None:
@@ -9276,10 +9355,11 @@ async def create_training_highlight(session_id: str, data: TrainingHighlightCrea
 
     duration = None
     try:
-        resource = await asyncio.to_thread(cloudinary.api.resource, video["public_id"], resource_type="video")
+        resource = await asyncio.to_thread(cloudinary.api.resource, video.get("clip_public_id") or video["public_id"],
+                                           resource_type="video")
         duration = resource.get("duration")
     except Exception as e:
-        logger.warning(f"Could not read duration for {video['public_id']}: {e}")
+        logger.warning(f"Could not read duration for round {round_number}: {e}")
     trim_start, trim_duration = training_trim(duration)
 
     analysis = video.get("analysis_results") or {}
@@ -14734,6 +14814,7 @@ _RETENTION_POLICIES = {
     "user_sessions": ("expires_at", 0),     # legacy auth tokens — purge once actually expired
     "notifications": ("created_at", 180),   # engagement pings, no purpose after ~6 months
     "chat_messages":  ("created_at", 90),    # live-stream chat, ephemeral
+    "score_copies":   ("created_at", 3),     # tiny round copies kept only so "Try again" can re-score
     "waitlist":       ("created_at", 365),   # pre-signup leads that never converted
     "reports":        ("created_at", 730),   # trust & safety records, kept 2y for disputes
     "crash_reports":  ("created_at", 90),    # diagnostic data, not core product data
