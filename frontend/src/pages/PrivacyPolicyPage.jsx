@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         </button>
         <div>
           <h1 className="text-victory-text font-heading font-extrabold text-base leading-tight">Privacy Policy</h1>
-          <p className="text-victory-muted text-xs">Last updated 2 December 2026</p>
+          <p className="text-victory-muted text-xs">Last updated 3 December 2026</p>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
         </Section>
 
         <Section title="How long we keep it">
-          <p>Training history is kept for as long as your account is active — it's the record of your own progress. Ephemeral data is deleted automatically: live-stream chat after 90 days, notifications after 180 days, unconverted waitlist entries after 12 months, and moderation reports after 2 years. Deleting your account (below) removes your profile, content, and session history immediately.</p>
+          <p>Training history is kept for as long as your account is active — it's the record of your own progress. Ephemeral data is deleted automatically: the small scoring copy of a filmed round (kept on our own servers only so it can be scored again) after 3 days, live-stream chat after 90 days, notifications after 180 days, unconverted waitlist entries after 12 months, and moderation reports after 2 years. Deleting your account (below) removes your profile, content, and session history immediately.</p>
         </Section>
 
         <Section title="Your rights">

@@ -3571,7 +3571,8 @@
         "service": "El servicio de puntuación está ocupado ahora.",
         "title": "No pudimos puntuar este asalto",
         "retry": "Intentar de nuevo",
-        "billing": "La puntuación está en pausa ahora mismo. Ya nos han avisado y lo estamos arreglando, así que inténtalo de nuevo un poco más tarde."
+        "billing": "La puntuación está en pausa ahora mismo. Ya nos han avisado y lo estamos arreglando, así que inténtalo de nuevo un poco más tarde.",
+        "expired": "El vídeo de este asalto solo se guardaba 3 días, así que ya no se puede puntuar. Graba un asalto nuevo y tu entrenador lo puntuará."
       },
       "noVideoToScore": "No hay vídeo de este asalto para puntuar.",
       "retryFailed": "No se pudo volver a puntuar. Inténtalo en un minuto.",
