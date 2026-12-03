@@ -785,6 +785,8 @@ export default function TrainPage() {
     beginRound();
   };
 
+  const speakFramingCue = (text) => say(text, { interrupt: true });
+
   const beginRound = () => {
     setFramingStep(false);
     if (filmingRef.current && cameraStreamRef.current) startRoundRecording();
@@ -965,7 +967,7 @@ export default function TrainPage() {
       {framingStep && (
         <FramingCheck videoRef={videoPreviewRef} stream={cameraStreamRef.current} framing={coach.status === "ready" ? coach.framing : "searching"} coachStatus={coach.status}
           mirror={mirrored} portrait={shape !== "landscape"}
-          facing={facing} onFlip={flipCamera}
+          facing={facing} onFlip={flipCamera} speak={voiceEnabled ? speakFramingCue : null}
           onStart={beginRound} onCancel={() => { setFramingStep(false); resetTimer(); }} />
       )}
 

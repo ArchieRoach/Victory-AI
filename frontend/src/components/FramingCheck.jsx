@@ -30,11 +30,38 @@ const MESSAGES = {
   get searching() { return tx("ui.framingCheck.searching", "Stand where your shoulders and hands are in the outline"); },
 };
 
-export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel, coachStatus = "ready", facing, onFlip }) {
+// Filming with the back camera, the screen faces away from the fighter, so every cue is also
+// spoken: the move to make (repeated every few seconds until it's done), then "3, 2, 1".
+const SPOKEN = {
+  get ok() { return tx("ui.framingCheck.okSpoken", "You're in frame. Hold still."); },
+  get back() { return MESSAGES.back; },
+  get closer() { return MESSAGES.closer; },
+  get searching() { return tx("ui.framingCheck.searchingSpoken", "Stand where the camera can see you."); },
+};
+const REPEAT_MS = 5000;
+
+export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel, coachStatus = "ready", facing, onFlip, speak }) {
   const [count, setCount] = useState(null);
   const okSince = useRef(0);
   const framing = useSteady(rawFraming);
   const ownVideo = useRef(null);
+  const speakRef = useRef(speak);
+  speakRef.current = speak;
+  const talking = !!speak && facing !== "user" && coachStatus === "ready";
+  const counting = count !== null;
+
+  useEffect(() => {
+    const line = SPOKEN[framing];
+    if (!talking || counting || !line) return undefined;
+    speakRef.current?.(line);
+    if (framing === "ok") return undefined;
+    const id = setInterval(() => speakRef.current?.(line), REPEAT_MS);
+    return () => clearInterval(id);
+  }, [framing, talking, counting]);
+
+  useEffect(() => {
+    if (talking && count > 0) speakRef.current?.(String(count));
+  }, [count, talking]);
 
   // This screen has its own <video>. iPhones can leave a camera stream black when it moves to a
   // new element, so attach it here (muted + inline, as iOS needs for autoplay) and keep nudging

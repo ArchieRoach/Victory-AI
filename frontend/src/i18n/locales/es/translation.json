@@ -3177,7 +3177,9 @@
       "back2": "Atrás",
       "startNow": "Empezar ya",
       "loading": "Preparando el inicio sin manos…",
-      "noAuto": "El inicio sin manos no funciona en este móvil. Toca Empezar ya."
+      "noAuto": "El inicio sin manos no funciona en este móvil. Toca Empezar ya.",
+      "okSpoken": "Estás en el encuadre. Quédate quieto.",
+      "searchingSpoken": "Ponte donde la cámara pueda verte."
     },
     "shareRound": {
       "button": "Comparte tu asalto",

@@ -3177,7 +3177,9 @@
       "back2": "Retour",
       "startNow": "Commencer",
       "loading": "Préparation du démarrage mains libres…",
-      "noAuto": "Le démarrage mains libres ne marche pas sur ce téléphone. Appuie sur Démarrer."
+      "noAuto": "Le démarrage mains libres ne marche pas sur ce téléphone. Appuie sur Démarrer.",
+      "okSpoken": "Tu es dans le cadre. Ne bouge plus.",
+      "searchingSpoken": "Place-toi là où la caméra peut te voir."
     },
     "shareRound": {
       "button": "Partage ton round",

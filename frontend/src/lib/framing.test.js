@@ -28,3 +28,15 @@ test("gloves hiding the wrists still count as in frame when the elbows are clear
     15: { x: 0.55, y: 0.25, visibility: 0.2 }, 16: { x: 0.45, y: 0.25, visibility: 0.1 } });
   expect(framingFrom(armOut)).toBe("back");
 });
+
+test("a side-on boxing stance at a good distance is in frame, not 'step closer'", () => {
+  const sideOn = pose({ 11: { x: 0.52, y: 0.3 }, 12: { x: 0.48, y: 0.31 }, 23: { x: 0.51, y: 0.52 }, 24: { x: 0.49, y: 0.53 },
+    15: { x: 0.6, y: 0.28 }, 16: { x: 0.5, y: 0.3, visibility: 0.1 }, 14: { x: 0.47, y: 0.4, visibility: 0.2 } });
+  expect(framingFrom(sideOn)).toBe("ok");
+});
+
+test("far away side-on is still 'step closer'", () => {
+  const far = pose({ 11: { x: 0.51, y: 0.45 }, 12: { x: 0.49, y: 0.45 }, 23: { x: 0.5, y: 0.53 }, 24: { x: 0.5, y: 0.53 },
+    15: { x: 0.54, y: 0.44 }, 16: { x: 0.47, y: 0.44 } });
+  expect(framingFrom(far)).toBe("closer");
+});

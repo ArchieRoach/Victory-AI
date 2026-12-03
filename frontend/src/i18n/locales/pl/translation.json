@@ -3177,7 +3177,9 @@
       "back2": "Wstecz",
       "startNow": "Zacznij teraz",
       "loading": "Przygotowuję start bez rąk…",
-      "noAuto": "Start bez rąk nie działa na tym telefonie. Stuknij Zacznij teraz."
+      "noAuto": "Start bez rąk nie działa na tym telefonie. Stuknij Zacznij teraz.",
+      "okSpoken": "Jesteś w kadrze. Nie ruszaj się.",
+      "searchingSpoken": "Stań tam, gdzie kamera cię widzi."
     },
     "shareRound": {
       "button": "Udostępnij rundę",

@@ -3177,7 +3177,9 @@
       "back2": "Voltar",
       "startNow": "Começar agora",
       "loading": "Preparando o início sem as mãos…",
-      "noAuto": "O início sem as mãos não funciona neste celular. Toque em Começar agora."
+      "noAuto": "O início sem as mãos não funciona neste celular. Toque em Começar agora.",
+      "okSpoken": "Você está no enquadramento. Fique parado.",
+      "searchingSpoken": "Fique onde a câmera consiga te ver."
     },
     "shareRound": {
       "button": "Compartilhe seu round",
