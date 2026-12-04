@@ -15,6 +15,12 @@ test("the saving view is what the page shows while there's no session yet", () =
   expect(src).not.toMatch(/\n  if \(!session\) return null;/);
 });
 
+test("'Share your round' is on the results page, with the win", () => {
+  const peak = src.indexOf('data-testid="peak-moment"');
+  expect(peak).toBeGreaterThan(-1);
+  expect(src.slice(peak, peak + 1500)).toContain("<ShareRound");
+});
+
 test("the saving view sits in the page itself, not inside a helper", () => {
   const helper = src.indexOf("const getCategoryAverage");
   const next = src.indexOf("\n  };", helper);
