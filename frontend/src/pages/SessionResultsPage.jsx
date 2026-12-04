@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { ShareRound } from "@/components/ShareRound";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 import axios from "axios";
 import { API, useAuth } from "@/App";
@@ -540,6 +541,8 @@ export default function SessionResultsPage() {
           <p className="font-heading font-extrabold text-2xl text-victory-text">{peak.title}</p>
           {peak.line && <p className="text-victory-muted text-sm">{peak.line}</p>}
           {level && <LevelBar level={level} />}
+          {/* Share straight after the win (the invite rule): the round's own clip, ready for Reels. */}
+          <div className="pt-3"><ShareRound sessionId={session.session_id} score={isScored ? session.overall_score : null} /></div>
           {isScored && (
             <button onClick={handleShare} className="victory-btn-secondary w-full mt-3 flex items-center justify-center gap-2" data-testid="share-btn">
               <Share2 className="w-5 h-5" /> {t("results.shareBtn")}

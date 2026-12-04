@@ -3,7 +3,7 @@ import { dark } from "@/theme/theme";
 
 // "Share your round": a vertical 9:16 highlight cut from the round recording, ready for Reels and
 // TikTok with no editing. The busiest stretch of the round (most punches), the combo called on
-// screen, the punch count, the score on an end card, and the Victory AI mark in the corner.
+// screen, the score on an end card, and the Victory AI mark in the corner.
 // Sound: only the coach's clean calls, placed exactly when they were called. Training video is
 // recorded without sound, so gym music and noise never reach the clip.
 
@@ -59,7 +59,7 @@ function drawCover(ctx, video) {
   ctx.drawImage(video, (CLIP_W - w) / 2, (CLIP_H - h) / 2, w, h);
 }
 
-function drawOverlay(ctx, { t, calls, punches, stance, colours }) {
+function drawOverlay(ctx, { t, calls, stance, colours }) {
   const top = ctx.createLinearGradient(0, 0, 0, 360);
   top.addColorStop(0, "rgba(0,0,0,0.6)");
   top.addColorStop(1, "rgba(0,0,0,0)");
@@ -77,14 +77,7 @@ function drawOverlay(ctx, { t, calls, punches, stance, colours }) {
   ctx.font = "500 30px system-ui, -apple-system, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.75)";
   ctx.fillText("victoryai.co.uk", 56, 122);
-
-  ctx.textAlign = "right";
-  ctx.font = "900 120px ui-monospace, Menlo, monospace";
-  ctx.fillStyle = colours.lime;
-  ctx.fillText(String(punchesBy(punches, t)), CLIP_W - 56, 50);
-  ctx.font = "700 30px system-ui, -apple-system, sans-serif";
-  ctx.fillStyle = "rgba(255,255,255,0.85)";
-  ctx.fillText("PUNCHES", CLIP_W - 56, 178);
+  // No punch count on the clip: counts are hidden everywhere (they still pick the busiest stretch).
 
   const call = callAt(calls, t);
   if (!call) return;
@@ -237,7 +230,7 @@ export async function renderShareClip({ clip, score, stance, clipFor, audioConte
         const t = video.currentTime * 1000;
         if (endCardFrom == null) {
           drawCover(ctx, video);
-          drawOverlay(ctx, { t, calls, punches: clip.punches, stance, colours });
+          drawOverlay(ctx, { t, calls, stance, colours });
           onProgress?.(Math.min(1, (t - startMs) / total));
           if (t >= endMs || video.ended) { video.pause(); endCardFrom = performance.now(); }
         } else {

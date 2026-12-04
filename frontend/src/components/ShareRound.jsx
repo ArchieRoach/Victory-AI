@@ -12,7 +12,7 @@ import { useAuth } from "@/App";
 // Goal: every good round can become a post (permission to show off), which brings new fighters.
 // Psychology: sharing is a brag first; the less work between "that was good" and "posted", the
 //   more people do it (friction kills sharing).
-// Design: one tap makes a vertical 9:16 highlight with the calls, punch count and score on it,
+// Design: one tap makes a vertical 9:16 highlight with the calls and score on it,
 //   then the phone's share sheet sends it straight to Reels, TikTok or a chat. No editing.
 const canRender = () => typeof window !== "undefined" && !!window.MediaRecorder
   && typeof HTMLCanvasElement !== "undefined" && !!HTMLCanvasElement.prototype.captureStream;
