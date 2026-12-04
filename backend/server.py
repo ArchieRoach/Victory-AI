@@ -3571,7 +3571,7 @@ async def health_voice_test(request: Request):
     if not voice_id:
         return {"ok": False, "stage": "no voice key"}
     key = voice_clip_key(voice_id, VOICE_TEST_LINE)
-    found = await db.voice_clips.find_one({"key": key}, {"_id": 0, "url": 1})
+    found = await _shared_db().voice_clips.find_one({"key": key}, {"_id": 0, "url": 1})
     if found and is_our_voice_clip(found.get("url")):
         return {"ok": True, "stage": "already made", "provider": voice_id.split(":", 1)[0] if ":" in voice_id else "elevenlabs", "url": found["url"]}
     provider = voice_id.split(":", 1)[0] if ":" in voice_id else "elevenlabs"
@@ -3610,7 +3610,7 @@ async def health_voice_test(request: Request):
     except Exception as e:
         return {"ok": False, "stage": "storage", "provider": provider, "error": type(e).__name__, "message": str(e)[:120]}
     if url:
-        await db.voice_clips.update_one({"key": key}, {"$set": {"key": key, "url": url, "voice": "male", "text": VOICE_TEST_LINE,
+        await _shared_db().voice_clips.update_one({"key": key}, {"$set": {"key": key, "url": url, "voice": "male", "text": VOICE_TEST_LINE,
                                                                  "created_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
     return {"ok": bool(url), "stage": "made" if url else "storage", "provider": provider, "url": url}
 
@@ -3801,6 +3801,13 @@ async def _google_tts(name: str, text: str):
 # Design: each clip (~20 KB of mp3) is kept in our own database and served from our own address,
 #   cached for a year. Cloudinary held them until it closed our account (Dec 2026); links to it are
 #   treated as missing, so every line is simply made again on first use.
+def _shared_db():
+    # Voice clips are the same coach lines for everyone, nothing personal, so they always live in the
+    # main database. Otherwise a clip made for the promo account (its own database, demo_mode.py)
+    # is saved there but served from here, and comes back "not found".
+    return db.real if isinstance(db, demo_mode.DbRouter) else db
+
+
 def voice_clip_url(key: str) -> str:
     return f"{PUBLIC_API_URL}/api/voice/clip/{key}.mp3"
 
@@ -3812,7 +3819,7 @@ def is_our_voice_clip(url: Optional[str]) -> bool:
 async def _store_voice_clip(key: str, audio: Optional[bytes]) -> Optional[str]:
     if not audio:
         return None
-    await db.voice_audio.update_one({"key": key}, {"$set": {"key": key, "data": audio,
+    await _shared_db().voice_audio.update_one({"key": key}, {"$set": {"key": key, "data": audio,
                                                             "created_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
     return voice_clip_url(key)
 
@@ -3822,7 +3829,7 @@ async def get_voice_clip(name: str):
     key = name[:-4] if name.endswith(".mp3") else name
     if not re.fullmatch(r"[0-9a-f]{40}", key):
         raise HTTPException(404, "No such clip")
-    doc = await db.voice_audio.find_one({"key": key}, {"_id": 0, "data": 1})
+    doc = await _shared_db().voice_audio.find_one({"key": key}, {"_id": 0, "data": 1})
     if not doc:
         raise HTTPException(404, "No such clip")
     return Response(content=bytes(doc["data"]), media_type="audio/mpeg",
@@ -3896,7 +3903,7 @@ async def voice_clips(data: VoiceClipsIn, user: dict = Depends(get_current_user)
     voice_id = coach_voice_id(voice) or COACH_VOICES[voice]
     texts = clean_voice_lines(data.texts)
     keys = {t: voice_clip_key(voice_id, t) for t in texts}
-    found = {d["key"]: d["url"] for d in await db.voice_clips.find({"key": {"$in": list(keys.values())}}, {"_id": 0}).to_list(len(keys) or 1)
+    found = {d["key"]: d["url"] for d in await _shared_db().voice_clips.find({"key": {"$in": list(keys.values())}}, {"_id": 0}).to_list(len(keys) or 1)
              if is_our_voice_clip(d.get("url"))}
     clips = {t: found[k] for t, k in keys.items() if k in found}
     missing = [t for t in texts if t not in clips]
@@ -3916,7 +3923,7 @@ async def voice_clips(data: VoiceClipsIn, user: dict = Depends(get_current_user)
                     return
             if url:
                 clips[t] = url
-                await db.voice_clips.update_one({"key": keys[t]}, {"$set": {
+                await _shared_db().voice_clips.update_one({"key": keys[t]}, {"$set": {
                     "key": keys[t], "url": url, "voice": voice, "text": t,
                     "created_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
         await asyncio.gather(*[make(t) for t in missing])

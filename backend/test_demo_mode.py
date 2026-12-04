@@ -158,6 +158,15 @@ def test_promo_accounts_are_always_pro_and_never_hit_the_free_limit():
     assert run(REAL.subscriptions.count_documents({})) == 0, "the Pro row stays in the demo database"
 
 
+def test_a_voice_clip_made_for_the_promo_account_plays_for_everyone():
+    async def make():
+        return await server._store_voice_clip("a" * 40, b"ID3-coach-line")
+    url = in_demo(make)
+    res = TestClient(server.app).get(url.replace(server.PUBLIC_API_URL, ""))
+    assert res.status_code == 200 and res.content == b"ID3-coach-line"
+    assert run(DEMO.voice_audio.count_documents({})) == 0, "clips live in the main database"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]
     for t in tests:
