@@ -3525,11 +3525,11 @@ async def health_services():
                         "google_chars_this_month": ((await db.voice_usage.find_one(
                             {"_id": f"google:{datetime.now(timezone.utc).strftime('%Y-%m')}"})) or {}).get("chars", 0),
                         "google_free_chars": GOOGLE_TTS_FREE_CHARS,
-                        "storage": cloudinary_on, "ready": bool(coach_voice_id("male")) and cloudinary_on,
+                        "storage": True, "ready": bool(coach_voice_id("male")),
                         "recent_errors": await db.voice_errors.find({}, {"_id": 0}).sort("at", -1).to_list(5),
                         "clips_made_today": await db.voice_clips.count_documents(
                             {"created_at": {"$gte": datetime.now(timezone.utc).strftime("%Y-%m-%d")}})},
-        "video_scoring": {"storage": cloudinary_on, "ai": bool(GEMINI_API_KEY), "ready": cloudinary_on and bool(GEMINI_API_KEY)},
+        "video_scoring": {"storage": True, "full_copies": cloudinary_on, "ai": bool(GEMINI_API_KEY), "ready": bool(GEMINI_API_KEY)},
         "email": bool(RESEND_API_KEY),
         "payments": bool(STRIPE_API_KEY),
     }
@@ -3550,7 +3550,7 @@ async def health_voice_test(request: Request):
         return {"ok": False, "stage": "no voice key"}
     key = voice_clip_key(voice_id, VOICE_TEST_LINE)
     found = await db.voice_clips.find_one({"key": key}, {"_id": 0, "url": 1})
-    if found:
+    if found and is_our_voice_clip(found.get("url")):
         return {"ok": True, "stage": "already made", "provider": voice_id.split(":", 1)[0] if ":" in voice_id else "elevenlabs", "url": found["url"]}
     provider = voice_id.split(":", 1)[0] if ":" in voice_id else "elevenlabs"
     try:
@@ -3584,14 +3584,12 @@ async def health_voice_test(request: Request):
     except Exception as e:
         return {"ok": False, "stage": "voice provider", "provider": provider, "error": type(e).__name__}
     try:
-        up = await asyncio.to_thread(cloudinary.uploader.upload, "data:audio/mpeg;base64," + base64.b64encode(audio).decode(),
-                                     resource_type="video", public_id=f"coach_voice/{key}", overwrite=False)
+        url = await _store_voice_clip(key, audio)
     except Exception as e:
         return {"ok": False, "stage": "storage", "provider": provider, "error": type(e).__name__, "message": str(e)[:120]}
-    url = up.get("secure_url")
     if url:
-        await db.voice_clips.update_one({"key": key}, {"$setOnInsert": {"key": key, "url": url, "voice": "male", "text": VOICE_TEST_LINE,
-                                                                         "created_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
+        await db.voice_clips.update_one({"key": key}, {"$set": {"key": key, "url": url, "voice": "male", "text": VOICE_TEST_LINE,
+                                                                 "created_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
     return {"ok": bool(url), "stage": "made" if url else "storage", "provider": provider, "url": url}
 
 
@@ -3775,6 +3773,40 @@ async def _google_tts(name: str, text: str):
     return base64.b64decode(r.json().get("audioContent") or ""), 200, ""
 
 
+# Goal: the coach always sounds like a coach, whatever happens to an outside media host.
+# Psychology: a voice that suddenly turns robotic breaks trust in the partner; consistency is
+#   what makes the AI feel like one real person (identity, not a feature).
+# Design: each clip (~20 KB of mp3) is kept in our own database and served from our own address,
+#   cached for a year. Cloudinary held them until it closed our account (Dec 2026); links to it are
+#   treated as missing, so every line is simply made again on first use.
+def voice_clip_url(key: str) -> str:
+    return f"{PUBLIC_API_URL}/api/voice/clip/{key}.mp3"
+
+
+def is_our_voice_clip(url: Optional[str]) -> bool:
+    return bool(url) and url.startswith(f"{PUBLIC_API_URL}/api/voice/clip/")
+
+
+async def _store_voice_clip(key: str, audio: Optional[bytes]) -> Optional[str]:
+    if not audio:
+        return None
+    await db.voice_audio.update_one({"key": key}, {"$set": {"key": key, "data": audio,
+                                                            "created_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
+    return voice_clip_url(key)
+
+
+@api_router.get("/voice/clip/{name}")
+async def get_voice_clip(name: str):
+    key = name[:-4] if name.endswith(".mp3") else name
+    if not re.fullmatch(r"[0-9a-f]{40}", key):
+        raise HTTPException(404, "No such clip")
+    doc = await db.voice_audio.find_one({"key": key}, {"_id": 0, "data": 1})
+    if not doc:
+        raise HTTPException(404, "No such clip")
+    return Response(content=bytes(doc["data"]), media_type="audio/mpeg",
+                    headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+
 async def _google_voice_clip(name: str, text: str, key: str) -> Optional[str]:
     global _google_full_month
     month = datetime.now(timezone.utc).strftime("%Y-%m")
@@ -3791,10 +3823,7 @@ async def _google_voice_clip(name: str, text: str, key: str) -> Optional[str]:
         await db.voice_errors.insert_one({"at": datetime.now(timezone.utc).isoformat(), "provider": "google",
                                           "status": status, "reason": reason})
         return None
-    data_uri = "data:audio/mpeg;base64," + base64.b64encode(audio).decode()
-    up = await asyncio.to_thread(cloudinary.uploader.upload, data_uri, resource_type="video",
-                                 public_id=f"coach_voice/{key}", overwrite=False)
-    return up.get("secure_url")
+    return await _store_voice_clip(key, audio)
 
 
 async def _make_voice_clip(voice_id: str, text: str, key: str) -> Optional[str]:
@@ -3811,10 +3840,7 @@ async def _make_voice_clip(voice_id: str, text: str, key: str) -> Optional[str]:
         if r.status_code != 200:
             logger.warning(f"Coach voice clip (OpenAI) failed: {r.status_code}")
             return None
-        data_uri = "data:audio/mpeg;base64," + base64.b64encode(r.content).decode()
-        up = await asyncio.to_thread(cloudinary.uploader.upload, data_uri, resource_type="video",
-                                     public_id=f"coach_voice/{key}", overwrite=False)
-        return up.get("secure_url")
+        return await _store_voice_clip(key, r.content)
     async with httpx.AsyncClient(timeout=30) as client:
         r = await client.post(
             f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
@@ -3835,10 +3861,7 @@ async def _make_voice_clip(voice_id: str, text: str, key: str) -> Optional[str]:
             global _elevenlabs_out_until
             _elevenlabs_out_until = time.time() + 1800
         return None
-    data_uri = "data:audio/mpeg;base64," + base64.b64encode(r.content).decode()
-    up = await asyncio.to_thread(cloudinary.uploader.upload, data_uri, resource_type="video",
-                                 public_id=f"coach_voice/{key}", overwrite=False)
-    return up.get("secure_url")
+    return await _store_voice_clip(key, r.content)
 
 
 class VoiceClipsIn(BaseModel):
@@ -3851,7 +3874,8 @@ async def voice_clips(data: VoiceClipsIn, user: dict = Depends(get_current_user)
     voice_id = coach_voice_id(voice) or COACH_VOICES[voice]
     texts = clean_voice_lines(data.texts)
     keys = {t: voice_clip_key(voice_id, t) for t in texts}
-    found = {d["key"]: d["url"] for d in await db.voice_clips.find({"key": {"$in": list(keys.values())}}, {"_id": 0}).to_list(len(keys) or 1)}
+    found = {d["key"]: d["url"] for d in await db.voice_clips.find({"key": {"$in": list(keys.values())}}, {"_id": 0}).to_list(len(keys) or 1)
+             if is_our_voice_clip(d.get("url"))}
     clips = {t: found[k] for t, k in keys.items() if k in found}
     missing = [t for t in texts if t not in clips]
     if missing and coach_voice_id(voice):
@@ -3870,7 +3894,7 @@ async def voice_clips(data: VoiceClipsIn, user: dict = Depends(get_current_user)
                     return
             if url:
                 clips[t] = url
-                await db.voice_clips.update_one({"key": keys[t]}, {"$setOnInsert": {
+                await db.voice_clips.update_one({"key": keys[t]}, {"$set": {
                     "key": keys[t], "url": url, "voice": voice, "text": t,
                     "created_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
         await asyncio.gather(*[make(t) for t in missing])
@@ -14843,6 +14867,7 @@ async def _retention_cleanup_loop():
 INDEXES = {
     "users": ["user_id", "clerk_id", "email", "email_hash"],
     "voice_clips": ["key"],
+    "voice_audio": ["key"],
     "stream_earnings": ["ref", [("user_id", 1), ("created_at", -1)]],
     "gift_purchases": ["session_id"],
     "gift_pools": ["owner_id"],
