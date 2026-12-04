@@ -15,6 +15,8 @@ payment for physical goods); bumps and spotlights are digital, so they are web-o
 import re
 from typing import List, Optional, Tuple
 
+import media
+
 BUYER_FEE_FIXED_GBP = 0.70
 BUYER_FEE_PERCENT = 5.0
 BUMP_PRICE_GBP = 1.49
@@ -96,7 +98,7 @@ def listing_problem(title: str, price_gbp: float, shipping_gbp: float, image_url
         return f"Price must be between £1 and £{MAX_PRICE_GBP:.0f}"
     if not (0 <= shipping_gbp <= MAX_SHIPPING_GBP):
         return f"Shipping must be between £0 and £{MAX_SHIPPING_GBP:.0f}"
-    if not (image_url or "").startswith("https://res.cloudinary.com/"):
+    if not media.is_our_media(image_url):
         return "Add a photo"
     if len(sizes) > 8 or any(not (1 <= len(s) <= 10) for s in sizes):
         return "Up to 8 sizes, each up to 10 characters"

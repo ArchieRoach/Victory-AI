@@ -12,8 +12,10 @@ const _SAFE_IMG_PREFIXES = [
   "https://lh3.googleusercontent.com/",
   "https://uploadthing.com/",
 ];
+// Our own media storage (backend/media.py): the custom domain or Cloudflare R2's public address.
+const OUR_MEDIA = /^https:\/\/(media\.victoryai\.co\.uk|pub-[0-9a-f]+\.r2\.dev)\//;
 const isSafeImageUrl = (url) =>
-  typeof url === "string" && _SAFE_IMG_PREFIXES.some((p) => url.startsWith(p));
+  typeof url === "string" && (OUR_MEDIA.test(url) || _SAFE_IMG_PREFIXES.some((p) => url.startsWith(p)));
 
 const WS_BASE = (process.env.REACT_APP_BACKEND_URL || "http://localhost:8000")
   .replace(/^https/, "wss")

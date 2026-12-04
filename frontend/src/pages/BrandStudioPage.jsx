@@ -6,7 +6,7 @@ import { ArrowLeft, Shuffle, Pin, Download, Share2, ImagePlus, X, Check, Store }
 import { API, useAuth } from "@/App";
 import { tx } from "@/i18n/tx";
 import { analytics } from "@/lib/analytics";
-import { uploadToCloudinary } from "@/lib/proShop";
+import { uploadFile } from "@/lib/proShop";
 import { ticketPage, fightDate } from "@/lib/fightTickets";
 import { brandPalettes } from "@/theme/theme";
 import { LogoArt, PosterArt, MockupArt } from "@/components/BrandArt";
@@ -168,7 +168,7 @@ export default function BrandStudioPage() {
   const addPhoto = async (file) => {
     if (!file) return;
     setBusy("photo");
-    try { setP({ photo_url: await uploadToCloudinary(axios, API, file, "image", "victory_brand") }); }
+    try { setP({ photo_url: await uploadFile(axios, API, file, "image", "victory_brand") }); }
     catch { toast.error(tx("ui.brandStudio.photoFailed", "Couldn't add that photo. Try another.")); }
     finally { setBusy(""); }
   };

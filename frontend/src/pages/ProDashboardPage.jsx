@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Banknote, Film, Rocket, Sparkles, Store, Swords, Trash2, Truck } from "lucide-react";
 import { API } from "@/App";
 import { isNativeShell } from "@/lib/nativeShell";
-import { CLIP_MOMENTS, ORDER_STATUS, gbp, uploadToCloudinary } from "@/lib/proShop";
+import { CLIP_MOMENTS, ORDER_STATUS, gbp, uploadFile } from "@/lib/proShop";
 import { tx } from "@/i18n/tx";
 import { WalletCard } from "@/components/WalletCard";
 
@@ -52,7 +52,7 @@ export default function ProDashboardPage() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
-    try { setDraft((d) => ({ ...d, image_url: "" })); const url = await uploadToCloudinary(axios, API, file, "image"); setDraft((d) => ({ ...d, image_url: url })); }
+    try { setDraft((d) => ({ ...d, image_url: "" })); const url = await uploadFile(axios, API, file, "image"); setDraft((d) => ({ ...d, image_url: url })); }
     catch (x) { toast.error(tx("ui.proDashboardPage.photoUploadFailed", "Photo upload failed: {{message}}", { message: x.message })); }
     setUploading(false);
   };
@@ -84,7 +84,7 @@ export default function ProDashboardPage() {
   const uploadClip = async (moment, e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    try { const url = await uploadToCloudinary(axios, API, file, "video"); await axios.put(`${API}/pro/clips`, { moment, url }); toast.success(tx("ui.proDashboardPage.uploadedFansSeeIt", "Uploaded. Fans see it once we've approved it.")); load(); }
+    try { const url = await uploadFile(axios, API, file, "video"); await axios.put(`${API}/pro/clips`, { moment, url }); toast.success(tx("ui.proDashboardPage.uploadedFansSeeIt", "Uploaded. Fans see it once we've approved it.")); load(); }
     catch (x) { err(x, "Upload failed."); }
   };
 

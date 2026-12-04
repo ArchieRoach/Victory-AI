@@ -42,6 +42,7 @@ mongo_url = os.environ.get('MONGO_URL', '')
 # Fail fast when the database is unreachable: the default is a 30-second hang per request.
 client = AsyncIOMotorClient(mongo_url, serverSelectionTimeoutMS=5000, connectTimeoutMS=5000)
 import demo_mode
+import media
 import ai_models
 # Real data, plus a separate database for the promo filming account (demo_mode.py).
 db = demo_mode.DbRouter(client[os.environ.get('DB_NAME', 'victoryai')],
@@ -1038,10 +1039,24 @@ async def generate_cloudinary_signature(
         "resource_type": resource_type
     }
 
+@api_router.get("/uploads/sign")
+async def sign_media_upload(kind: str = Query("image", enum=["image", "video"]), folder: str = Query("victory_uploads"),
+                            content_type: str = Query(...), size: int = Query(..., ge=1),
+                            user: dict = Depends(get_current_user)):
+    if _rate_limited(f"upload_sign:{user['user_id']}", 30, 60):
+        raise HTTPException(429, "Too many upload requests — slow down")
+    if not media.r2_on():
+        raise HTTPException(503, "Uploads are switched off right now")
+    try:
+        return media.sign_upload(user["user_id"], kind, folder, content_type, size)
+    except media.UploadRefused as e:
+        raise HTTPException(400, str(e))
+
+
 @api_router.post("/videos/register")
 async def register_uploaded_video(video_data: RoundVideoUpload, user: dict = Depends(get_current_user)):
-    if not video_data.video_url.startswith("https://res.cloudinary.com/"):
-        raise HTTPException(400, "video_url must be a Cloudinary URL")
+    if not media.is_our_media(video_data.video_url):
+        raise HTTPException(400, "video_url must be one of our uploads")
     video_doc = {
         "video_id": f"vid_{uuid.uuid4().hex[:12]}",
         "user_id": user["user_id"],
@@ -1062,7 +1077,7 @@ async def register_uploaded_video(video_data: RoundVideoUpload, user: dict = Dep
 @api_router.post("/videos/full")
 async def register_full_video(video_data: RoundVideoUpload, user: dict = Depends(get_current_user)):
     uid = user["user_id"]
-    if not video_data.video_url.startswith("https://res.cloudinary.com/") or \
+    if not media.is_our_media(video_data.video_url) or \
             not video_data.public_id.startswith(f"victory_rounds/{uid}/"):
         raise HTTPException(400, "That video isn't one of your uploads")
     res = await db.round_videos.update_one(
@@ -1362,13 +1377,19 @@ class ScoreCopyGone(Exception):
     pass
 
 
-async def _round_video_bytes(public_id: str, copy_id: Optional[str]) -> tuple:
+async def _round_video_bytes(public_id: str, copy_id: Optional[str], video_url: Optional[str] = None) -> tuple:
     if copy_id:
         copy = await db.score_copies.find_one({"copy_id": copy_id}, {"_id": 0, "data": 1, "mime": 1})
         if copy:
             return bytes(copy["data"]), copy.get("mime") or "video/mp4"
         if not public_id:
             raise ScoreCopyGone("the round's scoring copy has expired")
+    if media.is_r2_url(video_url):
+        async with httpx.AsyncClient(timeout=90, follow_redirects=True) as http_client:
+            res = await http_client.get(video_url)
+        if res.status_code != 200 or not res.content:
+            raise ValueError(f"Round video fetch failed ({res.status_code})")
+        return res.content, media.mime_for(video_url)
     async with httpx.AsyncClient(timeout=90, follow_redirects=True) as http_client:
         res = await http_client.get(analysis_video_url(public_id))
     if res.status_code != 200 or not res.content:
@@ -1381,9 +1402,10 @@ async def _round_video_bytes(public_id: str, copy_id: Optional[str]) -> tuple:
 
 async def analyze_round_video(public_id: str, round_number: int, partner_name: str, tone: str,
                               focus_areas: List[str], combo: Optional[str] = None,
-                              goal: Optional[str] = None, copy_id: Optional[str] = None) -> Optional[dict]:
+                              goal: Optional[str] = None, copy_id: Optional[str] = None,
+                              video_url: Optional[str] = None) -> Optional[dict]:
     from google.genai import types, errors as genai_errors
-    content, mime = await _round_video_bytes(public_id, copy_id)
+    content, mime = await _round_video_bytes(public_id, copy_id, video_url)
     video = await _gemini_video_part(content, mime)
     config = types.GenerateContentConfig(
         temperature=0,
@@ -1460,8 +1482,8 @@ async def analyze_video_with_vision(request: Request, user: dict = Depends(get_c
 
     if not video_url:
         raise HTTPException(status_code=400, detail="video_url required")
-    if not video_url.startswith("https://res.cloudinary.com/"):
-        raise HTTPException(status_code=400, detail="video_url must be a Cloudinary URL")
+    if not media.is_our_media(video_url):
+        raise HTTPException(status_code=400, detail="video_url must be one of our uploads")
 
     training_partner = user.get("training_partner") or {}
     partner_name = training_partner.get("name", "Coach")
@@ -1514,7 +1536,7 @@ async def _score_round_video(job: dict) -> dict:
     try:
         analysis = await analyze_round_video(job["public_id"], job["round_number"], job["partner_name"], job["tone"],
                                              job["focus_areas"], combo=job.get("combo"), goal=job.get("goal"),
-                                             copy_id=job.get("copy_id"))
+                                             copy_id=job.get("copy_id"), video_url=job.get("video_url"))
     except Exception as e:
         logger.error(f"Video analysis error: {e}")
         analysis, reason = None, "service"
@@ -4310,7 +4332,8 @@ async def update_extended_profile(data: UserProfileExtend, user: dict = Depends(
         if value and await is_content_flagged(value):
             raise HTTPException(400, f"{field.replace('_', ' ').title()} violates community guidelines")
     update = {k: v for k, v in data.model_dump().items() if v is not None}
-    if "avatar_url" in update and not any(update["avatar_url"].startswith(p) for p in _AVATAR_PREFIXES):
+    if "avatar_url" in update and not (media.is_our_media(update["avatar_url"])
+                                       or any(update["avatar_url"].startswith(p) for p in _AVATAR_PREFIXES)):
         del update["avatar_url"]
     if update:
         await db.users.update_one({"user_id": user["user_id"]}, {"$set": update})
@@ -7163,7 +7186,7 @@ async def set_clip(data: ClipIn, user: dict = Depends(get_current_user)):
     await _verified_pro(user)
     if data.moment not in px.CLIP_MOMENTS:
         raise HTTPException(400, "Unknown moment")
-    if not data.url.startswith("https://res.cloudinary.com/"):
+    if not media.is_our_media(data.url):
         raise HTTPException(400, "Upload the clip first")
     await db.users.update_one({"user_id": user["user_id"]}, {"$set": {f"pro.clips.{data.moment}": {
         "url": data.url, "approved": False, "uploaded_at": datetime.now(timezone.utc).isoformat()}}})

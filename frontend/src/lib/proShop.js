@@ -1,3 +1,5 @@
+import { uploadMedia } from "@/lib/upload";
+
 // Mirrors backend/pro.py so prices shown before checkout match what Stripe charges.
 export const BUYER_FEE_FIXED = 0.7;
 export const BUYER_FEE_PERCENT = 5;
@@ -35,16 +37,6 @@ export const DIVISIONS = [
   "Middleweight", "Super middleweight", "Light heavyweight", "Cruiserweight", "Heavyweight",
 ];
 
-export async function uploadToCloudinary(axios, API, file, kind = "image", folder = "victory_pro") {
-  const sig = (await axios.get(`${API}/cloudinary/signature?resource_type=${kind}&folder=${folder}`)).data;
-  if (!sig.cloud_name || !sig.api_key) throw new Error("Upload service not configured");
-  const fd = new FormData();
-  fd.append("file", file);
-  fd.append("api_key", sig.api_key);
-  fd.append("timestamp", sig.timestamp);
-  fd.append("signature", sig.signature);
-  fd.append("folder", sig.folder);
-  const up = await axios.post(`https://api.cloudinary.com/v1_1/${sig.cloud_name}/${kind}/upload`, fd,
-    { headers: { "Content-Type": "multipart/form-data" } });
-  return up.data.secure_url;
+export async function uploadFile(axios, API, file, kind = "image", folder = "victory_pro") {
+  return (await uploadMedia(axios, API, file, { kind, folder })).url;
 }
