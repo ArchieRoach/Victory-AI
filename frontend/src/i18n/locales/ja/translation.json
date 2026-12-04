@@ -2107,7 +2107,9 @@
       "yourBoxing": "あなたのボクシング",
       "fightStory": "あなたのファイトストーリー",
       "promoterTools": "ファイター＆配信者ツール",
-      "account": "アカウント"
+      "account": "アカウント",
+      "photoSaved": "新しい写真を保存しました",
+      "photoFailed": "写真をアップロードできませんでした。もう一度お試しください。"
     },
     "rateRoundPage": {
       "goBack": "戻る",

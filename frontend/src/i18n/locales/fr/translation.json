@@ -2107,7 +2107,9 @@
       "yourBoxing": "Ta boxe",
       "fightStory": "Ton histoire de combat",
       "promoterTools": "Outils boxeur et streamer",
-      "account": "Compte"
+      "account": "Compte",
+      "photoSaved": "Nouvelle photo enregistrée",
+      "photoFailed": "Impossible d'envoyer cette photo. Réessaie."
     },
     "rateRoundPage": {
       "goBack": "Retour",

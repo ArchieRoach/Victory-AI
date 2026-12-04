@@ -2107,7 +2107,9 @@
       "yourBoxing": "Твой бокс",
       "fightStory": "Твоя история боёв",
       "promoterTools": "Инструменты бойца и стримера",
-      "account": "Аккаунт"
+      "account": "Аккаунт",
+      "photoSaved": "Новое фото сохранено",
+      "photoFailed": "Не удалось загрузить фото. Попробуй ещё раз."
     },
     "rateRoundPage": {
       "goBack": "Назад",

@@ -172,10 +172,14 @@ export default function ProfilePage() {
     setUploadingAvatar(true);
     try {
       const { url } = await uploadMedia(axios, API, file, { kind: "image", folder: "victory_avatars" });
+      // A new photo is saved straight away: nobody expects to press Save after picking one.
+      await axios.put(`${API}/users/profile`, { avatar_url: url });
       setExtendedForm((prev) => ({ ...prev, avatar_url: url }));
-      toast.success(tx("ui.profilePage.photoUpdatedTapSave", "Photo updated — tap Save to keep it"));
+      setPictureErrored(false);
+      await refreshUser();
+      toast.success(tx("ui.profilePage.photoSaved", "New photo saved"));
     } catch (err) {
-      toast.error(`Photo upload failed: ${err?.response?.data?.error?.message || err.message}`);
+      toast.error(tx("ui.profilePage.photoFailed", "Couldn't upload that photo. Try again."));
     } finally {
       setUploadingAvatar(false);
       if (avatarInputRef.current) avatarInputRef.current.value = "";
@@ -298,18 +302,27 @@ export default function ProfilePage() {
         {/* My Profile Section */}
         <section className="victory-card p-4">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-full bg-victory-lime flex items-center justify-center">
-              {user?.picture && !pictureErrored ? (
+            {/* The photo itself is the way to change it: tap, pick, saved. */}
+            <button type="button" onClick={() => avatarInputRef.current?.click()} disabled={uploadingAvatar}
+              aria-label={tx("ui.profilePage.changePhoto", "Change photo")} data-testid="top-change-photo"
+              className="relative w-14 h-14 flex-shrink-0 rounded-full bg-victory-lime flex items-center justify-center active:scale-95 transition-transform">
+              {avatarSrc && !pictureErrored ? (
                 <img
-                  src={user.picture}
-                  alt={user.name}
-                  className="w-12 h-12 rounded-full object-cover"
+                  src={avatarSrc}
+                  alt={user?.name || ""}
+                  className="w-14 h-14 rounded-full object-cover"
                   onError={() => setPictureErrored(true)}
                 />
               ) : (
                 <User className="w-6 h-6 text-victory-bg" />
               )}
-            </div>
+              <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-victory-lime border-2 border-victory-bg flex items-center justify-center">
+                {uploadingAvatar
+                  ? <span className="w-3 h-3 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
+                  : <Camera className="w-3 h-3 text-victory-bg" />}
+              </span>
+            </button>
+            <input ref={avatarInputRef} type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" data-testid="avatar-input" />
             <div>
               <h2 className="font-heading font-bold text-victory-text">{t("profile.myProfile")}</h2>
               <p className="text-victory-muted text-sm">{user?.email}</p>
@@ -482,7 +495,6 @@ export default function ProfilePage() {
                   ? <div className="w-3 h-3 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
                   : <Camera className="w-3.5 h-3.5 text-victory-bg" />}
               </button>
-              <input ref={avatarInputRef} type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
             </div>
             <div className="flex-1 min-w-0">
               <label className="victory-label">{t("profile.displayName")}</label>
