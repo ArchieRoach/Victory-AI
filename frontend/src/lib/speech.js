@@ -68,12 +68,20 @@ async function fetchClips(want) {
     for (let i = 0; i < want.length; i += BATCH) {
       const data = await source(want.slice(i, i + BATCH));
       await Promise.all(Object.entries(data?.clips || {}).map(async ([text, url]) => {
+        let res;
         try {
-          const blob = await (await fetch(url)).blob();
-          clips.set(text, URL.createObjectURL(blob));
+          res = await fetch(url);
         } catch {
           clips.set(text, url);
+          return;
         }
+        // A missing or broken clip is never kept: trying it on every call (fail, then fall back)
+        // stalls the round on iPhone. The phone's own voice says that line instead.
+        const type = res.headers?.get?.("content-type") || "";
+        if (res.ok === false || (type && !/audio|octet-stream/i.test(type))) return;
+        try {
+          clips.set(text, URL.createObjectURL(await res.blob()));
+        } catch {}
       }));
     }
   } catch {
@@ -118,13 +126,25 @@ function playNext() {
   if (next) playClip(next.text, next.rate);
 }
 
+// A clip that won't play is dropped for the rest of the session, so it costs one stumble, not one
+// on every call.
+function dropClip(text) {
+  clips.delete(text);
+}
+
 function playClip(text, rate) {
   lastSource = "natural";
   try {
     player.src = clips.get(text);
     player.playbackRate = rate > 1 ? 1.08 : 1;
-    player.play().catch((e) => { voiceProblem(`phone refused to play a clip (${e?.name || "error"})`); speakFallback(text, rate); });
+    player.play().catch((e) => {
+      if (e?.name === "AbortError") return;
+      voiceProblem(`phone refused to play a clip (${e?.name || "error"})`);
+      dropClip(text);
+      speakFallback(text, rate);
+    });
   } catch {
+    dropClip(text);
     speakFallback(text, rate);
   }
 }
