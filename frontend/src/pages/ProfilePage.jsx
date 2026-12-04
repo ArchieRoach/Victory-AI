@@ -34,6 +34,7 @@ import { Switch } from "@/components/ui/switch";
 import { WEIGHT_CLASS_DATA } from "@/utils/weightClasses";
 import { tx } from "@/i18n/tx";
 import { WalletCard } from "@/components/WalletCard";
+import { uploadMedia } from "@/lib/upload";
 
 const RECORD_FIELDS = ["amateur_wins", "amateur_losses", "amateur_draws", "pro_wins", "pro_losses", "pro_draws"];
 
@@ -170,21 +171,8 @@ export default function ProfilePage() {
     if (file.size > 10 * 1024 * 1024) return toast.error(tx("ui.profilePage.imageMustBeUnder", "Image must be under 10 MB"));
     setUploadingAvatar(true);
     try {
-      const sigRes = await axios.get(`${API}/cloudinary/signature?resource_type=image`);
-      const { signature, timestamp, cloud_name, api_key, folder } = sigRes.data;
-      if (!cloud_name || !api_key) throw new Error("Upload service not configured");
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("api_key", api_key);
-      fd.append("timestamp", timestamp);
-      fd.append("signature", signature);
-      fd.append("folder", folder);
-      const up = await axios.post(
-        `https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`,
-        fd,
-        { headers: { "Content-Type": "multipart/form-data" } }
-      );
-      setExtendedForm((prev) => ({ ...prev, avatar_url: up.data.secure_url }));
+      const { url } = await uploadMedia(axios, API, file, { kind: "image", folder: "victory_avatars" });
+      setExtendedForm((prev) => ({ ...prev, avatar_url: url }));
       toast.success(tx("ui.profilePage.photoUpdatedTapSave", "Photo updated — tap Save to keep it"));
     } catch (err) {
       toast.error(`Photo upload failed: ${err?.response?.data?.error?.message || err.message}`);

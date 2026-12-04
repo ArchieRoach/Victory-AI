@@ -38,6 +38,7 @@ import { setScoringProgress } from "@/lib/scoringProgress";
 import { saveSession } from "@/lib/sessionSave";
 import { saveRoundClip } from "@/lib/roundClips";
 import { earbudsConnected } from "@/lib/audioRoute";
+import { uploadMedia } from "@/lib/upload";
 
 const LIVE_COACH_KEY = "victory_live_coach";
 // On unless the fighter switched it off: it runs on the phone and uploads nothing, so it's
@@ -564,21 +565,10 @@ export default function TrainPage() {
   };
 
   const uploadRoundVideo = async (blob, onProgress) => {
-    const sigRes = await axios.get(`${API}/cloudinary/signature?resource_type=video&folder=victory_rounds`);
-    const { cloud_name, api_key, signature, timestamp, folder } = sigRes.data;
-    if (!cloud_name || !api_key) throw new Error("Cloudinary not configured");
-    const formData = new FormData();
-    formData.append("file", blob, /mp4/.test(blob.type) ? "round.mp4" : "round.webm");
-    formData.append("api_key", api_key);
-    formData.append("timestamp", timestamp);
-    formData.append("signature", signature);
-    formData.append("folder", folder);
-    const send = () => axios.post(`https://api.cloudinary.com/v1_1/${cloud_name}/video/upload`, formData,
-      { headers: { "Content-Type": "multipart/form-data" }, timeout: 120_000,
-        onUploadProgress: (e) => { if (e.total) onProgress?.(Math.round((e.loaded / e.total) * 100)); } });
+    const send = () => uploadMedia(axios, API, blob, { kind: "video", folder: "victory_rounds", onProgress, timeout: 120_000 });
     // One retry: a gym's Wi-Fi often drops for a moment.
-    const uploadRes = await send().catch(() => send());
-    return { video_url: uploadRes.data.secure_url, public_id: uploadRes.data.public_id };
+    const { url, key } = await send().catch(() => send());
+    return { video_url: url, public_id: key };
   };
 
   // ── AI Feedback ──────────────────────────────────────────────────────────────

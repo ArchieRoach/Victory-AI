@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Video, Upload, X, Swords, Dumbbell, BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { tx } from "@/i18n/tx";
+import { uploadMedia } from "@/lib/upload";
 
 const POST_TYPES = [
   { key: "clip", icon: Dumbbell, labelKey: "createPost.typeClip" },
@@ -54,34 +55,11 @@ export default function CreatePostPage() {
   const uploadVideo = async () => {
     if (!videoFile) return null;
 
-    let cloud_name, api_key;
     try {
-      const sigRes = await axios.get(`${API}/cloudinary/signature?resource_type=video`);
-      ({ cloud_name, api_key } = sigRes.data);
-      if (!cloud_name || !api_key) {
-        throw new Error("Cloudinary is not configured on the server. Contact support.");
-      }
-      const { signature, timestamp, folder } = sigRes.data;
-
-      const formData = new FormData();
-      formData.append("file", videoFile);
-      formData.append("api_key", api_key);
-      formData.append("timestamp", timestamp);
-      formData.append("signature", signature);
-      formData.append("folder", folder);
-
-      const uploadRes = await axios.post(
-        `https://api.cloudinary.com/v1_1/${cloud_name}/video/upload`,
-        formData,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-          onUploadProgress: (e) => setUploadProgress(Math.round((e.loaded * 100) / e.total)),
-        }
-      );
-      return uploadRes.data.secure_url;
+      const { url } = await uploadMedia(axios, API, videoFile, { kind: "video", folder: "victory_posts", onProgress: setUploadProgress });
+      return url;
     } catch (err) {
       const detail =
-        err?.response?.data?.error?.message ||
         err?.response?.data?.detail ||
         err?.message ||
         "Unknown error";

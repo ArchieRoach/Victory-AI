@@ -12,6 +12,8 @@ Design: the app draws logos and posters from a designer kit (symbols, frames, ty
 import re
 from typing import Optional, Tuple
 
+import media
+
 SYMBOLS = ("glove", "bolt", "crown", "flame", "star", "horns", "gem", "trophy", "mountain", "target")
 FRAMES = ("circle", "shield", "hex", "diamond", "none")
 LAYOUTS = ("badge", "stacked", "monogram")
@@ -21,7 +23,6 @@ TEMPLATES = ("main_event", "neon", "classic")
 
 LOGO_TEXT = {"name": 24, "tagline": 28}
 POSTER_TEXT = {"headline": 24, "opponent": 24, "event": 28, "date_text": 28, "venue": 40, "tagline": 48}
-PHOTO_PREFIX = "https://res.cloudinary.com/"
 
 _CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 
@@ -57,7 +58,7 @@ def clean_poster(spec: dict, minor: bool) -> Tuple[Optional[dict], Optional[str]
     if minor:
         out["venue"] = ""
     photo = str(spec.get("photo_url") or "")
-    if photo and not (photo.startswith(PHOTO_PREFIX) and len(photo) <= 400):
+    if photo and not (media.is_our_media(photo) and len(photo) <= 400):
         return None, "Add your photo again"
     out.update(
         template=_pick(spec.get("template"), TEMPLATES, "main_event"),
