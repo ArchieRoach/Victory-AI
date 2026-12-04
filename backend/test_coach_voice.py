@@ -15,7 +15,7 @@ real_make = server._make_voice_clip
 
 async def fake_make(voice_id, text, key):
     made.append((voice_id, text))
-    return f"https://res.cloudinary.com/x/coach_voice/{key}.mp3"
+    return server.voice_clip_url(key)
 
 
 def run(coro):
@@ -110,9 +110,8 @@ def test_google_free_voice_comes_first_and_stops_at_the_free_limit():
     async def fake_tts(name, text):
         sent.append((name, text))
         return b"mp3", 200, ""
-    real_tts, real_upload = server._google_tts, server.cloudinary.uploader.upload
+    real_tts = server._google_tts
     server._google_tts = fake_tts
-    server.cloudinary.uploader.upload = lambda *a, **k: {"secure_url": "https://res.cloudinary.com/x/coach_voice/k.mp3"}
     server.GOOGLE_TTS_FREE_CHARS = 20
     try:
         assert run(server._make_voice_clip("google:en-GB-Chirp3-HD-Charon", "Jab, Cross", "k1"))
@@ -120,10 +119,34 @@ def test_google_free_voice_comes_first_and_stops_at_the_free_limit():
         assert len(sent) == 1, "nothing is sent to Google past the free limit"
         assert server.coach_voice_id("male") == server.COACH_VOICES["male"], "the next provider takes over this month"
     finally:
-        server._google_tts, server.cloudinary.uploader.upload = real_tts, real_upload
+        server._google_tts = real_tts
         server.GOOGLE_TTS_FREE_CHARS = 900000
         server.GOOGLE_TTS_API_KEY = server.ELEVENLABS_API_KEY = ""
         server._google_full_month = ""
+
+
+def test_clips_live_on_our_own_server_and_old_cloudinary_links_are_remade():
+    from fastapi.testclient import TestClient
+    server._make_voice_clip = real_make
+    server.GOOGLE_TTS_API_KEY, server._google_full_month = "g-test", ""
+
+    async def fake_tts(name, text):
+        return b"ID3-real-mp3-" + text.encode(), 200, ""
+    real_tts = server._google_tts
+    server._google_tts = fake_tts
+    try:
+        user = {"user_id": "h"}
+        key = server.voice_clip_key(server.coach_voice_id("male"), "Slip, Roll")
+        run(server.db.voice_clips.insert_one({"key": key, "url": f"https://res.cloudinary.com/x/coach_voice/{key}.mp3"}))
+        url = clips_for(user, ["Slip, Roll"])["clips"]["Slip, Roll"]
+        assert url == server.voice_clip_url(key), "the dead Cloudinary link was replaced"
+        res = TestClient(server.app).get(url.replace(server.PUBLIC_API_URL, ""))
+        assert res.status_code == 200 and res.content == b"ID3-real-mp3-Slip, Roll"
+        assert res.headers["content-type"] == "audio/mpeg" and "immutable" in res.headers["cache-control"]
+        assert TestClient(server.app).get("/api/voice/clip/../../etc.mp3").status_code == 404
+    finally:
+        server._google_tts = real_tts
+        server.GOOGLE_TTS_API_KEY = ""
 
 
 if __name__ == "__main__":
