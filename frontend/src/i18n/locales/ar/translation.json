@@ -2107,7 +2107,9 @@
       "yourBoxing": "ملاكمتك",
       "fightStory": "قصة نزالاتك",
       "promoterTools": "أدوات المقاتل وصانع البث",
-      "account": "الحساب"
+      "account": "الحساب",
+      "photoSaved": "تم حفظ الصورة الجديدة",
+      "photoFailed": "تعذّر رفع هذه الصورة. حاول مرة أخرى."
     },
     "rateRoundPage": {
       "goBack": "رجوع",

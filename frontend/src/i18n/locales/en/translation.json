@@ -2511,7 +2511,9 @@
       "yourBoxing": "Your boxing",
       "fightStory": "Your Fight Story",
       "promoterTools": "Fighter & streamer tools",
-      "account": "Account"
+      "account": "Account",
+      "photoSaved": "New photo saved",
+      "photoFailed": "Couldn't upload that photo. Try again."
     },
     "publicProfilePage": {
       "couldnTUnfollowTry": "Couldn't unfollow. Try again.",

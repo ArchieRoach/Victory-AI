@@ -2107,7 +2107,9 @@
       "yourBoxing": "Dein Boxen",
       "fightStory": "Deine Fight Story",
       "promoterTools": "Tools für Kämpfer & Streamer",
-      "account": "Konto"
+      "account": "Konto",
+      "photoSaved": "Neues Foto gespeichert",
+      "photoFailed": "Das Foto konnte nicht hochgeladen werden. Versuch es noch mal."
     },
     "rateRoundPage": {
       "goBack": "Zurück",

@@ -2107,7 +2107,9 @@
       "yourBoxing": "你的拳击",
       "fightStory": "你的拳击故事",
       "promoterTools": "拳手与主播工具",
-      "account": "账户"
+      "account": "账户",
+      "photoSaved": "新照片已保存",
+      "photoFailed": "无法上传这张照片，请重试。"
     },
     "rateRoundPage": {
       "goBack": "返回",
