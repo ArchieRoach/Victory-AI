@@ -100,6 +100,43 @@ describe("natural voice clips", () => {
     expect(played.length).toBe(before);
   });
 
+  test("a clip that comes back missing is never kept, so the phone voice says it straight away", async () => {
+    global.fetch = jest.fn(() => Promise.resolve({ ok: false, status: 404, headers: { get: () => "application/json" }, blob: () => Promise.resolve("err") }));
+    setVoiceSource(async (texts) => ({ clips: Object.fromEntries(texts.map((t) => [t, `https://api/${t}.mp3`])) }));
+    await primeVoice(["Slip, Roll"]);
+    expect(hasClip("Slip, Roll")).toBe(false);
+  });
+
+  test("a clip the phone refuses is dropped after one try, not retried on every call", async () => {
+    global.Audio = function () {
+      this.paused = true; this.ended = false; this.addEventListener = () => {};
+      this.play = () => Promise.reject(Object.assign(new Error("no"), { name: "NotSupportedError" }));
+      this.pause = () => {};
+    };
+    setVoiceSource(async (texts) => ({ clips: Object.fromEntries(texts.map((t) => [t, `https://cdn/${t}.mp3`])) }));
+    await primeVoice(["Jab, Jab"]);
+    unlockSpeech();
+    say("Jab, Jab", { interrupt: true });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(hasClip("Jab, Jab")).toBe(false);
+    expect(window.speechSynthesis.speak.mock.calls.some((c) => c[0].text === "Jab, Jab")).toBe(true);
+  });
+
+  test("a call cut off by the next call is not then read out in the phone voice", async () => {
+    global.Audio = function () {
+      this.paused = true; this.ended = false; this.addEventListener = () => {};
+      this.play = () => Promise.reject(Object.assign(new Error("interrupted"), { name: "AbortError" }));
+      this.pause = () => {};
+    };
+    setVoiceSource(async (texts) => ({ clips: Object.fromEntries(texts.map((t) => [t, `https://cdn/${t}.mp3`])) }));
+    await primeVoice(["1, 2, 3"]);
+    unlockSpeech();
+    say("1, 2, 3", { interrupt: true });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(hasClip("1, 2, 3")).toBe(true);
+    expect(window.speechSynthesis.speak.mock.calls.some((c) => c[0].text === "1, 2, 3")).toBe(false);
+  });
+
   test("the fallback prefers enhanced, deeper English voices", () => {
     const v = pickFallbackVoice([
       { name: "Samantha", lang: "en-US" },
