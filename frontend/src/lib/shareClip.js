@@ -11,6 +11,9 @@ export const CLIP_W = 1080;
 export const CLIP_H = 1920;
 export const HIGHLIGHT_MS = 20000;
 export const END_CARD_MS = 3000;
+export const RENDER_W = 720;
+const LOAD_TIMEOUT_MS = 8000;
+const STALL_MS = 5000;
 const CALL_SHOWN_MS = 2800;
 
 // Start of the window with the most punches in it (ms from the start of the recording).
@@ -119,7 +122,7 @@ function drawOverlay(ctx, { t, calls, stance, colours }) {
   ctx.fillText(tokens.map((tk) => tk.name).join(" · "), CLIP_W / 2, CLIP_H - 270, CLIP_W - 80);
 }
 
-function drawEndCard(ctx, { score, totalPunches, colours }) {
+function drawEndCard(ctx, { score, colours }) {
   ctx.fillStyle = "rgba(0,0,0,0.82)";
   ctx.fillRect(0, 0, CLIP_W, CLIP_H);
   ctx.textAlign = "center";
@@ -138,9 +141,6 @@ function drawEndCard(ctx, { score, totalPunches, colours }) {
     ctx.fillStyle = "rgba(255,255,255,0.7)";
     ctx.fillText("/ 10", CLIP_W / 2, 1110);
   }
-  ctx.font = "800 72px system-ui, -apple-system, sans-serif";
-  ctx.fillStyle = "#fff";
-  ctx.fillText(`${totalPunches} punches`, CLIP_W / 2, score != null ? 1270 : 960);
   ctx.font = "600 44px system-ui, -apple-system, sans-serif";
   ctx.fillStyle = colours.lime;
   ctx.fillText("Train with me · victoryai.co.uk", CLIP_W / 2, 1560);
@@ -164,14 +164,16 @@ async function loadCalls(ac, calls, clipFor) {
 export async function renderShareClip({ clip, score, stance, clipFor, audioContext, onProgress }) {
   const { startMs, lenMs } = pickWindow(clip.punches, clip.durationMs);
   const calls = (clip.calls || []).filter((c) => c.t >= startMs - 500 && c.t <= startMs + lenMs);
-  const totalPunches = clip.punches?.length || 0;
   // Always the dark-theme brand colours: a posted clip looks the same whatever the phone is set to.
   const colours = { lime: dark.lime, teal: dark.teal, orange: dark.orange };
 
+  // Drawn in full-HD layout units but rendered at 720×1280: under half the pixels to draw and
+  // encode 30 times a second, so the phone stays smooth while it works. Still sharp on Reels.
   const canvas = document.createElement("canvas");
-  canvas.width = CLIP_W;
-  canvas.height = CLIP_H;
+  canvas.width = RENDER_W;
+  canvas.height = Math.round(RENDER_W * CLIP_H / CLIP_W);
   const ctx = canvas.getContext("2d");
+  ctx.scale(RENDER_W / CLIP_W, RENDER_W / CLIP_W);
 
   const video = document.createElement("video");
   video.muted = true;
@@ -185,7 +187,12 @@ export async function renderShareClip({ clip, score, stance, clipFor, audioConte
   const ac = audioContext || new (window.AudioContext || window.webkitAudioContext)();
   const dest = ac.createMediaStreamDestination();
   try {
-    await new Promise((ok, fail) => { video.onloadeddata = ok; video.onerror = () => fail(new Error("video")); });
+    // Never hang on "Cutting…": if the phone won't load the recording, say so and offer a retry.
+    await new Promise((ok, fail) => {
+      video.onloadeddata = ok;
+      video.onerror = () => fail(new Error("video"));
+      setTimeout(() => fail(new Error("video timeout")), LOAD_TIMEOUT_MS);
+    });
     const voice = await loadCalls(ac, calls, clipFor);
     video.currentTime = startMs / 1000;
     await new Promise((ok) => { video.onseeked = ok; setTimeout(ok, 1500); });
@@ -205,7 +212,7 @@ export async function renderShareClip({ clip, score, stance, clipFor, audioConte
       }
     }
     const mimeType = shareMimeType(stream.getAudioTracks().length > 0);
-    const recorder = new MediaRecorder(stream, { ...(mimeType ? { mimeType } : {}), videoBitsPerSecond: 6_000_000 });
+    const recorder = new MediaRecorder(stream, { ...(mimeType ? { mimeType } : {}), videoBitsPerSecond: 4_000_000 });
     const chunks = [];
     recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     const done = new Promise((ok) => { recorder.onstop = ok; });
@@ -224,20 +231,30 @@ export async function renderShareClip({ clip, score, stance, clipFor, audioConte
 
     const endMs = startMs + lenMs;
     const total = lenMs + END_CARD_MS;
+    // The progress bar moves four times a second, not thirty: no screen redraw storm while it renders.
+    let lastReport = 0;
+    const report = (p) => {
+      const now = performance.now();
+      if (now - lastReport >= 250 || p >= 1) { lastReport = now; onProgress?.(p); }
+    };
     await new Promise((resolve) => {
       let endCardFrom = null;
+      let lastT = -1;
+      let movedAt = performance.now();
       const step = () => {
         const t = video.currentTime * 1000;
+        if (t !== lastT) { lastT = t; movedAt = performance.now(); }
+        const stalled = performance.now() - movedAt > STALL_MS;
         if (endCardFrom == null) {
           drawCover(ctx, video);
           drawOverlay(ctx, { t, calls, stance, colours });
-          onProgress?.(Math.min(1, (t - startMs) / total));
-          if (t >= endMs || video.ended) { video.pause(); endCardFrom = performance.now(); }
+          report(Math.min(1, (t - startMs) / total));
+          if (t >= endMs || video.ended || stalled) { video.pause(); endCardFrom = performance.now(); }
         } else {
           drawCover(ctx, video);
-          drawEndCard(ctx, { score, totalPunches, colours });
+          drawEndCard(ctx, { score, colours });
           const held = performance.now() - endCardFrom;
-          onProgress?.(Math.min(1, (lenMs + held) / total));
+          report(Math.min(1, (lenMs + held) / total));
           if (held >= END_CARD_MS) { resolve(); return; }
         }
         setTimeout(step, 1000 / 30);
