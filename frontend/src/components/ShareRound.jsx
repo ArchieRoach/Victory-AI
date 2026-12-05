@@ -29,6 +29,13 @@ export function ShareRound({ sessionId, score }) {
 
   if (!clip || !canRender()) return null;
 
+  const startPreview = (el) => {
+    if (!el) return;
+    el.muted = true;
+    el.setAttribute("playsinline", "");
+    el.play?.().catch(() => {});
+  };
+
   const start = async () => {
     setOpen(true);
     if (busy.current || result) return;
@@ -86,8 +93,10 @@ export function ShareRound({ sessionId, score }) {
             )}
             {result && (
               <>
-                <video src={result.url} className="mx-auto h-[52vh] rounded-2xl bg-black" style={{ aspectRatio: "9 / 16" }}
-                  autoPlay loop playsInline controls data-testid="share-round-preview" />
+                {/* Muted, or an iPhone won't start it on its own and the preview sits frozen on its
+                    first frame. The controls turn the coach's voice on. */}
+                <video ref={startPreview} src={result.url} className="mx-auto h-[52vh] rounded-2xl bg-black" style={{ aspectRatio: "9 / 16" }}
+                  autoPlay muted loop playsInline controls data-testid="share-round-preview" />
                 <button type="button" onClick={share} className="victory-btn-primary w-full flex items-center justify-center gap-2">
                   {navigator.canShare?.({ files: [result.file] }) ? <Share2 className="w-5 h-5" /> : <Download className="w-5 h-5" />}
                   {navigator.canShare?.({ files: [result.file] }) ? tx("ui.shareRound.share", "Share") : tx("ui.shareRound.save", "Save video")}
