@@ -127,12 +127,18 @@ REPLY_FORMAT = """Reply as JSON: {"bubbles": [...], "remember": [...], "goal": "
 def parse_reply(raw: str) -> tuple:
     """(bubbles, notes, goal) from the coach's JSON reply; plain text still works as bubbles."""
     import json
+    raw = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", raw or "")
     try:
-        data = json.loads(raw or "")
+        data = json.loads(raw)
         if not isinstance(data, dict):
             raise ValueError
     except (ValueError, TypeError):
-        return bubbles(raw), [], ""
+        if not (raw or "").lstrip().startswith(("{", "[", "```")):
+            return bubbles(raw), [], ""
+        # A reply cut off mid-JSON: keep only the bubbles that arrived whole, never show the raw code.
+        body = (raw.split('"bubbles"', 1) + [""])[1].split("]", 1)[0]
+        whole = [json.loads(f'"{s}"') for s in re.findall(r'"((?:[^"\\]|\\.)*)"', body)]
+        return bubbles("\n\n".join(whole)), [], ""
     out = bubbles("\n\n".join(str(b) for b in (data.get("bubbles") or []) if b))
     notes = [str(n) for n in (data.get("remember") or []) if isinstance(n, str)][:2]
     goal = str(data.get("goal") or "").strip()[:NOTE_CHARS]

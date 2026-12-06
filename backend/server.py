@@ -7841,7 +7841,7 @@ async def _help_reply(history: List[dict]) -> str:
     from google.genai import types
     contents = [types.Content(role="model" if m["role"] == "assistant" else "user", parts=[types.Part(text=m["text"])])
                 for m in history]
-    config = types.GenerateContentConfig(system_instruction=helpbot.SYSTEM, temperature=0.3, max_output_tokens=400)
+    config = types.GenerateContentConfig(system_instruction=helpbot.SYSTEM, temperature=0.3, max_output_tokens=4096)
     response = await _gemini().aio.models.generate_content(model=await _chat_model(GEMINI_HELP_MODEL), contents=contents, config=config)
     return (response.text or "").strip()
 
@@ -7946,8 +7946,9 @@ async def _partner_reply(system: str, history: List[dict], deeper: bool, json_mo
     from google.genai import types
     contents = [types.Content(role="model" if m["role"] == "assistant" else "user", parts=[types.Part(text=m["text"])])
                 for m in history]
-    config = types.GenerateContentConfig(system_instruction=system, temperature=0.6,
-                                         max_output_tokens=(700 if deeper else 450) if json_mode else (500 if deeper else 300),
+    # Newer Gemini models spend part of max_output_tokens thinking before they write, so a tight cap
+    # cut replies off mid-JSON. Length is kept short by the prompt; this cap only stops runaways.
+    config = types.GenerateContentConfig(system_instruction=system, temperature=0.6, max_output_tokens=4096,
                                          **({"response_mime_type": "application/json"} if json_mode else {}))
     response = await _gemini().aio.models.generate_content(model=await _chat_model(GEMINI_HELP_MODEL), contents=contents, config=config)
     return (response.text or "").strip()
