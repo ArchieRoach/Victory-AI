@@ -54,18 +54,30 @@ def portrait_url(role: str, look_id: str, base: str = "") -> str:
 # The Fight Coach faces: ten original characters with the feel of boxing's great trainers (film and
 # real life), made with Gemini. None is a real person or film character: we never use anyone's
 # likeness or name without permission (App Store rule 5.2, and our own rule for pro fighters).
-# Picking a face suggests its name. The older m1-f3 fight files stay so anyone who picked one keeps it.
+# Picking a face suggests its name. The older m1-f3 files stay so anyone who picked one keeps it.
 FIGHT_COACHES = [
     ("c1", "male", "Tank"), ("c2", "male", "Kingston"), ("c3", "male", "Pops"), ("c4", "male", "Professor"),
     ("c5", "male", "Marcus"), ("c6", "male", "Sully"), ("c7", "male", "Mateo"), ("c8", "male", "Dex"),
     ("c9", "female", "Queen"), ("c10", "female", "Blaze"),
 ]
+# The same idea for the other two: eight S&C styles (old-school kettlebells, bodybuilder, strongman,
+# track, street workout, roadwork, conditioning, mobility) and eight promoter types (showman, quiet
+# investor, hype man, veteran fixer, ex-champ, flashy unbeaten star, old dealmaker, social-media star).
+# Each has the feel of a type, never a real person's face or name.
+SC_COACHES = [
+    ("c1", "male", "Viktor"), ("c2", "male", "Titan"), ("c3", "male", "Bear"), ("c4", "male", "Jet"),
+    ("c5", "male", "Rico"), ("c6", "male", "Doc"), ("c7", "female", "Storm"), ("c8", "female", "Sage"),
+]
+PROMOTER_COACHES = [
+    ("c1", "male", "Lucky"), ("c2", "male", "Sterling"), ("c3", "male", "Charlie"), ("c4", "male", "Ray"),
+    ("c5", "male", "Cisco"), ("c6", "male", "Cash"), ("c7", "male", "Saul"), ("c8", "female", "Diamond"),
+]
+CHARACTERS = {"fight": FIGHT_COACHES, "sc": SC_COACHES, "promoter": PROMOTER_COACHES}
 
 
 def portraits(base: str = "") -> Dict[str, List[dict]]:
-    out = {role: [{"id": i, "gender": g, "url": portrait_url(role, i, base)} for i, g, _ in LOOKS] for role in ROLES}
-    out["fight"] = [{"id": i, "gender": g, "name": n, "url": portrait_url("fight", i, base)} for i, g, n in FIGHT_COACHES]
-    return out
+    return {role: [{"id": i, "gender": g, "name": n, "url": portrait_url(role, i, base)} for i, g, n in faces]
+            for role, faces in CHARACTERS.items()}
 
 
 def find_portrait(role: str, portrait_id: Optional[str], base: str = "") -> Optional[dict]:
