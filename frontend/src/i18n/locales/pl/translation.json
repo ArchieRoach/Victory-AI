@@ -3610,6 +3610,15 @@
       "scRole": "Trener przygotowania",
       "promoterRole": "Promotor",
       "fightRole": "Trener boksu"
+    },
+    "coachHeader": {
+      "change": "Zmień imię i twarz swojego: {{role}}",
+      "saved": "Przywitaj się z {{name}}!",
+      "failed": "Nie udało się zapisać. Spróbuj ponownie.",
+      "title": "Twój {{role}}",
+      "line": "Wybierz twarz, a potem zostaw imię albo nadaj własne.",
+      "saving": "Zapisywanie…",
+      "save": "Zapisz"
     }
   },
   "feedback": {

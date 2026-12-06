@@ -3610,6 +3610,15 @@
       "scRole": "S&Cコーチ",
       "promoterRole": "プロモーター",
       "fightRole": "ボクシングコーチ"
+    },
+    "coachHeader": {
+      "change": "{{role}}の名前と顔を変更",
+      "saved": "{{name}}によろしく！",
+      "failed": "保存できませんでした。もう一度お試しください。",
+      "title": "あなたの{{role}}",
+      "line": "顔を選んで、名前はそのままでも自分で付けてもOK。",
+      "saving": "保存中…",
+      "save": "保存"
     }
   },
   "feedback": {

@@ -3610,6 +3610,15 @@
       "scRole": "Athletiktrainer",
       "promoterRole": "Promoter",
       "fightRole": "Boxtrainer"
+    },
+    "coachHeader": {
+      "change": "Name und Gesicht deines {{role}} ändern",
+      "saved": "Sag Hallo zu {{name}}!",
+      "failed": "Speichern fehlgeschlagen. Versuch es nochmal.",
+      "title": "Dein {{role}}",
+      "line": "Wähle ein Gesicht und behalte den Namen oder gib einen eigenen.",
+      "saving": "Speichern…",
+      "save": "Speichern"
     }
   },
   "feedback": {

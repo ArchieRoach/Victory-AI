@@ -3610,6 +3610,15 @@
       "scRole": "体能教练",
       "promoterRole": "推广人",
       "fightRole": "拳击教练"
+    },
+    "coachHeader": {
+      "change": "更改你的{{role}}的名字和头像",
+      "saved": "和{{name}}打个招呼吧！",
+      "failed": "保存失败，请重试。",
+      "title": "你的{{role}}",
+      "line": "选一张脸，保留名字或起一个你自己的。",
+      "saving": "保存中…",
+      "save": "保存"
     }
   },
   "feedback": {

@@ -15,7 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
-import { roleLabel } from "@/lib/team";
+import { CoachPicker } from "@/components/CoachPicker";
 
 // PHASE 0: BIRTH DATE (age gate — GDPR Art. 8 minimum digital-consent age)
 const BirthDatePhase = ({ onNext }) => {
@@ -485,41 +485,7 @@ const GeneratingScreen = ({ partnerData, styles, onComplete }) => {
   );
 };
 
-// PHASE 6: PARTNER NAMING
-// One coach on the "Meet your team" step: a name box with a few ideas, and six faces to tap.
-const CoachPicker = ({ role, line, value, faces, names, onChange, nameTestId }) => (
-  <section className="victory-card p-4 space-y-3" data-testid={`team-setup-${role}`}>
-    <div>
-      <p className="font-heading font-bold text-victory-text">{roleLabel(role)}</p>
-      <p className="text-victory-muted text-xs">{line}</p>
-    </div>
-    <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-1 px-1 py-1" role="radiogroup"
-      aria-label={tx("ui.onboardingFlow.pickFace", "Pick a face for your {{role}}", { role: roleLabel(role) })}>
-      {faces ? faces.map((f) => (
-        <button key={f.id} type="button" role="radio" aria-checked={value.portrait === f.id}
-          // A face with its own name (the Fight Coaches) brings that name, unless you've typed your own.
-          onClick={() => onChange({ ...value, portrait: f.id,
-            name: f.name && (!value.name.trim() || faces.some((x) => x.name === value.name) || names.includes(value.name)) ? f.name : value.name })}
-          data-testid={`team-face-${role}-${f.id}`}
-          className={`flex-shrink-0 w-14 h-14 rounded-full p-[2px] transition-transform active:scale-95 ${value.portrait === f.id ? "bg-victory-lime" : "bg-transparent"}`}>
-          <img src={f.url} alt="" loading="lazy" className="w-full h-full rounded-full object-cover bg-victory-card-highlight" />
-        </button>
-      )) : Array.from({ length: 6 }, (_, i) => <span key={i} className="flex-shrink-0 w-14 h-14 rounded-full skeleton-shimmer" />)}
-    </div>
-    <input type="text" value={value.name} maxLength={20} onChange={(e) => onChange({ ...value, name: e.target.value })}
-      placeholder={tx("ui.onboardingFlow.coachNamePlaceholder", "Give them a name")}
-      className="victory-input" data-testid={nameTestId || `team-name-${role}`} />
-    <div className="flex flex-wrap gap-2">
-      {names.map((n) => (
-        <button key={n} type="button" onClick={() => onChange({ ...value, name: n })}
-          className={`touch-target px-3 flex items-center justify-center rounded-full text-sm transition-colors ${
-            value.name === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-text"}`}>
-          {n}
-        </button>
-      ))}
-    </div>
-  </section>
-);
+// PHASE 6: PARTNER NAMING (CoachPicker lives in components/, shared with the coach pages)
 
 // Goal: identity expression and investment; a team you named and chose feels like yours.
 // Psychology: the IKEA effect and personification: a name and a face turn three tools into three
