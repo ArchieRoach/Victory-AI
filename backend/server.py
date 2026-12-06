@@ -7841,7 +7841,7 @@ async def _help_reply(history: List[dict]) -> str:
     from google.genai import types
     contents = [types.Content(role="model" if m["role"] == "assistant" else "user", parts=[types.Part(text=m["text"])])
                 for m in history]
-    config = types.GenerateContentConfig(system_instruction=helpbot.SYSTEM, temperature=0.3, max_output_tokens=4096)
+    config = types.GenerateContentConfig(system_instruction=helpbot.SYSTEM, temperature=0.3, max_output_tokens=400)
     response = await _gemini().aio.models.generate_content(model=await _chat_model(GEMINI_HELP_MODEL), contents=contents, config=config)
     return (response.text or "").strip()
 
