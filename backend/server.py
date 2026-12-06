@@ -7895,7 +7895,7 @@ async def team_portraits(user: dict = Depends(get_current_user)):
 
 class TeamMember(BaseModel):
     name: str = Field(..., max_length=40)
-    portrait: Optional[str] = Field(None, max_length=10)
+    portrait: Optional[str] = Field(None, max_length=10)  # e.g. "c10" or "m1"
 
 
 class TeamIn(BaseModel):

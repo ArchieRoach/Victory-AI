@@ -51,8 +51,21 @@ def portrait_url(role: str, look_id: str, base: str = "") -> str:
     return f"{base}/team/{role}-{look_id}.jpg"
 
 
+# The Fight Coach faces: ten original characters with the feel of boxing's great trainers (film and
+# real life), made with Gemini. None is a real person or film character: we never use anyone's
+# likeness or name without permission (App Store rule 5.2, and our own rule for pro fighters).
+# Picking a face suggests its name. The older m1-f3 fight files stay so anyone who picked one keeps it.
+FIGHT_COACHES = [
+    ("c1", "male", "Tank"), ("c2", "male", "Kingston"), ("c3", "male", "Pops"), ("c4", "male", "Professor"),
+    ("c5", "male", "Marcus"), ("c6", "male", "Sully"), ("c7", "male", "Mateo"), ("c8", "male", "Dex"),
+    ("c9", "female", "Queen"), ("c10", "female", "Blaze"),
+]
+
+
 def portraits(base: str = "") -> Dict[str, List[dict]]:
-    return {role: [{"id": i, "gender": g, "url": portrait_url(role, i, base)} for i, g, _ in LOOKS] for role in ROLES}
+    out = {role: [{"id": i, "gender": g, "url": portrait_url(role, i, base)} for i, g, _ in LOOKS] for role in ROLES}
+    out["fight"] = [{"id": i, "gender": g, "name": n, "url": portrait_url("fight", i, base)} for i, g, n in FIGHT_COACHES]
+    return out
 
 
 def find_portrait(role: str, portrait_id: Optional[str], base: str = "") -> Optional[dict]:
