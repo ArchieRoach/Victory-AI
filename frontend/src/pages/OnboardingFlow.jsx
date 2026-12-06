@@ -538,15 +538,17 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
   useEffect(() => {
     axios.get(`${API}/team/portraits`).then((r) => {
       setFaces(r.data);
-      setTeam((tm) => ({
-        ...tm,
-        sc: { ...tm.sc, portrait: tm.sc.portrait || r.data.sc?.[1]?.id || null },
-        promoter: { ...tm.promoter, portrait: tm.promoter.portrait || r.data.promoter?.[0]?.id || null },
-      }));
+      const firstFace = (role, tm) => {
+        if (tm[role].portrait) return tm[role];
+        const face = r.data[role]?.[0];
+        return face ? { name: face.name || tm[role].name, portrait: face.id } : tm[role];
+      };
+      setTeam((tm) => ({ ...tm, sc: firstFace("sc", tm), promoter: firstFace("promoter", tm) }));
     }).catch(() => setFaces({}));
   }, []);
   const set = (role) => (value) => setTeam((tm) => ({ ...tm, [role]: value }));
   const facesReady = faces && faces.fight?.length;
+  const namesFor = (role, fallback) => (facesReady ? faces[role]?.map((f) => f.name).filter(Boolean).slice(0, 6) : null) || fallback;
   const ready = team.fight.name.trim() && team.sc.name.trim() && team.promoter.name.trim()
     && (team.fight.portrait || (faces && !facesReady));
 
@@ -567,12 +569,12 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
         <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.meetYourTeamLine", "Three coaches, all yours. Pick a face and a name for each.")}</p>
       </div>
       <CoachPicker role="fight" value={team.fight} faces={facesReady ? faces.fight : (faces ? null : undefined)}
-        names={facesReady ? faces.fight.map((f) => f.name).filter(Boolean).slice(0, 6) : FIGHT_NAMES}
+        names={namesFor("fight", FIGHT_NAMES)}
         onChange={set("fight")} nameTestId="partner-name-input"
         line={introLine ? `${styleName}: "${introLine}"` : tx("ui.onboardingFlow.fightLine", "Trains your boxing, round by round.")} />
-      <CoachPicker role="sc" value={team.sc} faces={facesReady ? faces.sc : (faces ? null : undefined)} names={SC_NAMES} onChange={set("sc")}
+      <CoachPicker role="sc" value={team.sc} faces={facesReady ? faces.sc : (faces ? null : undefined)} names={namesFor("sc", SC_NAMES)} onChange={set("sc")}
         line={tx("ui.onboardingFlow.scLine", "Gets you fitter, faster and stronger.")} />
-      <CoachPicker role="promoter" value={team.promoter} faces={facesReady ? faces.promoter : (faces ? null : undefined)} names={PROMOTER_NAMES} onChange={set("promoter")}
+      <CoachPicker role="promoter" value={team.promoter} faces={facesReady ? faces.promoter : (faces ? null : undefined)} names={namesFor("promoter", PROMOTER_NAMES)} onChange={set("promoter")}
         line={tx("ui.onboardingFlow.promoterLine", "Helps you build your name.")} />
       <button onClick={finish} disabled={!ready || loading} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="complete-partner">
         {loading ? <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
