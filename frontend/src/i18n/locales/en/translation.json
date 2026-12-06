@@ -3626,6 +3626,15 @@
       "scRole": "S&C Coach",
       "promoterRole": "Promoter",
       "fightRole": "Fight Coach"
+    },
+    "coachHeader": {
+      "change": "Change your {{role}}'s name and face",
+      "saved": "Say hello to {{name}}!",
+      "failed": "Couldn't save that. Try again.",
+      "title": "Your {{role}}",
+      "line": "Pick a face, then keep their name or give them your own.",
+      "saving": "Saving…",
+      "save": "Save"
     }
   },
   "lib": {

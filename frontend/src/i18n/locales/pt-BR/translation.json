@@ -3610,6 +3610,15 @@
       "scRole": "Preparador físico",
       "promoterRole": "Promotor",
       "fightRole": "Treinador de boxe"
+    },
+    "coachHeader": {
+      "change": "Mude o nome e o rosto do seu {{role}}",
+      "saved": "Diga olá para {{name}}!",
+      "failed": "Não foi possível salvar. Tente de novo.",
+      "title": "Seu {{role}}",
+      "line": "Escolha um rosto e mantenha o nome ou dê um seu.",
+      "saving": "Salvando…",
+      "save": "Salvar"
     }
   },
   "feedback": {
