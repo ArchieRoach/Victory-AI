@@ -3120,7 +3120,11 @@
       "scRest": "休みの日は何をすればいい？",
       "promoPost": "今週は何を投稿すればいい？",
       "promoFans": "フォロワーを増やすには？",
-      "promoFight": "次の試合の宣伝を手伝って"
+      "promoFight": "次の試合の宣伝を手伝って",
+      "forgotten": "{{name}}はチャットの内容を忘れました。",
+      "forgetFailed": "消去できませんでした。もう一度お試しください。",
+      "typing": "{{name}}が入力中…",
+      "forget": "チャットを忘れる"
     },
     "trophyCelebration": {
       "newTrophy": "新しいトロフィー：{{name}}",

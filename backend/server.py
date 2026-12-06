@@ -3369,6 +3369,7 @@ async def delete_account(user: dict = Depends(get_current_user)):
     await db.sessions.delete_many({"user_id": user_id})
     await db.round_videos.delete_many({"user_id": user_id})
     await db.score_copies.delete_many({"user_id": user_id})
+    await db.coach_memory.delete_many({"user_id": user_id})
     await db.follows.delete_many({"$or": [{"follower_id": user_id}, {"following_id": user_id}]})
     await db.blocks.delete_many({"$or": [{"blocker_id": user_id}, {"blocked_id": user_id}]})
     # Squads: hand ownership to another member rather than deleting a group of people
@@ -3465,6 +3466,7 @@ async def export_my_data(user: dict = Depends(get_current_user)):
         "chat_messages_in_own_streams": chat_in_own_streams,
         "reports_filed": await db.reports.find({"reporter_id": user_id}, proj).to_list(10000),
         "crash_reports": await db.crash_reports.find({"user_id": user_id}, proj).to_list(1000),
+        "coach_memory": await db.coach_memory.find({"user_id": user_id}, proj).to_list(10),
         "highlights": await db.highlights.find({"streamer_id": user_id}, proj).to_list(1000),
         "round_stamps_given": await db.highlight_stamps.find({"user_id": user_id}, proj).to_list(10000),
         "season_stats": await db.season_stats.find({"user_id": user_id}, proj).to_list(1000),
@@ -7940,12 +7942,13 @@ async def save_team(data: TeamIn, user: dict = Depends(get_current_user)):
 PARTNER_FALLBACK = "I can't answer that right now. Ask me again in a minute."
 
 
-async def _partner_reply(system: str, history: List[dict], deeper: bool) -> str:
+async def _partner_reply(system: str, history: List[dict], deeper: bool, json_mode: bool = False) -> str:
     from google.genai import types
     contents = [types.Content(role="model" if m["role"] == "assistant" else "user", parts=[types.Part(text=m["text"])])
                 for m in history]
     config = types.GenerateContentConfig(system_instruction=system, temperature=0.6,
-                                         max_output_tokens=500 if deeper else 300)
+                                         max_output_tokens=(700 if deeper else 450) if json_mode else (500 if deeper else 300),
+                                         **({"response_mime_type": "application/json"} if json_mode else {}))
     response = await _gemini().aio.models.generate_content(model=await _chat_model(GEMINI_HELP_MODEL), contents=contents, config=config)
     return (response.text or "").strip()
 
@@ -7967,13 +7970,68 @@ async def partner_ask(data: PartnerAsk, user: dict = Depends(get_current_user)):
         {"user_id": user["user_id"]},
         {"_id": 0, "date": 1, "overall_score": 1, "dimension_scores": 1, "live_stats": 1},
     ).sort("date", -1).to_list(20)
-    system = pchat.system_prompt(partner, pchat.facts(user, sessions), deeper=data.deeper, role=data.coach)
+    memory = await _coach_memory(user["user_id"], data.coach)
+    system = pchat.chat_prompt(partner, pchat.facts(user, sessions), data.deeper, data.coach,
+                               memory.get("notes") or [], memory.get("goal"))
     try:
-        out = pchat.bubbles(await _partner_reply(system, history, data.deeper))
+        out, notes, goal = pchat.parse_reply(await _partner_reply(system, history, data.deeper, json_mode=True))
     except Exception as e:
         logger.warning(f"Partner chat failed: {type(e).__name__}: {e}")
         return {"name": name, "bubbles": [PARTNER_FALLBACK], "offline": True}
+    if notes or goal:
+        await _save_coach_memory(user["user_id"], data.coach, memory, notes, goal)
     return {"name": name, "bubbles": out or [PARTNER_FALLBACK]}
+
+
+# Each coach's short notes from past chats (partner_chat.py, CONVERSATION_RULES). One small record
+# per person per coach; cleared with "Forget our chats" or when the account is deleted.
+async def _coach_memory(user_id: str, coach: str) -> dict:
+    return await db.coach_memory.find_one({"user_id": user_id, "coach": coach}, {"_id": 0}) or {}
+
+
+async def _save_coach_memory(user_id: str, coach: str, memory: dict, notes: List[str], goal: str) -> None:
+    update = {"notes": pchat.merge_notes(memory.get("notes") or [], notes), "updated_at": datetime.now(timezone.utc).isoformat()}
+    if goal:
+        update["goal"] = goal
+    await db.coach_memory.update_one({"user_id": user_id, "coach": coach},
+                                     {"$set": update, "$unset": {"opener": ""}}, upsert=True)
+
+
+# The coach starts the conversation: an opening line built on what it remembers (made at most once a
+# day per coach). With nothing to go on yet, the app shows its plain hello instead.
+@api_router.get("/partner/opener")
+async def partner_opener(coach: Literal["fight", "sc", "promoter"] = "fight", user: dict = Depends(get_current_user)):
+    memory = await _coach_memory(user["user_id"], coach)
+    if not GEMINI_API_KEY or not (memory.get("notes") or memory.get("goal")):
+        return {"bubbles": None}
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if (memory.get("opener") or {}).get("date") == today:
+        return {"bubbles": memory["opener"]["bubbles"]}
+    if _rate_limited(f"partner_opener:{user['user_id']}", 12, 3600):
+        return {"bubbles": None}
+    sessions = await db.sessions.find({"user_id": user["user_id"]},
+                                      {"_id": 0, "date": 1, "overall_score": 1, "dimension_scores": 1, "live_stats": 1}
+                                      ).sort("date", -1).to_list(20)
+    first = (user.get("display_name") or user.get("name") or "").split(" ")[0]
+    system = pchat.opener_prompt(team.coach(user, coach), pchat.facts(user, sessions), memory.get("notes") or [],
+                                 memory.get("goal"), coach, first)
+    try:
+        out, _, _ = pchat.parse_reply(await _partner_reply(system, [{"role": "user", "text": "(they just opened your page)"}],
+                                                           False, json_mode=True))
+    except Exception as e:
+        logger.warning(f"Partner opener failed: {type(e).__name__}")
+        return {"bubbles": None}
+    out = out[:2]
+    if out:
+        await db.coach_memory.update_one({"user_id": user["user_id"], "coach": coach},
+                                         {"$set": {"opener": {"date": today, "bubbles": out}}})
+    return {"bubbles": out or None}
+
+
+@api_router.delete("/partner/memory")
+async def forget_partner_memory(coach: Literal["fight", "sc", "promoter"] = "fight", user: dict = Depends(get_current_user)):
+    await db.coach_memory.delete_many({"user_id": user["user_id"], "coach": coach})
+    return {"ok": True}
 
 
 class PartnerFeedback(BaseModel):

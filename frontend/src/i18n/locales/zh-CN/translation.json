@@ -3120,7 +3120,11 @@
       "scRest": "休息日该做什么？",
       "promoPost": "这周该发什么？",
       "promoFans": "怎样获得更多粉丝？",
-      "promoFight": "帮我宣传下一场比赛"
+      "promoFight": "帮我宣传下一场比赛",
+      "forgotten": "{{name}}已忘记你们的聊天。",
+      "forgetFailed": "无法清除，请重试。",
+      "typing": "{{name}}正在输入…",
+      "forget": "忘记我们的聊天"
     },
     "trophyCelebration": {
       "newTrophy": "新奖杯：{{name}}",

@@ -3120,7 +3120,11 @@
       "scRest": "Was mache ich an Ruhetagen?",
       "promoPost": "Was soll ich diese Woche posten?",
       "promoFans": "Wie bekomme ich mehr Follower?",
-      "promoFight": "Hilf mir, meinen nächsten Kampf zu bewerben"
+      "promoFight": "Hilf mir, meinen nächsten Kampf zu bewerben",
+      "forgotten": "{{name}} hat eure Chats vergessen.",
+      "forgetFailed": "Das hat nicht geklappt. Versuch es noch mal.",
+      "typing": "{{name}} schreibt…",
+      "forget": "Unsere Chats vergessen"
     },
     "trophyCelebration": {
       "newTrophy": "Neue Trophäe: {{name}}",
