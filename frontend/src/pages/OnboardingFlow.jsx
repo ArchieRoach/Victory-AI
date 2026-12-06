@@ -497,7 +497,10 @@ const CoachPicker = ({ role, line, value, faces, names, onChange, nameTestId }) 
       aria-label={tx("ui.onboardingFlow.pickFace", "Pick a face for your {{role}}", { role: roleLabel(role) })}>
       {faces ? faces.map((f) => (
         <button key={f.id} type="button" role="radio" aria-checked={value.portrait === f.id}
-          onClick={() => onChange({ ...value, portrait: f.id })} data-testid={`team-face-${role}-${f.id}`}
+          // A face with its own name (the Fight Coaches) brings that name, unless you've typed your own.
+          onClick={() => onChange({ ...value, portrait: f.id,
+            name: f.name && (!value.name.trim() || faces.some((x) => x.name === value.name) || names.includes(value.name)) ? f.name : value.name })}
+          data-testid={`team-face-${role}-${f.id}`}
           className={`flex-shrink-0 w-14 h-14 rounded-full p-[2px] transition-transform active:scale-95 ${value.portrait === f.id ? "bg-victory-lime" : "bg-transparent"}`}>
           <img src={f.url} alt="" loading="lazy" className="w-full h-full rounded-full object-cover bg-victory-card-highlight" />
         </button>
@@ -563,7 +566,8 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
         <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.onboardingFlow.meetYourTeam", "Meet your team")}</h1>
         <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.meetYourTeamLine", "Three coaches, all yours. Pick a face and a name for each.")}</p>
       </div>
-      <CoachPicker role="fight" value={team.fight} faces={facesReady ? faces.fight : (faces ? null : undefined)} names={FIGHT_NAMES}
+      <CoachPicker role="fight" value={team.fight} faces={facesReady ? faces.fight : (faces ? null : undefined)}
+        names={facesReady ? faces.fight.map((f) => f.name).filter(Boolean).slice(0, 6) : FIGHT_NAMES}
         onChange={set("fight")} nameTestId="partner-name-input"
         line={introLine ? `${styleName}: "${introLine}"` : tx("ui.onboardingFlow.fightLine", "Trains your boxing, round by round.")} />
       <CoachPicker role="sc" value={team.sc} faces={facesReady ? faces.sc : (faces ? null : undefined)} names={SC_NAMES} onChange={set("sc")}
@@ -578,7 +582,7 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
   );
 };
 
-const FIGHT_NAMES = ["Rocky", "Coach", "Champ", "Ace", "Iron", "Duke"];
+const FIGHT_NAMES = ["Coach", "Champ", "Ace", "Iron", "Duke", "Pops"];
 const SC_NAMES = ["Dre", "Kai", "Jas", "Mo"];
 const PROMOTER_NAMES = ["Don", "Lou", "Vee", "Sal"];
 

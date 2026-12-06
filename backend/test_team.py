@@ -26,23 +26,25 @@ def run(coro):
 def test_six_varied_portraits_for_each_coach():
     p = client.get("/api/team/portraits").json()
     assert set(p) == {"fight", "sc", "promoter"}
+    assert len(p["fight"]) == 10 and [f["name"] for f in p["fight"]][:3] == ["Tank", "Kingston", "Pops"]
     for role, faces in p.items():
-        assert len(faces) == 6 and {f["gender"] for f in faces} == {"male", "female"}
+        assert len(faces) == (10 if role == "fight" else 6) and {f["gender"] for f in faces} == {"male", "female"}
         assert all(f["url"].startswith(server.FRONTEND_URL + "/team/") for f in faces), "faces ship inside the app"
-        assert all("nologo=true" in team.portrait_source(role, f["id"]) for f in faces)
+        if role != "fight":
+            assert all("nologo=true" in team.portrait_source(role, f["id"]) for f in faces)
     assert p["sc"][0]["url"] != p["fight"][0]["url"], "each coach has its own faces"
     assert client.get("/api/team/portraits").json() == p, "the same portraits for everyone, so they load fast"
 
 
 def test_naming_the_team_saves_names_and_faces():
     run(server.db.users.insert_one({"user_id": "u1", "training_partner": {"name": "Rocco", "style": "x"}}))
-    r = client.put("/api/team", json={"fight": {"name": "Mickey", "portrait": "m2"},
+    r = client.put("/api/team", json={"fight": {"name": "Mickey", "portrait": "c3"},
                                       "sc": {"name": "Dre", "portrait": "f1"},
                                       "promoter": {"name": "Don", "portrait": "m1"}})
     assert r.status_code == 200, r.text
     u = run(server.db.users.find_one({"user_id": "u1"}))
     assert u["training_partner"]["name"] == "Mickey" and u["training_partner"]["style"] == "x"
-    assert u["training_partner"]["avatar_url"] == team.portrait_url("fight", "m2", server.FRONTEND_URL)
+    assert u["training_partner"]["avatar_url"] == team.portrait_url("fight", "c3", server.FRONTEND_URL)
     assert u["training_partner"]["appearance_gender"] == "male"
     assert u["team"]["sc"] == {"name": "Dre", "avatar_url": team.portrait_url("sc", "f1", server.FRONTEND_URL)}
     assert r.json()["promoter"]["name"] == "Don"
