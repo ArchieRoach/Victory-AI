@@ -17,6 +17,7 @@ test("old suggested names can be swapped for a character's name", () => {
 test("every coach page lets you change your coach's name and face", () => {
   const header = fs.readFileSync(path.join(__dirname, "CoachHeader.jsx"), "utf8");
   expect(header).toMatch(/coach-edit-\$\{id\}/);
+  expect(header).toMatch(/export function CoachOption/);
   expect(header).toMatch(/axios\.put\(`\$\{API\}\/team`/);
   for (const page of ["FightHubPage", "SCHubPage", "PromoterHubPage"]) {
     expect(fs.readFileSync(path.join(__dirname, "..", "pages", `${page}.jsx`), "utf8")).toMatch(/<CoachHeader id=/);

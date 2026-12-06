@@ -45,6 +45,22 @@ export function CoachHeader({ id, name, avatarUrl }) {
   );
 }
 
+// A big tappable choice on a coach screen.
+export function CoachOption({ icon: Icon, title, line, onClick, tone = "lime", testId }) {
+  return (
+    <button type="button" onClick={onClick} data-testid={testId}
+      className="victory-card w-full p-4 flex items-center gap-3 text-left active:scale-[0.99] motion-safe:transition-transform">
+      <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 ${TONE_BG[tone]}`}>
+        <Icon className={`w-5 h-5 ${TONE_TEXT[tone]}`} />
+      </div>
+      <div className="min-w-0">
+        <p className="text-victory-text font-heading font-bold">{title}</p>
+        {line && <p className="text-victory-muted text-xs leading-snug">{line}</p>}
+      </div>
+    </button>
+  );
+}
+
 function EditCoachSheet({ role, name, avatarUrl, onClose }) {
   const { refreshUser } = useAuth();
   const [faces, setFaces] = useState(null);
