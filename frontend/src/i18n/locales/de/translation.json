@@ -2109,7 +2109,9 @@
       "promoterTools": "Tools für Kämpfer & Streamer",
       "account": "Konto",
       "photoSaved": "Neues Foto gespeichert",
-      "photoFailed": "Das Foto konnte nicht hochgeladen werden. Versuch es noch mal."
+      "photoFailed": "Das Foto konnte nicht hochgeladen werden. Versuch es noch mal.",
+      "dayStreak": "Tage in Folge",
+      "viewProfile": "Profil ansehen"
     },
     "rateRoundPage": {
       "goBack": "Zurück",

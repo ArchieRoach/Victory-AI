@@ -2109,7 +2109,9 @@
       "promoterTools": "Ferramentas de lutador e streamer",
       "account": "Conta",
       "photoSaved": "Nova foto salva",
-      "photoFailed": "Não foi possível enviar essa foto. Tente de novo."
+      "photoFailed": "Não foi possível enviar essa foto. Tente de novo.",
+      "dayStreak": "Dias seguidos",
+      "viewProfile": "Ver perfil"
     },
     "rateRoundPage": {
       "goBack": "Voltar",

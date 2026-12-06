@@ -2109,7 +2109,9 @@
       "promoterTools": "أدوات المقاتل وصانع البث",
       "account": "الحساب",
       "photoSaved": "تم حفظ الصورة الجديدة",
-      "photoFailed": "تعذّر رفع هذه الصورة. حاول مرة أخرى."
+      "photoFailed": "تعذّر رفع هذه الصورة. حاول مرة أخرى.",
+      "dayStreak": "أيام متتالية",
+      "viewProfile": "عرض الملف"
     },
     "rateRoundPage": {
       "goBack": "رجوع",

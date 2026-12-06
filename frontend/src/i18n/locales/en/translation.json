@@ -2513,7 +2513,9 @@
       "promoterTools": "Fighter & streamer tools",
       "account": "Account",
       "photoSaved": "New photo saved",
-      "photoFailed": "Couldn't upload that photo. Try again."
+      "photoFailed": "Couldn't upload that photo. Try again.",
+      "dayStreak": "Day streak",
+      "viewProfile": "View profile"
     },
     "publicProfilePage": {
       "couldnTUnfollowTry": "Couldn't unfollow. Try again.",

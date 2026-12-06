@@ -2109,7 +2109,9 @@
       "promoterTools": "Narzędzia zawodnika i streamera",
       "account": "Konto",
       "photoSaved": "Zapisano nowe zdjęcie",
-      "photoFailed": "Nie udało się przesłać zdjęcia. Spróbuj ponownie."
+      "photoFailed": "Nie udało się przesłać zdjęcia. Spróbuj ponownie.",
+      "dayStreak": "Dni z rzędu",
+      "viewProfile": "Zobacz profil"
     },
     "rateRoundPage": {
       "goBack": "Wróć",

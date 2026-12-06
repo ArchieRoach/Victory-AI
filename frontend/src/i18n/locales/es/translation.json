@@ -2109,7 +2109,9 @@
       "promoterTools": "Herramientas de luchador y streamer",
       "account": "Cuenta",
       "photoSaved": "Foto nueva guardada",
-      "photoFailed": "No se pudo subir esa foto. Inténtalo de nuevo."
+      "photoFailed": "No se pudo subir esa foto. Inténtalo de nuevo.",
+      "dayStreak": "Días seguidos",
+      "viewProfile": "Ver perfil"
     },
     "rateRoundPage": {
       "goBack": "Volver",
