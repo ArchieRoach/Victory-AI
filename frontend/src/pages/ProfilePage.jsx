@@ -10,7 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { StreakFlame } from "@/components/StreakFlame";
 import { toast } from "sonner";
-import { ArrowLeft, LogOut, User, Target, Bell, Trophy, Swords, ExternalLink, Camera, X, Clapperboard, CalendarDays, TrendingUp, Zap, BellOff, Lock, Shield, Download, Trash2, Ban, Users, GraduationCap, CreditCard, QrCode } from "lucide-react";
+import { ArrowLeft, LogOut, User, Bell, Trophy, Swords, ExternalLink, Camera, X, Clapperboard, CalendarDays, TrendingUp, Zap, BellOff, Lock, Shield, Download, Trash2, Ban, Users, GraduationCap, CreditCard, QrCode } from "lucide-react";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { FightFilm } from "@/components/FightFilm";
 import { PinnedBrand } from "@/components/PinnedBrand";
@@ -299,40 +299,61 @@ export default function ProfilePage() {
       {/* ── Settings tab (existing form content) ─────────────────────────── */}
       {tab === "settings" && (
       <main className="px-4 space-y-6">
-        {/* My Profile Section */}
-        <section className="victory-card p-4">
-          <div className="flex items-center gap-3 mb-4">
+        {/* Profile header, laid out the way people already know from Instagram (Jakob's law): big
+            photo with your numbers beside it, name and bio under it, then Edit / View buttons. */}
+        <section className="space-y-3 pt-4" data-testid="profile-header">
+          <div className="flex items-center gap-5">
             {/* The photo itself is the way to change it: tap, pick, saved. */}
             <button type="button" onClick={() => avatarInputRef.current?.click()} disabled={uploadingAvatar}
               aria-label={tx("ui.profilePage.changePhoto", "Change photo")} data-testid="top-change-photo"
-              className="relative w-14 h-14 flex-shrink-0 rounded-full bg-victory-lime flex items-center justify-center active:scale-95 transition-transform">
-              {avatarSrc && !pictureErrored ? (
-                <img
-                  src={avatarSrc}
-                  alt={user?.name || ""}
-                  className="w-14 h-14 rounded-full object-cover"
-                  onError={() => setPictureErrored(true)}
-                />
-              ) : (
-                <User className="w-6 h-6 text-victory-bg" />
-              )}
-              <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-victory-lime border-2 border-victory-bg flex items-center justify-center">
+              className="relative w-20 h-20 flex-shrink-0 rounded-full p-[3px] bg-victory-lime active:scale-95 transition-transform">
+              <span className="block w-full h-full rounded-full overflow-hidden bg-victory-card border-2 border-victory-bg flex items-center justify-center">
+                {avatarSrc && !pictureErrored ? (
+                  <img src={avatarSrc} alt={user?.name || ""} className="w-full h-full object-cover"
+                    onError={() => setPictureErrored(true)} />
+                ) : (
+                  <User className="w-8 h-8 text-victory-lime" />
+                )}
+              </span>
+              <span className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-victory-lime border-2 border-victory-bg flex items-center justify-center">
                 {uploadingAvatar
                   ? <span className="w-3 h-3 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
                   : <Camera className="w-3 h-3 text-victory-bg" />}
               </span>
             </button>
             <input ref={avatarInputRef} type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" data-testid="avatar-input" />
-            <div>
-              <h2 className="font-heading font-bold text-victory-text">{t("profile.myProfile")}</h2>
-              <p className="text-victory-muted text-sm">{user?.email}</p>
+            <div className="flex-1 grid grid-cols-3 text-center" data-testid="profile-counts">
+              <div>
+                <p className="font-heading font-extrabold text-lg text-victory-text leading-tight">{stats.total_sessions ?? 0}</p>
+                <p className="text-victory-muted text-xs">{t("profile.totalSessions")}</p>
+              </div>
+              <div>
+                <p className="font-heading font-extrabold text-lg text-victory-text leading-tight">{stats.best_score ? stats.best_score.toFixed(1) : "—"}</p>
+                <p className="text-victory-muted text-xs">{t("profile.bestScore")}</p>
+              </div>
+              <div>
+                <p className="font-heading font-extrabold text-lg text-victory-text leading-tight">{stats.current_streak ?? 0}</p>
+                <p className="text-victory-muted text-xs">{tx("ui.profilePage.dayStreak", "Day streak")}</p>
+              </div>
             </div>
+          </div>
+          <div>
+            <p className="font-heading font-bold text-victory-text">{extendedForm.display_name || user?.name}</p>
+            {extendedForm.bio && <p className="text-victory-text text-sm whitespace-pre-line">{extendedForm.bio}</p>}
+          </div>
+          <div className="grid grid-cols-2 gap-2">
             <button type="button" onClick={() => setEditing((v) => !v)} aria-expanded={editing}
-              className="ml-auto victory-btn-ghost w-auto min-h-[40px] px-4 text-sm" data-testid="edit-profile-btn">
+              className="victory-btn-ghost !min-h-[38px] !py-2 text-sm font-semibold" data-testid="edit-profile-btn">
               {editing ? tx("ui.profilePage.done", "Done") : tx("ui.profilePage.editProfile", "Edit profile")}
             </button>
+            <button type="button" onClick={() => navigate(`/profile/${user?.user_id}`)}
+              className="victory-btn-ghost !min-h-[38px] !py-2 text-sm font-semibold" data-testid="view-profile-btn">
+              {tx("ui.profilePage.viewProfile", "View profile")}
+            </button>
           </div>
+        </section>
 
+        <section className={editing ? "victory-card p-4" : "hidden"}>
           {editing && <div className="space-y-4">
             <div>
               <label className="victory-label">{t("profile.nameLabel")}</label>
@@ -394,14 +415,11 @@ export default function ProfilePage() {
           </div>}
         </section>
 
-        {/* Stats Summary */}
+        {/* The streak and its next belt. The counts themselves now sit in the header above. */}
+        {stats.current_streak > 0 && (
         <section className="victory-card p-4">
-          <h2 className="font-heading font-bold text-victory-text mb-4 flex items-center gap-2">
-            <Target className="w-5 h-5 text-victory-lime" />
-            {t("profile.statsTitle")}
-          </h2>
           {stats.current_streak > 0 && (
-            <div className="mb-3 space-y-3">
+            <div className="space-y-3">
               <StreakFlame stats={stats} showButton />
               {/* Distance to the next real streak-belt threshold — goal gradient effect */}
               {(() => {
@@ -424,25 +442,8 @@ export default function ProfilePage() {
               })()}
             </div>
           )}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="stat-pill">
-              <p className="font-mono text-2xl font-semibold text-victory-lime">{stats.total_sessions}</p>
-              <p className="text-victory-muted text-xs mt-1">{t("profile.totalSessions")}</p>
-            </div>
-            <div className="stat-pill">
-              <p className="font-mono text-2xl font-semibold text-victory-lime">
-                {stats.best_score ? stats.best_score.toFixed(1) : "—"}
-              </p>
-              <p className="text-victory-muted text-xs mt-1">{t("profile.bestScore")}</p>
-            </div>
-            <div className="stat-pill">
-              <p className="font-mono text-sm font-semibold text-victory-lime truncate text-center">
-                {stats.most_improved_dimension || "—"}
-              </p>
-              <p className="text-victory-muted text-xs mt-1">{t("profile.mostImproved")}</p>
-            </div>
-          </div>
         </section>
+        )}
 
         {/* Fighter Profile — real world + virtual record. Edited rarely, so it opens with "Edit profile". */}
         {editing && <section className="victory-card p-4 space-y-4">

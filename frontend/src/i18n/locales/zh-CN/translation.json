@@ -2109,7 +2109,9 @@
       "promoterTools": "拳手与主播工具",
       "account": "账户",
       "photoSaved": "新照片已保存",
-      "photoFailed": "无法上传这张照片，请重试。"
+      "photoFailed": "无法上传这张照片，请重试。",
+      "dayStreak": "连续天数",
+      "viewProfile": "查看主页"
     },
     "rateRoundPage": {
       "goBack": "返回",

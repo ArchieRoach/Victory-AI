@@ -2109,7 +2109,9 @@
       "promoterTools": "ファイター＆配信者ツール",
       "account": "アカウント",
       "photoSaved": "新しい写真を保存しました",
-      "photoFailed": "写真をアップロードできませんでした。もう一度お試しください。"
+      "photoFailed": "写真をアップロードできませんでした。もう一度お試しください。",
+      "dayStreak": "連続日数",
+      "viewProfile": "プロフィールを見る"
     },
     "rateRoundPage": {
       "goBack": "戻る",

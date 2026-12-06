@@ -2109,7 +2109,9 @@
       "promoterTools": "Outils boxeur et streamer",
       "account": "Compte",
       "photoSaved": "Nouvelle photo enregistrée",
-      "photoFailed": "Impossible d'envoyer cette photo. Réessaie."
+      "photoFailed": "Impossible d'envoyer cette photo. Réessaie.",
+      "dayStreak": "Jours d'affilée",
+      "viewProfile": "Voir le profil"
     },
     "rateRoundPage": {
       "goBack": "Retour",
