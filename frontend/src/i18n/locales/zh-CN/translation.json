@@ -1093,7 +1093,15 @@
       "mannyPacquiao": "曼尼·帕奎奥",
       "arturBeterbiev": "阿图尔·贝特比耶夫",
       "dmitryBivol": "德米特里·比沃尔",
-      "robertoDuran": "罗伯托·杜兰"
+      "robertoDuran": "罗伯托·杜兰",
+      "pickFace": "为你的{{role}}选一张脸",
+      "coachNamePlaceholder": "给他们起个名字",
+      "meetYourTeam": "认识你的团队",
+      "meetYourTeamLine": "三位教练，全都属于你。为每位选一张脸和一个名字。",
+      "fightLine": "一回合一回合地训练你的拳击。",
+      "scLine": "让你更健康、更快、更强。",
+      "promoterLine": "帮你打响名气。",
+      "meetThem": "开始吧"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -3104,7 +3112,15 @@
       "starterNext": "下次该练什么？",
       "starterBusy": "最近比较忙",
       "starterShort": "给我一个10分钟的快速训练",
-      "starterMotivation": "我很难开始"
+      "starterMotivation": "我很难开始",
+      "scGreeting": "我是{{name}}，你的体能教练。来练一组吗？",
+      "promoGreeting": "我是{{name}}，你的推广人。我们来打响你的名气。",
+      "scCircuit": "给我一个15分钟的循环训练",
+      "scPower": "怎样出拳更重？",
+      "scRest": "休息日该做什么？",
+      "promoPost": "这周该发什么？",
+      "promoFans": "怎样获得更多粉丝？",
+      "promoFight": "帮我宣传下一场比赛"
     },
     "trophyCelebration": {
       "newTrophy": "新奖杯：{{name}}",
@@ -3585,6 +3601,11 @@
       "compareLine": "把这一回合和职业选手的放在一起看。",
       "saveFailed": "训练还没能保存：信号断了。",
       "savingInline": "正在保存训练…"
+    },
+    "team": {
+      "scRole": "体能教练",
+      "promoterRole": "推广人",
+      "fightRole": "拳击教练"
     }
   },
   "feedback": {

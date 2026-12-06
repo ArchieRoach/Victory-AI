@@ -1093,7 +1093,15 @@
       "mannyPacquiao": "マニー・パッキャオ",
       "arturBeterbiev": "アルツール・ベテルビエフ",
       "dmitryBivol": "ドミトリー・ビボル",
-      "robertoDuran": "ロベルト・デュラン"
+      "robertoDuran": "ロベルト・デュラン",
+      "pickFace": "{{role}}の顔を選ぼう",
+      "coachNamePlaceholder": "名前をつけよう",
+      "meetYourTeam": "チームに会おう",
+      "meetYourTeamLine": "3人のコーチ、全員きみ専属。それぞれ顔と名前を選んでね。",
+      "fightLine": "1ラウンドずつ、きみのボクシングを鍛える。",
+      "scLine": "もっと体力をつけ、速く、強くする。",
+      "promoterLine": "きみの名前を広めるのを手伝う。",
+      "meetThem": "はじめよう"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",
@@ -3104,7 +3112,15 @@
       "starterNext": "次は何を練習すればいい？",
       "starterBusy": "忙しかった",
       "starterShort": "10分でできる短いセッションをちょうだい",
-      "starterMotivation": "やる気が出ない"
+      "starterMotivation": "やる気が出ない",
+      "scGreeting": "{{name}}だよ、きみのS&Cコーチ。トレーニングする？",
+      "promoGreeting": "{{name}}だよ、きみのプロモーター。名前を広めよう。",
+      "scCircuit": "15分のサーキットをちょうだい",
+      "scPower": "もっと強く打つには？",
+      "scRest": "休みの日は何をすればいい？",
+      "promoPost": "今週は何を投稿すればいい？",
+      "promoFans": "フォロワーを増やすには？",
+      "promoFight": "次の試合の宣伝を手伝って"
     },
     "trophyCelebration": {
       "newTrophy": "新しいトロフィー：{{name}}",
@@ -3585,6 +3601,11 @@
       "compareLine": "このラウンドをプロと並べて見る。",
       "saveFailed": "まだセッションを保存できません（電波が途切れました）。",
       "savingInline": "セッションを保存中…"
+    },
+    "team": {
+      "scRole": "S&Cコーチ",
+      "promoterRole": "プロモーター",
+      "fightRole": "ボクシングコーチ"
     }
   },
   "feedback": {

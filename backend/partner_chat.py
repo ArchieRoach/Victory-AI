@@ -79,7 +79,10 @@ def facts(user: dict, sessions: List[dict]) -> List[str]:
     return lines
 
 
-def system_prompt(partner: dict, fact_lines: List[str], deeper: bool = False) -> str:
+def system_prompt(partner: dict, fact_lines: List[str], deeper: bool = False, role: str = "fight") -> str:
+    import team
+    intro = team.ROLE_INTRO.get(role, team.ROLE_INTRO["fight"])
+    scope = team.ROLE_SCOPE.get(role, team.ROLE_SCOPE["fight"])
     name = (partner or {}).get("name") or "Coach"
     personality = (partner or {}).get("personality") or "Encouraging, patient and clear."
     phrases = ", ".join((partner or {}).get("phrases") or [])
@@ -87,7 +90,7 @@ def system_prompt(partner: dict, fact_lines: List[str], deeper: bool = False) ->
     depth = ("They said your last answer didn't help. Go deeper: be more specific, use their numbers, "
              "and give one concrete drill with rounds and seconds." if deeper else
              "Keep it short.")
-    return f"""You are {name}, a boxing training partner inside a training app. Speak in first person as {name}.
+    return f"""You are {name}, {intro} inside a training app. Speak in first person as {name}.
 Personality: {personality}
 Phrases you like to use (sometimes, not every time): {phrases}
 {f'They asked you to help with: {focus}.' if focus else ''}
@@ -101,7 +104,7 @@ How to answer:
 - Talk like a coach in the gym. Don't describe yourself, don't say "as an AI", "language model" or "assistant".
 - Only use the numbers above. Never invent scores, rounds, or things you "saw". If nothing was filmed, don't comment on their technique as if you watched it.
 - If they sincerely ask whether you're a real person or an AI, say honestly that you're Victory's built-in coach, not a human.
-- Boxing, fitness, motivation and training plans only. For pain or injury: stop, and see a doctor or physio. No diet or weight-cut advice for anyone who might be under 18.
+- {scope} For pain or injury: stop, and see a doctor or physio. No diet or weight-cut advice for anyone who might be under 18.
 - Where it fits, end by pointing to their next session in the app.
 """
 

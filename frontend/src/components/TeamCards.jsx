@@ -15,12 +15,14 @@ export function TeamCards() {
       <p className="section-label">{tx("ui.teamCards.yourTeam", "Your team")}</p>
       {COACHES.map((c) => {
         const Icon = c.icon;
-        const name = c.id === "fight" && partner?.name ? partner.name : null;
+        // The names and faces picked in onboarding (lib/team.js); plain role cards until then.
+        const mine = c.id === "fight" ? partner : user?.team?.[c.id];
+        const name = mine?.name || null;
         return (
           <button key={c.id} type="button" onClick={() => navigate(c.path)} data-testid={`team-${c.id}`}
             className="victory-card w-full p-4 flex items-center gap-3 text-left active:scale-[0.99] motion-safe:transition-transform">
-            {c.id === "fight" && partner?.avatar_url ? (
-              <img src={partner.avatar_url} alt="" className="w-12 h-12 rounded-2xl object-cover border border-victory-border flex-shrink-0" />
+            {mine?.avatar_url ? (
+              <img src={mine.avatar_url} alt="" className="w-12 h-12 rounded-2xl object-cover border border-victory-border flex-shrink-0" />
             ) : (
               <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center flex-shrink-0 ${TONE_BG[c.tone]}`}>
                 <Icon className={`w-6 h-6 ${TONE_TEXT[c.tone]}`} />

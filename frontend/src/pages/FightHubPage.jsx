@@ -4,6 +4,7 @@ import { useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
 import { tx } from "@/i18n/tx";
+import { PartnerBuddy } from "@/components/PartnerBuddy";
 
 // The Fight Coach: your own training partner, running shadowboxing, bag work and sparring.
 export default function FightHubPage() {
@@ -29,6 +30,8 @@ export default function FightHubPage() {
         <CoachOption icon={Timer} tone="teal" testId="fight-timer" onClick={() => navigate("/timer")}
           title={tx("ui.fightHub.timer", "Just the round timer")}
           line={tx("ui.fightHub.timerLine", "Bells and rest for pads or the bag, with the camera on.")} />
+        {/* Chat with this coach, at the bottom of their page. */}
+        <PartnerBuddy coach="fight" />
       </main>
       <BottomNav />
     </div>

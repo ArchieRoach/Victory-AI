@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Flame, Zap, Dumbbell, Repeat, Plus, RotateCw, Sparkles, BookOpen } from "lucide-react";
-import { API } from "@/App";
+import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
 import { COACH_FOR_TYPE } from "@/lib/coaches";
 import { buildTimeline, clock, describe, totalSeconds } from "@/lib/workoutTimer";
 import { tx } from "@/i18n/tx";
+import { PartnerBuddy } from "@/components/PartnerBuddy";
 
 // The S&C Coach: live circuits, HIIT and Tabata. Each session runs on the workout timer, which
 // calls every move and rest out loud in the coach's voice (lib/workoutTimer.js spokenLine).
@@ -15,6 +16,7 @@ const ICONS = { hiit: Zap, circuit: Repeat, strength: Dumbbell, skipping: Flame 
 
 export default function SCHubPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [presets, setPresets] = useState(null);
 
   useEffect(() => {
@@ -25,7 +27,7 @@ export default function SCHubPage() {
 
   return (
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="sc-hub">
-      <CoachHeader id="sc" />
+      <CoachHeader id="sc" name={user?.team?.sc?.name} avatarUrl={user?.team?.sc?.avatar_url} />
       <main className="px-4 space-y-3 max-w-md mx-auto">
         <section className="victory-card p-4 space-y-3 border-victory-teal/30" data-testid="sc-rotational">
           <div className="flex items-start gap-3">
@@ -57,6 +59,8 @@ export default function SCHubPage() {
         <CoachOption icon={Plus} testId="sc-build" onClick={() => navigate("/timer")}
           title={tx("ui.scHub.build", "Build your own")}
           line={tx("ui.scHub.buildLine", "Pick your moves, work and rest times. Your coach calls them live.")} />
+        {/* Chat with this coach, at the bottom of their page. */}
+        <PartnerBuddy coach="sc" />
       </main>
       <BottomNav />
     </div>

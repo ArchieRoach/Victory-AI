@@ -2333,7 +2333,15 @@
       "mannyPacquiao": "Manny Pacquiao",
       "arturBeterbiev": "Artur Beterbiev",
       "dmitryBivol": "Dmitry Bivol",
-      "robertoDuran": "Roberto Duran"
+      "robertoDuran": "Roberto Duran",
+      "pickFace": "Pick a face for your {{role}}",
+      "coachNamePlaceholder": "Give them a name",
+      "meetYourTeam": "Meet your team",
+      "meetYourTeamLine": "Three coaches, all yours. Pick a face and a name for each.",
+      "fightLine": "Trains your boxing, round by round.",
+      "scLine": "Gets you fitter, faster and stronger.",
+      "promoterLine": "Helps you build your name.",
+      "meetThem": "Let's go"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter's been paid.",
@@ -3120,7 +3128,15 @@
       "starterNext": "What should I work on next time?",
       "starterBusy": "I've been busy",
       "starterShort": "Give me a quick 10-minute session",
-      "starterMotivation": "I'm struggling to get going"
+      "starterMotivation": "I'm struggling to get going",
+      "scGreeting": "I'm {{name}}, your S&C Coach. Want a workout?",
+      "promoGreeting": "I'm {{name}}, your Promoter. Let's build your name.",
+      "scCircuit": "Give me a 15-minute circuit",
+      "scPower": "How do I hit harder?",
+      "scRest": "What should I do on rest days?",
+      "promoPost": "What should I post this week?",
+      "promoFans": "How do I get more followers?",
+      "promoFight": "Help me promote my next fight"
     },
     "trophyCelebration": {
       "newTrophy": "New trophy: {{name}}",
@@ -3601,6 +3617,11 @@
       "compareLine": "Watch this round next to a pro's.",
       "saveFailed": "Couldn't save your session yet: the signal dropped.",
       "savingInline": "Saving your session…"
+    },
+    "team": {
+      "scRole": "S&C Coach",
+      "promoterRole": "Promoter",
+      "fightRole": "Fight Coach"
     }
   },
   "lib": {
