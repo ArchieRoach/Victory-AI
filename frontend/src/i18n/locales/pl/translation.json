@@ -3120,7 +3120,11 @@
       "scRest": "Co robić w dni odpoczynku?",
       "promoPost": "Co mam wrzucić w tym tygodniu?",
       "promoFans": "Jak zdobyć więcej obserwujących?",
-      "promoFight": "Pomóż mi wypromować moją następną walkę"
+      "promoFight": "Pomóż mi wypromować moją następną walkę",
+      "forgotten": "{{name}} zapomniał wasze rozmowy.",
+      "forgetFailed": "Nie udało się wyczyścić. Spróbuj ponownie.",
+      "typing": "{{name}} pisze…",
+      "forget": "Zapomnij nasze rozmowy"
     },
     "trophyCelebration": {
       "newTrophy": "Nowe trofeum: {{name}}",

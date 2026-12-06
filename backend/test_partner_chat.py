@@ -109,6 +109,53 @@ def test_feedback_is_saved():
     assert doc["helpful"] is False
 
 
+def test_each_coach_remembers_what_you_told_it_and_uses_it_next_time():
+    import json
+    run(server.db.coach_memory.delete_many({}))
+    use(json.dumps({"bubbles": ["Nice, a fight in March. Let's get you ready."],
+                    "remember": ["Has an amateur fight in March", "Goes to Kingsway School"],
+                    "goal": "win the March fight"}))
+    r = ask("I've got my first fight in March")
+    assert r.json()["bubbles"] == ["Nice, a fight in March. Let's get you ready."]
+    mem = run(server.db.coach_memory.find_one({"user_id": "u1", "coach": "fight"}))
+    assert mem["notes"] == ["Has an amateur fight in March"], "nothing private is kept (no school)"
+    assert mem["goal"] == "win the March fight"
+
+    use(json.dumps({"bubbles": ["How's the prep going, Lucas?"], "remember": [], "goal": ""}))
+    ask("Hey")
+    system = calls[-1].config.system_instruction
+    assert "Has an amateur fight in March" in system and "win the March fight" in system
+    assert "How to Win Friends" in system and "Never flattery" in system
+    assert calls[-1].config.response_mime_type == "application/json"
+    assert run(server.db.coach_memory.count_documents({"user_id": "u1", "coach": "sc"})) == 0, "each coach has its own memory"
+
+
+def test_the_coach_starts_the_conversation_from_memory_once_a_day():
+    import json
+    use(json.dumps({"bubbles": ["Lucas! Is March still the plan?", "What's felt hardest this week?"]}))
+    before = len(calls)
+    r = client.get("/api/partner/opener", params={"coach": "fight"})
+    assert r.json()["bubbles"] == ["Lucas! Is March still the plan?", "What's felt hardest this week?"]
+    assert "Has an amateur fight in March" in calls[-1].config.system_instruction
+    assert client.get("/api/partner/opener", params={"coach": "fight"}).json()["bubbles"][0].startswith("Lucas!")
+    assert len(calls) == before + 1, "made at most once a day"
+    assert client.get("/api/partner/opener", params={"coach": "sc"}).json()["bubbles"] is None, "nothing remembered yet: plain hello"
+
+
+def test_forget_our_chats_clears_that_coachs_memory():
+    assert client.delete("/api/partner/memory", params={"coach": "fight"}).json()["ok"]
+    assert run(server.db.coach_memory.count_documents({"user_id": "u1", "coach": "fight"})) == 0
+    assert client.get("/api/partner/opener", params={"coach": "fight"}).json()["bubbles"] is None
+
+
+def test_notes_stay_short_unique_and_private():
+    merged = pchat.merge_notes(["Hates burpees"], ["hates burpees", "Lives at 12 Park Road", "x" * 300, "Wants a faster jab"])
+    assert merged[0] == "hates burpees", "newest first"
+    assert "x" * 120 in merged and "Wants a faster jab" in merged and len([m for m in merged if "burpee" in m.lower()]) == 1
+    assert not any("Park Road" in m for m in merged)
+    assert len(pchat.merge_notes([f"n{i}" for i in range(20)], ["new"])) == pchat.MAX_NOTES
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]
     for t in tests:

@@ -3120,7 +3120,11 @@
       "scRest": "Que faire les jours de repos ?",
       "promoPost": "Que dois-je poster cette semaine ?",
       "promoFans": "Comment avoir plus d'abonnés ?",
-      "promoFight": "Aide-moi à promouvoir mon prochain combat"
+      "promoFight": "Aide-moi à promouvoir mon prochain combat",
+      "forgotten": "{{name}} a oublié vos discussions.",
+      "forgetFailed": "Impossible d'effacer. Réessaie.",
+      "typing": "{{name}} écrit…",
+      "forget": "Oublier nos discussions"
     },
     "trophyCelebration": {
       "newTrophy": "Nouveau trophée : {{name}}",

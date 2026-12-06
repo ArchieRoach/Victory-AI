@@ -3120,7 +3120,11 @@
       "scRest": "¿Qué hago en los días de descanso?",
       "promoPost": "¿Qué publico esta semana?",
       "promoFans": "¿Cómo consigo más seguidores?",
-      "promoFight": "Ayúdame a promocionar mi próxima pelea"
+      "promoFight": "Ayúdame a promocionar mi próxima pelea",
+      "forgotten": "{{name}} ha olvidado vuestras charlas.",
+      "forgetFailed": "No se pudo borrar. Inténtalo de nuevo.",
+      "typing": "{{name}} está escribiendo…",
+      "forget": "Olvidar nuestras charlas"
     },
     "trophyCelebration": {
       "newTrophy": "Nuevo trofeo: {{name}}",

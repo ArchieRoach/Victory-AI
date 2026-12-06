@@ -3136,7 +3136,11 @@
       "scRest": "What should I do on rest days?",
       "promoPost": "What should I post this week?",
       "promoFans": "How do I get more followers?",
-      "promoFight": "Help me promote my next fight"
+      "promoFight": "Help me promote my next fight",
+      "forgotten": "{{name}} has forgotten your chats.",
+      "forgetFailed": "Couldn't clear that. Try again.",
+      "typing": "{{name}} is typing…",
+      "forget": "Forget our chats"
     },
     "trophyCelebration": {
       "newTrophy": "New trophy: {{name}}",
