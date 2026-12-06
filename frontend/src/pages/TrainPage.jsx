@@ -432,6 +432,13 @@ export default function TrainPage() {
     }
   };
 
+  // Leaving the training screen always turns the camera off, whatever state the session was in.
+  useEffect(() => () => {
+    finishedRef.current = true;
+    cameraStreamRef.current?.getTracks().forEach((track) => track.stop());
+    cameraStreamRef.current = null;
+  }, []);
+
   const stopCamera = () => {
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
       try { mediaRecorderRef.current.stop(); } catch {}
@@ -449,6 +456,7 @@ export default function TrainPage() {
   // on the new camera; Live Coach keeps counting from the same preview.
   const swapCamera = async (facingMode) => {
     const stream = await openTrainingCamera(facingMode, shape);
+    if (finishedRef.current) { stream.getTracks().forEach((track) => track.stop()); return; }
     const wasRecording = mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive";
     if (wasRecording) { try { mediaRecorderRef.current.stop(); } catch {} }
     cameraStreamRef.current?.getTracks().forEach((track) => track.stop());
@@ -494,7 +502,9 @@ export default function TrainPage() {
     const check = setInterval(async () => {
       const track = cameraStreamRef.current?.getVideoTracks?.()[0];
       const v = videoPreviewRef.current;
-      if (!track || fixing) return;
+      // Once the session is over the camera is meant to be off: never "rescue" it, or it keeps
+      // running in the background on the results page.
+      if (!track || fixing || finishedRef.current) return;
       const stuck = track.readyState === "ended" || (track.muted && (mutedSince = mutedSince || Date.now()) && Date.now() - mutedSince > 3000);
       if (!track.muted) mutedSince = 0;
       if (stuck) {
@@ -663,6 +673,9 @@ export default function TrainPage() {
       axios.post(`${API}/training/${sessionId}/video-problem`, { round_number: roundNum, stage: "record", detail: "recorder never started" }).catch(() => {});
     }
 
+    // After the last round the fighter is on the results page, which has its own score and notes:
+    // spoken between-round feedback there would be an AI call nobody hears.
+    if (finishedRef.current) { setLoadingFeedback(false); return feedbackOut; }
     try {
       const res = await axios.post(`${API}/ai/generate-feedback`, {
         round_number:  roundNum,
