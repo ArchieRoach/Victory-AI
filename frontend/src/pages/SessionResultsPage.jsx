@@ -385,6 +385,16 @@ export default function SessionResultsPage() {
             <p className="text-center text-victory-muted text-sm" aria-live="polite" data-testid="saving-inline">{tx("ui.results.savingInline", "Saving your session…")}</p>
           )}
           {location.state?.pendingScore && <ScoreComing sessionId={routeSessionId} />}
+          {/* The win is real the moment the round ends, so it shows while the save finishes. */}
+          <section className="victory-card p-4 flex items-start gap-3" data-testid="saving-win">
+            <span className="w-7 h-7 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
+              <Check className="w-4 h-4 text-victory-bg" />
+            </span>
+            <div className="min-w-0">
+              <p className="section-label">{tx("ui.results.todaysWin", "Today's win")}</p>
+              <p className="text-victory-text font-semibold">{todaysWin({ dimensions: [] })}</p>
+            </div>
+          </section>
         </main>
         <BottomNav />
       </div>
