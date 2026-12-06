@@ -156,6 +156,28 @@ def test_notes_stay_short_unique_and_private():
     assert len(pchat.merge_notes([f"n{i}" for i in range(20)], ["new"])) == pchat.MAX_NOTES
 
 
+def test_a_cut_off_reply_never_shows_code():
+    cut = '{ "bubbles": [ "You held your guard well.", "Next time, work on your'
+    out, notes, goal = pchat.parse_reply(cut)
+    assert out == ["You held your guard well."] and notes == [] and goal == ""
+    assert pchat.parse_reply('{ "bubbles": [ "You held your guard')[0] == []
+    fenced = '```json\n{"bubbles": ["Nice work."], "remember": ["fight in March"], "goal": "win"}\n```'
+    assert pchat.parse_reply(fenced) == (["Nice work."], ["fight in March"], "win")
+    assert pchat.parse_reply("Plain words still work.")[0] == ["Plain words still work."]
+
+
+def test_a_cut_off_reply_falls_back_to_a_friendly_line():
+    async def cut(*a, **k):
+        return '{ "bubbles": [ "You held your guard'
+    real, key = server._partner_reply, server.GEMINI_API_KEY
+    server._partner_reply, server.GEMINI_API_KEY = cut, "x"
+    try:
+        r = client.post("/api/partner/ask", json={"messages": [{"role": "user", "text": "What should I work on next time?"}]})
+        assert r.status_code == 200 and "{" not in " ".join(r.json()["bubbles"]), r.json()
+    finally:
+        server._partner_reply, server.GEMINI_API_KEY = real, key
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]
     for t in tests:
