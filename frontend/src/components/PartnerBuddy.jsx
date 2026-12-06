@@ -6,6 +6,7 @@ import { API, useAuth } from "@/App";
 import { createSpring, prefersReducedMotion } from "@/lib/motion";
 import { BUBBLE_GAP_MS, SLEEP_AFTER_MS, canDigDeeper, checkIn, firstName, next, toMessages } from "@/lib/partnerBuddy";
 import { tx } from "@/i18n/tx";
+import { coachFor } from "@/lib/team";
 
 // The partner you can talk to. Flow and reasoning: lib/partnerBuddy.js.
 const C = (token, a = 1) => `rgb(var(--victory-${token}) / ${a})`;
@@ -25,6 +26,19 @@ const STARTERS = {
     ["ui.partnerBuddy.starterBusy", "I've been busy"],
     ["ui.partnerBuddy.starterShort", "Give me a quick 10-minute session"],
     ["ui.partnerBuddy.starterMotivation", "I'm struggling to get going"],
+  ],
+};
+// The S&C Coach and the Promoter each open with questions about their own job.
+const ROLE_STARTERS = {
+  sc: [
+    ["ui.partnerBuddy.scCircuit", "Give me a 15-minute circuit"],
+    ["ui.partnerBuddy.scPower", "How do I hit harder?"],
+    ["ui.partnerBuddy.scRest", "What should I do on rest days?"],
+  ],
+  promoter: [
+    ["ui.partnerBuddy.promoPost", "What should I post this week?"],
+    ["ui.partnerBuddy.promoFans", "How do I get more followers?"],
+    ["ui.partnerBuddy.promoFight", "Help me promote my next fight"],
   ],
 };
 
@@ -74,10 +88,10 @@ function AskBar({ name, onAsk, disabled, autoFocus, onType }) {
   );
 }
 
-export function PartnerBuddy() {
+export function PartnerBuddy({ coach = "fight" }) {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const name = user?.training_partner?.name || tx("ui.partnerBuddy.yourPartner", "your partner");
+  const { name, avatar } = coachFor(user, coach);
   const still = prefersReducedMotion();
   const [state, setState] = useState("idle");
   const [thread, setThread] = useState([]);
@@ -139,7 +153,7 @@ export function PartnerBuddy() {
     go("ask");
     let reply;
     try {
-      const { data } = await axios.post(`${API}/partner/ask`, { messages: toMessages(sofar).slice(-8), deeper: dig });
+      const { data } = await axios.post(`${API}/partner/ask`, { messages: toMessages(sofar).slice(-8), deeper: dig, coach });
       reply = { role: "assistant", bubbles: data.bubbles?.length ? data.bubbles : [tx("ui.partnerBuddy.offline", "I can't answer that right now. Ask me again in a minute.")], deeper: dig };
     } catch {
       reply = { role: "assistant", bubbles: [tx("ui.partnerBuddy.offline", "I can't answer that right now. Ask me again in a minute.")], deeper: dig };
@@ -158,7 +172,10 @@ export function PartnerBuddy() {
 
   const travel = Math.max(0, width / 2 - ORB / 2);
   const first = firstName(user);
-  const greeting = mood === "trainedToday" ? tx("ui.partnerBuddy.checkInToday", "Good work today. How did that feel?")
+  const starters = ROLE_STARTERS[coach] || STARTERS[mood];
+  const greeting = coach === "sc" ? tx("ui.partnerBuddy.scGreeting", "I'm {{name}}, your S&C Coach. Want a workout?", { name })
+    : coach === "promoter" ? tx("ui.partnerBuddy.promoGreeting", "I'm {{name}}, your Promoter. Let's build your name.", { name })
+    : mood === "trainedToday" ? tx("ui.partnerBuddy.checkInToday", "Good work today. How did that feel?")
     : mood === "missed" ? tx("ui.partnerBuddy.checkInMissed", "Not seen you for a few days. Everything alright?")
     : first ? tx("ui.partnerBuddy.greetingNamed", "Hey {{first}}. What are we working on?", { first })
     : tx("ui.partnerBuddy.greeting", "Hey. What are we working on?");
@@ -175,6 +192,10 @@ export function PartnerBuddy() {
             <span className="absolute inset-[-10px] rounded-full buddy-ring" style={{ boxShadow: `0 0 0 2px ${C("teal", 0.5)}` }} aria-hidden="true" />
           )}
           <Orb mood={state === "sleep" ? "sleep" : state === "think" ? "think" : "awake"} look={side} />
+          {avatar && (
+            <img src={avatar} alt="" aria-hidden="true" data-testid="buddy-face"
+              className="absolute -bottom-1 -right-2 w-7 h-7 rounded-full object-cover border-2 border-victory-card" />
+          )}
           {state === "sleep" && (
             <span className="absolute -top-3 -right-5 font-heading font-bold text-victory-teal buddy-zzz" aria-hidden="true">z<span className="text-lg">Z</span></span>
           )}
@@ -194,13 +215,13 @@ export function PartnerBuddy() {
                   : after === "stillNo" ? tx("ui.partnerBuddy.askAnotherWay", "Fair enough. Try asking me another way.")
                   : greeting}
               </p>
-              {after === "yes" ? (
+              {after === "yes" ? (coach === "fight" && (
                 <button type="button" onClick={() => navigate("/train")} className="victory-btn-primary w-full" data-testid="buddy-train">
                   {tx("ui.partnerBuddy.trainNow", "Train now")}
                 </button>
-              ) : !thread.length && (
+              )) : !thread.length && (
                 <div className="flex flex-wrap justify-center gap-2">
-                  {STARTERS[mood].map(([key, english]) => (
+                  {starters.map(([key, english]) => (
                     <button key={key} type="button" onClick={() => ask(tx(key, english))}
                       className="rounded-full px-3 min-h-[36px] text-[12px] text-victory-text bg-victory-card-highlight">
                       {tx(key, english)}

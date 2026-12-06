@@ -15,6 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
+import { roleLabel } from "@/lib/team";
 
 // PHASE 0: BIRTH DATE (age gate — GDPR Art. 8 minimum digital-consent age)
 const BirthDatePhase = ({ onNext }) => {
@@ -485,119 +486,102 @@ const GeneratingScreen = ({ partnerData, styles, onComplete }) => {
 };
 
 // PHASE 6: PARTNER NAMING
-const PartnerNamingPhase = ({ partnerData, styles, onComplete }) => {
+// One coach on the "Meet your team" step: a name box with a few ideas, and six faces to tap.
+const CoachPicker = ({ role, line, value, faces, names, onChange, nameTestId }) => (
+  <section className="victory-card p-4 space-y-3" data-testid={`team-setup-${role}`}>
+    <div>
+      <p className="font-heading font-bold text-victory-text">{roleLabel(role)}</p>
+      <p className="text-victory-muted text-xs">{line}</p>
+    </div>
+    <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-1 px-1 py-1" role="radiogroup"
+      aria-label={tx("ui.onboardingFlow.pickFace", "Pick a face for your {{role}}", { role: roleLabel(role) })}>
+      {faces ? faces.map((f) => (
+        <button key={f.id} type="button" role="radio" aria-checked={value.portrait === f.id}
+          onClick={() => onChange({ ...value, portrait: f.id })} data-testid={`team-face-${role}-${f.id}`}
+          className={`flex-shrink-0 w-14 h-14 rounded-full p-[2px] transition-transform active:scale-95 ${value.portrait === f.id ? "bg-victory-lime" : "bg-transparent"}`}>
+          <img src={f.url} alt="" loading="lazy" className="w-full h-full rounded-full object-cover bg-victory-card-highlight" />
+        </button>
+      )) : Array.from({ length: 6 }, (_, i) => <span key={i} className="flex-shrink-0 w-14 h-14 rounded-full skeleton-shimmer" />)}
+    </div>
+    <input type="text" value={value.name} maxLength={20} onChange={(e) => onChange({ ...value, name: e.target.value })}
+      placeholder={tx("ui.onboardingFlow.coachNamePlaceholder", "Give them a name")}
+      className="victory-input" data-testid={nameTestId || `team-name-${role}`} />
+    <div className="flex flex-wrap gap-2">
+      {names.map((n) => (
+        <button key={n} type="button" onClick={() => onChange({ ...value, name: n })}
+          className={`touch-target px-3 flex items-center justify-center rounded-full text-sm transition-colors ${
+            value.name === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-text"}`}>
+          {n}
+        </button>
+      ))}
+    </div>
+  </section>
+);
+
+// Goal: identity expression and investment; a team you named and chose feels like yours.
+// Psychology: the IKEA effect and personification: a name and a face turn three tools into three
+//   people. Defaults for the S&C Coach and Promoter keep it to one quick decision (never swamped).
+// Design: "Meet your team" replaces the old naming step, so onboarding is no longer. The Fight
+//   Coach needs a name and a face; the other two come ready-picked and can be changed. backend/team.py.
+export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
   const { t } = useTranslation();
-  const [name, setName] = useState("");
-  const [look, setLook] = useState(null);
+  const [faces, setFaces] = useState(null);
+  const [team, setTeam] = useState({
+    fight: { name: "", portrait: null },
+    sc: { name: SC_NAMES[0], portrait: null },
+    promoter: { name: PROMOTER_NAMES[0], portrait: null },
+  });
   const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    axios.get(`${API}/team/portraits`).then((r) => {
+      setFaces(r.data);
+      setTeam((tm) => ({
+        ...tm,
+        sc: { ...tm.sc, portrait: tm.sc.portrait || r.data.sc?.[1]?.id || null },
+        promoter: { ...tm.promoter, portrait: tm.promoter.portrait || r.data.promoter?.[0]?.id || null },
+      }));
+    }).catch(() => setFaces({}));
+  }, []);
+  const set = (role) => (value) => setTeam((tm) => ({ ...tm, [role]: value }));
+  const facesReady = faces && faces.fight?.length;
+  const ready = team.fight.name.trim() && team.sc.name.trim() && team.promoter.name.trim()
+    && (team.fight.portrait || (faces && !facesReady));
 
   const styleName = styles?.[partnerData.training_partner_style]?.name || "Training Partner";
-  // First-person, in-character line (not the third-person `personality` blurb used earlier
-  // in the flow) — shown right as the fighter is about to name their partner, the one real
-  // bonding moment in this flow. First-person narration is what makes a reader/user
-  // identify with a character (experience-taking), so the partner introduces itself here
-  // rather than being described.
   const introLine = styles?.[partnerData.training_partner_style]?.intro_line
     || styles?.[partnerData.training_partner_style]?.personality || "";
 
-  const suggestedNames = ["Rocky", "Coach", "Champ", "Ace", "Iron", "Flash", "Duke", "Max"];
-
-  const handleComplete = async () => {
-    if (!name.trim()) {
-      toast.error(t("onboarding.naming.errorName"));
-      return;
-    }
+  const finish = async () => {
+    if (!team.fight.name.trim()) { toast.error(t("onboarding.naming.errorName")); return; }
     setLoading(true);
-    try {
-      await onComplete(name, look);
-    } finally {
-      // Reset so a failed create-partner call doesn't leave the button stuck spinning.
-      setLoading(false);
-    }
+    try { await onComplete(team); } finally { setLoading(false); }
   };
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="animate-fade-in space-y-4" data-testid="team-setup">
       <div className="text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-victory-lime mb-4">
-          <span className="text-3xl">🥊</span>
-        </div>
-        <h1 className="text-xl font-heading font-extrabold text-victory-text mb-2">
-          {t("onboarding.naming.title", { style: styleName })}
-        </h1>
-        <p className="text-victory-muted text-sm italic">"{introLine}"</p>
+        <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.onboardingFlow.meetYourTeam", "Meet your team")}</h1>
+        <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.meetYourTeamLine", "Three coaches, all yours. Pick a face and a name for each.")}</p>
       </div>
-
-      <div>
-        <label className="victory-label">{t("onboarding.naming.nameLabel")}</label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder={t("onboarding.naming.namePlaceholder")}
-          className="victory-input text-center text-xl"
-          data-testid="partner-name-input"
-        />
-      </div>
-
-      {/* Their partner's picture was a coin toss before; who you train with is your call. */}
-      <div>
-        <p className="victory-label">{tx("ui.onboardingFlow.yourPartnerIs", "Your partner is")}</p>
-        <div className="flex gap-2" role="radiogroup" aria-label={tx("ui.onboardingFlow.yourPartnerIs", "Your partner is")}>
-          {[["male", "A man"], ["female", "A woman"]].map(([value, label]) => (
-            <button
-              key={value}
-              role="radio"
-              aria-checked={look === value}
-              onClick={() => setLook(value)}
-              className={`touch-target flex-1 rounded-full text-sm font-semibold transition-colors ${
-                look === value ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-text"
-              }`}
-              data-testid={`partner-look-${value}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="text-victory-muted text-xs mb-2">{t("onboarding.naming.orPick")}</p>
-        <div className="flex flex-wrap gap-2">
-          {suggestedNames.map((n) => (
-            <button
-              key={n}
-              onClick={() => setName(n)}
-              className={`touch-target px-3 flex items-center justify-center rounded-full text-sm transition-colors ${
-                name === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-text"
-              }`}
-            >
-              {n}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <button
-        onClick={handleComplete}
-        disabled={!name.trim() || !look || loading}
-        className="victory-btn-primary flex items-center justify-center gap-2"
-        data-testid="complete-partner"
-      >
-        {loading ? (
-          <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
-        ) : (
-          <>
-            {t("onboarding.naming.meetPartner", { name: name || "Your Partner" })}
-            <ChevronRight className="w-5 h-5" />
-          </>
-        )}
+      <CoachPicker role="fight" value={team.fight} faces={facesReady ? faces.fight : (faces ? null : undefined)} names={FIGHT_NAMES}
+        onChange={set("fight")} nameTestId="partner-name-input"
+        line={introLine ? `${styleName}: "${introLine}"` : tx("ui.onboardingFlow.fightLine", "Trains your boxing, round by round.")} />
+      <CoachPicker role="sc" value={team.sc} faces={facesReady ? faces.sc : (faces ? null : undefined)} names={SC_NAMES} onChange={set("sc")}
+        line={tx("ui.onboardingFlow.scLine", "Gets you fitter, faster and stronger.")} />
+      <CoachPicker role="promoter" value={team.promoter} faces={facesReady ? faces.promoter : (faces ? null : undefined)} names={PROMOTER_NAMES} onChange={set("promoter")}
+        line={tx("ui.onboardingFlow.promoterLine", "Helps you build your name.")} />
+      <button onClick={finish} disabled={!ready || loading} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="complete-partner">
+        {loading ? <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
+          : <>{tx("ui.onboardingFlow.meetThem", "Let's go")}<ChevronRight className="w-5 h-5" /></>}
       </button>
     </div>
   );
 };
 
-// PHASE 7: PLAN BUILDING
+const FIGHT_NAMES = ["Rocky", "Coach", "Champ", "Ace", "Iron", "Duke"];
+const SC_NAMES = ["Dre", "Kai", "Jas", "Mo"];
+const PROMOTER_NAMES = ["Don", "Lou", "Vee", "Sal"];
+
 const PlanBuildingScreen = ({ partnerName, answers, onComplete }) => {
   const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
@@ -847,7 +831,8 @@ export default function OnboardingFlow() {
     setPhase("naming");
   };
 
-  const handlePartnerComplete = async (name, look) => {
+  const handlePartnerComplete = async (team) => {
+    const name = team.fight.name.trim();
     try {
       await axios.post(
         `${API}/onboarding/create-partner`,
@@ -859,8 +844,16 @@ export default function OnboardingFlow() {
         },
         { withCredentials: true }
       );
-
-      axios.post(`${API}/onboarding/generate-avatar`, { favorite_fighter: answers.favorite_fighter, gender: look }, { withCredentials: true }).catch(() => {});
+      // The faces and names picked on "Meet your team". If the faces never loaded, the Fight Coach
+      // gets a drawn picture as before.
+      await axios.put(`${API}/team`, {
+        fight: { name, portrait: team.fight.portrait || null },
+        sc: { name: team.sc.name.trim(), portrait: team.sc.portrait || null },
+        promoter: { name: team.promoter.name.trim(), portrait: team.promoter.portrait || null },
+      }).catch(() => {});
+      if (!team.fight.portrait) {
+        axios.post(`${API}/onboarding/generate-avatar`, { favorite_fighter: answers.favorite_fighter }, { withCredentials: true }).catch(() => {});
+      }
 
       sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
       setCreatedPartnerName(name);
@@ -951,7 +944,7 @@ export default function OnboardingFlow() {
         )}
 
         {phase === "naming" && (
-          <PartnerNamingPhase
+          <TeamSetupPhase
             partnerData={partnerData}
             styles={partnerStyles}
             onComplete={handlePartnerComplete}

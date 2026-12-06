@@ -7,6 +7,7 @@ import { StreamDestinations } from "@/components/StreamDestinations";
 import { MerchFeeds } from "@/components/MerchFeeds";
 import { FightTicketsEditor } from "@/components/FightTicketsEditor";
 import { tx } from "@/i18n/tx";
+import { PartnerBuddy } from "@/components/PartnerBuddy";
 
 // The Promoter: streaming everywhere at once and selling merch, so fighters build an audience
 // and earn from it (backend/promoter.py).
@@ -16,7 +17,7 @@ export default function PromoterHubPage() {
   const pro = user?.pro?.status === "verified";
   return (
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="promoter-hub">
-      <CoachHeader id="promoter" />
+      <CoachHeader id="promoter" name={user?.team?.promoter?.name} avatarUrl={user?.team?.promoter?.avatar_url} />
       <main className="px-4 space-y-3 max-w-md mx-auto">
         <button type="button" onClick={() => navigate("/go-live")} data-testid="promoter-go-live"
           className="victory-btn-primary w-full flex items-center justify-center gap-2">
@@ -50,6 +51,8 @@ export default function PromoterHubPage() {
         <CoachOption icon={Tv} tone="teal" testId="promoter-watch" onClick={() => navigate("/live")}
           title={tx("ui.promoterHub.watch", "Watch who's live")}
           line={tx("ui.promoterHub.watchLine", "Fighters streaming right now.")} />
+        {/* Chat with this coach, at the bottom of their page. */}
+        <PartnerBuddy coach="promoter" />
       </main>
       <BottomNav />
     </div>

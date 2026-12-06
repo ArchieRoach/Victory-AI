@@ -1093,7 +1093,15 @@
       "mannyPacquiao": "Manny Pacquiao",
       "arturBeterbiev": "Artur Beterbiev",
       "dmitryBivol": "Dmitry Bivol",
-      "robertoDuran": "Roberto Durán"
+      "robertoDuran": "Roberto Durán",
+      "pickFace": "Choisis un visage pour ton {{role}}",
+      "coachNamePlaceholder": "Donne-leur un nom",
+      "meetYourTeam": "Rencontre ton équipe",
+      "meetYourTeamLine": "Trois coachs, rien qu'à toi. Choisis un visage et un nom pour chacun.",
+      "fightLine": "Entraîne ta boxe, round après round.",
+      "scLine": "Te rend plus en forme, plus rapide et plus fort.",
+      "promoterLine": "T'aide à te faire un nom.",
+      "meetThem": "C'est parti"
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",
@@ -3104,7 +3112,15 @@
       "starterNext": "Sur quoi je travaille la prochaine fois ?",
       "starterBusy": "J'ai été occupé",
       "starterShort": "Donne-moi une séance rapide de 10 minutes",
-      "starterMotivation": "J'ai du mal à m'y remettre"
+      "starterMotivation": "J'ai du mal à m'y remettre",
+      "scGreeting": "Je suis {{name}}, ton préparateur physique. Une séance ?",
+      "promoGreeting": "Je suis {{name}}, ton promoteur. Construisons ton nom.",
+      "scCircuit": "Donne-moi un circuit de 15 minutes",
+      "scPower": "Comment frapper plus fort ?",
+      "scRest": "Que faire les jours de repos ?",
+      "promoPost": "Que dois-je poster cette semaine ?",
+      "promoFans": "Comment avoir plus d'abonnés ?",
+      "promoFight": "Aide-moi à promouvoir mon prochain combat"
     },
     "trophyCelebration": {
       "newTrophy": "Nouveau trophée : {{name}}",
@@ -3585,6 +3601,11 @@
       "compareLine": "Regarde ce round à côté de celui d'un pro.",
       "saveFailed": "Ta séance n'a pas encore pu être enregistrée : le signal a coupé.",
       "savingInline": "Enregistrement de ta séance…"
+    },
+    "team": {
+      "scRole": "Préparateur physique",
+      "promoterRole": "Promoteur",
+      "fightRole": "Coach de boxe"
     }
   },
   "feedback": {

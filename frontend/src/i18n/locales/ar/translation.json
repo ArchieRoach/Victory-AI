@@ -1093,7 +1093,15 @@
       "mannyPacquiao": "ماني باكياو",
       "arturBeterbiev": "أرتور بيتربييف",
       "dmitryBivol": "دميتري بيفول",
-      "robertoDuran": "روبرتو دوران"
+      "robertoDuran": "روبرتو دوران",
+      "pickFace": "اختر وجهاً لـ {{role}}",
+      "coachNamePlaceholder": "أعطهم اسماً",
+      "meetYourTeam": "تعرّف على فريقك",
+      "meetYourTeamLine": "ثلاثة مدربين، كلهم لك. اختر وجهاً واسماً لكل واحد.",
+      "fightLine": "يدرّب ملاكمتك، جولة بجولة.",
+      "scLine": "يجعلك أكثر لياقة وسرعة وقوة.",
+      "promoterLine": "يساعدك على صنع اسمك.",
+      "meetThem": "هيا بنا"
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",
@@ -3104,7 +3112,15 @@
       "starterNext": "على ماذا أعمل في المرة القادمة؟",
       "starterBusy": "كنت مشغولاً",
       "starterShort": "أعطني حصة سريعة لمدة 10 دقائق",
-      "starterMotivation": "أجد صعوبة في البدء"
+      "starterMotivation": "أجد صعوبة في البدء",
+      "scGreeting": "أنا {{name}}، مدرب اللياقة لديك. نتمرن؟",
+      "promoGreeting": "أنا {{name}}، مروّجك. لنصنع اسمك.",
+      "scCircuit": "أعطني تمرين دائرة لمدة 15 دقيقة",
+      "scPower": "كيف أضرب أقوى؟",
+      "scRest": "ماذا أفعل في أيام الراحة؟",
+      "promoPost": "ماذا أنشر هذا الأسبوع؟",
+      "promoFans": "كيف أحصل على متابعين أكثر؟",
+      "promoFight": "ساعدني في الترويج لنزالي القادم"
     },
     "trophyCelebration": {
       "newTrophy": "كأس جديدة: {{name}}",
@@ -3585,6 +3601,11 @@
       "compareLine": "شاهد هذه الجولة بجانب جولة محترف.",
       "saveFailed": "تعذّر حفظ حصتك بعد: انقطعت الإشارة.",
       "savingInline": "جارٍ حفظ حصتك…"
+    },
+    "team": {
+      "scRole": "مدرب اللياقة",
+      "promoterRole": "المروّج",
+      "fightRole": "مدرب الملاكمة"
     }
   },
   "feedback": {

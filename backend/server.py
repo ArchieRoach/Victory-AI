@@ -75,6 +75,7 @@ import launch_email as launch_mail
 import referrals as rf
 import help_assistant as helpbot
 import partner_chat as pchat
+import team
 from cache import cache
 from concurrent.futures import ThreadPoolExecutor
 # One breaker per third-party service (see resilience.py for why).
@@ -7882,6 +7883,58 @@ async def help_handoff(data: HelpAsk, user: dict = Depends(get_current_user)):
 class PartnerAsk(BaseModel):
     messages: List[HelpMessage] = Field(default_factory=list, max_length=30)
     deeper: bool = False
+    coach: Literal["fight", "sc", "promoter"] = "fight"
+
+
+@api_router.get("/team/portraits")
+async def team_portraits(user: dict = Depends(get_current_user)):
+    return team.portraits(FRONTEND_URL)
+
+
+class TeamMember(BaseModel):
+    name: str = Field(..., max_length=40)
+    portrait: Optional[str] = Field(None, max_length=10)
+
+
+class TeamIn(BaseModel):
+    fight: Optional[TeamMember] = None
+    sc: Optional[TeamMember] = None
+    promoter: Optional[TeamMember] = None
+
+
+# Saves the names and faces picked in onboarding (team.py). Only the ready-made portraits can be
+# chosen, and names go through the same content check as everything else people type.
+@api_router.put("/team")
+async def save_team(data: TeamIn, user: dict = Depends(get_current_user)):
+    if _rate_limited(f"team_save:{user['user_id']}", 20, 3600):
+        raise HTTPException(429, "Too many changes. Try again later.")
+    update = {}
+    for role in team.ROLES:
+        member = getattr(data, role)
+        if member is None:
+            continue
+        name = team.clean_name(member.name)
+        if not name:
+            raise HTTPException(400, "Give each coach a name of up to 20 letters")
+        if await is_content_flagged(name):
+            raise HTTPException(400, "Pick a different name")
+        portrait = team.find_portrait(role, member.portrait, FRONTEND_URL) if member.portrait else None
+        if member.portrait and not portrait:
+            raise HTTPException(400, "Pick one of the pictures")
+        if role == "fight":
+            update["training_partner.name"] = name
+            if portrait:
+                update["training_partner.avatar_url"] = portrait["url"]
+                update["training_partner.appearance_gender"] = portrait["gender"]
+        else:
+            update[f"team.{role}.name"] = name
+            if portrait:
+                update[f"team.{role}.avatar_url"] = portrait["url"]
+    if update:
+        await db.users.update_one({"user_id": user["user_id"]}, {"$set": update})
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "training_partner": 1, "team": 1}) or {}
+    return {role: {"name": team.coach(fresh, role).get("name"), "avatar_url": team.coach(fresh, role).get("avatar_url")}
+            for role in team.ROLES}
 
 
 PARTNER_FALLBACK = "I can't answer that right now. Ask me again in a minute."
@@ -7902,7 +7955,7 @@ async def partner_ask(data: PartnerAsk, user: dict = Depends(get_current_user)):
     history = pchat.clean_history([m.model_dump() for m in data.messages])
     if not history:
         raise HTTPException(400, "Ask me something")
-    partner = user.get("training_partner") or {}
+    partner = team.coach(user, data.coach)
     name = partner.get("name") or "Coach"
     if _rate_limited(f"partner:{user['user_id']}", 40, 3600):
         return {"name": name, "bubbles": ["Let's leave it there for now. Go and get a round in, then come back to me."]}
@@ -7914,7 +7967,7 @@ async def partner_ask(data: PartnerAsk, user: dict = Depends(get_current_user)):
         {"user_id": user["user_id"]},
         {"_id": 0, "date": 1, "overall_score": 1, "dimension_scores": 1, "live_stats": 1},
     ).sort("date", -1).to_list(20)
-    system = pchat.system_prompt(partner, pchat.facts(user, sessions), deeper=data.deeper)
+    system = pchat.system_prompt(partner, pchat.facts(user, sessions), deeper=data.deeper, role=data.coach)
     try:
         out = pchat.bubbles(await _partner_reply(system, history, data.deeper))
     except Exception as e:

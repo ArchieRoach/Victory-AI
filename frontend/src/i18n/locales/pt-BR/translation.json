@@ -1093,7 +1093,15 @@
       "mannyPacquiao": "Manny Pacquiao",
       "arturBeterbiev": "Artur Beterbiev",
       "dmitryBivol": "Dmitry Bivol",
-      "robertoDuran": "Roberto Durán"
+      "robertoDuran": "Roberto Durán",
+      "pickFace": "Escolha um rosto para seu {{role}}",
+      "coachNamePlaceholder": "Dê um nome a eles",
+      "meetYourTeam": "Conheça seu time",
+      "meetYourTeamLine": "Três treinadores, todos seus. Escolha um rosto e um nome para cada um.",
+      "fightLine": "Treina seu boxe, round a round.",
+      "scLine": "Deixa você mais em forma, mais rápido e mais forte.",
+      "promoterLine": "Ajuda você a fazer seu nome.",
+      "meetThem": "Vamos lá"
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",
@@ -3104,7 +3112,15 @@
       "starterNext": "No que devo trabalhar da próxima vez?",
       "starterBusy": "Andei ocupado",
       "starterShort": "Me dá uma sessão rápida de 10 minutos",
-      "starterMotivation": "Estou com dificuldade de começar"
+      "starterMotivation": "Estou com dificuldade de começar",
+      "scGreeting": "Sou {{name}}, seu preparador físico. Bora treinar?",
+      "promoGreeting": "Sou {{name}}, seu promotor. Vamos fazer seu nome.",
+      "scCircuit": "Me dá um circuito de 15 minutos",
+      "scPower": "Como eu bato mais forte?",
+      "scRest": "O que faço nos dias de descanso?",
+      "promoPost": "O que posto esta semana?",
+      "promoFans": "Como ganho mais seguidores?",
+      "promoFight": "Me ajuda a divulgar minha próxima luta"
     },
     "trophyCelebration": {
       "newTrophy": "Novo troféu: {{name}}",
@@ -3585,6 +3601,11 @@
       "compareLine": "Veja este round ao lado do de um profissional.",
       "saveFailed": "Ainda não deu para salvar sua sessão: o sinal caiu.",
       "savingInline": "Salvando sua sessão…"
+    },
+    "team": {
+      "scRole": "Preparador físico",
+      "promoterRole": "Promotor",
+      "fightRole": "Treinador de boxe"
     }
   },
   "feedback": {

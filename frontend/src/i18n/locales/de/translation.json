@@ -1093,7 +1093,15 @@
       "mannyPacquiao": "Manny Pacquiao",
       "arturBeterbiev": "Artur Beterbiev",
       "dmitryBivol": "Dmitry Bivol",
-      "robertoDuran": "Roberto Durán"
+      "robertoDuran": "Roberto Durán",
+      "pickFace": "Wähle ein Gesicht für deinen {{role}}",
+      "coachNamePlaceholder": "Gib ihnen einen Namen",
+      "meetYourTeam": "Lerne dein Team kennen",
+      "meetYourTeamLine": "Drei Coaches, alle deine. Wähle für jeden ein Gesicht und einen Namen.",
+      "fightLine": "Trainiert dein Boxen, Runde für Runde.",
+      "scLine": "Macht dich fitter, schneller und stärker.",
+      "promoterLine": "Hilft dir, dir einen Namen zu machen.",
+      "meetThem": "Los geht's"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",
@@ -3104,7 +3112,15 @@
       "starterNext": "Woran soll ich nächstes Mal arbeiten?",
       "starterBusy": "Ich hatte viel zu tun",
       "starterShort": "Gib mir eine schnelle 10-Minuten-Einheit",
-      "starterMotivation": "Ich komme nicht in Gang"
+      "starterMotivation": "Ich komme nicht in Gang",
+      "scGreeting": "Ich bin {{name}}, dein Athletiktrainer. Lust auf ein Workout?",
+      "promoGreeting": "Ich bin {{name}}, dein Promoter. Machen wir dir einen Namen.",
+      "scCircuit": "Gib mir ein 15-Minuten-Zirkeltraining",
+      "scPower": "Wie schlage ich härter?",
+      "scRest": "Was mache ich an Ruhetagen?",
+      "promoPost": "Was soll ich diese Woche posten?",
+      "promoFans": "Wie bekomme ich mehr Follower?",
+      "promoFight": "Hilf mir, meinen nächsten Kampf zu bewerben"
     },
     "trophyCelebration": {
       "newTrophy": "Neue Trophäe: {{name}}",
@@ -3585,6 +3601,11 @@
       "compareLine": "Sieh dir diese Runde neben der eines Profis an.",
       "saveFailed": "Deine Session konnte noch nicht gespeichert werden: das Signal ist abgebrochen.",
       "savingInline": "Deine Session wird gespeichert…"
+    },
+    "team": {
+      "scRole": "Athletiktrainer",
+      "promoterRole": "Promoter",
+      "fightRole": "Boxtrainer"
     }
   },
   "feedback": {
