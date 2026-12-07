@@ -45,11 +45,18 @@ def test_paying_members_are_never_metered_like_free_users():
     assert "ai_tokens_used" not in run(server.db.users.find_one({"user_id": "u_paid"})), "nothing deducted"
 
 
-def test_everyone_else_still_needs_a_real_subscription():
+def test_everyone_else_gets_in_free_but_not_pro():
     current["user"] = {"user_id": "u_x", "email": "someone@else.com"}
     run(server.db.users.insert_one(dict(current["user"])))
-    assert client.post("/api/auth/validate").json()["access_granted"] is False
+    r = client.post("/api/auth/validate").json()
+    assert r["access_granted"] is True and r["subscription_active"] is False, "onboarding first, then a free start"
     assert client.get("/api/subscription/status").json()["has_subscription"] is False
+
+
+def test_a_suspended_account_is_still_stopped():
+    current["user"] = {"user_id": "u_ban", "email": "ban@else.com", "access_granted": False}
+    run(server.db.users.insert_one(dict(current["user"])))
+    assert client.post("/api/auth/validate").json() == {"access_granted": False, "reason": "access_revoked"}
 
 
 if __name__ == "__main__":

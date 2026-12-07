@@ -8369,9 +8369,25 @@ async def grant_review_access(user: dict) -> bool:
     return True
 
 
+# Goal: more people reach their first win (and later Pro) in the iPhone app.
+# Psychology: commitment and consistency: people who've met their team and finished a round are far
+#   likelier to pay than people asked to pay before they've seen anything; a forced paywall at the
+#   door also invites reactance.
+# Design: the app no longer locks anyone out for not paying. Everyone signed in gets in (only a
+#   suspended account is stopped), goes through onboarding, and Pro is sold inside the app like on
+#   the website, with "Not now, start free". subscription_active still says whether they're Pro.
 @api_router.post("/auth/validate")
 async def validate_access(user: dict = Depends(get_current_user)):
-    """iOS: verify Stripe subscription live and check access_granted flag."""
+    if not user.get("access_granted", True):
+        return {"access_granted": False, "reason": "access_revoked"}
+    state = await _ios_subscription_state(user)
+    if state.get("access_granted"):
+        return state
+    return {"access_granted": True, "subscription_active": False, "reason": state.get("reason")}
+
+
+async def _ios_subscription_state(user: dict) -> dict:
+    """Live Pro check for the iOS app: re-reads RevenueCat and Stripe so a lapse shows straight away."""
     import asyncio as _asyncio
 
     if await grant_review_access(user):

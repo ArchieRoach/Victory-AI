@@ -9,57 +9,10 @@ import { useTranslation } from "react-i18next";
 import { analytics } from "@/lib/analytics";
 import { goalPhrase } from "@/lib/onboardingPitch";
 import { tx } from "@/i18n/tx";
-
-const MOCK_DIMENSIONS = [
-  { name: "Jab", value: 7.5 },
-  { name: "Cross", value: 6 },
-  { name: "Head Mvmt", value: 5 },
-  { name: "Footwork", value: 8 },
-  { name: "Guard", value: 6.5 },
-  { name: "Combos", value: 7 },
-];
-
-// A small honest preview of the real post-session radar — same 6-of-16 dimensions
-// shape the app actually renders.
-const ScorePreview = () => {
-  const { t } = useTranslation();
-  const cx = 60, cy = 60, r = 44;
-  return (
-    <svg viewBox="0 0 120 132" className="w-44 h-auto mx-auto">
-      {[0.33, 0.66, 1].map((s, i) => (
-        <polygon
-          key={i}
-          points={MOCK_DIMENSIONS.map((_, idx) => {
-            const a = (idx * 60 - 90) * (Math.PI / 180);
-            return `${cx + r * s * Math.cos(a)},${cy + r * s * Math.sin(a)}`;
-          }).join(" ")}
-          fill="none" className="stroke-victory-border" strokeWidth="0.8"
-        />
-      ))}
-      <polygon
-        points={MOCK_DIMENSIONS.map((d, idx) => {
-          const a = (idx * 60 - 90) * (Math.PI / 180);
-          const pr = (d.value / 10) * r;
-          return `${cx + pr * Math.cos(a)},${cy + pr * Math.sin(a)}`;
-        }).join(" ")}
-        className="fill-victory-lime stroke-victory-lime" fillOpacity="0.3" strokeWidth="1.5"
-      />
-      <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle" className="fill-victory-lime" fontSize="11" fontWeight="bold">7.0</text>
-      {MOCK_DIMENSIONS.map((d, idx) => {
-        const a = (idx * 60 - 90) * (Math.PI / 180);
-        return (
-          <text key={d.name} x={cx + (r + 9) * Math.cos(a)} y={cy + (r + 9) * Math.sin(a)}
-            textAnchor="middle" dominantBaseline="middle" className="fill-victory-muted" fontSize="5.5">
-            {d.name}
-          </text>
-        );
-      })}
-      <text x="60" y="126" textAnchor="middle" className="fill-victory-muted" fontSize="5.5">
-        {t("paywall.mockups.radarTitle")}
-      </text>
-    </svg>
-  );
-};
+import { isNativeShell } from "@/lib/nativeShell";
+import { nativeOfferings, nativePurchase, nativeRestore, nativePaywall, storePlans, priceLabel, PLAN_NAME } from "@/lib/nativeBridge";
+import { PaywallScreenCards } from "@/components/PaywallScreenCards";
+import { NativePurchaseNoticePage } from "@/components/NativePurchaseNotice";
 
 const StepDots = ({ step }) => (
   <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -74,6 +27,53 @@ const StepDots = ({ step }) => (
   </div>
 );
 
+
+function StorePlanList({ plans, selected, onSelect }) {
+  if (!plans) {
+    return <div className="space-y-3 mb-5">{[0, 1].map((i) => <div key={i} className="h-20 rounded-2xl skeleton-shimmer" />)}</div>;
+  }
+  if (!plans.length) {
+    return <p className="victory-card p-4 mb-5 text-victory-muted text-sm">{tx("ui.paywallPage.plansUnavailable", "Plans aren't available right now. Try again in a minute.")}</p>;
+  }
+  return (
+    <div className="space-y-3 mb-5" role="radiogroup" aria-label={tx("ui.paywallPage.choosePlan", "Choose a plan")}>
+      {plans.map((p, i) => {
+        const on = selected === p.id;
+        return (
+          <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => onSelect(p.id)}
+            data-testid={`store-plan-${p.plan}`}
+            className={`w-full p-4 rounded-2xl border text-left relative transition-colors ${on ? "bg-victory-lime/10 border-victory-lime" : "bg-victory-card border-victory-border"}`}>
+            {i === 0 && p.plan === "annual" && plans.length > 1 && (
+              <span className="absolute -top-2 right-4 bg-victory-lime text-victory-bg text-xs font-semibold px-2 py-0.5 rounded-full">
+                {tx("ui.paywallPage.bestValue", "Best value")}
+              </span>
+            )}
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-semibold text-victory-text flex items-center gap-2">
+                  {on && <Check className="w-4 h-4 text-victory-lime" />}
+                  {PLAN_NAME[p.plan] || p.plan}
+                </p>
+                {p.trialDays > 0 && (
+                  <p className="text-victory-muted text-xs">{tx("ui.paywallPage.trialThen", "{{days}} days free, then {{price}}", { days: p.trialDays, price: priceLabel(p) })}</p>
+                )}
+              </div>
+              <div className="text-right flex-shrink-0">
+                <p className="text-lg font-heading font-bold text-victory-text">{priceLabel(p)}</p>
+                {p.perWeek && p.periodUnit !== "week" && (
+                  <p className={`text-xs ${p.plan === "annual" ? "text-victory-lime font-semibold" : "text-victory-muted"}`}>
+                    {money(p.perWeek, p.currency || "gbp", true)}{tx("ui.paywallPage.perWeek", "/week")}
+                  </p>
+                )}
+              </div>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function PaywallPage() {
   const navigate = useNavigate();
   const { user, refreshUser } = useAuth();
@@ -82,7 +82,6 @@ export default function PaywallPage() {
   const [selectedPlan, setSelectedPlan] = useState("annual");
   const [loading, setLoading] = useState(false);
   const [restoring, setRestoring] = useState(false);
-  const [avatarError, setAvatarError] = useState(false);
   // Personalisation: an offer built on what they've already done reads as advice, not a pitch,
   // and reminds them what they'd keep growing. Only real numbers; hidden for brand-new users.
   const [mine, setMine] = useState(null);
@@ -98,8 +97,23 @@ export default function PaywallPage() {
   useEffect(() => {
     axios.get(`${API}/payments/offer`).then((r) => setOffer(r.data)).catch(() => setOffer(null));
   }, []);
-  const founder = offer?.founder;
-  const trialDays = offer?.trial_days ?? 14;
+  // Inside the iPhone app everything is sold through Apple (Guideline 3.1.1): plans and prices
+  // come live from the App Store, never from our server or a guess, so they can't disagree.
+  const native = isNativeShell();
+  const [plans, setPlans] = useState(null);
+  const [oldApp, setOldApp] = useState(false);
+  useEffect(() => {
+    if (!native) return;
+    nativeOfferings().then((reply) => {
+      const list = storePlans(reply);
+      if (list) { setPlans(list); setSelectedPlan(list[0]?.id || null); return; }
+      // An app build from before this page: show Apple's own sheet, as it used to.
+      nativePaywall().then((r) => (r?.shown ? navigate(-1) : setOldApp(true)));
+    });
+  }, [native]); // eslint-disable-line react-hooks/exhaustive-deps
+  const chosen = plans?.find((p) => p.id === selectedPlan);
+  const founder = native ? null : offer?.founder;
+  const trialDays = native ? (chosen?.trialDays || 0) : (offer?.trial_days ?? 14);
   const currency = offer?.currency || "gbp";
   const planPrice = (id, fallback) => offer?.plans?.[id]?.price ?? fallback;
   const regularPrice = (id, fallback) => offer?.plans?.[id]?.regular_price ?? fallback;
@@ -107,12 +121,19 @@ export default function PaywallPage() {
 
   // Close rate (trial starts ÷ paywall views) is what tells us whether the price is right.
   useEffect(() => {
+    if (native) {
+      if (!plans) return;
+      const price = (id) => plans.find((p) => p.plan === id)?.price;
+      analytics.capture("paywall_viewed", { monthly: price("monthly"), annual: price("annual"),
+        currency: plans[0]?.currency?.toLowerCase(), founder: false, store: "app_store" });
+      return;
+    }
     if (!offer) return;
     analytics.capture("paywall_viewed", {
       monthly: offer.plans?.monthly?.price, annual: offer.plans?.annual?.price,
       currency: offer.currency, founder: !!offer.founder,
     });
-  }, [offer]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [offer, plans]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Funnel: which of the 3 steps people actually reach.
   useEffect(() => {
@@ -121,7 +142,19 @@ export default function PaywallPage() {
 
   const handleStartTrial = async () => {
     setLoading(true);
-    analytics.capture("checkout_started", { plan: selectedPlan });
+    analytics.capture("checkout_started", { plan: native ? chosen?.plan : selectedPlan, store: native ? "app_store" : "stripe" });
+    if (native) {
+      const r = await nativePurchase(selectedPlan);
+      setLoading(false);
+      if (r?.pro) {
+        await refreshUser();
+        toast.success(tx("ui.paywallPage.welcomePro", "You're Pro. Let's go!"));
+        navigate("/home", { replace: true });
+      } else if (r && !r.cancelled) {
+        toast.error(r.error || t("common.error"));
+      }
+      return;
+    }
     try {
       const response = await axios.post(
         `${API}/payments/checkout`,
@@ -139,6 +172,13 @@ export default function PaywallPage() {
   // to a live Stripe subscription by email and re-syncs it. Read-only against Stripe.
   const handleRestore = async () => {
     setRestoring(true);
+    if (native) {
+      const r = await nativeRestore();
+      setRestoring(false);
+      if (r?.pro) { await refreshUser(); toast.success(t("paywall.restoreSuccess")); navigate("/home", { replace: true }); }
+      else toast.error(r?.error || t("paywall.restoreNotFound"));
+      return;
+    }
     try {
       const res = await axios.post(`${API}/subscription/restore`, {}, { withCredentials: true });
       if (res.data.restored) {
@@ -173,6 +213,8 @@ export default function PaywallPage() {
 
   const proAdds = [t("paywall.features.unlimitedAi"), t("paywall.features.adFree")];
 
+  if (oldApp) return <NativePurchaseNoticePage />;
+
   return (
     <div className="min-h-screen bg-victory-bg flex flex-col" data-testid="paywall-page">
       <header className="p-4 flex items-center gap-3 sticky top-0 material-header z-10">
@@ -197,37 +239,14 @@ export default function PaywallPage() {
           <div className="flex flex-col animate-fade-in">
             {/* The pitch already happened in sign-up; this opens on their own plan, so paying
                 reads as the next step towards their goal, not a toll booth. */}
-            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-victory-text mt-2 mb-2">
+            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-victory-text mt-1">
               {user?.primary_goal && user?.training_partner?.name
                 ? `${user.training_partner.name} has your plan to ${goalPhrase(user.primary_goal)} ready.`
                 : t("paywall.valueHeadline")}
             </h1>
-            <p className="text-victory-muted mb-6">{t("paywall.valueSubheadline")}</p>
-
-            {user?.training_partner && (
-              <div className="victory-card p-4 mb-5 flex items-center gap-4">
-                {user.training_partner.avatar_url && !avatarError ? (
-                  <img
-                    src={user.training_partner.avatar_url}
-                    alt={user.training_partner.name}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-victory-lime"
-                    onError={() => setAvatarError(true)}
-                  />
-                ) : (
-                  <div className="w-12 h-12 rounded-full bg-victory-lime flex items-center justify-center text-victory-bg font-bold">
-                    {user.training_partner.name?.[0] || "T"}
-                  </div>
-                )}
-                <div>
-                  <p className="text-victory-lime font-semibold">
-                    {user.training_partner.name} {t("paywall.partnerReady")}
-                  </p>
-                  <p className="text-victory-muted text-sm">
-                    {t("paywall.partnerAwaits", { style: user.training_partner.style_name?.toLowerCase() || "training partner" })}
-                  </p>
-                </div>
-              </div>
-            )}
+            <div className="mt-3 mb-6">
+              <PaywallScreenCards user={user} />
+            </div>
 
             {mine?.sessions > 0 && (
               <div className="victory-card p-4 mb-5 space-y-1" data-testid="paywall-your-progress">
@@ -241,9 +260,6 @@ export default function PaywallPage() {
               </div>
             )}
 
-            <div className="victory-card p-4 mb-6">
-              <ScorePreview />
-            </div>
 
             <ul className="space-y-3 mb-8">
               {valuePoints.map(({ icon: Icon, text }) => (
@@ -305,6 +321,10 @@ export default function PaywallPage() {
               </div>
             )}
 
+            {native ? (
+              <StorePlanList plans={plans} selected={selectedPlan} onSelect={setSelectedPlan} />
+            ) : (
+            <>
             <div className="space-y-3 mb-5">
               <button
                 onClick={() => setSelectedPlan("annual")}
@@ -359,6 +379,8 @@ export default function PaywallPage() {
                 </div>
               </button>
             </div>
+            </>
+            )}
 
             <div className="space-y-2 mb-5">
               {proAdds.map((text) => (
@@ -370,21 +392,28 @@ export default function PaywallPage() {
             </div>
 
             <p className="text-victory-muted text-xs mb-4 leading-relaxed">
-              {founder
+              {native
+                ? (trialDays
+                  ? tx("ui.paywallPage.daysFreeThenYour", "{{trialDays}} days free, then your plan renews automatically. Cancel anytime before then and you pay nothing.", { trialDays })
+                  : tx("ui.paywallPage.renewsUntilCancelled", "Your plan renews automatically. Cancel anytime in Settings."))
+                  + " " + tx("ui.paywallPage.appleCharges", "Payment is charged to your Apple ID and renews unless cancelled at least 24 hours before the period ends.")
+                : founder
                 ? tx("ui.paywallPage.daysFreeThenYour", "{{trialDays}} days free, then your plan renews automatically. Cancel anytime before then and you pay nothing.", { trialDays })
                 : t("paywall.paymentReassure")}
             </p>
 
             <button
               onClick={handleStartTrial}
-              disabled={loading}
+              disabled={loading || (native && !chosen)}
               className="victory-btn-primary flex items-center justify-center gap-2"
               data-testid="start-trial-btn"
             >
               {loading ? (
                 <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
               ) : (
-                founder ? tx("ui.paywallPage.startDayFreeTrial", "Start {{trialDays}}-Day Free Trial", { trialDays }) : t("paywall.cta")
+                native
+                  ? (trialDays ? tx("ui.paywallPage.startDayFreeTrial", "Start {{trialDays}}-Day Free Trial", { trialDays }) : tx("ui.paywallPage.subscribe", "Subscribe"))
+                  : founder ? tx("ui.paywallPage.startDayFreeTrial", "Start {{trialDays}}-Day Free Trial", { trialDays }) : t("paywall.cta")
               )}
             </button>
 

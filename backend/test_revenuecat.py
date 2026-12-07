@@ -66,8 +66,9 @@ def webhook(auth="Bearer hook-secret", uid="user_ios"):
                        json={"event": {"type": "INITIAL_PURCHASE", "app_user_id": uid, "environment": "SANDBOX"}})
 
 
-def test_no_purchase_means_no_access():
-    assert client.post("/api/auth/validate").json() == {"access_granted": False, "reason": "no_subscription"}
+def test_no_purchase_still_gets_into_the_app_as_free():
+    assert client.post("/api/auth/validate").json() == {"access_granted": True, "subscription_active": False,
+                                                        "reason": "no_subscription"}
 
 
 def test_webhook_needs_the_shared_secret():
@@ -92,10 +93,11 @@ def test_billing_page_says_apple_manages_it():
     assert b["managed_by"] == "app_store" and not b["manageable"] and b["cancel_at_period_end"]
 
 
-def test_expiry_locks_the_app_again():
+def test_expiry_drops_back_to_free():
     subscribe(NOW - timedelta(minutes=1))
     r = client.post("/api/auth/validate").json()
-    assert r == {"access_granted": False, "reason": "subscription_lapsed"}, "validate re-checks RevenueCat"
+    assert r == {"access_granted": True, "subscription_active": False, "reason": "subscription_lapsed"}, \
+        "validate re-checks RevenueCat"
     assert not run(server.check_subscription(USER))
 
 
