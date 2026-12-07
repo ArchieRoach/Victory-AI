@@ -92,6 +92,11 @@ jobs:
             [ -n "${!v}" ] || missing+=("variable $v")
           done
           [ "${{ vars.IOS_BUNDLE_ID }}" != "" ] || missing+=("variable IOS_BUNDLE_ID")
+          # A pasted address once arrived split over lines (build 63 crashed after sign-in).
+          for v in BACKEND_URL WEB_APP_URL; do
+            [[ "${!v}" =~ ^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}/?$ ]] \
+              || missing+=("a clean one-line https address in variable $v (no spaces, line breaks or '=')")
+          done
           [ "$HAS_ASC_KEY" = "true" ] || missing+=("secrets ASC_KEY_P8 / ASC_KEY_ID / ASC_ISSUER_ID")
           if [ "$HAS_CERT" = "true" ]; then
             echo "SIGNING=manual" >> "$GITHUB_ENV"

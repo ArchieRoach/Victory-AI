@@ -44,11 +44,7 @@ enum AuthError: Error, LocalizedError {
 actor AuthService {
     static let shared = AuthService()
 
-    private let backendURL: URL = {
-        let raw = Bundle.main.object(forInfoDictionaryKey: "BACKEND_URL") as? String
-            ?? "https://YOUR_RAILWAY_BACKEND_URL"
-        return URL(string: raw.trimmingCharacters(in: .whitespaces) + "/api/auth/validate")!
-    }()
+    private let backendURL: URL = AppConfig.backend("/api/auth/validate")
 
     /// After an App Store purchase or restore: asks the server to re-read RevenueCat so Pro
     /// unlocks straight away (the webhook also does this, a moment later).
