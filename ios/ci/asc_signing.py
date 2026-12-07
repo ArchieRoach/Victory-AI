@@ -96,13 +96,31 @@ def new_certificate():
     except RuntimeError as err:
         if "-> 409" not in str(err):
             raise
-        olds = call("GET", "/certificates?filter[certificateType]=DISTRIBUTION&limit=50")["data"]
-        olds.sort(key=lambda c: c["attributes"].get("expirationDate") or "")
-        if not olds:
-            raise
-        print("Distribution certificate limit reached: revoking the oldest one")
-        call("DELETE", f"/certificates/{olds[0]['id']}")
-        data = call("POST", "/certificates", body)["data"]
+        data = None
+        # Apple takes a few seconds to forget a revoked certificate, so a POST straight after the
+        # DELETE can still answer 409 (build 72). Revoke our own CI certificates first, oldest
+        # first, and wait between tries.
+        for attempt in range(3):
+            olds = call("GET", "/certificates?filter[certificateType]=DISTRIBUTION&limit=50")["data"]
+            olds.sort(key=lambda c: (not c["attributes"].get("name", "").startswith("Victory AI CI"),
+                                     c["attributes"].get("expirationDate") or ""))
+            if not olds:
+                raise
+            print(f"Distribution certificate limit reached: revoking the oldest one (try {attempt + 1})")
+            call("DELETE", f"/certificates/{olds[0]['id']}")
+            for wait in (5, 15, 30):
+                time.sleep(wait)
+                try:
+                    data = call("POST", "/certificates", body)["data"]
+                    break
+                except RuntimeError as again:
+                    if "-> 409" not in str(again):
+                        raise
+            if data:
+                break
+        if not data:
+            raise RuntimeError("Apple still refuses a new distribution certificate. Revoke one by hand in "
+                               "Apple Developer → Certificates, then run the build again.")
     cert = x509.load_der_x509_certificate(base64.b64decode(data["attributes"]["certificateContent"]))
     password = secrets.token_urlsafe(24)
     # The older 3DES/SHA1 format: macOS `security import` can't always read OpenSSL 3's AES default.
