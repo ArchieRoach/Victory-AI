@@ -12,13 +12,8 @@ final class PushNotificationManager: NSObject {
     /// Set when a notification is tapped before the web view exists (cold launch).
     private var pendingPath: String?
 
-    private static let backend: String = {
-        let raw = Bundle.main.object(forInfoDictionaryKey: "BACKEND_URL") as? String
-            ?? "https://YOUR_RAILWAY_BACKEND_URL"
-        return raw.trimmingCharacters(in: .whitespaces)
-    }()
-    private static let endpoint = URL(string: backend + "/api/push/apns")!
-    private static let liveActivityEndpoint = URL(string: backend + "/api/push/live-activity-token")!
+    private static let endpoint = AppConfig.backend("/api/push/apns")
+    private static let liveActivityEndpoint = AppConfig.backend("/api/push/live-activity-token")
 
     // Debug builds from Xcode get sandbox tokens; TestFlight and App Store builds get production ones.
     private static var environment: String {

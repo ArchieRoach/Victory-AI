@@ -38,11 +38,7 @@ final class WebLoadState: ObservableObject {
 struct WebAppContainer: UIViewRepresentable {
     let loader: WebLoadState
 
-    static let webAppURL: URL = {
-        let raw = Bundle.main.object(forInfoDictionaryKey: "WEB_APP_URL") as? String
-            ?? "https://YOUR_VERCEL_URL"
-        return URL(string: raw.trimmingCharacters(in: .whitespaces))!
-    }()
+    static let webAppURL: URL = AppConfig.webApp
 
     static func url(forPath path: String?) -> URL {
         guard let path, path.hasPrefix("/"),
