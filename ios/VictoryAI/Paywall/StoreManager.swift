@@ -81,6 +81,76 @@ final class StoreManager: ObservableObject {
         return info
     }
 
+    /// The current offering's plans with Apple's own price text, for the web paywall page.
+    func offeringsPayload() async -> [String: Any] {
+        guard isConfigured else { return ["available": false] }
+        do {
+            guard let offering = try await Purchases.shared.offerings().current else {
+                return ["available": true, "packages": [[String: Any]]()]
+            }
+            var packages: [[String: Any]] = []
+            for package in offering.availablePackages {
+                let product = package.storeProduct
+                var item: [String: Any] = [
+                    "id": package.identifier,
+                    "plan": Self.planName(package.packageType),
+                    "price": NSDecimalNumber(decimal: product.price).doubleValue,
+                    "price_string": product.localizedPriceString,
+                    "currency": product.currencyCode ?? "",
+                ]
+                if let period = product.subscriptionPeriod {
+                    item["period_unit"] = Self.unitName(period.unit)
+                    item["period_value"] = period.value
+                }
+                if let intro = product.introductoryDiscount, intro.paymentMode == .freeTrial {
+                    let status = await Purchases.shared.checkTrialOrIntroDiscountEligibility(product: product)
+                    if status != .ineligible {
+                        item["trial_unit"] = Self.unitName(intro.subscriptionPeriod.unit)
+                        item["trial_value"] = intro.subscriptionPeriod.value
+                    }
+                }
+                packages.append(item)
+            }
+            return ["available": true, "packages": packages]
+        } catch {
+            return ["available": true, "packages": [[String: Any]](), "error": error.localizedDescription]
+        }
+    }
+
+    func purchase(packageID: String) async throws -> (cancelled: Bool, pro: Bool) {
+        guard let package = try await Purchases.shared.offerings().current?.availablePackages
+            .first(where: { $0.identifier == packageID }) else {
+            throw NSError(domain: "VictoryStore", code: 1,
+                          userInfo: [NSLocalizedDescriptionKey: "That plan isn't available right now."])
+        }
+        let result = try await Purchases.shared.purchase(package: package)
+        apply(result.customerInfo)
+        return (result.userCancelled, isPro)
+    }
+
+    private static func planName(_ type: PackageType) -> String {
+        switch type {
+        case .annual: return "annual"
+        case .monthly: return "monthly"
+        case .lifetime: return "lifetime"
+        case .weekly: return "weekly"
+        case .sixMonth: return "six_month"
+        case .threeMonth: return "three_month"
+        case .twoMonth: return "two_month"
+        default: return "custom"
+        }
+    }
+
+    private static func unitName(_ unit: SubscriptionPeriod.Unit) -> String {
+        switch unit {
+        case .day: return "day"
+        case .week: return "week"
+        case .month: return "month"
+        case .year: return "year"
+        @unknown default: return "month"
+        }
+    }
+
     func apply(_ info: CustomerInfo) {
         customerInfo = info
         isPro = info.entitlements[Self.entitlementID]?.isActive == true

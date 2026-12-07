@@ -25,7 +25,7 @@ import { installGlobalCrashReporting } from "@/utils/crashReporter";
 import { useApplyColorScheme } from "@/hooks/useColorScheme";
 import { initAnalytics, analytics } from "@/lib/analytics";
 import { isNativeShell } from "@/lib/nativeShell";
-import { NativePurchaseNoticePage, NativePaywallRoute } from "@/components/NativePurchaseNotice";
+import { NativePurchaseNoticePage } from "@/components/NativePurchaseNotice";
 import { lazyPage } from "@/lib/lazyPage";
 
 // Catches crashes outside React's render cycle (event handlers, timers, async code) —
@@ -464,7 +464,7 @@ const AppRouter = () => {
         <Route path="/login/*" element={<LoginPage />} />
 
         <Route path="/onboarding" element={<OnboardingRoute><OnboardingFlow /></OnboardingRoute>} />
-        <Route path="/paywall" element={isNativeShell() ? <NativePaywallRoute /> : <OnboardingRoute><PaywallPage /></OnboardingRoute>} />
+        <Route path="/paywall" element={<OnboardingRoute><PaywallPage /></OnboardingRoute>} />
         <Route path="/payment/success" element={<OnboardingRoute><PaymentSuccess /></OnboardingRoute>} />
 
         {/* Free for all authenticated users */}

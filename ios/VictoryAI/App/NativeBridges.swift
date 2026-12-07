@@ -97,6 +97,20 @@ final class StoreBridge: OriginCheckedBridge {
                 reply(nil, nil)
                 return
             }
+            // Our own paywall page (frontend PaywallPage) asks for Apple's live prices, then buys or
+            // restores through here, so prices are always what Apple will charge.
+            if ["offerings", "purchase", "restore"].contains(action) {
+                guard StoreManager.shared.isConfigured else {
+                    reply(["available": false], nil)
+                    return
+                }
+                switch action {
+                case "offerings": reply(await StoreManager.shared.offeringsPayload(), nil)
+                case "purchase": reply(await self.purchase(body["package"] as? String, webView: webView), nil)
+                default: reply(await self.restore(webView: webView), nil)
+                }
+                return
+            }
             guard ["customerCenter", "paywall"].contains(action), StoreManager.shared.isConfigured,
                   var top = webView?.window?.rootViewController else {
                 reply(["shown": false], nil)
@@ -109,6 +123,29 @@ final class StoreBridge: OriginCheckedBridge {
                 top.present(UIHostingController(rootView: CustomerCenterView()), animated: true)
             }
             reply(["shown": true], nil)
+        }
+    }
+
+    @MainActor
+    private func purchase(_ packageID: String?, webView: WKWebView?) async -> [String: Any] {
+        do {
+            let result = try await StoreManager.shared.purchase(packageID: packageID ?? "")
+            if result.cancelled { return ["available": true, "cancelled": true, "pro": false] }
+            if StoreManager.shared.isPro { await AuthService.shared.syncPurchases() }
+            return ["available": true, "cancelled": false, "pro": StoreManager.shared.isPro]
+        } catch {
+            return ["available": true, "cancelled": false, "pro": false, "error": error.localizedDescription]
+        }
+    }
+
+    @MainActor
+    private func restore(webView: WKWebView?) async -> [String: Any] {
+        do {
+            _ = try await StoreManager.shared.restore()
+            await AuthService.shared.syncPurchases()
+            return ["available": true, "pro": StoreManager.shared.isPro]
+        } catch {
+            return ["available": true, "pro": false, "error": error.localizedDescription]
         }
     }
 }
