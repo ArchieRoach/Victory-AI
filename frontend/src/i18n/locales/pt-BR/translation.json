@@ -3665,6 +3665,10 @@
       "chatTitle": "Um treinador que lembra de você",
       "circuitTitle": "Circuitos cantados ao vivo",
       "posterTitle": "Faça seu nome"
+    },
+    "cornerLoader": {
+      "label": "Carregando",
+      "line": "Preparando seu córner…"
     }
   },
   "feedback": {

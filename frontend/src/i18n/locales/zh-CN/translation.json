@@ -3665,6 +3665,10 @@
       "chatTitle": "记得你的教练",
       "circuitTitle": "实时喊出循环训练",
       "posterTitle": "打响你的名气"
+    },
+    "cornerLoader": {
+      "label": "加载中",
+      "line": "正在准备你的角落…"
     }
   },
   "feedback": {

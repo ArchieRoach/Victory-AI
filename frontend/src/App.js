@@ -107,6 +107,8 @@ import { takePendingInvite } from "@/lib/pendingInvite";
 import { takePendingReferral } from "@/lib/pendingReferral";
 import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
+import { needsFresh, freshNativeToken } from "@/lib/mobileToken";
+import { CornerLoader } from "@/components/CornerLoader";
 const TokensPage = lazyPage(() => import("@/pages/TokensPage"));
 const DiscoverPage = lazyPage(() => import("@/pages/DiscoverPage"));
 const FighterMarketPage = lazyPage(() => import("@/pages/FighterMarketPage"));
@@ -163,16 +165,35 @@ const AuthProvider = ({ children }) => {
   // Global axios interceptor — adds a Bearer token to every request.
   // Native mobile token (if the bridge above set one) takes priority.
   useEffect(() => {
+    const target = (config) => (config.baseURL && !/^https?:/i.test(config.url || "") ? `${config.baseURL}${config.url || ""}` : config.url);
+    const mobile = async () => {
+      if (!mobileToken || !needsFresh(mobileToken)) return mobileToken;
+      const fresh = await freshNativeToken();
+      if (fresh) setMobileTokenState(fresh);
+      return fresh || mobileToken;
+    };
     const id = axios.interceptors.request.use(async (config) => {
       try {
-        const url = config.baseURL && !/^https?:/i.test(config.url || "") ? `${config.baseURL}${config.url || ""}` : config.url;
-        if (!sendsToken(url, BACKEND_URL)) return config;
-        const token = mobileToken || await getTokenRef.current();
+        if (!sendsToken(target(config), BACKEND_URL)) return config;
+        const token = mobileToken ? await mobile() : await getTokenRef.current();
         if (token) config.headers.Authorization = `Bearer ${token}`;
       } catch (e) {}
       return config;
     });
-    return () => axios.interceptors.request.eject(id);
+    // In the iOS app, a 401 usually means the token ran out between top-ups: get a fresh one
+    // from the app and try once more, instead of showing "Not authenticated".
+    const retry = axios.interceptors.response.use((r) => r, async (err) => {
+      const config = err?.config;
+      if (!mobileToken || err?.response?.status !== 401 || !config || config._freshTokenTried
+          || !sendsToken(target(config), BACKEND_URL)) return Promise.reject(err);
+      const fresh = await freshNativeToken();
+      if (!fresh) return Promise.reject(err);
+      setMobileTokenState(fresh);
+      config._freshTokenTried = true;
+      config.headers = { ...(config.headers || {}), Authorization: `Bearer ${fresh}` };
+      return axios(config);
+    });
+    return () => { axios.interceptors.request.eject(id); axios.interceptors.response.eject(retry); };
   }, [mobileToken]);
 
   const checkAuth = useCallback(async () => {
@@ -248,11 +269,7 @@ const AuthProvider = ({ children }) => {
 };
 
 // Shown only while a page's code downloads, the first time that page is opened.
-const PageLoader = () => (
-  <div className="min-h-screen bg-victory-bg flex items-center justify-center" role="status" aria-label="Loading">
-    <div className="w-12 h-12 border-4 border-victory-lime border-t-transparent rounded-full animate-spin"></div>
-  </div>
-);
+const PageLoader = () => <CornerLoader />;
 
 const ProtectedRoute = ({ children, requireSubscription = false }) => {
   const { isAuthenticated, loading, user } = useAuth();
@@ -273,11 +290,7 @@ const ProtectedRoute = ({ children, requireSubscription = false }) => {
   }, [loading, isAuthenticated, user, requireSubscription, navigate]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-victory-bg flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-victory-lime border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    );
+    return <CornerLoader />;
   }
 
   if (!isAuthenticated || (requireSubscription && !user?.has_subscription)) return null;
@@ -293,11 +306,7 @@ const OnboardingRoute = ({ children }) => {
   }, [loading, isAuthenticated, navigate]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-victory-bg flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-victory-lime border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    );
+    return <CornerLoader />;
   }
 
   return isAuthenticated ? children : null;
@@ -339,13 +348,7 @@ const TrialExpirationBanner = () => {
 
 const RootRedirect = () => {
   const { isAuthenticated, loading } = useAuth();
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-victory-bg flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-victory-lime border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  if (loading) return <CornerLoader />;
   return <Navigate to={isAuthenticated ? "/live" : "/welcome"} replace />;
 };
 

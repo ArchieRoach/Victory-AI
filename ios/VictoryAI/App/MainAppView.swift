@@ -60,6 +60,7 @@ struct WebAppContainer: UIViewRepresentable {
         scripts.addScriptMessageHandler(HapticBridge(allowedHost: host), contentWorld: .page, name: HapticBridge.name)
         scripts.addScriptMessageHandler(WidgetBridge(allowedHost: host), contentWorld: .page, name: WidgetBridge.name)
         scripts.addScriptMessageHandler(AudioRouteBridge(allowedHost: host), contentWorld: .page, name: AudioRouteBridge.name)
+        scripts.addScriptMessageHandler(AuthBridge(allowedHost: host), contentWorld: .page, name: AuthBridge.name)
         // Live Coach watches the camera preview in the page, so it must play inline.
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -88,12 +89,21 @@ struct WebAppContainer: UIViewRepresentable {
         weak var loader: WebLoadState?
         private var timer: Timer?
 
+        private var activeObserver: NSObjectProtocol?
+
+        // Clerk can hand back a token that's already most of its minute old, and the timer
+        // pauses while the app is in the background, so the page was left holding an expired
+        // token ("Not authenticated"). Top up every 20s and the moment the app comes back to the
+        // front; the page can also ask for one any time (AuthBridge).
         func startTokenRefresh(for webView: WKWebView) {
             self.webView = webView
             refreshToken()
-            timer = Timer.scheduledTimer(withTimeInterval: 45, repeats: true) { [weak self] _ in
+            timer = Timer.scheduledTimer(withTimeInterval: 20, repeats: true) { [weak self] _ in
                 self?.refreshToken()
             }
+            activeObserver = NotificationCenter.default.addObserver(
+                forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+            ) { [weak self] _ in self?.refreshToken() }
         }
 
         private var pushObserver: NSObjectProtocol?
@@ -208,6 +218,7 @@ struct WebAppContainer: UIViewRepresentable {
         deinit {
             timer?.invalidate()
             if let pushObserver { NotificationCenter.default.removeObserver(pushObserver) }
+            if let activeObserver { NotificationCenter.default.removeObserver(activeObserver) }
         }
     }
 }

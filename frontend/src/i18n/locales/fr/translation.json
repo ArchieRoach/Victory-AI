@@ -3665,6 +3665,10 @@
       "chatTitle": "Un coach qui se souvient de toi",
       "circuitTitle": "Circuits annoncés en direct",
       "posterTitle": "Fais-toi un nom"
+    },
+    "cornerLoader": {
+      "label": "Chargement",
+      "line": "On prépare ton coin…"
     }
   },
   "feedback": {

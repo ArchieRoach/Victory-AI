@@ -3665,6 +3665,10 @@
       "chatTitle": "Ein Coach, der sich an dich erinnert",
       "circuitTitle": "Zirkel live angesagt",
       "posterTitle": "Mach dir einen Namen"
+    },
+    "cornerLoader": {
+      "label": "Lädt",
+      "line": "Deine Ecke wird vorbereitet…"
     }
   },
   "feedback": {

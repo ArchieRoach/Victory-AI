@@ -89,6 +89,9 @@ first sessions must build that feeling, not test it.
 - **Dockerfile `CMD`** must use `sh -c "uvicorn ... --port $PORT"` so `$PORT` expands (JSON-array
   form leaves it literal → "invalid integer").
 - Use a base image with pip (`python:3.11-slim`); nixpacks bases may lack `pip`/`pip3`.
+- **Railway skips a deploy if *any* check on that `main` commit fails or is cancelled**, not only
+  `Backend tests`: a failed or cancelled iOS TestFlight run on the same commit counts. After a red
+  iOS run, check Railway → Deployments for "Skipped - CI check suite failed" and redeploy the latest.
 - **`STRIPE_WEBHOOK_SECRET` must be set** or the `/api/webhook/stripe` endpoint 500s (it now refuses
   unsigned events by design).
 - Frontend: keep one package manager (commit `yarn.lock`, don't gitignore it); no private/

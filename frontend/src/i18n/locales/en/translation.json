@@ -3681,6 +3681,10 @@
       "chatTitle": "A coach who remembers you",
       "circuitTitle": "Circuits called out live",
       "posterTitle": "Build your name"
+    },
+    "cornerLoader": {
+      "label": "Loading",
+      "line": "Getting your corner ready…"
     }
   },
   "lib": {

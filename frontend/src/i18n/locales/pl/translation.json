@@ -3665,6 +3665,10 @@
       "chatTitle": "Trener, który Cię pamięta",
       "circuitTitle": "Obwody podawane na żywo",
       "posterTitle": "Zbuduj swoje nazwisko"
+    },
+    "cornerLoader": {
+      "label": "Ładowanie",
+      "line": "Szykujemy Twój narożnik…"
     }
   },
   "feedback": {
