@@ -3665,6 +3665,10 @@
       "chatTitle": "あなたを覚えているコーチ",
       "circuitTitle": "サーキットをライブで指示",
       "posterTitle": "名前を売り込もう"
+    },
+    "cornerLoader": {
+      "label": "読み込み中",
+      "line": "コーナーを準備中…"
     }
   },
   "feedback": {

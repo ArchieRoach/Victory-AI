@@ -194,6 +194,26 @@ final class AudioRouteBridge: OriginCheckedBridge {
     }
 }
 
+/// `victoryAuth`: a fresh Clerk token on demand (frontend/src/lib/mobileToken.js), used when the
+/// page's token is about to run out or a request came back 401.
+final class AuthBridge: OriginCheckedBridge {
+    static let name = "victoryAuth"
+
+    override func handle(action: String, body: [String: Any], webView: WKWebView?, reply: @escaping (Any?, String?) -> Void) {
+        guard action == "token" else {
+            reply(nil, nil)
+            return
+        }
+        Task { @MainActor in
+            if let token = await ClerkSession.token() {
+                reply(["token": token], nil)
+            } else {
+                reply(["token": NSNull()], nil)
+            }
+        }
+    }
+}
+
 /// `victoryHaptic`: Taptic Engine feedback for meaningful moments only (a real win, a sheet
 /// snapping shut, a problem). frontend/src/lib/haptics.js decides when.
 final class HapticBridge: OriginCheckedBridge {

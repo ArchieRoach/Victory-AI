@@ -3665,6 +3665,10 @@
       "chatTitle": "مدرب يتذكرك",
       "circuitTitle": "دوائر تُنادى مباشرة",
       "posterTitle": "اصنع اسمك"
+    },
+    "cornerLoader": {
+      "label": "جارٍ التحميل",
+      "line": "نجهّز ركنك…"
     }
   },
   "feedback": {
