@@ -17,6 +17,86 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { dark as SHARE_CARD } from "@/theme/theme";
 import { tx } from "@/i18n/tx";
+import { useReveal, useSeen, shakeAt } from "@/lib/useReveal";
+import { SPRING } from "@/lib/motion";
+import { haptic } from "@/lib/haptics";
+
+// Goal: the end of a session feels like a result, not a report (peak-end rule).
+// Psychology: count-up and line draw give a number weight: you watch it being reached, so it
+//   reads as earned. A stamp with a small impact lands the biggest real win of the session.
+// Design: rings draw and numbers count up to the real score (springs, no bounce); real wins
+//   (boss, unlock, belt, level, PB, callout) stamp in with one overshoot, a short shake and a
+//   haptic on the same frame. Reduced motion shows the final state at once.
+const BIG_WINS = new Set(["boss", "unlock", "belt", "level", "pb", "callout"]);
+
+function ScoreRing({ score }) {
+  const p = Math.min(1, useReveal({ delay: 150 }));
+  return (
+    <div className="relative inline-flex items-center justify-center w-32 h-32 mb-4" data-testid="score-ring"
+      role="img" aria-label={`${score.toFixed(1)} / 10`}>
+      <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 128 128" aria-hidden="true">
+        <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-border" strokeWidth="6"/>
+        <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-lime" strokeWidth="6"
+          strokeLinecap="round" strokeDasharray={`${(score / 10) * 351.86 * p} 351.86`} />
+      </svg>
+      <div aria-hidden="true">
+        <p className="font-heading font-extrabold text-4xl leading-none text-victory-lime font-mono">{(score * p).toFixed(1)}</p>
+        <p className="text-victory-muted text-[10px] text-center font-mono">/10</p>
+      </div>
+    </div>
+  );
+}
+
+function CategoryRing({ avg, icon: Icon, index }) {
+  const p = Math.min(1, useReveal({ delay: 450 + index * 120 }));
+  const circumference = 2 * Math.PI * 28;
+  return (
+    <>
+      <div className="relative w-14 h-14 mb-1">
+        <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="28" fill="none" className="stroke-victory-border" strokeWidth="5" />
+          <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"
+            strokeDasharray={`${((avg || 0) / 10) * circumference * p} ${circumference}`} />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center"><Icon className="w-5 h-5" /></div>
+      </div>
+      <p className="font-mono font-bold text-lg text-victory-text" aria-label={avg?.toFixed(1) ?? "—"}>
+        {avg == null ? "—" : (avg * p).toFixed(1)}
+      </p>
+    </>
+  );
+}
+
+function PeakStamp({ kind, children }) {
+  const ref = useRef(null);
+  const seen = useSeen(ref);
+  const big = BIG_WINS.has(kind);
+  const stamp = useReveal({ start: seen, delay: 120, config: big ? SPRING.stamp : SPRING.default });
+  const landed = useRef(false);
+  const [shakeT, setShakeT] = useState(0);
+  const shakeFrame = useRef(null);
+  useEffect(() => () => cancelAnimationFrame(shakeFrame.current), []);
+  useEffect(() => {
+    if (!big || landed.current || stamp < 0.98) return;
+    landed.current = true;
+    haptic("success");
+    let start = null;
+    const step = (now) => {
+      if (start === null) start = now;
+      const t = Math.min(1, (now - start) / 300);
+      setShakeT(t);
+      if (t < 1) shakeFrame.current = requestAnimationFrame(step);
+    };
+    shakeFrame.current = requestAnimationFrame(step);
+  }, [stamp, big]);
+  const scale = big ? 1.5 - 0.5 * stamp : 0.94 + 0.06 * stamp;
+  return (
+    <div ref={ref} style={{ transform: `translateX(${shakeAt(shakeT)}px) scale(${scale})`, opacity: Math.min(1, stamp * 1.6) }}
+      data-testid="peak-stamp">
+      {children}
+    </div>
+  );
+}
 
 // Real grouping already used server-side (see /dimensions) — reused here so the
 // scorecard's categories match the rest of the app, not an invented split.
@@ -430,23 +510,7 @@ export default function SessionResultsPage() {
           {/* The ring only appears once there's a score to put in it; an empty ring is space
               that says nothing (the score-on-its-way card below covers the wait). */}
           {isScored && (
-            <div className="relative inline-flex items-center justify-center w-32 h-32 mb-4" data-testid="score-ring">
-              <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 128 128">
-                <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-lime/10" strokeWidth="6"/>
-                <circle
-                  cx="64" cy="64" r="56"
-                  fill="none" className="stroke-victory-lime" strokeWidth="6"
-                  strokeLinecap="round"
-                  strokeDasharray={`${(session.overall_score / 10) * 351.86} 351.86`}
-                />
-              </svg>
-              <div>
-                <p className="font-heading font-extrabold text-4xl leading-none text-victory-lime">
-                  {session.overall_score.toFixed(1)}
-                </p>
-                <p className="text-victory-muted text-[10px] text-center font-mono">/10</p>
-              </div>
-            </div>
+            <ScoreRing score={session.overall_score} />
           )}
           {isFirstSession ? (
             <>
@@ -510,20 +574,11 @@ export default function SessionResultsPage() {
         {/* The AI breakdown in three chunks (Miller's law) rather than sixteen rows. */}
         {isScored && (
           <section className="grid grid-cols-3 gap-3" data-testid="results-categories">
-            {CATEGORY_GROUPS.map(({ key, label, icon: Icon, tone, dims }) => {
+            {CATEGORY_GROUPS.map(({ key, label, icon: Icon, tone, dims }, i) => {
               const avg = getCategoryAverage(dims);
-              const circumference = 2 * Math.PI * 28;
               return (
                 <div key={key} className={`victory-card p-3 flex flex-col items-center text-center text-victory-${tone}`}>
-                  <div className="relative w-14 h-14 mb-1">
-                    <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 64 64">
-                      <circle cx="32" cy="32" r="28" fill="none" className="stroke-victory-border" strokeWidth="5" />
-                      <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"
-                        strokeDasharray={`${((avg || 0) / 10) * circumference} ${circumference}`} />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center"><Icon className="w-5 h-5" /></div>
-                  </div>
-                  <p className="font-mono font-bold text-lg text-victory-text">{avg?.toFixed(1) ?? "—"}</p>
+                  <CategoryRing avg={avg} icon={Icon} index={i} />
                   <p className="text-victory-muted text-xs">{label}</p>
                 </div>
               );
@@ -545,10 +600,12 @@ export default function SessionResultsPage() {
         )}
 
         {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar. */}
-        <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 animate-scale-in ${
+        <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 ${
           peak.kind === "done" ? "" : "border-victory-border bg-victory-card-highlight"}`} data-testid="peak-moment">
-          <Trophy className="w-8 h-8 text-victory-lime mx-auto mb-1" />
-          <p className="font-heading font-extrabold text-2xl text-victory-text">{peak.title}</p>
+          <PeakStamp kind={peak.kind}>
+            <Trophy className="w-8 h-8 text-victory-lime mx-auto mb-1" />
+            <p className="font-heading font-extrabold text-2xl text-victory-text">{peak.title}</p>
+          </PeakStamp>
           {peak.line && <p className="text-victory-muted text-sm">{peak.line}</p>}
           {level && <LevelBar level={level} />}
           {/* Share straight after the win (the invite rule): the round's own clip, ready for Reels. */}
