@@ -94,7 +94,7 @@ export default function ComboBuilderPage() {
           <div className="grid grid-cols-6 gap-1.5">
             {PUNCHES.map((m) => (
               <button key={m} disabled={moves.length >= MAX} onClick={() => setMoves([...moves, m])} title={data?.moves?.[m]}
-                className="min-h-[48px] rounded-xl bg-victory-card-highlight font-mono font-bold text-lg text-victory-text active:scale-95 transition-transform">{m}</button>
+                className="min-h-[48px] rounded-xl bg-victory-card-highlight font-mono font-bold text-lg text-victory-text active:scale-[0.97] transition-transform">{m}</button>
             ))}
           </div>
           <p className="text-[10px] text-victory-muted">{tx("ui.comboBuilderPage.s1Jab2Cross", "1 jab · 2 cross · 3 lead hook · 4 rear hook · 5 lead uppercut · 6 rear uppercut")}</p>

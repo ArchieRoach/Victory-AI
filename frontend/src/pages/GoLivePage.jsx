@@ -9,6 +9,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
 import { getMedia } from "@/lib/audioSession";
+import { RollingNumber } from "@/components/RollingNumber";
 
 async function waitForIce(pc, timeout = 4000) {
   return new Promise((resolve) => {
@@ -309,17 +310,16 @@ export default function GoLivePage() {
             </span>
             <span className="flex items-center gap-1.5 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full">
               <Users className="w-3 h-3" />
-              {/* key forces a remount on change so the pop-in actually replays —
-                  this is the streamer's own real-time signal, it shouldn't update
-                  silently (change blindness). */}
-              <span key={viewerCount} className="animate-scale-in">{viewerCount}</span>
+              {/* The streamer's own real-time signal: it rolls on change so it never updates
+                  silently (change blindness), without popping on every poll. */}
+              <RollingNumber value={viewerCount} />
             </span>
           </div>
           {highlightCount > 0 && (
             <div className="absolute top-16 right-4 pointer-events-none">
               <span className="flex items-center gap-1.5 bg-victory-bg/80 backdrop-blur-sm border border-victory-border text-victory-lime text-xs font-bold px-3 py-1.5 rounded-full">
                 <Scissors className="w-3 h-3" />
-                <span key={highlightCount} className="font-mono animate-scale-in">{highlightCount}</span>
+                <RollingNumber value={highlightCount} />
                 {highlightCount === 1 ? tx("ui.goLivePage.highlight", "highlight") : tx("ui.goLivePage.highlights", "highlights")}
               </span>
             </div>
@@ -451,7 +451,7 @@ export default function GoLivePage() {
             {/* Big Go Live button */}
             <button
               onClick={handleGoLive}
-              className="w-full flex items-center justify-center gap-3 bg-victory-danger hover:bg-victory-danger/90 text-white font-bold text-xl rounded-2xl py-5 transition-colors active:scale-95 transition-transform"
+              className="w-full flex items-center justify-center gap-3 bg-victory-danger hover:bg-victory-danger/90 text-white font-bold text-xl rounded-2xl py-5 transition-colors active:scale-[0.97] transition-transform"
             >
               <Radio className="w-6 h-6" />
               {tx("ui.goLivePage.goLive", "Go Live")}

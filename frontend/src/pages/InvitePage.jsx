@@ -9,6 +9,7 @@ import { tx } from "@/i18n/tx";
 import { analytics } from "@/lib/analytics";
 import { whatsappLink, smsLink } from "@/lib/pendingReferral";
 import { contactsSupported, pickContactPhones } from "@/utils/contacts";
+import { IconSwap } from "@/components/IconSwap";
 
 // Goal: gym word of mouth. Fighters train side by side, so the fastest invite is a phone held up.
 // Psychology: least effort wins (Fogg: ability beats motivation), and an equal reward for both
@@ -113,7 +114,7 @@ export default function InvitePage() {
                 </button>
               )}
               <button onClick={copy} className={`victory-btn-ghost flex items-center justify-center gap-2 ${contactsSupported() ? "" : "col-span-2"}`}>
-                {copied ? <Check className="w-4 h-4 text-victory-lime" /> : <Copy className="w-4 h-4" />}
+                <IconSwap on={copied} onIcon={<Check className="w-4 h-4 text-victory-lime" />} offIcon={<Copy className="w-4 h-4" />} />
                 {copied ? tx("ui.invitePage.copied", "Copied") : tx("ui.invitePage.copyLink", "Copy link")}
               </button>
             </div>

@@ -24,7 +24,7 @@ export function CoachPicker({ role, line, value, faces, names, onChange, nameTes
             onClick={() => onChange({ ...value, portrait: f.id,
               name: f.name && swappable(value.name) ? f.name : value.name })}
             data-testid={`team-face-${role}-${f.id}`}
-            className={`flex-shrink-0 w-14 h-14 rounded-full p-[2px] transition-transform active:scale-95 ${value.portrait === f.id ? "bg-victory-lime" : "bg-transparent"}`}>
+            className={`flex-shrink-0 w-14 h-14 rounded-full p-[2px] transition-transform active:scale-[0.97] ${value.portrait === f.id ? "bg-victory-lime" : "bg-transparent"}`}>
             <img src={f.url} alt={f.name || ""} loading="lazy" className="w-full h-full rounded-full object-cover bg-victory-card-highlight" />
           </button>
         )) : Array.from({ length: 6 }, (_, i) => <span key={i} className="flex-shrink-0 w-14 h-14 rounded-full skeleton-shimmer" />)}

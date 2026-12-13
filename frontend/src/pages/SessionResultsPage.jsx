@@ -91,7 +91,8 @@ function PeakStamp({ kind, children }) {
   }, [stamp, big]);
   const scale = big ? 1.5 - 0.5 * stamp : 0.94 + 0.06 * stamp;
   return (
-    <div ref={ref} style={{ transform: `translateX(${shakeAt(shakeT)}px) scale(${scale})`, opacity: Math.min(1, stamp * 1.6) }}
+    <div ref={ref} style={{ transform: `translateX(${shakeAt(shakeT)}px) scale(${scale})`, opacity: Math.min(1, stamp * 1.6),
+        willChange: stamp < 1 || shakeT < 1 ? "transform" : "auto" }}
       data-testid="peak-stamp">
       {children}
     </div>

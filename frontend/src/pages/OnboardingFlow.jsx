@@ -642,7 +642,7 @@ const CommitHold = ({ days, partnerName, onDone }) => {
       <span className="absolute inset-y-0 left-0 bg-victory-lime" style={{ width: `${progress * 100}%` }} />
       <span className={`relative font-heading font-bold ${progress > 0.5 ? "text-victory-bg" : "text-victory-text"}`}>
         {done ? <span className="inline-flex items-center gap-2">
-            <Check className="w-5 h-5" style={{ transform: `scale(${tickScale})` }} aria-hidden="true" />
+            <Check className="w-5 h-5" style={{ transform: `scale(${0.5 + 0.5 * tickScale})`, opacity: Math.min(1, tickScale * 2) }} aria-hidden="true" />
             {tx("ui.onboardingFlow.commitDone", "Committed")}</span>
           : progress > 0 ? tx("ui.onboardingFlow.commitHolding", "Keep holding…")
           : tx("ui.onboardingFlow.commitHold", "Hold to commit")}

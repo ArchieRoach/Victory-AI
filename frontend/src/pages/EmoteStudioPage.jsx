@@ -310,7 +310,7 @@ export default function EmoteStudioPage() {
           <button
             onClick={handleGenerate}
             disabled={generating || !partner || !emoteName.trim()}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-victory-lime text-victory-bg font-bold text-sm disabled:opacity-40 transition-opacity active:scale-95"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-victory-lime text-victory-bg font-bold text-sm disabled:opacity-40 transition-opacity active:scale-[0.97]"
           >
             {generating ? (
               <><RefreshCw className="w-4 h-4 animate-spin" /> {tx("ui.emoteStudioPage.generating", "Generating…")}</>

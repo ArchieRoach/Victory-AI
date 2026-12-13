@@ -67,7 +67,7 @@ function ComboAlert({ event, onDone }) {
             className={`text-5xl transition-all duration-150 ${
               i < step
                 ? "opacity-100 scale-100 animate-scale-in"
-                : "opacity-0 scale-50"
+                : "opacity-0 scale-90"
             }`}
             style={{ transitionDelay: `${i * 30}ms` }}
           >

@@ -141,7 +141,7 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
             should have to hunt for it. */}
         {onFlip && (
           <button type="button" onClick={onFlip} data-testid="framing-flip"
-            className="absolute bottom-4 right-4 min-h-[48px] px-4 rounded-full bg-black/70 backdrop-blur-sm text-white text-sm font-semibold flex items-center gap-2 active:scale-95 transition-transform">
+            className="absolute bottom-4 right-4 min-h-[48px] px-4 rounded-full bg-black/70 backdrop-blur-sm text-white text-sm font-semibold flex items-center gap-2 active:scale-[0.97] transition-transform">
             <SwitchCamera className="w-5 h-5" />
             {facing === "user" ? tx("ui.trainPage.useBackCamera", "Use back camera") : tx("ui.trainPage.useFrontCamera", "Use front camera")}
           </button>

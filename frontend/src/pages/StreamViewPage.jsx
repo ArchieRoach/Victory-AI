@@ -20,6 +20,7 @@ import { EmoteShop }          from "@/components/streaming/EmoteShop";
 import { HypeOverlay }        from "@/components/streaming/HypeOverlay";
 import { HighlightShareSheet } from "@/components/HighlightShareSheet";
 import { tx } from "@/i18n/tx";
+import { RollingNumber } from "@/components/RollingNumber";
 
 const TYPE_COLORS = {
   training: "bg-blue-500/20 text-blue-400",
@@ -296,9 +297,8 @@ export default function StreamViewPage() {
         </div>
         <div className="flex items-center gap-1 text-victory-muted text-xs flex-shrink-0">
           <Users className="w-3.5 h-3.5" />
-          {/* key remounts on change so viewers can actually see the count move,
-              not just silently update on the 30s poll (change blindness). */}
-          <span key={stream.viewer_count} className="animate-scale-in">{stream.viewer_count}</span>
+          {/* Rolls on change so viewers see the count move (change blindness), without a pop. */}
+          <RollingNumber value={stream.viewer_count} />
         </div>
         <button
           onClick={() => setShowReport(true)}

@@ -306,7 +306,7 @@ export default function ProfilePage() {
             {/* The photo itself is the way to change it: tap, pick, saved. */}
             <button type="button" onClick={() => avatarInputRef.current?.click()} disabled={uploadingAvatar}
               aria-label={tx("ui.profilePage.changePhoto", "Change photo")} data-testid="top-change-photo"
-              className="relative w-20 h-20 flex-shrink-0 rounded-full p-[3px] bg-victory-lime active:scale-95 transition-transform">
+              className="relative w-20 h-20 flex-shrink-0 rounded-full p-[3px] bg-victory-lime active:scale-[0.97] transition-transform">
               <span className="block w-full h-full rounded-full overflow-hidden bg-victory-card border-2 border-victory-bg flex items-center justify-center">
                 {avatarSrc && !pictureErrored ? (
                   <img src={avatarSrc} alt={user?.name || ""} className="w-full h-full object-cover"
@@ -665,7 +665,7 @@ export default function ProfilePage() {
                   {extendedForm.titles.map((title, i) => (
                     <span key={i} className="flex items-center gap-1.5 bg-victory-card-highlight text-victory-lime text-xs font-medium px-3 py-1 rounded-full">
                       {title}
-                      <button onClick={() => removeTitle(i)} className="p-2 -m-1 hover:text-red-400 transition-colors rounded-full" aria-label={tx("ui.profilePage.removeTitle", "Remove title")}>
+                      <button onClick={() => removeTitle(i)} className="touch-target -m-2 flex items-center justify-center hover:text-red-400 transition-colors rounded-full" aria-label={tx("ui.profilePage.removeTitle", "Remove title")}>
                         <X className="w-3 h-3" />
                       </button>
                     </span>
