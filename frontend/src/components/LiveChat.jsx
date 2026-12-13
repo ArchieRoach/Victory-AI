@@ -48,9 +48,9 @@ function TipMessage({ msg }) {
 
 function GiftSubMessage({ msg }) {
   return (
-    <div className="flex gap-2 items-center px-2 py-1.5 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
+    <div className="flex gap-2 items-center px-2 py-1.5 rounded-lg bg-victory-card-highlight border border-victory-border">
       <span className="text-lg">🎁</span>
-      <p className="text-yellow-300 text-xs font-bold">
+      <p className="text-victory-lime text-xs font-bold">
         {msg.user_name} {tx("ui.liveChat.gifted", "gifted")} <strong>{msg.count}</strong> {tx("ui.liveChat.sub", "sub")}{msg.count > 1 ? "s" : ""} {tx("ui.liveChat.toTheCommunity", "to the community!")}
       </p>
     </div>

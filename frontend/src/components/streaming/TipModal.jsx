@@ -16,7 +16,7 @@ const MENU_CATEGORIES = [
       { key: "heart",     get label() { return tx("ui.tipModal.heart", "Heart"); },           emoji: "❤️", tokens: 25,  tier: "bronze"   },
       { key: "glass_jaw", get label() { return tx("ui.tipModal.glassJaw", "Glass Jaw"); },       emoji: "😵", tokens: 50,  tier: "bronze"   },
       { key: "gassed",    get label() { return tx("ui.tipModal.theyReGassed", "They're Gassed"); },  emoji: "💨", tokens: 50,  tier: "bronze"   },
-      { key: "got_heart", get label() { return tx("ui.tipModal.theyGotHeart", "They Got Heart"); },  emoji: "🫀", tokens: 75,  tier: "silver"   },
+      { key: "got_heart", get label() { return tx("ui.tipModal.theyGotHeart", "They got heart"); },  emoji: "🫀", tokens: 75,  tier: "silver"   },
     ],
   },
   {
@@ -316,7 +316,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
           </button>
 
           {effectiveAmount > balance && (
-            <p className="text-red-400 text-xs text-center">
+            <p className="text-victory-danger text-xs text-center">
               {tx("ui.tipModal.notEnoughTokens", "Not enough tokens.")}{" "}
               <button onClick={() => { onClose(); onTopUp?.(); }} className="underline">
                 {tx("ui.tipModal.topUpYourBalance", "Top up your balance")}

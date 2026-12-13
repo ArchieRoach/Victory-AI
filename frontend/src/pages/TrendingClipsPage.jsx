@@ -79,7 +79,7 @@ function ClipCard({ clip, onLike, onShare }) {
         <div className={`relative bg-black ${clip.share_video_url ? "aspect-[9/16] max-h-[70vh] mx-auto" : "aspect-video"}`}>
           {clip.is_highlight && clip.peak_reactions > 0 && (
             <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-victory-bg/80 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
-              <Flame className="w-3 h-3" /> {clip.peak_reactions} {tx("ui.trendingClipsPage.reactionsAtOnce", "REACTIONS AT ONCE")}
+              <Flame className="w-3 h-3" /> {clip.peak_reactions} {tx("ui.trendingClipsPage.reactionsAtOnce", "reactions at once")}
             </span>
           )}
           <video
@@ -124,7 +124,7 @@ function ClipCard({ clip, onLike, onShare }) {
       <div className="flex items-center gap-5 px-4 py-3">
         <button
           onClick={() => onLike(clip.post_id)}
-          className={`flex items-center gap-1.5 touch-target transition-colors ${clip.liked_by_me ? "text-red-400" : "text-victory-muted hover:text-red-400"}`}
+          className={`flex items-center gap-1.5 touch-target transition-colors ${clip.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}
         >
           <Heart className={`w-5 h-5 ${clip.liked_by_me ? "fill-current" : ""}`} />
           <span className="text-sm">{clip.like_count || 0}</span>
@@ -304,6 +304,9 @@ export default function TrendingClipsPage() {
                 ? tx("ui.trendingClipsPage.noClipsInThe", "No clips in the last 24 hours. Check Rising or All Time.")
                 : tx("ui.trendingClipsPage.beTheFirstTo", "Be the first to clip a live stream!")}
             </p>
+            <button type="button" onClick={() => navigate("/live")} className="victory-btn-primary w-auto px-6">
+              {tx("ui.trendingClipsPage.watchLive", "See who's live")}
+            </button>
           </div>
         ) : (
           <>

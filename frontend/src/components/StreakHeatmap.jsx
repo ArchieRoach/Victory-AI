@@ -14,9 +14,9 @@ export function StreakHeatmap({ days }) {
             <div
               className={`w-6 h-6 rounded-full flex-shrink-0 ${
                 day.active
-                  ? "bg-orange-400"
+                  ? "bg-victory-orange"
                   : "bg-victory-card-highlight"
-              } ${isToday ? "ring-2 ring-offset-2 ring-offset-victory-bg ring-orange-400/60" : ""}`}
+              } ${isToday ? "ring-2 ring-offset-2 ring-offset-victory-bg ring-victory-orange" : ""}`}
             />
             <span className="text-[10px] text-victory-muted">
               {format(new Date(`${day.date}T00:00:00`), "EEEEE")}

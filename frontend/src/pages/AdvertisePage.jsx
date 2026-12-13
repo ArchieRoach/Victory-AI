@@ -67,7 +67,7 @@ export default function AdvertisePage({ success = false }) {
           <p className="text-victory-muted text-sm max-w-xs">{tx("ui.advertisePage.yourBannerIsNow", "Your banner is now appearing on Victory AI live streams. We've sent a receipt to your email.")}</p>
         </div>
         <button onClick={() => navigate("/live")} className="victory-btn-primary px-8 py-3 font-bold">
-          {tx("ui.advertisePage.watchLiveStreams", "Watch Live Streams")}
+          {tx("ui.advertisePage.watchLiveStreams", "Watch live streams")}
         </button>
       </div>
     );
@@ -248,9 +248,9 @@ export default function AdvertisePage({ success = false }) {
                 onChange={(e) => setField("brand_name", e.target.value)}
                 maxLength={80}
                 placeholder={tx("ui.advertisePage.eGEverlastWinning", "e.g. Everlast, Winning, Cleto Reyes")}
-                className={`victory-input ${errors.brand_name ? "border-red-500" : ""}`}
+                className={`victory-input ${errors.brand_name ? "border-victory-danger" : ""}`}
               />
-              {errors.brand_name && <p className="text-red-400 text-xs mt-1">{errors.brand_name}</p>}
+              {errors.brand_name && <p className="text-victory-danger text-xs mt-1">{errors.brand_name}</p>}
             </div>
 
             <div>
@@ -260,9 +260,9 @@ export default function AdvertisePage({ success = false }) {
                 onChange={(e) => setField("tagline", e.target.value)}
                 maxLength={80}
                 placeholder={tx("ui.advertisePage.eGPremiumBoxing", "e.g. Premium boxing gloves for serious fighters")}
-                className={`victory-input ${errors.tagline ? "border-red-500" : ""}`}
+                className={`victory-input ${errors.tagline ? "border-victory-danger" : ""}`}
               />
-              {errors.tagline && <p className="text-red-400 text-xs mt-1">{errors.tagline}</p>}
+              {errors.tagline && <p className="text-victory-danger text-xs mt-1">{errors.tagline}</p>}
             </div>
 
             <div>
@@ -272,9 +272,9 @@ export default function AdvertisePage({ success = false }) {
                 value={form.website_url}
                 onChange={(e) => setField("website_url", e.target.value)}
                 placeholder="https://yourbrand.com"
-                className={`victory-input ${errors.website_url ? "border-red-500" : ""}`}
+                className={`victory-input ${errors.website_url ? "border-victory-danger" : ""}`}
               />
-              {errors.website_url && <p className="text-red-400 text-xs mt-1">{errors.website_url}</p>}
+              {errors.website_url && <p className="text-victory-danger text-xs mt-1">{errors.website_url}</p>}
             </div>
 
             <div>
@@ -284,9 +284,9 @@ export default function AdvertisePage({ success = false }) {
                 value={form.advertiser_email}
                 onChange={(e) => setField("advertiser_email", e.target.value)}
                 placeholder={tx("ui.advertisePage.youYourbrandCom", "you@yourbrand.com")}
-                className={`victory-input ${errors.advertiser_email ? "border-red-500" : ""}`}
+                className={`victory-input ${errors.advertiser_email ? "border-victory-danger" : ""}`}
               />
-              {errors.advertiser_email && <p className="text-red-400 text-xs mt-1">{errors.advertiser_email}</p>}
+              {errors.advertiser_email && <p className="text-victory-danger text-xs mt-1">{errors.advertiser_email}</p>}
             </div>
 
             {/* Submit */}

@@ -137,7 +137,7 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
       <div className="flex items-center gap-4 px-4 py-3">
         <button
           onClick={() => onLike(post.post_id)}
-          className={`flex items-center gap-1.5 touch-target ${post.liked_by_me ? "text-red-400" : "text-victory-muted hover:text-red-400"} transition-colors`}
+          className={`flex items-center gap-1.5 touch-target ${post.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"} transition-colors`}
         >
           <Heart className={`w-5 h-5 ${post.liked_by_me ? "fill-current" : ""}`} />
           <span className="text-sm">{post.like_count || 0}</span>

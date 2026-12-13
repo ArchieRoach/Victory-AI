@@ -224,7 +224,7 @@ function StreamCard({ stream, muted, onToggleMute }) {
           <p className="text-white/80 text-sm font-mono mt-0.5 drop-shadow">{record}</p>
         )}
         <p className="text-white/80 text-sm mt-1.5 line-clamp-2 drop-shadow leading-snug">
-          {stream.title || tx("ui.liveFeedPage.liveBoxingSession", "Live Boxing Session")}
+          {stream.title || tx("ui.liveFeedPage.liveBoxingSession", "Live boxing session")}
         </p>
       </div>
     </div>
@@ -239,12 +239,12 @@ function EmptyCard({ onGoLive }) {
         <Tv className="w-10 h-10 text-victory-lime/60" />
       </div>
       <div className="space-y-2">
-        <h2 className="text-victory-text font-heading font-extrabold text-2xl">{tx("ui.liveFeedPage.nobodySLiveYet", "Nobody's Live Yet")}</h2>
+        <h2 className="text-victory-text font-heading font-extrabold text-2xl">{tx("ui.liveFeedPage.nobodySLiveYet", "Nobody's live yet")}</h2>
         <p className="text-victory-muted text-sm">{tx("ui.liveFeedPage.beTheFirstIn", "Be the first in the gym today.")}</p>
       </div>
       <button onClick={onGoLive} className="victory-btn-primary px-10 py-3 font-bold text-base">
         <Radio className="w-4 h-4 inline mr-2" />
-        {tx("ui.liveFeedPage.goLiveNow", "Go Live Now")}
+        {tx("ui.liveFeedPage.goLiveNow", "Go live now")}
       </button>
     </div>
   );

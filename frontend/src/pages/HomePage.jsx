@@ -41,21 +41,21 @@ function fmtViewers(n = 0) {
 // ── Training tips injected into the For You feed every 8 posts ───────────────
 const TRAINING_TIPS = [
   { get title() { return tx("ui.homePage.stanceCheck", "Stance Check"); },       get body() { return tx("ui.homePage.feetShoulderWidthApart", "Feet shoulder-width apart. Lead foot pointed forward, rear foot turned 45°. Weight on the balls of your feet."); } },
-  { get title() { return tx("ui.homePage.theJabIsKing", "The Jab is King"); },    get body() { return tx("ui.homePage.yourJabSetsEverything", "Your jab sets everything up. Throw it with your shoulder, not just your arm — rotate and snap."); } },
+  { get title() { return tx("ui.homePage.theJabIsKing", "The jab is king"); },    get body() { return tx("ui.homePage.yourJabSetsEverything", "Your jab sets everything up. Throw it with your shoulder, not just your arm — rotate and snap."); } },
   { get title() { return tx("ui.homePage.breatheOut", "Breathe Out"); },        get body() { return tx("ui.homePage.exhaleSharplyOnEvery", "Exhale sharply on every punch. It engages your core and resets your breathing rhythm automatically."); } },
   { get title() { return tx("ui.homePage.eyesOnTheChest", "Eyes on the Chest"); },  get body() { return tx("ui.homePage.watchTheChestNot", "Watch the chest, not the eyes. The chest telegraphs every punch and you'll see the whole body in peripheral vision."); } },
   { get title() { return tx("ui.homePage.returnToGuard", "Return to Guard"); },    get body() { return tx("ui.homePage.everyCombinationShouldEnd", "Every combination should end with both hands back at your chin. Punching out then dropping them costs you."); } },
-  { get title() { return tx("ui.homePage.useYourLegs", "Use Your Legs"); },      get body() { return tx("ui.homePage.powerComesFromThe", "Power comes from the ground up — push off your rear foot on the cross, pivot on your lead foot on the hook."); } },
+  { get title() { return tx("ui.homePage.useYourLegs", "Use your legs"); },      get body() { return tx("ui.homePage.powerComesFromThe", "Power comes from the ground up — push off your rear foot on the cross, pivot on your lead foot on the hook."); } },
   { get title() { return tx("ui.homePage.headMovement", "Head Movement"); },      get body() { return tx("ui.homePage.afterYouPunchMove", "After you punch, move your head. A stationary fighter is an easy target."); } },
 ];
 
 // ── Notification icon + copy ──────────────────────────────────────────────────
 const NOTIF_META = {
-  like:    { icon: Heart,   color: "text-red-400",          text: (n) => `${n.actor_name} liked your post` },
+  like:    { icon: Heart,   color: "text-victory-danger",          text: (n) => `${n.actor_name} liked your post` },
   comment: { icon: MessageCircle, color: "text-sky-400",    text: (n) => `${n.actor_name} commented: "${n.text?.slice(0, 60)}${n.text?.length > 60 ? "…" : ""}"` },
   tip:     { icon: Zap,     color: "text-victory-lime",     text: (n) => `${n.actor_name} tipped you ${n.amount?.toLocaleString()} tokens${n.message ? ` · "${n.message}"` : ""}` },
   gift_sub:{ icon: Gift,    color: "text-violet-400",       text: (n) => `${n.actor_name} gifted ${n.count || 1} sub${(n.count || 1) > 1 ? "s" : ""}` },
-  streak_cheer: { icon: Flame, color: "text-orange-400",    text: (n) => `${n.actor_name} cheered your streak` },
+  streak_cheer: { icon: Flame, color: "text-victory-orange",    text: (n) => `${n.actor_name} cheered your streak` },
   run_club_invite: { icon: Footprints, color: "text-victory-lime", text: (n) => tx("ui.homePage.runClubInvite", "{{name}} invited you to a run club. Tap to see it.", { name: n.actor_name || tx("ui.homePage.yourCoach", "Your coach") }) },
 };
 
@@ -93,7 +93,7 @@ function LiveStreamFeedCard({ stream }) {
         {/* Badges */}
         <div className="absolute top-3 left-3 flex items-center gap-2">
           {isLive ? (
-            <span className="flex items-center gap-1.5 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow">
+            <span className="flex items-center gap-1.5 bg-victory-danger text-white text-xs font-bold px-2.5 py-1 rounded shadow">
               <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />{tx("ui.homePage.live", "LIVE")}
             </span>
           ) : (
@@ -132,11 +132,11 @@ function LiveStreamFeedCard({ stream }) {
           </div>
         )}
         <div className="flex-1 min-w-0">
-          <p className="text-victory-text font-semibold text-sm truncate">{stream.title || tx("ui.homePage.liveBoxingSession", "Live Boxing Session")}</p>
+          <p className="text-victory-text font-semibold text-sm truncate">{stream.title || tx("ui.homePage.liveBoxingSession", "Live boxing session")}</p>
           <p className="text-victory-muted text-xs truncate">{name}</p>
         </div>
         <span className={`flex-shrink-0 text-xs font-bold px-2.5 py-1 rounded ${
-          isLive ? "bg-red-500/20 text-red-400 border border-red-500/30" : "bg-victory-border text-victory-muted"
+          isLive ? "bg-victory-card-highlight text-victory-danger border border-victory-danger" : "bg-victory-border text-victory-muted"
         }`}>
           {isLive ? tx("ui.homePage.watchNow", "Watch Now") : tx("ui.homePage.replay", "Replay")}
         </span>
@@ -242,7 +242,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
       {/* Actions */}
       <div className="flex items-center gap-5 px-4 py-3">
         <button onClick={() => onLike(post.post_id)}
-          className={`flex items-center gap-1.5 touch-target transition-colors ${post.liked_by_me ? "text-red-400" : "text-victory-muted hover:text-red-400"}`}>
+          className={`flex items-center gap-1.5 touch-target transition-colors ${post.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}>
           <Heart className={`w-5 h-5 ${post.liked_by_me ? "fill-current" : ""}`} />
           <span className="text-sm">{post.like_count || 0}</span>
         </button>
@@ -571,7 +571,7 @@ export default function HomePage() {
             >
               <Bell className="w-5 h-5" />
               {unread > 0 && (
-                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-extrabold rounded-full flex items-center justify-center">
+                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-victory-danger text-white text-[9px] font-extrabold rounded-full flex items-center justify-center">
                   {unread > 9 ? "9+" : unread}
                 </span>
               )}
@@ -619,7 +619,7 @@ export default function HomePage() {
           >
             {tx("ui.homePage.notifications", "Notifications")}
             {unread > 0 && (
-              <span className="bg-red-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-md min-w-[18px] text-center">
+              <span className="bg-victory-danger text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-md min-w-[18px] text-center">
                 {unread > 9 ? "9+" : unread}
               </span>
             )}
@@ -659,16 +659,16 @@ export default function HomePage() {
         <div className="px-4 pt-3">
           <button
             onClick={() => navigate("/train")}
-            className="victory-card border-l-2 border-orange-400 w-full flex items-center gap-3 p-3 text-left touch-target"
+            className="victory-card border-l-2 border-victory-orange w-full flex items-center gap-3 p-3 text-left touch-target"
           >
-            <Flame className="w-6 h-6 text-orange-400 flex-shrink-0" />
+            <Flame className="w-6 h-6 text-victory-orange flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-victory-text text-sm font-semibold">
                 {tx("ui.homePage.donTLoseYour", "Don't lose your")} {streakAtRisk}{tx("ui.homePage.dayStreak", "-day streak")}
               </p>
               <p className="text-victory-muted text-xs">{tx("ui.homePage.oneRestDayIs", "One rest day is fine. Two in a row ends it, so one round today keeps it alive.")}</p>
             </div>
-            <span className="text-orange-400 text-xs font-bold flex-shrink-0">{tx("ui.homePage.trainNow", "Train now")}</span>
+            <span className="text-victory-orange text-xs font-bold flex-shrink-0">{tx("ui.homePage.trainNow", "Train now")}</span>
           </button>
         </div>
       )}

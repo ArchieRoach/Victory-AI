@@ -194,13 +194,13 @@ export default function FeedbackWidget() {
               <textarea
                 value={message}
                 onChange={(e) => { setMessage(e.target.value); if (e.target.value.trim()) setMessageError(false); }}
-                className={`victory-input resize-none ${messageError ? "border-red-500" : ""}`}
+                className={`victory-input resize-none ${messageError ? "border-victory-danger" : ""}`}
                 rows={3}
                 placeholder={t("feedback.messagePlaceholder")}
                 maxLength={1000}
               />
               {messageError && (
-                <p className="text-red-400 text-xs mt-1">{t("feedback.messageRequired")}</p>
+                <p className="text-victory-danger text-xs mt-1">{t("feedback.messageRequired")}</p>
               )}
             </div>
 

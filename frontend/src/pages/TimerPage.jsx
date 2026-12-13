@@ -395,7 +395,7 @@ function Runner({ run, onExit }) {
               <Download className="w-4 h-4" /> {tx("ui.timerPage.saveTheVideo", "Save the video")}
             </BusyButton>
           )}
-          <button className="victory-btn-primary" onClick={onExit}>{tx("ui.timerPage.done", "Done")}</button>
+          <button className="victory-btn-primary" onClick={onExit}>{tx("ui.timerPage.backToTimer", "Back to the timer")}</button>
         </div>
       </div>
     );

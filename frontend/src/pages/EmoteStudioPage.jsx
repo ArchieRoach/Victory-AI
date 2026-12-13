@@ -80,7 +80,7 @@ function EmoteCard({ emote, onDelete }) {
       <button
         onClick={handleDelete}
         disabled={deleting}
-        className="mt-auto w-full touch-target flex items-center justify-center gap-1 rounded-lg border border-red-500/30 text-red-400 text-xs hover:bg-red-500/10 transition-colors disabled:opacity-40"
+        className="mt-auto w-full touch-target flex items-center justify-center gap-1 rounded-lg border border-victory-danger text-victory-danger text-xs hover:bg-victory-card-highlight transition-colors disabled:opacity-40"
       >
         <Trash2 className="w-3 h-3" /> {tx("ui.emoteStudioPage.delete", "Delete")}
       </button>
@@ -238,7 +238,7 @@ export default function EmoteStudioPage() {
 
         {/* Generator form */}
         <div className="bg-victory-card rounded-2xl p-4 space-y-4">
-          <h2 className="text-victory-text font-semibold text-sm">{tx("ui.emoteStudioPage.createNewEmote", "Create New Emote")}</h2>
+          <h2 className="text-victory-text font-semibold text-sm">{tx("ui.emoteStudioPage.createNewEmote", "Create new emote")}</h2>
 
           {/* Reaction picker */}
           <div>

@@ -328,14 +328,14 @@ export function ScheduleTab({ userId, isOwn, onScheduleChange, weightUnit = "kg"
             </button>
           ) : (
             <form onSubmit={handleCreate} className="space-y-3">
-              <p className="text-victory-text font-semibold text-sm">{tx("ui.publicProfilePage.newScheduledStream", "New Scheduled Stream")}</p>
+              <p className="text-victory-text font-semibold text-sm">{tx("ui.publicProfilePage.newScheduledStream", "New scheduled stream")}</p>
 
               <div>
                 <label className="victory-label">{tx("ui.publicProfilePage.streamTitle", "Stream Title")}</label>
                 <input
                   value={form.title}
                   onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-                  placeholder={tx("ui.publicProfilePage.eGSaturdayMorning", "e.g. Saturday Morning Sparring Session")}
+                  placeholder={tx("ui.publicProfilePage.eGSaturdayMorning", "e.g. Saturday morning sparring session")}
                   className="victory-input"
                   maxLength={120}
                   required
@@ -483,7 +483,7 @@ export function ScheduleTab({ userId, isOwn, onScheduleChange, weightUnit = "kg"
                   <button
                     onClick={() => handleDelete(item.schedule_id)}
                     disabled={deletingId === item.schedule_id}
-                    className="flex-shrink-0 touch-target flex items-center justify-center text-victory-muted hover:text-red-400 transition-colors text-xs disabled:opacity-40"
+                    className="flex-shrink-0 touch-target flex items-center justify-center text-victory-muted hover:text-victory-danger transition-colors text-xs disabled:opacity-40"
                   >
                     {deletingId === item.schedule_id ? (
                       <span className="w-3 h-3 border-2 border-victory-muted border-t-transparent rounded-full animate-spin" />
@@ -785,16 +785,16 @@ export default function PublicProfilePage() {
           {/* Uniform connectedness: training numbers and fight records in one card, not three. */}
           <section className="victory-card p-4 space-y-3" data-testid="profile-record">
             {profile.current_streak > 0 && (
-              <div className="bg-orange-500/10 border border-orange-400/30 rounded-lg px-3 py-3 space-y-3">
+              <div className="bg-victory-card-highlight border border-victory-border rounded-lg px-3 py-3 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Flame className="w-5 h-5 text-orange-400 flex-shrink-0" />
+                    <Flame className="w-5 h-5 text-victory-orange flex-shrink-0" />
                     <p className="text-victory-text text-sm truncate">{t("publicProfile.streakActive", { count: profile.current_streak })}</p>
                   </div>
                   <button
                     onClick={cheerStreak}
                     disabled={cheering || cheered}
-                    className="touch-target px-3 flex items-center justify-center text-xs font-semibold rounded-full bg-orange-400/20 text-orange-300 disabled:opacity-50 flex-shrink-0"
+                    className="touch-target px-3 flex items-center justify-center text-xs font-semibold rounded-full bg-victory-card-highlight text-victory-orange disabled:opacity-50 flex-shrink-0"
                   >
                     {cheered ? t("publicProfile.cheered") : t("publicProfile.cheer")}
                   </button>
@@ -852,7 +852,7 @@ export default function PublicProfilePage() {
                     belt.tier === "diamond" ? "bg-blue-400/15 border-blue-400/40 text-blue-300" :
                     belt.tier === "gold" ? "bg-amber-500/15 border-amber-400/40 text-amber-300" :
                     belt.tier === "silver" ? "bg-slate-400/15 border-slate-400/40 text-slate-200" :
-                                             "bg-orange-700/15 border-orange-600/30 text-orange-300"
+                                             "bg-victory-card-highlight border-victory-border text-victory-orange"
                   }`}>
                     <span>{belt.emoji}</span>
                     {belt.name}

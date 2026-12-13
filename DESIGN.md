@@ -317,6 +317,16 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
 - Images keep their shape while loading (fixed size or `aspect-*`), so nothing jumps.
 - Link previews use `public/og-image.jpg` (1200×630), a real frame from a real round.
 
+### Words and states
+- Sentence case for every button, title and label ("Share my scorecard"). Only product names keep
+  capitals (Fighter Card, Fight Film, Golden Gloves).
+- Buttons say what they do ("Back to the timer", "Close"), never a bare "Done" or "OK".
+- An empty state always offers the next step as a button ("No rivals yet" → "Find fighters to follow").
+- Inputs have a visible label. A placeholder is only an example, never the label.
+- One hue per meaning: danger is `victory-danger`, warmth/streaks `victory-orange`. Never Tailwind's
+  `red-*`, `orange-*`, `blue-*` or `yellow-*`. Medal tiers (gold/silver/bronze/diamond belts) are the
+  only metal colours.
+
 ### Flash effects (post-action feedback)
 
 ```jsx

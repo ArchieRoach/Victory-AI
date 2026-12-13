@@ -14,10 +14,10 @@ const PERIODS = [
 ];
 
 const TYPE_COLORS = {
-  training: "bg-blue-500/20 text-blue-400",
-  sparring:  "bg-yellow-500/20 text-yellow-400",
-  smoker:    "bg-orange-500/20 text-orange-400",
-  bout:      "bg-red-500/20 text-red-400",
+  training: "bg-victory-card-highlight text-victory-teal",
+  sparring:  "bg-victory-card-highlight text-victory-lime",
+  smoker:    "bg-victory-card-highlight text-victory-orange",
+  bout:      "bg-victory-card-highlight text-victory-danger",
 };
 
 function fmt(n) {
@@ -354,6 +354,9 @@ export default function StreamerDashboardPage() {
                 </div>
                 <p className="text-victory-text font-semibold text-sm">{tx("ui.streamerDashboardPage.noStreamsYet", "No streams yet")}</p>
                 <p className="text-victory-muted text-xs">{tx("ui.streamerDashboardPage.yourPastStreamsWill", "Your past streams will show up here once you go live.")}</p>
+                <button type="button" onClick={() => navigate("/go-live")} className="victory-btn-primary w-auto px-6 mt-2">
+                  {tx("ui.streamerDashboardPage.goLiveFirst", "Go live for the first time")}
+                </button>
               </div>
             ) : (
               data.streams.map((s) => <StreamRow key={s.stream_id} stream={s} />)

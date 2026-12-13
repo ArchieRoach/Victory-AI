@@ -116,7 +116,7 @@ export function DeepTaggingMatrix({ filters, onChange }) {
             ))}
           <button
             onClick={clearAll}
-            className="text-xs text-victory-muted hover:text-red-400 transition-colors whitespace-nowrap flex-shrink-0 ml-1"
+            className="text-xs text-victory-muted hover:text-victory-danger transition-colors whitespace-nowrap flex-shrink-0 ml-1"
           >
             {tx("ui.deepTaggingMatrix.clearAll", "Clear all")}
           </button>
@@ -148,7 +148,7 @@ export function DeepTaggingMatrix({ filters, onChange }) {
           {activeCount > 0 && (
             <button
               onClick={() => { clearAll(); setExpanded(false); }}
-              className="text-xs text-red-400 hover:text-red-300 transition-colors"
+              className="text-xs text-victory-danger hover:text-victory-danger transition-colors"
             >
               {tx("ui.deepTaggingMatrix.clearAllFilters", "Clear all filters")}
             </button>

@@ -23,10 +23,10 @@ import { tx } from "@/i18n/tx";
 import { RollingNumber } from "@/components/RollingNumber";
 
 const TYPE_COLORS = {
-  training: "bg-blue-500/20 text-blue-400",
-  sparring:  "bg-yellow-500/20 text-yellow-400",
-  smoker:    "bg-orange-500/20 text-orange-400",
-  bout:      "bg-red-500/20 text-red-400",
+  training: "bg-victory-card-highlight text-victory-teal",
+  sparring:  "bg-victory-card-highlight text-victory-lime",
+  smoker:    "bg-victory-card-highlight text-victory-orange",
+  bout:      "bg-victory-card-highlight text-victory-danger",
 };
 
 export default function StreamViewPage() {
@@ -356,7 +356,7 @@ export default function StreamViewPage() {
                 onClick={handleFollow}
                 className={`flex items-center gap-1 touch-target px-3 rounded-xl border transition-colors disabled:opacity-50 text-xs font-bold ${
                   following
-                    ? "border-victory-border text-victory-muted hover:border-red-500/40 hover:text-red-400"
+                    ? "border-victory-border text-victory-muted hover:border-victory-danger hover:text-victory-danger"
                     : "border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
                 }`}
               >
