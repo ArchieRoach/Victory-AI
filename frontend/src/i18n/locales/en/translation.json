@@ -26,11 +26,11 @@
     "profile": "Profile"
   },
   "welcome": {
-    "headline": "Your AI training partner is waiting",
-    "subheadline": "Train with instant feedback. Track your progress. Get better every round.",
-    "feature1": "AI training partner gives you instant technique feedback",
-    "feature2": "Auto-record your rounds and track progress",
-    "feature3": "Get personalized drills for your weakest areas",
+    "headline": "Your fight coach, S&C coach and promoter in one app",
+    "subheadline": "Your phone counts every punch. Film a round and get a score with the exact fixes.",
+    "feature1": "Combos called out live while your camera counts punches",
+    "feature2": "Every filmed round scored on 16 techniques",
+    "feature3": "Drills built for your weakest areas",
     "alreadyAccount": "Already have an account?"
   },
   "login": {

@@ -228,7 +228,7 @@ export default function PaywallPage() {
         <div className="flex-1">
           <StepDots step={step} />
           <p className="text-victory-muted text-xs mt-1.5">
-            {t("paywall.stepOf", { n: step })} · {t(`paywall.steps.${["value", "concerns", "payment"][step - 1]}`)}
+            {t(`paywall.steps.${["value", "concerns", "payment"][step - 1]}`)}
           </p>
         </div>
       </header>

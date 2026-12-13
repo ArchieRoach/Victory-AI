@@ -40,8 +40,7 @@
   
   .victory-btn-primary {
     @apply bg-victory-lime text-victory-bg font-heading font-bold py-3 px-6 rounded-xl min-h-[52px] w-full
-    transition-[opacity,background-color,box-shadow] duration-100 ease-out hover:opacity-90 active:opacity-90
-    shadow-[0_4px_20px_rgba(232,255,71,0.2)];
+    transition-[opacity,background-color,box-shadow] duration-100 ease-out hover:opacity-90 active:opacity-90;
   }
 
   .victory-btn-secondary {
@@ -264,6 +263,7 @@ a.pressable:active { scale: 0.97; }
 /* Typography: line height tightens on big text; letters keep their natural spacing (squeezed,
    negative tracking is the generated look). Explicit leading-* classes still win. */
 h1, h2, h3 { font-optical-sizing: auto; text-wrap: balance; }
+p, li { text-wrap: pretty; }
 :where(.text-4xl, .text-5xl, .text-6xl):not([class*="leading-"]) { line-height: 1.08; }
 :where(.text-2xl, .text-3xl):not([class*="leading-"]) { line-height: 1.15; }
 

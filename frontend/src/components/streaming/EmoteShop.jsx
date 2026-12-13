@@ -70,7 +70,7 @@ export function EmoteShop({ streamOwnerId, onClose, tokenBalance, onBalanceChang
           </div>
         ) : emotes.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
-            <Smile className="w-8 h-8 text-victory-muted/60" />
+            <Smile className="w-8 h-8 text-victory-muted" />
             <p className="text-victory-text text-sm font-semibold">{tx("ui.emoteShop.noEmotesYet", "No emotes yet")}</p>
             <p className="text-victory-muted text-xs">{tx("ui.emoteShop.thisStreamerHasnT", "This streamer hasn't created any emotes yet.")}</p>
           </div>

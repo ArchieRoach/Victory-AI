@@ -26,11 +26,11 @@
     "live": "Live"
   },
   "welcome": {
-    "headline": "Dein KI-Trainingspartner wartet auf dich",
-    "subheadline": "Trainiere mit sofortigem Feedback. Verfolge deinen Fortschritt. Werde nach jeder Runde besser.",
-    "feature1": "KI-Partner gibt dir sofortiges Feedback zu deiner Technik",
-    "feature2": "Zeichne deine Runden automatisch auf und verfolge den Fortschritt",
-    "feature3": "Erhalte personalisierte Übungen für deine Schwachstellen",
+    "headline": "Dein Boxtrainer, Athletiktrainer und Promoter in einer App",
+    "subheadline": "Dein Handy zählt jeden Schlag. Filme eine Runde und bekomme eine Bewertung mit genauen Tipps.",
+    "feature1": "Kombos werden live angesagt, während deine Kamera die Schläge zählt",
+    "feature2": "Jede gefilmte Runde in 16 Techniken bewertet",
+    "feature3": "Übungen für deine schwächsten Bereiche",
     "alreadyAccount": "Du hast bereits ein Konto?"
   },
   "login": {

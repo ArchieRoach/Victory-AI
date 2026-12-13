@@ -1218,7 +1218,7 @@ export default function TrainPage() {
                     <Lock className={`w-5 h-5 ${sessionMode === "private" ? "text-black" : "text-victory-muted"}`} />
                   </div>
                   <div>
-                    <p className={`font-bold text-sm leading-tight ${sessionMode === "private" ? "text-victory-text" : "text-victory-text/70"}`}>
+                    <p className={`font-bold text-sm leading-tight ${sessionMode === "private" ? "text-victory-text" : "text-victory-muted"}`}>
                       {tx("ui.trainPage.privateAiRoom", "Private AI Room")}
                     </p>
                     <p className="text-victory-muted text-[11px] mt-0.5 leading-snug">
@@ -1245,7 +1245,7 @@ export default function TrainPage() {
                     <Radio className={`w-5 h-5 ${sessionMode === "public" ? "text-white" : "text-victory-muted"}`} />
                   </div>
                   <div>
-                    <p className={`font-bold text-sm leading-tight ${sessionMode === "public" ? "text-victory-text" : "text-victory-text/70"}`}>
+                    <p className={`font-bold text-sm leading-tight ${sessionMode === "public" ? "text-victory-text" : "text-victory-muted"}`}>
                       {tx("ui.trainPage.publicLivestream", "Public Livestream")}
                     </p>
                     <p className="text-victory-muted text-[11px] mt-0.5 leading-snug">
@@ -1656,7 +1656,7 @@ export default function TrainPage() {
                 onClick={togglePause}
                 className={`w-20 h-20 rounded-full flex items-center justify-center touch-target transition-all active:scale-90 shadow-xl ${
                   isPaused
-                    ? "bg-victory-lime text-victory-bg shadow-victory-lime/25 hover:bg-victory-lime/90"
+                    ? "bg-victory-lime text-victory-bg hover:bg-victory-lime/90"
                     : "bg-victory-card border-2 border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
                 }`}
                 aria-label={isPaused ? tx("ui.trainPage.resume", "Resume") : tx("ui.trainPage.pause", "Pause")}

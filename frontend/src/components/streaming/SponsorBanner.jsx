@@ -93,7 +93,7 @@ export function SponsorBanner({ className = "", simulateAd = false }) {
           </button>
         </div>
 
-        <span className="absolute top-1 right-8 text-[9px] text-victory-muted/50">{tx("ui.sponsorBanner.ad", "AD")}</span>
+        <span className="absolute top-1 right-8 text-[9px] text-victory-muted">{tx("ui.sponsorBanner.ad", "AD")}</span>
       </div>
     </>
   );

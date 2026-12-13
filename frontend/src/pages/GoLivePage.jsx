@@ -451,7 +451,7 @@ export default function GoLivePage() {
             {/* Big Go Live button */}
             <button
               onClick={handleGoLive}
-              className="w-full flex items-center justify-center gap-3 bg-victory-danger hover:bg-victory-danger/90 text-white font-bold text-xl rounded-2xl py-5 transition-colors active:scale-95 transition-transform shadow-lg shadow-victory-danger/30"
+              className="w-full flex items-center justify-center gap-3 bg-victory-danger hover:bg-victory-danger/90 text-white font-bold text-xl rounded-2xl py-5 transition-colors active:scale-95 transition-transform"
             >
               <Radio className="w-6 h-6" />
               {tx("ui.goLivePage.goLive", "Go Live")}

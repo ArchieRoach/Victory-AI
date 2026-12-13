@@ -40,7 +40,7 @@ function DayDot({ d, run, burst }) {
   const letter = new Date(`${d.date}T12:00:00Z`).toLocaleDateString(i18n.language || undefined, { weekday: "narrow", timeZone: "UTC" });
   return (
     <div className="flex flex-col items-center gap-2">
-      <span className="text-[12px] text-victory-text/80">{letter}</span>
+      <span className="text-[12px] text-victory-muted">{letter}</span>
       <div className="relative w-full h-8 flex items-center justify-center">
         {d.active && (run.left || run.right) && (
           <span className={`absolute inset-y-0 ${run.left ? "" : "rounded-l-full"} ${run.right ? "" : "rounded-r-full"}`}

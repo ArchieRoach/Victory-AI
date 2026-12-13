@@ -305,7 +305,7 @@ export default function GymDetailPage() {
           <section className="space-y-3">
             {gym.recent_posts?.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
-                <MessageSquare className="w-8 h-8 text-victory-muted/60" />
+                <MessageSquare className="w-8 h-8 text-victory-muted" />
                 <p className="text-victory-muted">{t("gym.noPosts")}</p>
               </div>
             ) : (

@@ -26,11 +26,11 @@
     "live": "Ao vivo"
   },
   "welcome": {
-    "headline": "Seu parceiro de treino com IA está esperando",
-    "subheadline": "Treine com feedback instantâneo. Acompanhe seu progresso. Melhore a cada round.",
-    "feature1": "Parceiro de IA dá feedback instantâneo sobre sua técnica",
-    "feature2": "Grave seus rounds automaticamente e acompanhe o progresso",
-    "feature3": "Obtenha exercícios personalizados para seus pontos fracos",
+    "headline": "Seu treinador de boxe, preparador físico e promotor em um só app",
+    "subheadline": "Seu celular conta cada golpe. Grave um round e receba uma nota com as correções exatas.",
+    "feature1": "Combos cantados ao vivo enquanto a câmera conta seus golpes",
+    "feature2": "Cada round gravado avaliado em 16 técnicas",
+    "feature3": "Exercícios para seus pontos mais fracos",
     "alreadyAccount": "Já tem uma conta?"
   },
   "login": {

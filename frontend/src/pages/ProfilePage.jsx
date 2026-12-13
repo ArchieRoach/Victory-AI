@@ -760,7 +760,7 @@ export default function ProfilePage() {
                       <p className="text-victory-muted text-xs font-medium flex items-center gap-1">
                         <Lock className="w-3 h-3" /> {belt.name}
                       </p>
-                      <p className="text-victory-muted/60 text-[10px] truncate">{belt.progress}</p>
+                      <p className="text-victory-muted text-[10px] truncate">{belt.progress}</p>
                     </div>
                   </div>
                 ))}

@@ -176,7 +176,7 @@ export default function AdvertisePage({ success = false }) {
               <span className="text-[10px] font-semibold text-victory-lime border border-victory-border rounded-lg px-2.5 py-1 whitespace-nowrap">
                 {tx("ui.advertisePage.learnMore", "Learn More")}
               </span>
-              <span className="text-[9px] text-victory-muted/50">{tx("ui.advertisePage.ad", "AD")}</span>
+              <span className="text-[9px] text-victory-muted">{tx("ui.advertisePage.ad", "AD")}</span>
             </div>
           </div>
           <p className="text-victory-muted text-[11px] mt-1.5 text-center">{tx("ui.advertisePage.updatesAsYouType", "Updates as you type below")}</p>
@@ -203,7 +203,7 @@ export default function AdvertisePage({ success = false }) {
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`font-bold text-sm ${selectedPkg === p.id ? "text-victory-text" : "text-victory-text/80"}`}>
+                    <span className={`font-bold text-sm ${selectedPkg === p.id ? "text-victory-text" : "text-victory-muted"}`}>
                       {p.label}
                     </span>
                     {p.badge && (
