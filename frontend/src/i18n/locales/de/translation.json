@@ -2638,7 +2638,9 @@
       "creatorShortOn": "Video bereit zum Posten",
       "creatorShortOff": "Alle Werte auf dem Bildschirm",
       "liveCoachShortCalls": "Kombo-Ansagen passen sich dir an, auf deinem Handy",
-      "last10Short": "Letzte 10 – gib alles!"
+      "last10Short": "Letzte 10 – gib alles!",
+      "countInSkip": "Mach dich bereit. Tippen, um jetzt zu starten",
+      "countInHint": "Hände hoch. Tippen, um jetzt zu starten"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link kopiert: schick ihn einem Elternteil",

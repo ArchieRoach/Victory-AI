@@ -2638,7 +2638,9 @@
       "creatorShortOn": "视频可直接发布",
       "creatorShortOff": "屏幕显示全部数据",
       "liveCoachShortCalls": "组合口令会根据你调整，在手机上完成",
-      "last10Short": "最后10秒，全力以赴！"
+      "last10Short": "最后10秒，全力以赴！",
+      "countInSkip": "准备好。点击立即开始",
+      "countInHint": "举起双手。点击立即开始"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",

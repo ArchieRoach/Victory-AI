@@ -2638,7 +2638,9 @@
       "creatorShortOn": "投稿できる動画",
       "creatorShortOff": "全データを画面に表示",
       "liveCoachShortCalls": "コンビネーションがあなたに合わせて変わります（スマホ上で）",
-      "last10Short": "ラスト10秒、出し切れ！"
+      "last10Short": "ラスト10秒、出し切れ！",
+      "countInSkip": "準備して。タップですぐ開始",
+      "countInHint": "ガードを上げて。タップですぐ開始"
     },
     "merchSheet": {
       "linkCopiedSendIt": "リンクをコピーしました：保護者に送ってください",

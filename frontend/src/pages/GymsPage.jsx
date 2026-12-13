@@ -10,6 +10,7 @@ import { withMinDuration } from "@/utils/async";
 import { isNativeShell } from "@/lib/nativeShell";
 import { tx } from "@/i18n/tx";
 import { enterTo } from "@/lib/enterTo";
+import { cleanInviteCode } from "@/lib/inviteCode";
 
 const GYM_DEFAULT_CAP = 50;
 
@@ -140,11 +141,10 @@ function JoinByCodeModal({ onClose, onJoined }) {
         </div>
         <input
           value={code}
-          onChange={(e) => setCode(e.target.value.toUpperCase())}
+          onChange={(e) => setCode(cleanInviteCode(e.target.value))}
           onKeyDown={enterTo(submit, loading || !code.trim())} enterKeyHint="go"
           className="victory-input font-mono text-center text-xl"
           placeholder={tx("ui.gymsPage.xxxxxxxx", "XXXXXXXX")}
-          maxLength={8}
         />
         <button onClick={submit} disabled={loading || !code.trim()} className="victory-btn-primary w-full">
           {loading ? t("common.saving") : t("gyms.joinBtn")}

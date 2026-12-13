@@ -9,6 +9,7 @@ import { stampByKey } from "@/lib/stamps";
 import { useTranslation } from "react-i18next";
 import { tx } from "@/i18n/tx";
 import { enterTo } from "@/lib/enterTo";
+import { cleanInviteCode } from "@/lib/inviteCode";
 
 function CreateSquadModal({ onClose, onCreated }) {
   const { t } = useTranslation();
@@ -80,11 +81,10 @@ function JoinSquadModal({ onClose, onJoined }) {
         </div>
         <input
           value={code}
-          onChange={(e) => setCode(e.target.value.toUpperCase())}
+          onChange={(e) => setCode(cleanInviteCode(e.target.value))}
           onKeyDown={enterTo(submit, loading || !code.trim())} enterKeyHint="go"
           className="victory-input font-mono text-center text-xl"
           placeholder={tx("ui.squadsPage.xxxxxxxx", "XXXXXXXX")}
-          maxLength={8}
         />
         <button onClick={submit} disabled={loading || !code.trim()} className="victory-btn-primary w-full">
           {loading ? t("common.saving") : t("gyms.joinBtn")}
