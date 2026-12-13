@@ -40,3 +40,16 @@ test("onboarding shows no pretend progress steps", () => {
   const flow = fs.readFileSync(path.join(SRC, "pages", "OnboardingFlow.jsx"), "utf8");
   expect(flow).not.toMatch(/GeneratingScreen|PlanBuildingScreen/);
 });
+
+test("one icon set (no emoji as icons) on the first screens people see", () => {
+  const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const page of ["OnboardingFlow.jsx", "WelcomePage.jsx"]) {
+    const src = fs.readFileSync(path.join(SRC, "pages", page), "utf8");
+    expect([page, emoji.test(src.replace(/\/\/.*$/gm, ""))]).toEqual([page, false]);
+  }
+});
+
+test("no glow embellishments and no faded, hard-to-read text", () => {
+  expect(offenders(/shadow-victory-(lime|danger|teal|orange)\/|shadow-\[[^\]]*rgba\(232,\s*255,\s*71/)).toEqual([]);
+  expect(offenders(/text-victory-muted\/[1-6]0\b|text-victory-text\/[1-8]0\b/)).toEqual([]);
+});

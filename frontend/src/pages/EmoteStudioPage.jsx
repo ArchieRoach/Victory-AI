@@ -108,9 +108,9 @@ export default function EmoteStudioPage() {
   const partner = user?.training_partner;
 
   const GENDERS = [
-    { value: "male",       get label() { return tx("ui.emoteStudioPage.male", "Male"); },       icon: "♂" },
-    { value: "female",     get label() { return tx("ui.emoteStudioPage.female", "Female"); },     icon: "♀" },
-    { value: "non-binary", get label() { return tx("ui.emoteStudioPage.nonBinary", "Non-binary"); }, icon: "⚧" },
+    { value: "male",       get label() { return tx("ui.emoteStudioPage.male", "Male"); } },
+    { value: "female",     get label() { return tx("ui.emoteStudioPage.female", "Female"); } },
+    { value: "non-binary", get label() { return tx("ui.emoteStudioPage.nonBinary", "Non-binary"); } },
   ];
 
   const SKIN_TONES = [
@@ -331,7 +331,7 @@ export default function EmoteStudioPage() {
             </div>
           ) : myEmotes.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
-              <Palette className="w-8 h-8 text-victory-muted/60" />
+              <Palette className="w-8 h-8 text-victory-muted" />
               <p className="text-victory-text text-sm font-semibold">{tx("ui.emoteStudioPage.noEmotesYet", "No emotes yet")}</p>
               <p className="text-victory-muted text-xs">{tx("ui.emoteStudioPage.generateYourFirstOne", "Generate your first one above.")}</p>
             </div>
@@ -361,7 +361,7 @@ export default function EmoteStudioPage() {
             <div>
               <p className="text-victory-muted text-xs font-semibold mb-2">{tx("ui.emoteStudioPage.gender", "Gender")}</p>
               <div className="flex gap-2">
-                {GENDERS.map(({ value, label, icon }) => (
+                {GENDERS.map(({ value, label }) => (
                   <button
                     key={value}
                     onClick={() => setApGender(value)}
@@ -371,7 +371,7 @@ export default function EmoteStudioPage() {
                         : "bg-victory-bg border-victory-border text-victory-muted"
                     }`}
                   >
-                    <span className="mr-1">{icon}</span>{label}
+                    {label}
                   </button>
                 ))}
               </div>

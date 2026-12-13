@@ -199,7 +199,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
                             {/* Label */}
                             <div className="flex-1 min-w-0">
                               <p className={`font-semibold text-sm leading-tight ${
-                                isSelected ? "text-victory-text" : "text-victory-text/80"
+                                isSelected ? "text-victory-text" : "text-victory-muted"
                               }`}>
                                 {item.label}
                               </p>

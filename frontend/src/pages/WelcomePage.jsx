@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Swords, Video, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { tx } from "@/i18n/tx";
 import { MascotIntro } from "@/components/MascotIntro";
@@ -45,15 +45,15 @@ export default function WelcomePage() {
         {/* Bullet Points */}
         <ul className="text-left space-y-3 mt-8 mb-6">
           <li className="flex items-start gap-3 text-victory-text">
-            <span className="text-victory-lime text-lg">🥊</span>
+            <Swords className="w-5 h-5 text-victory-lime flex-shrink-0 mt-0.5" aria-hidden="true" />
             <span>{t("welcome.feature1")}</span>
           </li>
           <li className="flex items-start gap-3 text-victory-text">
-            <span className="text-victory-teal text-lg">📹</span>
+            <Video className="w-5 h-5 text-victory-lime flex-shrink-0 mt-0.5" aria-hidden="true" />
             <span>{t("welcome.feature2")}</span>
           </li>
           <li className="flex items-start gap-3 text-victory-text">
-            <span className="text-victory-orange text-lg">📈</span>
+            <Target className="w-5 h-5 text-victory-lime flex-shrink-0 mt-0.5" aria-hidden="true" />
             <span>{t("welcome.feature3")}</span>
           </li>
         </ul>

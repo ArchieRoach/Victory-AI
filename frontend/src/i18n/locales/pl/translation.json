@@ -26,11 +26,11 @@
     "live": "Na żywo"
   },
   "welcome": {
-    "headline": "Twój partner treningowy AI czeka na Ciebie",
-    "subheadline": "Trenuj z natychmiastową informacją zwrotną. Śledź swoje postępy. Poprawiaj się w każdej rundzie.",
-    "feature1": "Partner AI daje Ci natychmiastową informację zwrotną o technice",
-    "feature2": "Automatycznie nagrywaj rundy i śledź postępy",
-    "feature3": "Otrzymuj spersonalizowane ćwiczenia dla swoich słabych stron",
+    "headline": "Twój trener boksu, trener przygotowania i promotor w jednej aplikacji",
+    "subheadline": "Telefon liczy każdy cios. Nagraj rundę i dostań ocenę z dokładnymi poprawkami.",
+    "feature1": "Kombinacje podawane na żywo, a kamera liczy ciosy",
+    "feature2": "Każda nagrana runda oceniona w 16 technikach",
+    "feature3": "Ćwiczenia na Twoje najsłabsze strony",
     "alreadyAccount": "Masz już konto?"
   },
   "login": {

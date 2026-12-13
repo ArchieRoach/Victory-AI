@@ -6,16 +6,24 @@ import { GOALS, goalLabel } from "@/lib/goals";
 import { labelLines, planLines } from "@/lib/onboardingPitch";
 import { withCue } from "@/lib/verbalCues";
 
-const GOAL_ICONS = ["🏃", "📈", "🛡️", "⚡", "🥊", "🏆", "😄"];
+const GOAL_ICONS = [Activity, TrendingUp, Shield, Zap, Swords, Trophy, Smile];
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { toast } from "sonner";
-import { ChevronRight, ChevronLeft, Check } from "lucide-react";
+import { ChevronRight, ChevronLeft, Check, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
 import { CoachPicker } from "@/components/CoachPicker";
+
+
+// One icon set across the app (no emoji as icons): a lime line icon on the lighter surface.
+const OptionIcon = ({ icon: Icon }) => (
+  <span className="w-10 h-10 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
+    <Icon className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+  </span>
+);
 
 // PHASE 0: BIRTH DATE (age gate — GDPR Art. 8 minimum digital-consent age)
 const BirthDatePhase = ({ onNext }) => {
@@ -119,22 +127,22 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
       get question() { return tx("ui.onboardingFlow.whatSHeldYou", "What's held you back so far?"); },
       subtitle: t("onboarding.biggest_frustration.subtitle"),
       options: [
-        { value: "no_feedback", label: t("onboarding.biggest_frustration.no_feedback"), icon: "🤷" },
-        { value: "bad_habits", label: t("onboarding.biggest_frustration.bad_habits"), icon: "🔄" },
-        { value: "defense_weak", label: t("onboarding.biggest_frustration.defense_weak"), icon: "🛡️" },
-        { value: "no_power", label: t("onboarding.biggest_frustration.no_power"), icon: "💪" },
-        { value: "footwork", label: t("onboarding.biggest_frustration.footwork"), icon: "👣" },
+        { value: "no_feedback", label: t("onboarding.biggest_frustration.no_feedback"), icon: HelpCircle },
+        { value: "bad_habits", label: t("onboarding.biggest_frustration.bad_habits"), icon: Repeat },
+        { value: "defense_weak", label: t("onboarding.biggest_frustration.defense_weak"), icon: Shield },
+        { value: "no_power", label: t("onboarding.biggest_frustration.no_power"), icon: Dumbbell },
+        { value: "footwork", label: t("onboarding.biggest_frustration.footwork"), icon: Footprints },
       ],
     },
     {
       id: "experience_level",
       question: t("onboarding.experience_level.question"),
       options: [
-        { value: "complete_beginner", label: t("onboarding.experience_level.complete_beginner"), icon: "🌱" },
-        { value: "under_6_months", label: t("onboarding.experience_level.under_6_months"), icon: "📆" },
-        { value: "6_18_months", label: t("onboarding.experience_level.6_18_months"), icon: "💪" },
-        { value: "1_3_years", label: t("onboarding.experience_level.1_3_years"), icon: "🥊" },
-        { value: "3_plus_years", label: t("onboarding.experience_level.3_plus_years"), icon: "🏆" },
+        { value: "complete_beginner", label: t("onboarding.experience_level.complete_beginner"), icon: Sprout },
+        { value: "under_6_months", label: t("onboarding.experience_level.under_6_months"), icon: CalendarDays },
+        { value: "6_18_months", label: t("onboarding.experience_level.6_18_months"), icon: Dumbbell },
+        { value: "1_3_years", label: t("onboarding.experience_level.1_3_years"), icon: Swords },
+        { value: "3_plus_years", label: t("onboarding.experience_level.3_plus_years"), icon: Trophy },
       ],
     },
     {
@@ -142,17 +150,17 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
       question: t("onboarding.favorite_fighter.question"),
       subtitle: t("onboarding.favorite_fighter.subtitle"),
       options: [
-        { value: "Muhammad Ali", get label() { return tx("ui.onboardingFlow.muhammadAli", "Muhammad Ali"); }, icon: "👑" },
-        { value: "Mike Tyson", get label() { return tx("ui.onboardingFlow.mikeTyson", "Mike Tyson"); }, icon: "🔥" },
-        { value: "Floyd Mayweather", get label() { return tx("ui.onboardingFlow.floydMayweather", "Floyd Mayweather"); }, icon: "💰" },
-        { value: "Terence Crawford", get label() { return tx("ui.onboardingFlow.terenceCrawford", "Terence Crawford"); }, icon: "⚡" },
-        { value: "Usyk", get label() { return tx("ui.onboardingFlow.usyk", "Usyk"); }, icon: "🥊" },
-        { value: "Canelo Alvarez", get label() { return tx("ui.onboardingFlow.caneloAlvarez", "Canelo Alvarez"); }, icon: "🌹" },
-        { value: "Manny Pacquiao", get label() { return tx("ui.onboardingFlow.mannyPacquiao", "Manny Pacquiao"); }, icon: "🇵🇭" },
-        { value: "Artur Beterbiev", get label() { return tx("ui.onboardingFlow.arturBeterbiev", "Artur Beterbiev"); }, icon: "💪" },
-        { value: "Dmitry Bivol", get label() { return tx("ui.onboardingFlow.dmitryBivol", "Dmitry Bivol"); }, icon: "🎯" },
-        { value: "Roberto Duran", get label() { return tx("ui.onboardingFlow.robertoDuran", "Roberto Duran"); }, icon: "✊" },
-        { value: OTHER_FIGHTER, label: t("onboarding.favorite_fighter.other", "Someone else"), icon: "✍️" },
+        { value: "Muhammad Ali", get label() { return tx("ui.onboardingFlow.muhammadAli", "Muhammad Ali"); } },
+        { value: "Mike Tyson", get label() { return tx("ui.onboardingFlow.mikeTyson", "Mike Tyson"); } },
+        { value: "Floyd Mayweather", get label() { return tx("ui.onboardingFlow.floydMayweather", "Floyd Mayweather"); } },
+        { value: "Terence Crawford", get label() { return tx("ui.onboardingFlow.terenceCrawford", "Terence Crawford"); } },
+        { value: "Usyk", get label() { return tx("ui.onboardingFlow.usyk", "Usyk"); } },
+        { value: "Canelo Alvarez", get label() { return tx("ui.onboardingFlow.caneloAlvarez", "Canelo Alvarez"); } },
+        { value: "Manny Pacquiao", get label() { return tx("ui.onboardingFlow.mannyPacquiao", "Manny Pacquiao"); } },
+        { value: "Artur Beterbiev", get label() { return tx("ui.onboardingFlow.arturBeterbiev", "Artur Beterbiev"); } },
+        { value: "Dmitry Bivol", get label() { return tx("ui.onboardingFlow.dmitryBivol", "Dmitry Bivol"); } },
+        { value: "Roberto Duran", get label() { return tx("ui.onboardingFlow.robertoDuran", "Roberto Duran"); } },
+        { value: OTHER_FIGHTER, label: t("onboarding.favorite_fighter.other", "Someone else") },
       ],
     },
   ];
@@ -214,7 +222,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
             className="w-full p-4 rounded-lg border bg-victory-card border-victory-border text-left flex items-center gap-4 touch-target transition-all hover:border-victory-lime active:scale-[0.98] disabled:opacity-50"
             data-testid={`option-${option.value}`}
           >
-            <span className="text-2xl">{option.icon}</span>
+            {option.icon && <OptionIcon icon={option.icon} />}
             <span className="text-victory-text font-medium">{option.label}</span>
           </button>
         ))}
@@ -331,7 +339,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
         value: key,
         label: style.name,
         description: style.personality,
-        icon: key === "tough_love" ? "💪" : key === "hype_man" ? "🔥" : key === "analytical_technician" ? "🧠" : key === "old_school_trainer" ? "🎖️" : "❤️",
+        icon: key === "tough_love" ? Dumbbell : key === "hype_man" ? Flame : key === "analytical_technician" ? Brain : key === "old_school_trainer" ? Medal : Heart,
       })),
     },
     {
@@ -341,12 +349,12 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
       multiSelect: true,
       maxSelect: 2,
       options: [
-        { value: "Guard Position", label: t("onboarding.focus_areas.Guard Position"), icon: "🛡️" },
-        { value: "Head Movement", label: t("onboarding.focus_areas.Head Movement"), icon: "↔️" },
-        { value: "Footwork", label: t("onboarding.focus_areas.Footwork"), icon: "👣" },
-        { value: "Combination Flow", label: t("onboarding.focus_areas.Combination Flow"), icon: "💥" },
-        { value: "Punch Accuracy", label: t("onboarding.focus_areas.Punch Accuracy"), icon: "🎯" },
-        { value: "Defense overall", label: t("onboarding.focus_areas.Defense overall"), icon: "🥋" },
+        { value: "Guard Position", label: t("onboarding.focus_areas.Guard Position"), icon: Shield },
+        { value: "Head Movement", label: t("onboarding.focus_areas.Head Movement"), icon: MoveHorizontal },
+        { value: "Footwork", label: t("onboarding.focus_areas.Footwork"), icon: Footprints },
+        { value: "Combination Flow", label: t("onboarding.focus_areas.Combination Flow"), icon: Zap },
+        { value: "Punch Accuracy", label: t("onboarding.focus_areas.Punch Accuracy"), icon: Target },
+        { value: "Defense overall", label: t("onboarding.focus_areas.Defense overall"), icon: ShieldCheck },
       ],
     },
   ];
@@ -395,7 +403,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
               data-testid={`partner-option-${option.value}`}
             >
               <div className="flex items-start gap-3">
-                <span className="text-2xl">{option.icon}</span>
+                {option.icon && <OptionIcon icon={option.icon} />}
                 <div className="flex-1">
                   <p className="text-victory-text font-medium">{option.label}</p>
                   {option.description && (

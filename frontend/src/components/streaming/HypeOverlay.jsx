@@ -101,7 +101,7 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
       {banner && (
         <button
           onClick={() => onOpenHighlight?.(banner.highlight_id)}
-          className="pointer-events-auto absolute top-3 left-1/2 animate-slide-down flex items-center gap-2 bg-victory-bg/90 backdrop-blur border border-victory-border rounded-full pl-2 pr-4 py-1.5 shadow-lg shadow-victory-lime/20 min-h-[44px]"
+          className="pointer-events-auto absolute top-3 left-1/2 animate-slide-down flex items-center gap-2 bg-victory-bg/90 backdrop-blur border border-victory-border rounded-full pl-2 pr-4 py-1.5 min-h-[44px]"
         >
           <span className="w-8 h-8 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
             <Scissors className="w-4 h-4 text-victory-bg" strokeWidth={2.5} />

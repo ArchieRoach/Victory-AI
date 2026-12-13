@@ -49,7 +49,7 @@ export function ComboDisplay({ combo, stance, startedAt, getPunches, overlay = f
       <p className={`font-mono font-extrabold leading-none flex flex-wrap items-end justify-center gap-x-1 ${overlay ? "text-3xl" : "text-7xl"}`}>
         {tokens.map((tk, i) => (
           <span key={tk.key} className="flex items-end whitespace-nowrap">
-            {i > 0 && <span className="text-victory-muted/60 px-0.5">-</span>}
+            {i > 0 && <span className="text-victory-muted px-0.5">-</span>}
             <span className={`${colour(tk)} inline-block origin-bottom motion-safe:transition-transform motion-safe:duration-150 ${
               i === idx ? "scale-125" : i < idx ? "opacity-35" : "opacity-80"
             } ${tk.punch ? "" : overlay ? "text-lg" : "text-4xl"}`}>

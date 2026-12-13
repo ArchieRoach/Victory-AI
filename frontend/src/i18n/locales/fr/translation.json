@@ -26,11 +26,11 @@
     "live": "En direct"
   },
   "welcome": {
-    "headline": "Ton partenaire d'entraînement IA t'attend",
-    "subheadline": "Entraîne-toi avec un retour instantané. Suis tes progrès. Améliore-toi à chaque round.",
-    "feature1": "Ton partenaire IA te donne un retour instantané sur ta technique",
-    "feature2": "Enregistre automatiquement tes rounds et suis tes progrès",
-    "feature3": "Obtiens des exercices personnalisés pour tes points faibles",
+    "headline": "Ton coach de boxe, ton préparateur physique et ton promoteur dans une seule appli",
+    "subheadline": "Ton téléphone compte chaque coup. Filme un round et reçois une note avec les corrections exactes.",
+    "feature1": "Enchaînements annoncés en direct pendant que la caméra compte tes coups",
+    "feature2": "Chaque round filmé noté sur 16 techniques",
+    "feature3": "Des exercices pour tes points les plus faibles",
     "alreadyAccount": "Tu as déjà un compte ?"
   },
   "login": {

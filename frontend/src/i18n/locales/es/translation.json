@@ -26,11 +26,11 @@
     "live": "En vivo"
   },
   "welcome": {
-    "headline": "Tu compañero de entrenamiento con IA te espera",
-    "subheadline": "Entrena con retroalimentación instantánea. Sigue tu progreso. Mejora cada asalto.",
-    "feature1": "Tu compañero de IA te da retroalimentación instantánea sobre tu técnica",
-    "feature2": "Graba tus asaltos automáticamente y sigue tu progreso",
-    "feature3": "Obtén ejercicios personalizados para tus puntos débiles",
+    "headline": "Tu entrenador de boxeo, preparador físico y promotor en una app",
+    "subheadline": "Tu móvil cuenta cada golpe. Graba un asalto y recibe una nota con los arreglos exactos.",
+    "feature1": "Combos cantados en directo mientras la cámara cuenta tus golpes",
+    "feature2": "Cada asalto grabado puntuado en 16 técnicas",
+    "feature3": "Ejercicios para tus puntos más débiles",
     "alreadyAccount": "¿Ya tienes una cuenta?"
   },
   "login": {
