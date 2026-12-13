@@ -1122,7 +1122,12 @@
       "commitLine": "سأتدرب {{days}} أيام هذا الأسبوع مع {{name}}",
       "commitQuestion": "كم يومًا ستتدرب هذا الأسبوع؟",
       "commitDays": "{{n}} أيام",
-      "commitChange": "يمكنك تغييره في أي وقت من تبويب الفريق."
+      "commitChange": "يمكنك تغييره في أي وقت من تبويب الفريق.",
+      "saveFight": "إعداد {{name}} حسب أسلوبك وتركيزك",
+      "saveTeam": "حفظ وجوه فريقك وأسمائهم",
+      "savePlan": "تحميل خطتك",
+      "builtFromAnswers": "مبنية على إجاباتك الـ {{n}}",
+      "openLoop": "0 من {{days}} منجزة. بعد الجولة 1 بالفيديو، يُريك {{name}} أقوى جانب لديك."
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",

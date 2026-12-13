@@ -2366,7 +2366,12 @@
       "commitLine": "I'll train {{days}} days this week with {{name}}",
       "commitQuestion": "How many days will you train this week?",
       "commitDays": "{{n}} days",
-      "commitChange": "You can change it any time on the Team tab."
+      "commitChange": "You can change it any time on the Team tab.",
+      "saveFight": "Setting up {{name}} with your style and focus",
+      "saveTeam": "Saving your team's faces and names",
+      "savePlan": "Loading your plan",
+      "builtFromAnswers": "Built from your {{n}} answers",
+      "openLoop": "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter's been paid.",

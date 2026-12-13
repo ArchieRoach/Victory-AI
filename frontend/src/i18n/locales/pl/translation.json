@@ -1122,7 +1122,12 @@
       "commitLine": "W tym tygodniu trenuję {{days}} dni z {{name}}",
       "commitQuestion": "Ile dni będziesz trenować w tym tygodniu?",
       "commitDays": "{{n}} dni",
-      "commitChange": "Możesz to zmienić w każdej chwili w zakładce Drużyna."
+      "commitChange": "Możesz to zmienić w każdej chwili w zakładce Drużyna.",
+      "saveFight": "Ustawiam {{name}} pod twój styl i cele",
+      "saveTeam": "Zapisuję twarze i imiona twojej drużyny",
+      "savePlan": "Wczytuję twój plan",
+      "builtFromAnswers": "Zbudowany z twoich odpowiedzi ({{n}})",
+      "openLoop": "Zrobione: 0 z {{days}}. Po rundzie 1 z wideo {{name}} pokaże ci twoją najmocniejszą stronę."
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
