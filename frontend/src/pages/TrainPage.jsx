@@ -39,6 +39,7 @@ import { saveSession } from "@/lib/sessionSave";
 import { saveRoundClip } from "@/lib/roundClips";
 import { earbudsConnected } from "@/lib/audioRoute";
 import { uploadMedia } from "@/lib/upload";
+import { IconSwap } from "@/components/IconSwap";
 
 const LIVE_COACH_KEY = "victory_live_coach";
 // On unless the fighter switched it off: it runs on the phone and uploads nothing, so it's
@@ -1173,7 +1174,7 @@ export default function TrainPage() {
                 <button
                   onClick={() => setTotalRounds((r) => Math.max(1, r - 1))}
                   disabled={totalRounds <= 1}
-                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition-all active:scale-95"
+                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition-all active:scale-[0.97]"
                 >−</button>
                 <div className="flex-1 flex flex-col items-center gap-3">
                   <span className="font-mono text-5xl font-extrabold text-victory-text leading-none">{totalRounds}</span>
@@ -1191,7 +1192,7 @@ export default function TrainPage() {
                 <button
                   onClick={() => setTotalRounds((r) => Math.min(12, r + 1))}
                   disabled={totalRounds >= 12}
-                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition-all active:scale-95"
+                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition-all active:scale-[0.97]"
                 >+</button>
               </div>
             </div>
@@ -1418,7 +1419,7 @@ export default function TrainPage() {
                 />
                 <button type="button" onClick={flipCamera} data-testid="flip-camera"
                   aria-label={facing === "user" ? tx("ui.trainPage.useBackCamera", "Use back camera") : tx("ui.trainPage.useFrontCamera", "Use front camera")}
-                  className="absolute top-2 right-2 w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform">
+                  className="absolute top-2 right-2 w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-[0.97] transition-transform">
                   <SwitchCamera className="w-5 h-5" />
                 </button>
                 {!isResting && recordVideo && (
@@ -1451,7 +1452,7 @@ export default function TrainPage() {
                     </div>
                     <button type="button" onClick={togglePause} data-testid="full-frame-pause"
                       aria-label={tx("ui.trainPage.pause", "Pause")}
-                      className="absolute top-14 right-2 w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform">
+                      className="absolute top-14 right-2 w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center active:scale-[0.97] transition-transform">
                       <Pause className="w-5 h-5" />
                     </button>
                   </>
@@ -1582,7 +1583,7 @@ export default function TrainPage() {
                       <button onClick={() => setVoiceEnabled((v) => !v)}
                         aria-label={voiceEnabled ? tx("ui.trainPage.disableVoice", "Disable voice") : tx("ui.trainPage.enableVoice", "Enable voice")}
                         className="w-11 h-11 flex items-center justify-center text-victory-muted hover:text-victory-text">
-                        {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                        <IconSwap on={voiceEnabled} onIcon={<Volume2 className="w-4 h-4" />} offIcon={<VolumeX className="w-4 h-4" />} />
                       </button>
                     </FirstUseTip>
                   </div>
@@ -1644,7 +1645,7 @@ export default function TrainPage() {
               <FirstUseTip id="train_skip_btn" position="top" hold={!isPaused && !isResting}>
                 <button
                   onClick={skipToNext}
-                  className="w-14 h-14 rounded-full bg-victory-card flex items-center justify-center text-victory-muted hover:text-victory-text touch-target transition-all active:scale-90"
+                  className="w-14 h-14 rounded-full bg-victory-card flex items-center justify-center text-victory-muted hover:text-victory-text touch-target transition-all active:scale-[0.97]"
                   aria-label={tx("ui.trainPage.skip", "Skip")}
                 >
                   <SkipForward className="w-6 h-6" />
@@ -1654,21 +1655,21 @@ export default function TrainPage() {
               {/* Play/Pause — primary dominant CTA */}
               <button
                 onClick={togglePause}
-                className={`w-20 h-20 rounded-full flex items-center justify-center touch-target transition-all active:scale-90 shadow-xl ${
+                className={`w-20 h-20 rounded-full flex items-center justify-center touch-target transition-all active:scale-[0.97] shadow-xl ${
                   isPaused
                     ? "bg-victory-lime text-victory-bg hover:bg-victory-lime/90"
                     : "bg-victory-card border-2 border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
                 }`}
                 aria-label={isPaused ? tx("ui.trainPage.resume", "Resume") : tx("ui.trainPage.pause", "Pause")}
               >
-                {isPaused ? <Play className="w-9 h-9" /> : <Pause className="w-9 h-9" />}
+                <IconSwap on={isPaused} onIcon={<Play className="w-9 h-9" />} offIcon={<Pause className="w-9 h-9" />} />
               </button>
 
               {/* End session — danger */}
               <FirstUseTip id="train_end_btn" position="top" hold={!isPaused && !isResting}>
                 <button
                   onClick={endTimer}
-                  className="w-14 h-14 rounded-full bg-victory-card border border-victory-danger/40 flex items-center justify-center text-victory-danger hover:bg-victory-danger/10 touch-target transition-all active:scale-90"
+                  className="w-14 h-14 rounded-full bg-victory-card border border-victory-danger/40 flex items-center justify-center text-victory-danger hover:bg-victory-danger/10 touch-target transition-all active:scale-[0.97]"
                   aria-label={tx("ui.trainPage.endSession", "End session")}
                 >
                   <Square className="w-6 h-6" />

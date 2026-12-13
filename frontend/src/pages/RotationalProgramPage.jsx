@@ -51,7 +51,7 @@ export default function RotationalProgramPage() {
     <div className="min-h-screen bg-victory-bg pb-28" data-testid="rotational-page">
       <header className="p-4 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.rotational.back", "Go back")}
-          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-90 motion-safe:transition-transform">
+          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-[0.97] motion-safe:transition-transform">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="min-w-0">
@@ -67,7 +67,7 @@ export default function RotationalProgramPage() {
             <span className="px-3 min-h-[40px] inline-flex items-center rounded-full border border-victory-lime bg-victory-card-highlight text-victory-lime text-sm font-semibold">{equipmentLabel("bodyweight")}</span>
             {KIT.map((k) => (
               <button key={k} type="button" onClick={() => toggleKit(k)} aria-pressed={prefs.equipment.includes(k)}
-                className={`px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-95 motion-safe:transition-transform ${
+                className={`px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-[0.97] motion-safe:transition-transform ${
                   prefs.equipment.includes(k) ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
                 {equipmentLabel(k)}
               </button>

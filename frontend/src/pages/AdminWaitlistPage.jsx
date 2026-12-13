@@ -35,7 +35,7 @@ export default function AdminWaitlistPage() {
     <div className="min-h-screen bg-victory-bg pb-16" data-testid="admin-waitlist">
       <header className="p-4 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.adminWaitlist.back", "Go back")}
-          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-90 motion-safe:transition-transform">
+          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-[0.97] motion-safe:transition-transform">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="min-w-0">

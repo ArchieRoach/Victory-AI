@@ -282,7 +282,7 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
 | `animate-fade-in` | opacity 0→1 | 0.3s |
 | `animate-slide-up` | translateY 10px→0 + fade | 0.3s |
 | `animate-slide-down` | slide down with spring | 0.35s cubic-bezier |
-| `animate-scale-in` | scale 0.85→1 + fade | 0.4s cubic-bezier |
+| `animate-scale-in` | scale 0.95→1 + fade | 0.25s ease-out |
 | `animate-pulse-glow` | lime glow pulse | 2s loop |
 | `animate-bounce-slow` | gentle float | 1.4s loop |
 | `active:scale-[0.98]` | press depression | instant |
@@ -290,6 +290,18 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
 
 - **Never** add `transition-all` — only transition specific properties.
 - Spring animations use `cubic-bezier(0.34,1.56,0.64,1)` for feel.
+
+### Practical rules
+- Presses scale to 0.97 (big cards 0.98–0.99). Never `active:scale-90/95`.
+- Never animate in from scale 0: start at 0.5–0.95 and fade. Things appear from somewhere.
+- Keep UI motion fast: 150–300ms, ease-out to enter and leave, springs for anything moving.
+- Don't animate what happens all the time (tab switches, every poll, key presses). Numbers that
+  change often roll digit by digit with `RollingNumber`, never pop on each change.
+- Icon swaps (play/pause, copy/tick, sound on/off) use `IconSwap`: cross-fade with a little blur.
+- `hover:` only works where a real pointer can hover (`hoverOnlyWhenSupported`), so nothing sticks
+  after a tap on a phone.
+- Tap areas are at least 48px (`touch-target`), even when the icon is small.
+- Animated transforms set `will-change: transform` while moving, so text doesn't shake.
 
 ### Flash effects (post-action feedback)
 

@@ -22,7 +22,7 @@ export function CoachHeader({ id, name, avatarUrl }) {
     <header className="px-4 pt-6 pb-4 flex items-center gap-3" data-testid={`coach-header-${id}`}>
       <button type="button" onClick={() => setEditing(true)} data-testid={`coach-edit-${id}`}
         aria-label={tx("ui.coachHeader.change", "Change your {{role}}'s name and face", { role: roleLabel(id) })}
-        className="relative flex-shrink-0 active:scale-95 motion-safe:transition-transform">
+        className="relative flex-shrink-0 active:scale-[0.97] motion-safe:transition-transform">
         {avatarUrl ? (
           <img src={avatarUrl} alt="" className="w-14 h-14 rounded-2xl object-cover border border-victory-border" />
         ) : (

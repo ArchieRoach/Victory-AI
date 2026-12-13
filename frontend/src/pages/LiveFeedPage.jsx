@@ -7,6 +7,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { Radio, Users, Volume2, VolumeX, Plus, Tv, Swords } from "lucide-react";
 import { tx } from "@/i18n/tx";
 import { hlsUrl } from "@/lib/liveVideo";
+import { RollingNumber } from "@/components/RollingNumber";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function fmtViewers(n = 0) {
@@ -186,11 +187,11 @@ function StreamCard({ stream, muted, onToggleMute }) {
           )}
         </button>
 
-        {/* Viewer count — key remounts on change so a real move is actually
-            noticeable, not a silent re-render (same fix as GoLivePage/StreamViewPage). */}
+        {/* Viewer count rolls digit by digit, so a real move is noticeable without the whole
+            number popping on every poll (same as GoLivePage/StreamViewPage). */}
         <div className="flex flex-col items-center gap-0.5">
           <Users className="w-7 h-7 text-white drop-shadow" />
-          <span key={stream.viewer_count} className="text-white text-xs font-semibold drop-shadow animate-scale-in">{fmtViewers(stream.viewer_count)}</span>
+          <RollingNumber value={fmtViewers(stream.viewer_count)} className="text-white text-xs font-semibold drop-shadow" />
         </div>
 
         {/* Mute toggle */}

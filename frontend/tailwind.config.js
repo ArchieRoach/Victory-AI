@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // No sticky hover on touch screens: hover: styles only where a real pointer can hover.
+  future: { hoverOnlyWhenSupported: true },
   darkMode: ["class"],
   content: [
     './pages/**/*.{js,jsx}',
@@ -107,7 +109,7 @@ module.exports = {
           to:   { transform: "translate(-50%, 0)",     opacity: "1" },
         },
         "scale-in": {
-          from: { transform: "scale(0.85)", opacity: "0" },
+          from: { transform: "scale(0.95)", opacity: "0" },
           to:   { transform: "scale(1)",    opacity: "1" },
         },
         "bounce-slow": {
@@ -138,7 +140,7 @@ module.exports = {
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
         "confetti": "confetti 3s ease-out forwards",
         "slide-down": "slide-down 0.35s cubic-bezier(0.34,1.56,0.64,1) both",
-        "scale-in": "scale-in 0.4s cubic-bezier(0.34,1.56,0.64,1) both",
+        "scale-in": "scale-in 0.25s cubic-bezier(0.23,1,0.32,1) both",
         "sway": "sway 3.2s ease-in-out infinite",
         "bounce-slow": "bounce-slow 1.4s ease-in-out infinite",
         "fly-across": "fly-across 4s linear forwards",

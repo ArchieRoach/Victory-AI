@@ -55,7 +55,7 @@ function Chips({ options, value, onChange, names, testId }) {
     <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 no-scrollbar" data-testid={testId}>
       {options.map((o) => (
         <button key={o} type="button" onClick={() => onChange(o)} aria-pressed={value === o}
-          className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-95 motion-safe:transition-transform ${
+          className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-[0.97] motion-safe:transition-transform ${
             value === o ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
           {names[o] || o}
         </button>
@@ -71,7 +71,7 @@ function Swatches({ value, onChange }) {
         const c = brandPalettes[p];
         return (
           <button key={p} type="button" onClick={() => onChange(p)} aria-pressed={value === p} aria-label={p}
-            className={`w-10 h-10 rounded-full border-2 flex items-center justify-center active:scale-90 motion-safe:transition-transform ${value === p ? "border-victory-lime" : "border-victory-border"}`}
+            className={`w-10 h-10 rounded-full border-2 flex items-center justify-center active:scale-[0.97] motion-safe:transition-transform ${value === p ? "border-victory-lime" : "border-victory-border"}`}
             style={{ background: c.bg }}>
             <span className="w-4 h-4 rounded-full" style={{ background: c.accent }} />
           </button>
@@ -180,7 +180,7 @@ export default function BrandStudioPage() {
     <div className="min-h-screen bg-victory-bg pb-28" data-testid="brand-studio">
       <header className="p-4 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.brandStudio.back", "Go back")}
-          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-90 motion-safe:transition-transform">
+          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-[0.97] motion-safe:transition-transform">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="min-w-0">
@@ -212,14 +212,14 @@ export default function BrandStudioPage() {
               <div className="flex items-center justify-between mb-2">
                 <p className="section-label">{tx("ui.brandStudio.ideas", "Your Promoter's ideas")}</p>
                 <button type="button" onClick={() => setRound((r) => r + 1)} data-testid="brand-shuffle"
-                  className="flex items-center gap-1 text-victory-lime text-sm font-bold min-h-[40px] px-2 active:scale-95 motion-safe:transition-transform">
+                  className="flex items-center gap-1 text-victory-lime text-sm font-bold min-h-[40px] px-2 active:scale-[0.97] motion-safe:transition-transform">
                   <Shuffle className="w-4 h-4" /> {tx("ui.brandStudio.more", "More ideas")}
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-2" data-testid="brand-ideas">
                 {ideas.map((s, i) => (
                   <button key={`${round}-${i}`} type="button" onClick={() => setLogo(s)} aria-label={tx("ui.brandStudio.pickIdea", "Use idea {{n}}", { n: i + 1 })}
-                    className="rounded-2xl overflow-hidden border border-victory-border active:scale-95 motion-safe:transition-transform">
+                    className="rounded-2xl overflow-hidden border border-victory-border active:scale-[0.97] motion-safe:transition-transform">
                     <LogoArt spec={s} size={120} fill className="block" />
                   </button>
                 ))}

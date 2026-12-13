@@ -141,7 +141,7 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
           <button
             onClick={tap}
             aria-label={tx("ui.hypeOverlay.sendHype", "Send hype")}
-            className="w-14 h-14 rounded-full bg-victory-bg/70 backdrop-blur border border-victory-border flex items-center justify-center active:scale-90 transition-transform no-select"
+            className="w-14 h-14 rounded-full bg-victory-bg/70 backdrop-blur border border-victory-border flex items-center justify-center active:scale-[0.97] transition-transform no-select"
           >
             <Flame className="w-7 h-7 text-victory-lime fill-victory-lime/30" strokeWidth={2.5} />
           </button>

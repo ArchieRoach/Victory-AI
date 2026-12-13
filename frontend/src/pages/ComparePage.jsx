@@ -6,6 +6,7 @@ import { ArrowLeft, ExternalLink, FlipHorizontal, Pause, Play, RotateCcw, Smartp
 import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { tx } from "@/i18n/tx";
+import { IconSwap } from "@/components/IconSwap";
 
 // Your round next to a clip of a fighter you look up to. Why it works, and why the fighter's clip
 // is only ever embedded (never downloaded or re-hosted), is in backend/fighter_compare.py.
@@ -170,7 +171,7 @@ export default function ComparePage() {
           <section className="victory-card p-3 space-y-3" data-testid="compare-controls">
             <div className="grid grid-cols-3 gap-2">
               <button type="button" onClick={playBoth} className="victory-btn-primary col-span-2 min-h-[44px] flex items-center justify-center gap-2" data-testid="play-both">
-                {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                <IconSwap on={playing} onIcon={<Pause className="w-4 h-4" />} offIcon={<Play className="w-4 h-4" />} />
                 {playing ? tx("ui.comparePage.pauseBoth", "Pause both") : tx("ui.comparePage.playBoth", "Play both")}
               </button>
               <button type="button" onClick={restart} className="victory-btn-ghost min-h-[44px] flex items-center justify-center gap-1.5">

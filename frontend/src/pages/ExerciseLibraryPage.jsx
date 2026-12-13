@@ -13,7 +13,7 @@ function Chips({ options, value, onChange, label, testId }) {
     <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 no-scrollbar" data-testid={testId}>
       {options.map(([v, l]) => (
         <button key={v || "all"} type="button" onClick={() => onChange(v)} aria-pressed={value === v} aria-label={`${label}: ${l}`}
-          className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-95 motion-safe:transition-transform ${
+          className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-[0.97] motion-safe:transition-transform ${
             value === v ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
           {l}
         </button>
@@ -40,7 +40,7 @@ export default function ExerciseLibraryPage() {
     <div className="min-h-screen bg-victory-bg pb-28" data-testid="exercise-library">
       <header className="p-4 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.library.back", "Go back")}
-          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-90 motion-safe:transition-transform">
+          className="w-11 h-11 rounded-full flex items-center justify-center text-victory-text active:scale-[0.97] motion-safe:transition-transform">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="min-w-0">

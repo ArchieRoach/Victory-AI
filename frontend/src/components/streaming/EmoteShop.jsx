@@ -84,7 +84,7 @@ export function EmoteShop({ streamOwnerId, onClose, tokenBalance, onBalanceChang
                 className={`flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-colors ${
                   emote.owned
                     ? "border-victory-border bg-victory-card-highlight cursor-default"
-                    : "border-victory-border hover:border-victory-border active:scale-95"
+                    : "border-victory-border hover:border-victory-border active:scale-[0.97]"
                 }`}
               >
                 <div className="relative">

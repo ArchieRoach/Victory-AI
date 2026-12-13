@@ -23,6 +23,7 @@ import {
 } from "@/lib/workoutTimer";
 import { tx } from "@/i18n/tx";
 import { getMedia } from "@/lib/audioSession";
+import { IconSwap } from "@/components/IconSwap";
 
 // The workout timer (reasoning in backend/workouts.py): saved round and circuit workouts, with the
 // clock, bells, voice and camera all on one screen, so nobody has to swap between a timer app and
@@ -441,7 +442,7 @@ function Runner({ run, onExit }) {
           </button>
           <button className="w-20 h-20 rounded-full bg-victory-lime flex items-center justify-center" aria-label={paused ? tx("ui.timerPage.resume", "Resume") : tx("ui.timerPage.pause", "Pause")}
             onClick={togglePause} data-testid="timer-pause">
-            {paused ? <Play className="w-8 h-8 text-victory-bg" /> : <Pause className="w-8 h-8 text-victory-bg" />}
+            <IconSwap on={paused} onIcon={<Play className="w-8 h-8 text-victory-bg" />} offIcon={<Pause className="w-8 h-8 text-victory-bg" />} />
           </button>
           <button className={`w-14 h-14 rounded-full border flex items-center justify-center ${ghost}`} aria-label={tx("ui.timerPage.skipToNext", "Skip to next")}
             onClick={skip} data-testid="timer-skip">
@@ -450,7 +451,7 @@ function Runner({ run, onExit }) {
         </div>
         <div className="flex justify-center mt-4">
           <button className={`min-h-[44px] px-3 text-xs flex items-center gap-1.5 ${sub}`} onClick={() => setVoiceOn((v) => !v)} aria-pressed={voiceOn}>
-            {voiceOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />} {tx("ui.timerPage.coachSVoice", "Coach's voice")} {voiceOn ? tx("ui.timerPage.on", "on") : tx("ui.timerPage.off", "off")}
+            <IconSwap on={voiceOn} onIcon={<Volume2 className="w-4 h-4" />} offIcon={<VolumeX className="w-4 h-4" />} /> {tx("ui.timerPage.coachSVoice", "Coach's voice")} {voiceOn ? tx("ui.timerPage.on", "on") : tx("ui.timerPage.off", "off")}
           </button>
         </div>
       </div>
