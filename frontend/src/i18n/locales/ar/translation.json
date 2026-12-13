@@ -1101,7 +1101,8 @@
       "fightLine": "يدرّب ملاكمتك، جولة بجولة.",
       "scLine": "يجعلك أكثر لياقة وسرعة وقوة.",
       "promoterLine": "يساعدك على صنع اسمك.",
-      "meetThem": "هيا بنا"
+      "meetThem": "هيا بنا",
+      "matchedCoach": "اخترناه ليناسب أسلوب {{style}}. اضغط على وجه آخر للتغيير."
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",

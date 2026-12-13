@@ -12,6 +12,7 @@ import { tx } from "@/i18n/tx";
 import { isNativeShell } from "@/lib/nativeShell";
 import { nativeOfferings, nativePurchase, nativeRestore, nativePaywall, storePlans, priceLabel, PLAN_NAME } from "@/lib/nativeBridge";
 import { PaywallScreenCards } from "@/components/PaywallScreenCards";
+import { defaultPlan } from "@/lib/planDefault";
 import { NativePurchaseNoticePage } from "@/components/NativePurchaseNotice";
 
 const StepDots = ({ step }) => (
@@ -112,6 +113,21 @@ export default function PaywallPage() {
     });
   }, [native]); // eslint-disable-line react-hooks/exhaustive-deps
   const chosen = plans?.find((p) => p.id === selectedPlan);
+
+  // Ladder-style offer from real training (lib/planDefault.js): which plan is picked first.
+  // Only until they tap one themselves.
+  const [touched, setTouched] = useState(false);
+  const firstPlan = defaultPlan({ sessions: mine?.sessions, createdAt: user?.created_at });
+  useEffect(() => {
+    if (touched) return;
+    if (native) {
+      const match = plans?.find((p) => p.plan === firstPlan) || plans?.[0];
+      if (match) setSelectedPlan(match.id);
+    } else {
+      setSelectedPlan(firstPlan);
+    }
+  }, [firstPlan, plans, native, touched]);
+  const choosePlan = (id) => { setTouched(true); setSelectedPlan(id); };
   const founder = native ? null : offer?.founder;
   const trialDays = native ? (chosen?.trialDays || 0) : (offer?.trial_days ?? 14);
   const currency = offer?.currency || "gbp";
@@ -125,13 +141,13 @@ export default function PaywallPage() {
       if (!plans) return;
       const price = (id) => plans.find((p) => p.plan === id)?.price;
       analytics.capture("paywall_viewed", { monthly: price("monthly"), annual: price("annual"),
-        currency: plans[0]?.currency?.toLowerCase(), founder: false, store: "app_store" });
+        currency: plans[0]?.currency?.toLowerCase(), founder: false, store: "app_store", default_plan: firstPlan });
       return;
     }
     if (!offer) return;
     analytics.capture("paywall_viewed", {
       monthly: offer.plans?.monthly?.price, annual: offer.plans?.annual?.price,
-      currency: offer.currency, founder: !!offer.founder,
+      currency: offer.currency, founder: !!offer.founder, default_plan: firstPlan,
     });
   }, [offer, plans]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -322,12 +338,12 @@ export default function PaywallPage() {
             )}
 
             {native ? (
-              <StorePlanList plans={plans} selected={selectedPlan} onSelect={setSelectedPlan} />
+              <StorePlanList plans={plans} selected={selectedPlan} onSelect={choosePlan} />
             ) : (
             <>
             <div className="space-y-3 mb-5">
               <button
-                onClick={() => setSelectedPlan("annual")}
+                onClick={() => choosePlan("annual")}
                 className={`w-full p-4 rounded-lg border text-left relative transition-all ${
                   selectedPlan === "annual" ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"
                 }`}
@@ -355,7 +371,7 @@ export default function PaywallPage() {
               </button>
 
               <button
-                onClick={() => setSelectedPlan("monthly")}
+                onClick={() => choosePlan("monthly")}
                 className={`w-full p-4 rounded-lg border text-left transition-all ${
                   selectedPlan === "monthly" ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"
                 }`}

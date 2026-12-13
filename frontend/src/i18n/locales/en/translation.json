@@ -2341,7 +2341,8 @@
       "fightLine": "Trains your boxing, round by round.",
       "scLine": "Gets you fitter, faster and stronger.",
       "promoterLine": "Helps you build your name.",
-      "meetThem": "Let's go"
+      "meetThem": "Let's go",
+      "matchedCoach": "Picked to suit your {{style}} style. Tap another face to change."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter's been paid.",

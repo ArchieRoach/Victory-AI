@@ -1101,7 +1101,8 @@
       "fightLine": "Trenuje twój boks, runda po rundzie.",
       "scLine": "Robi cię sprawniejszym, szybszym i silniejszym.",
       "promoterLine": "Pomaga ci wyrobić sobie nazwisko.",
-      "meetThem": "Zaczynamy"
+      "meetThem": "Zaczynamy",
+      "matchedCoach": "Dobrany do Twojego stylu: {{style}}. Dotknij innej twarzy, aby zmienić."
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",

@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
 import { CoachPicker } from "@/components/CoachPicker";
+import { suggestedFightCoach } from "@/lib/coachMatch";
 
 
 // One icon set across the app (no emoji as icons): a lime line icon on the lighter surface.
@@ -449,6 +450,7 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
     promoter: { name: PROMOTER_NAMES[0], portrait: null },
   });
   const [loading, setLoading] = useState(false);
+  const [matchedId, setMatchedId] = useState(null);
   useEffect(() => {
     axios.get(`${API}/team/portraits`).then((r) => {
       setFaces(r.data);
@@ -457,9 +459,16 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
         const face = r.data[role]?.[0];
         return face ? { name: face.name || tm[role].name, portrait: face.id } : tm[role];
       };
-      setTeam((tm) => ({ ...tm, sc: firstFace("sc", tm), promoter: firstFace("promoter", tm) }));
+      // Ladder-style match: the coaching style they picked suggests a face (lib/coachMatch.js).
+      const match = suggestedFightCoach(partnerData.training_partner_style, r.data.fight);
+      setTeam((tm) => ({
+        ...tm,
+        fight: tm.fight.portrait || !match ? tm.fight : { name: tm.fight.name.trim() || match.name, portrait: match.id },
+        sc: firstFace("sc", tm), promoter: firstFace("promoter", tm),
+      }));
+      if (match) setMatchedId(match.id);
     }).catch(() => setFaces({}));
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (role) => (value) => setTeam((tm) => ({ ...tm, [role]: value }));
   const facesReady = faces && faces.fight?.length;
   const namesFor = (role, fallback) => (facesReady ? faces[role]?.map((f) => f.name).filter(Boolean).slice(0, 6) : null) || fallback;
@@ -485,7 +494,9 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
       <CoachPicker role="fight" value={team.fight} faces={facesReady ? faces.fight : (faces ? null : undefined)}
         names={namesFor("fight", FIGHT_NAMES)}
         onChange={set("fight")} nameTestId="partner-name-input"
-        line={introLine ? `${styleName}: "${introLine}"` : tx("ui.onboardingFlow.fightLine", "Trains your boxing, round by round.")} />
+        line={team.fight.portrait && team.fight.portrait === matchedId
+          ? tx("ui.onboardingFlow.matchedCoach", "Picked to suit your {{style}} style. Tap another face to change.", { style: styleName })
+          : introLine ? `${styleName}: "${introLine}"` : tx("ui.onboardingFlow.fightLine", "Trains your boxing, round by round.")} />
       <CoachPicker role="sc" value={team.sc} faces={facesReady ? faces.sc : (faces ? null : undefined)} names={namesFor("sc", SC_NAMES)} onChange={set("sc")}
         line={tx("ui.onboardingFlow.scLine", "Gets you fitter, faster and stronger.")} />
       <CoachPicker role="promoter" value={team.promoter} faces={facesReady ? faces.promoter : (faces ? null : undefined)} names={namesFor("promoter", PROMOTER_NAMES)} onChange={set("promoter")}
