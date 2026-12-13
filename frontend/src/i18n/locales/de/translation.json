@@ -1102,7 +1102,27 @@
       "scLine": "Macht dich fitter, schneller und stärker.",
       "promoterLine": "Hilft dir, dir einen Namen zu machen.",
       "meetThem": "Los geht's",
-      "matchedCoach": "Passend zu deinem Stil „{{style}}“ ausgewählt. Tippe auf ein anderes Gesicht, um zu wechseln."
+      "matchedCoach": "Passend zu deinem Stil „{{style}}“ ausgewählt. Tippe auf ein anderes Gesicht, um zu wechseln.",
+      "cmpChecked": "Geprüfte Techniken pro Runde",
+      "cmpCombos": "Kombos",
+      "cmpCombosAlone": "Du denkst sie dir aus",
+      "cmpCombosTeam": "Live angesagt",
+      "cmpWeak": "Schwachstellen",
+      "cmpWeakAlone": "Raten",
+      "cmpWeakTeam": "Nach jeder Runde gezeigt",
+      "cmpNext": "Nächstes Training",
+      "cmpNextAlone": "Selbst ausdenken",
+      "cmpNextTeam": "Auf dein Ziel zugeschnitten",
+      "cmpAlone": "Allein",
+      "cmpTeam": "Mit {{name}}",
+      "commitAria": "Diese Woche an {{days}} Tagen trainieren",
+      "commitDone": "Zugesagt",
+      "commitHolding": "Weiter halten…",
+      "commitHold": "Halten zum Zusagen",
+      "commitLine": "Ich trainiere diese Woche an {{days}} Tagen mit {{name}}",
+      "commitQuestion": "An wie vielen Tagen trainierst du diese Woche?",
+      "commitDays": "{{n}} Tage",
+      "commitChange": "Du kannst das jederzeit im Team-Tab ändern."
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",
@@ -1719,7 +1739,11 @@
       "keepMyFounderPrice": "Gründerpreis behalten",
       "keepMySubscription": "Abo behalten",
       "cancelling": "Wird gekündigt…",
-      "cancelAnyway": "Trotzdem kündigen"
+      "cancelAnyway": "Trotzdem kündigen",
+      "stayOfferTaken": "Erledigt. Halber Preis für deine nächsten 3 Monate.",
+      "stayOfferTitle": "Bevor du gehst: 3 Monate zum halben Preis",
+      "stayOfferLine": "Zahle {{price}} im Monat für die nächsten 3 Monate, danach wieder {{regular}}. Gleiches Pro, sonst ändert sich nichts. Du kannst weiterhin jederzeit kündigen.",
+      "stayOfferAccept": "Zum halben Preis bleiben"
     },
     "helpChat": {
       "couldnTSendThat": "Konnte nicht gesendet werden. Versuch es noch mal.",
@@ -2814,7 +2838,9 @@
       "welcomePro": "Du bist Pro. Los geht's!",
       "renewsUntilCancelled": "Dein Plan verlängert sich automatisch. Jederzeit in den Einstellungen kündbar.",
       "appleCharges": "Die Zahlung erfolgt über deine Apple-ID und verlängert sich, wenn du nicht mindestens 24 Stunden vor Ablauf kündigst.",
-      "subscribe": "Abonnieren"
+      "subscribe": "Abonnieren",
+      "planReadyDays": "{{name}} hat deinen {{days}}-Tage-Plan, um {{goal}}",
+      "planReady": "{{name}} hat deinen Plan, um {{goal}}"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Ranglisten konnten nicht geladen werden. Prüfe deine Verbindung.",

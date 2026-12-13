@@ -1102,7 +1102,27 @@
       "scLine": "يجعلك أكثر لياقة وسرعة وقوة.",
       "promoterLine": "يساعدك على صنع اسمك.",
       "meetThem": "هيا بنا",
-      "matchedCoach": "اخترناه ليناسب أسلوب {{style}}. اضغط على وجه آخر للتغيير."
+      "matchedCoach": "اخترناه ليناسب أسلوب {{style}}. اضغط على وجه آخر للتغيير.",
+      "cmpChecked": "التقنيات التي تُفحص في كل جولة",
+      "cmpCombos": "التركيبات",
+      "cmpCombosAlone": "تفكر فيها بنفسك",
+      "cmpCombosTeam": "تُنادى مباشرة",
+      "cmpWeak": "نقاط الضعف",
+      "cmpWeakAlone": "تخمين",
+      "cmpWeakTeam": "تظهر بعد كل جولة",
+      "cmpNext": "الجلسة القادمة",
+      "cmpNextAlone": "ارتجال",
+      "cmpNextTeam": "مبنية على هدفك",
+      "cmpAlone": "بمفردك",
+      "cmpTeam": "مع {{name}}",
+      "commitAria": "ألتزم بالتدريب {{days}} أيام هذا الأسبوع",
+      "commitDone": "تم الالتزام",
+      "commitHolding": "استمر بالضغط…",
+      "commitHold": "اضغط مطولًا للالتزام",
+      "commitLine": "سأتدرب {{days}} أيام هذا الأسبوع مع {{name}}",
+      "commitQuestion": "كم يومًا ستتدرب هذا الأسبوع؟",
+      "commitDays": "{{n}} أيام",
+      "commitChange": "يمكنك تغييره في أي وقت من تبويب الفريق."
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",
@@ -1719,7 +1739,11 @@
       "keepMyFounderPrice": "احتفظ بسعر المؤسس",
       "keepMySubscription": "احتفظ باشتراكي",
       "cancelling": "جارٍ الإلغاء…",
-      "cancelAnyway": "ألغِ على أي حال"
+      "cancelAnyway": "ألغِ على أي حال",
+      "stayOfferTaken": "تم. نصف السعر لأشهرك الثلاثة القادمة.",
+      "stayOfferTitle": "قبل أن تغادر: نصف السعر لمدة 3 أشهر",
+      "stayOfferLine": "ادفع {{price}} شهريًا للأشهر الثلاثة القادمة، ثم {{regular}} مجددًا. نفس Pro، ولا يتغير شيء آخر. لا يزال بإمكانك الإلغاء في أي وقت.",
+      "stayOfferAccept": "ابقَ بنصف السعر"
     },
     "helpChat": {
       "couldnTSendThat": "تعذّر الإرسال. حاول مرة أخرى.",
@@ -2814,7 +2838,9 @@
       "welcomePro": "أصبحت Pro. هيا بنا!",
       "renewsUntilCancelled": "تتجدد خطتك تلقائيًا. ألغِ في أي وقت من الإعدادات.",
       "appleCharges": "يُخصم الدفع من حساب Apple ID الخاص بك ويتجدد ما لم تُلغِه قبل 24 ساعة على الأقل من نهاية الفترة.",
-      "subscribe": "اشترك"
+      "subscribe": "اشترك",
+      "planReadyDays": "{{name}} جهّز خطتك لـ {{days}} أيام من أجل {{goal}}",
+      "planReady": "{{name}} جهّز خطتك من أجل {{goal}}"
     },
     "rankBoard": {
       "couldNotLoadRanks": "تعذّر تحميل التصنيفات. تحقق من اتصالك.",

@@ -1740,7 +1740,11 @@
       "keepMyFounderPrice": "Keep my founder price",
       "keepMySubscription": "Keep my subscription",
       "cancelling": "Cancelling…",
-      "cancelAnyway": "Cancel anyway"
+      "cancelAnyway": "Cancel anyway",
+      "stayOfferTaken": "Done. Half price for your next 3 months.",
+      "stayOfferTitle": "Before you go: half price for 3 months",
+      "stayOfferLine": "Pay {{price}} a month for your next 3 months, then {{regular}} again. Same Pro, nothing else changes. You can still cancel any time.",
+      "stayOfferAccept": "Stay for half price"
     },
     "blockedAccountsPage": {
       "couldnTLoadBlocked": "Couldn't load blocked accounts.",
@@ -2342,7 +2346,27 @@
       "scLine": "Gets you fitter, faster and stronger.",
       "promoterLine": "Helps you build your name.",
       "meetThem": "Let's go",
-      "matchedCoach": "Picked to suit your {{style}} style. Tap another face to change."
+      "matchedCoach": "Picked to suit your {{style}} style. Tap another face to change.",
+      "cmpChecked": "Techniques checked each round",
+      "cmpCombos": "Combos",
+      "cmpCombosAlone": "You think them up",
+      "cmpCombosTeam": "Called out live",
+      "cmpWeak": "Weak spots",
+      "cmpWeakAlone": "Guesswork",
+      "cmpWeakTeam": "Shown after every round",
+      "cmpNext": "Next session",
+      "cmpNextAlone": "Make it up",
+      "cmpNextTeam": "Built around your goal",
+      "cmpAlone": "On your own",
+      "cmpTeam": "With {{name}}",
+      "commitAria": "Commit to training {{days}} days this week",
+      "commitDone": "Committed",
+      "commitHolding": "Keep holding…",
+      "commitHold": "Hold to commit",
+      "commitLine": "I'll train {{days}} days this week with {{name}}",
+      "commitQuestion": "How many days will you train this week?",
+      "commitDays": "{{n}} days",
+      "commitChange": "You can change it any time on the Team tab."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter's been paid.",
@@ -2395,7 +2419,9 @@
       "welcomePro": "You're Pro. Let's go!",
       "renewsUntilCancelled": "Your plan renews automatically. Cancel anytime in Settings.",
       "appleCharges": "Payment is charged to your Apple ID and renews unless cancelled at least 24 hours before the period ends.",
-      "subscribe": "Subscribe"
+      "subscribe": "Subscribe",
+      "planReadyDays": "{{name}} has your {{days}}-day plan to {{goal}} ready",
+      "planReady": "{{name}} has your plan to {{goal}} ready"
     },
     "proApplyPage": {
       "sentWeLlCheck": "Sent! We'll check it and let you know.",

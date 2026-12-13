@@ -1102,7 +1102,27 @@
       "scLine": "让你更健康、更快、更强。",
       "promoterLine": "帮你打响名气。",
       "meetThem": "开始吧",
-      "matchedCoach": "按你的{{style}}风格挑选。点其他头像即可更换。"
+      "matchedCoach": "按你的{{style}}风格挑选。点其他头像即可更换。",
+      "cmpChecked": "每回合检查的技术数",
+      "cmpCombos": "组合拳",
+      "cmpCombosAlone": "自己想",
+      "cmpCombosTeam": "实时喊出",
+      "cmpWeak": "弱点",
+      "cmpWeakAlone": "靠猜",
+      "cmpWeakTeam": "每回合后显示",
+      "cmpNext": "下次训练",
+      "cmpNextAlone": "临时决定",
+      "cmpNextTeam": "按你的目标定制",
+      "cmpAlone": "自己练",
+      "cmpTeam": "和{{name}}一起",
+      "commitAria": "承诺本周训练{{days}}天",
+      "commitDone": "已承诺",
+      "commitHolding": "继续按住…",
+      "commitHold": "按住以承诺",
+      "commitLine": "本周我会和{{name}}训练{{days}}天",
+      "commitQuestion": "这周你会训练几天？",
+      "commitDays": "{{n}}天",
+      "commitChange": "你可以随时在团队页更改。"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -1719,7 +1739,11 @@
       "keepMyFounderPrice": "保留我的创始价",
       "keepMySubscription": "保留我的订阅",
       "cancelling": "正在取消…",
-      "cancelAnyway": "仍然取消"
+      "cancelAnyway": "仍然取消",
+      "stayOfferTaken": "好了。接下来3个月半价。",
+      "stayOfferTitle": "离开前：3个月半价",
+      "stayOfferLine": "接下来3个月每月{{price}}，之后恢复{{regular}}。Pro内容不变，其他也不变。你仍可随时取消。",
+      "stayOfferAccept": "半价留下"
     },
     "helpChat": {
       "couldnTSendThat": "无法发送，请重试。",
@@ -2814,7 +2838,9 @@
       "welcomePro": "你已开通 Pro，开练吧！",
       "renewsUntilCancelled": "套餐会自动续订，可随时在设置中取消。",
       "appleCharges": "费用将从你的 Apple ID 扣除，除非在当期结束前至少24小时取消，否则会自动续订。",
-      "subscribe": "订阅"
+      "subscribe": "订阅",
+      "planReadyDays": "{{name}}已为你准备好{{days}}天计划，助你{{goal}}",
+      "planReady": "{{name}}已为你准备好计划，助你{{goal}}"
     },
     "rankBoard": {
       "couldNotLoadRanks": "无法加载排名。请检查网络。",

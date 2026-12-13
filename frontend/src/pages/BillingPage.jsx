@@ -46,8 +46,25 @@ export default function BillingPage() {
     setBusy(false);
   };
 
+  // One honest stay offer for monthly members (backend: accept_stay_offer). Shown once, the same to
+  // everyone, with "Cancel anyway" still one tap away.
+  const offer = billing?.stay_offer;
+  const takeOffer = async () => {
+    setBusy(true);
+    try {
+      const { data } = await axios.post(`${API}/subscription/stay-offer`);
+      setBilling(data);
+      setStep("view");
+      analytics.capture("subscription_stay_offer_accepted", { percent_off: offer?.percent_off });
+      toast.success(tx("ui.billingPage.stayOfferTaken", "Done. Half price for your next 3 months."));
+    } catch (err) {
+      toast.error(err?.response?.data?.detail || tx("ui.billingPage.couldnTReachBilling", "Couldn't reach billing — try again"));
+    }
+    setBusy(false);
+  };
+
   const startCancel = () => {
-    analytics.capture("subscription_cancel_started", { founder: !!terms });
+    analytics.capture("subscription_cancel_started", { founder: !!terms, stay_offer: !!offer });
     setStep("confirm");
   };
 
@@ -148,15 +165,29 @@ export default function BillingPage() {
                 </div>
                 <p className="text-victory-muted text-xs">{tx("ui.billingPage.ifYouCancelYou", "If you cancel, you keep everything until")} {endsOn || tx("ui.billingPage.theEndOfThis", "the end of this period")}.</p>
               </>
+            ) : offer ? (
+              <div className="space-y-2" data-testid="stay-offer">
+                <p className="text-victory-text font-heading font-bold text-lg">{tx("ui.billingPage.stayOfferTitle", "Before you go: half price for 3 months")}</p>
+                <p className="text-victory-text text-sm">
+                  {tx("ui.billingPage.stayOfferLine", "Pay {{price}} a month for your next 3 months, then {{regular}} again. Same Pro, nothing else changes. You can still cancel any time.",
+                    { price: money(offer.price, billing.currency, true), regular: money(billing.regular_price, billing.currency, true) })}
+                </p>
+              </div>
             ) : (
               <p className="text-victory-text text-sm">
                 {tx("ui.billingPage.ifYouCancelYou2", "If you cancel, you keep access until")} {endsOn || tx("ui.billingPage.theEndOfThis", "the end of this period")}{tx("ui.billingPage.thenYourPlanStops", ", then your plan stops. Your training history stays.")}
               </p>
             )}
             <div className="grid gap-2">
-              <button onClick={keep} disabled={busy} className="victory-btn-primary disabled:opacity-50">
-                {terms ? tx("ui.billingPage.keepMyFounderPrice", "Keep my founder price") : tx("ui.billingPage.keepMySubscription", "Keep my subscription")}
-              </button>
+              {offer && !terms ? (
+                <button onClick={takeOffer} disabled={busy} className="victory-btn-primary disabled:opacity-50" data-testid="stay-offer-accept">
+                  {tx("ui.billingPage.stayOfferAccept", "Stay for half price")}
+                </button>
+              ) : (
+                <button onClick={keep} disabled={busy} className="victory-btn-primary disabled:opacity-50">
+                  {terms ? tx("ui.billingPage.keepMyFounderPrice", "Keep my founder price") : tx("ui.billingPage.keepMySubscription", "Keep my subscription")}
+                </button>
+              )}
               <button onClick={() => change("cancel")} disabled={busy} className="victory-btn-ghost min-h-[48px] text-sm disabled:opacity-50" data-testid="cancel-confirm-btn">
                 {busy ? tx("ui.billingPage.cancelling", "Cancelling…") : tx("ui.billingPage.cancelAnyway", "Cancel anyway")}
               </button>

@@ -2210,7 +2210,8 @@ async def _billing_summary(user: dict) -> dict:
     period_end = _sget(sub, "current_period_end") or _sget(item, "current_period_end")
     if period_end:
         out["current_period_end"] = datetime.fromtimestamp(period_end, tz=timezone.utc).isoformat()
-    if STRIPE_FOUNDERS_COUPON_ID and STRIPE_FOUNDERS_COUPON_ID in coupon_ids_on(sub):
+    coupons = coupon_ids_on(sub)
+    if STRIPE_FOUNDERS_COUPON_ID and STRIPE_FOUNDERS_COUPON_ID in coupons:
         try:
             pricing = founder_pricing(plan["price"], await _founder_coupon() or {})
         except Exception as e:
@@ -2219,7 +2220,58 @@ async def _billing_summary(user: dict) -> dict:
         if pricing:
             out["founder"] = pricing
             out["price"] = pricing["price"]
+    used = (await db.users.find_one({"user_id": user["user_id"]}, {"stay_offer_used_at": 1}) or {}).get("stay_offer_used_at")
+    if (local.get("plan_id") or "monthly") == "monthly" and not coupons and not used \
+            and out["status"] in ("active", "trialing"):
+        out["stay_offer"] = {"percent_off": STAY_OFFER_PERCENT, "months": STAY_OFFER_MONTHS,
+                             "price": round(plan["price"] * (100 - STAY_OFFER_PERCENT) / 100, 2)}
     return out
+
+
+# Goal: keep monthly subscribers who were about to leave (cancellation is where most revenue
+#   quietly goes).
+# Psychology: loss aversion plus a lower price at the exact moment of doubt; offered once, the
+#   same to everyone, so it never feels like haggling or a trick.
+# Design: one honest offer on the cancel screen (half price for 3 months, then the normal price,
+#   said plainly), with "Cancel anyway" still one tap away (UK rules: leaving must stay easy).
+#   Monthly plans only, never on top of another discount, and only once per person. Half price
+#   stays well above what a member costs us to run, and isn't so deep it cheapens Pro.
+STAY_OFFER_PERCENT = 50
+STAY_OFFER_MONTHS = 3
+STAY_OFFER_COUPON_ID = os.environ.get("STRIPE_STAY_COUPON_ID", "victory_stay_50_3m").strip()
+
+
+async def _stay_coupon_id() -> str:
+    try:
+        await asyncio.to_thread(stripe_lib.Coupon.retrieve, STAY_OFFER_COUPON_ID)
+    except Exception:
+        await asyncio.to_thread(stripe_lib.Coupon.create, id=STAY_OFFER_COUPON_ID, percent_off=STAY_OFFER_PERCENT,
+                                duration="repeating", duration_in_months=STAY_OFFER_MONTHS,
+                                name=f"Stay offer: {STAY_OFFER_PERCENT}% off {STAY_OFFER_MONTHS} months")
+    return STAY_OFFER_COUPON_ID
+
+
+@api_router.post("/subscription/stay-offer")
+async def accept_stay_offer(user: dict = Depends(get_current_user)):
+    if _rate_limited(f"stay_offer:{user['user_id']}", 5, 60):
+        raise HTTPException(429, "Too many attempts — try again in a minute")
+    summary = await _billing_summary(user)
+    if not summary.get("stay_offer") or not summary.get("manageable"):
+        raise HTTPException(400, "This offer isn't available on your plan")
+    local = await db.subscriptions.find_one({"user_id": user["user_id"]}, {"subscription_id": 1})
+    sub_id = (local or {}).get("subscription_id") or ""
+    try:
+        coupon = await _stay_coupon_id()
+        await asyncio.to_thread(stripe_lib.Subscription.modify, sub_id, cancel_at_period_end=False,
+                                discounts=[{"coupon": coupon}])
+    except Exception as e:
+        logger.error(f"Stay offer failed for {sub_id}: {_redact(e)}")
+        raise HTTPException(502, "Couldn't reach billing — try again in a moment")
+    now = datetime.now(timezone.utc).isoformat()
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"stay_offer_used_at": now}})
+    await db.subscriptions.update_one({"subscription_id": sub_id}, {"$set": {"cancel_at_period_end": False,
+                                                                         "stay_offer_accepted_at": now}})
+    return await _billing_summary(user)
 
 
 @api_router.get("/subscription/billing")

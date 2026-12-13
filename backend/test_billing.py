@@ -27,15 +27,27 @@ class FakeSubscription:
         return {"id": sub_id, "status": "active", "current_period_end": 1790000000, **STATE}
 
     @staticmethod
-    def modify(sub_id, cancel_at_period_end):
+    def modify(sub_id, cancel_at_period_end, discounts=None):
         calls.append(("modify", sub_id, cancel_at_period_end))
         STATE["cancel_at_period_end"] = cancel_at_period_end
+        if discounts is not None:
+            calls.append(("discounts", sub_id, discounts))
+            STATE["discounts"] = [{"source": {"coupon": d["coupon"], "type": "coupon"}} for d in discounts]
 
 
 class FakeCoupon:
+    created = []
+
     @staticmethod
     def retrieve(cid):
+        if cid == "victory_stay_50_3m" and not FakeCoupon.created:
+            raise RuntimeError("No such coupon")
         return {"id": cid, "percent_off": 40, "amount_off": None, "duration": "forever", "duration_in_months": None}
+
+    @staticmethod
+    def create(**params):
+        FakeCoupon.created.append(params)
+        return params
 
 
 PROMO = {"redeemed": 0}
@@ -99,6 +111,29 @@ def test_non_founder_gets_no_lifetime_claim():
     STATE["discounts"] = []
     b = client.get("/api/subscription/billing").json()
     assert b["founder"] is None and b["price"] == 7.99
+
+
+def test_monthly_member_gets_one_honest_stay_offer():
+    STATE["discounts"] = []
+    STATE["cancel_at_period_end"] = True
+    b = client.get("/api/subscription/billing").json()
+    assert b["stay_offer"]["percent_off"] == 50 and b["stay_offer"]["months"] == 3
+    assert abs(b["stay_offer"]["price"] - 4.0) < 0.02
+
+    r = client.post("/api/subscription/stay-offer")
+    assert r.status_code == 200, r.text
+    assert FakeCoupon.created[-1]["percent_off"] == 50 and FakeCoupon.created[-1]["duration_in_months"] == 3
+    assert calls[-1] == ("discounts", "sub_123", [{"coupon": "victory_stay_50_3m"}])
+    assert r.json()["cancel_at_period_end"] is False, "taking the offer keeps the subscription"
+    assert "stay_offer" not in r.json()
+    assert client.post("/api/subscription/stay-offer").status_code == 400, "only once"
+
+    run(server.db.users.update_one({"user_id": "u1"}, {"$unset": {"stay_offer_used_at": ""}}))
+    STATE["discounts"] = []
+    run(server.db.subscriptions.update_one({"user_id": "u1"}, {"$set": {"plan_id": "annual"}}))
+    assert "stay_offer" not in client.get("/api/subscription/billing").json(), "monthly plans only"
+    run(server.db.subscriptions.update_one({"user_id": "u1"}, {"$set": {"plan_id": "monthly"}}))
+    STATE["cancel_at_period_end"] = False
 
 
 def test_no_subscription():
