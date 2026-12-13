@@ -1122,7 +1122,12 @@
       "commitLine": "Entrenaré {{days}} días esta semana con {{name}}",
       "commitQuestion": "¿Cuántos días entrenarás esta semana?",
       "commitDays": "{{n}} días",
-      "commitChange": "Puedes cambiarlo cuando quieras en la pestaña Equipo."
+      "commitChange": "Puedes cambiarlo cuando quieras en la pestaña Equipo.",
+      "saveFight": "Preparando a {{name}} con tu estilo y tu enfoque",
+      "saveTeam": "Guardando las caras y los nombres de tu equipo",
+      "savePlan": "Cargando tu plan",
+      "builtFromAnswers": "Hecho con tus {{n}} respuestas",
+      "openLoop": "0 de {{days}} hechos. Tras el asalto 1 con vídeo, {{name}} te muestra tu punto más fuerte."
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",

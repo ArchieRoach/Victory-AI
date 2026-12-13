@@ -1122,7 +1122,12 @@
       "commitLine": "今週は{{name}}と{{days}}日練習します",
       "commitQuestion": "今週は何日練習しますか？",
       "commitDays": "{{n}}日",
-      "commitChange": "チームタブでいつでも変更できます。"
+      "commitChange": "チームタブでいつでも変更できます。",
+      "saveFight": "{{name}}をあなたのスタイルと重点に合わせて設定中",
+      "saveTeam": "チームの顔と名前を保存中",
+      "savePlan": "プランを読み込み中",
+      "builtFromAnswers": "あなたの{{n}}個の回答から作成",
+      "openLoop": "{{days}}回中0回完了。動画ありでラウンド1を終えると、{{name}}があなたの一番の強みを見せます。"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",

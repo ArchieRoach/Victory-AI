@@ -1122,7 +1122,12 @@
       "commitLine": "Ich trainiere diese Woche an {{days}} Tagen mit {{name}}",
       "commitQuestion": "An wie vielen Tagen trainierst du diese Woche?",
       "commitDays": "{{n}} Tage",
-      "commitChange": "Du kannst das jederzeit im Team-Tab ändern."
+      "commitChange": "Du kannst das jederzeit im Team-Tab ändern.",
+      "saveFight": "{{name}} wird auf deinen Stil und Fokus eingestellt",
+      "saveTeam": "Gesichter und Namen deines Teams werden gespeichert",
+      "savePlan": "Dein Plan wird geladen",
+      "builtFromAnswers": "Aus deinen {{n}} Antworten gebaut",
+      "openLoop": "0 von {{days}} erledigt. Nach Runde 1 mit Video zeigt dir {{name}} deine größte Stärke."
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",

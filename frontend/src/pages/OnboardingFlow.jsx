@@ -147,6 +147,8 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         { value: "3_plus_years", label: t("onboarding.experience_level.3_plus_years"), icon: Trophy },
       ],
     },
+    // Hick's law: every extra option slows the choice. Six of the most-picked names plus
+    // "Someone else" keeps it one glance; anyone else can still be typed.
     {
       id: "favorite_fighter",
       question: t("onboarding.favorite_fighter.question"),
@@ -158,10 +160,6 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         { value: "Terence Crawford", get label() { return tx("ui.onboardingFlow.terenceCrawford", "Terence Crawford"); } },
         { value: "Usyk", get label() { return tx("ui.onboardingFlow.usyk", "Usyk"); } },
         { value: "Canelo Alvarez", get label() { return tx("ui.onboardingFlow.caneloAlvarez", "Canelo Alvarez"); } },
-        { value: "Manny Pacquiao", get label() { return tx("ui.onboardingFlow.mannyPacquiao", "Manny Pacquiao"); } },
-        { value: "Artur Beterbiev", get label() { return tx("ui.onboardingFlow.arturBeterbiev", "Artur Beterbiev"); } },
-        { value: "Dmitry Bivol", get label() { return tx("ui.onboardingFlow.dmitryBivol", "Dmitry Bivol"); } },
-        { value: "Roberto Duran", get label() { return tx("ui.onboardingFlow.robertoDuran", "Roberto Duran"); } },
         { value: OTHER_FIGHTER, label: t("onboarding.favorite_fighter.other", "Someone else") },
       ],
     },
@@ -451,6 +449,7 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
     promoter: { name: PROMOTER_NAMES[0], portrait: null },
   });
   const [loading, setLoading] = useState(false);
+  const [doneSteps, setDoneSteps] = useState(0);
   const [matchedId, setMatchedId] = useState(null);
   useEffect(() => {
     axios.get(`${API}/team/portraits`).then((r) => {
@@ -483,7 +482,8 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
   const finish = async () => {
     if (!team.fight.name.trim()) { toast.error(t("onboarding.naming.errorName")); return; }
     setLoading(true);
-    try { await onComplete(team); } finally { setLoading(false); }
+    setDoneSteps(0);
+    try { await onComplete(team, setDoneSteps); } finally { setLoading(false); }
   };
 
   return (
@@ -502,6 +502,7 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
         line={tx("ui.onboardingFlow.scLine", "Gets you fitter, faster and stronger.")} />
       <CoachPicker role="promoter" value={team.promoter} faces={facesReady ? faces.promoter : (faces ? null : undefined)} names={namesFor("promoter", PROMOTER_NAMES)} onChange={set("promoter")}
         line={tx("ui.onboardingFlow.promoterLine", "Helps you build your name.")} />
+      {loading && <SavingSteps done={doneSteps} name={team.fight.name.trim()} />}
       <button onClick={finish} disabled={!ready || loading} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="complete-partner">
         {loading ? <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
           : <>{tx("ui.onboardingFlow.meetThem", "Let's go")}<ChevronRight className="w-5 h-5" /></>}
@@ -509,6 +510,27 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
     </div>
   );
 };
+
+// Labor illusion, kept honest: people value work they can see being done. These are the three
+// real saves that run when you tap "Let's go", ticked off as each one actually finishes. No
+// fake "analysing" steps and no added waiting.
+const SAVE_STEPS = [
+  { key: "partner", label: (name) => tx("ui.onboardingFlow.saveFight", "Setting up {{name}} with your style and focus", { name }) },
+  { key: "team", label: () => tx("ui.onboardingFlow.saveTeam", "Saving your team's faces and names") },
+  { key: "plan", label: () => tx("ui.onboardingFlow.savePlan", "Loading your plan") },
+];
+
+const SavingSteps = ({ done, name }) => (
+  <ol className="victory-card p-4 space-y-2 text-sm" data-testid="saving-steps" aria-live="polite">
+    {SAVE_STEPS.map((step, i) => (
+      <li key={step.key} className={`flex items-center gap-2 ${i < done ? "text-victory-text" : "text-victory-muted"}`}>
+        {i < done ? <Check className="w-4 h-4 text-victory-lime shrink-0" />
+          : <span className={`w-4 h-4 shrink-0 rounded-full border-2 ${i === done ? "border-victory-lime border-t-transparent animate-spin" : "border-victory-border"}`} />}
+        {step.label(name)}
+      </li>
+    ))}
+  </ol>
+);
 
 const FIGHT_NAMES = ["Coach", "Champ", "Ace", "Iron", "Duke", "Pops"];
 const SC_NAMES = ["Dre", "Kai", "Jas", "Mo"];
@@ -606,7 +628,7 @@ const CommitHold = ({ days, partnerName, onDone }) => {
   );
 };
 
-export const YourPlanScreen = ({ partnerName, answers, onNext }) => {
+export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }) => {
   const name = partnerName || "your partner";
   const plan = planLines(answers, partnerName || "Your partner");
   const [days, setDays] = useState(3);
@@ -618,7 +640,11 @@ export const YourPlanScreen = ({ partnerName, answers, onNext }) => {
   return (
     <div className="animate-fade-in space-y-5" data-testid="your-plan">
       <div>
-        <p className="section-label">{tx("ui.onboardingFlow.ready", "Ready")}</p>
+        {/* Investment (the honest side of sunk cost): name the real work they've put in, so the
+            plan reads as theirs. A true count of their answers, never padded. */}
+        <p className="section-label" data-testid="answer-count">{answerCount > 0
+          ? tx("ui.onboardingFlow.builtFromAnswers", "Built from your {{n}} answers", { n: answerCount })
+          : tx("ui.onboardingFlow.ready", "Ready")}</p>
         <h1 className="text-2xl font-heading font-extrabold text-victory-text leading-tight">{plan.headline}</h1>
       </div>
       <ol className="space-y-3">
@@ -641,6 +667,14 @@ export const YourPlanScreen = ({ partnerName, answers, onNext }) => {
           ))}
         </div>
         <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.commitLine", "I'll train {{days}} days this week with {{name}}", { days, name })}</p>
+        {/* Zeigarnik effect: an open, visible "0 of 3" stays on your mind until it's done; the same
+            count shows on the Team tab. Curiosity gap: one true thing round 1 will tell you. */}
+        <div className="flex items-center gap-3" data-testid="open-loop">
+          <div className="flex gap-1.5" aria-hidden="true">
+            {Array.from({ length: days }, (_, i) => <span key={i} className="w-3 h-3 rounded-full border-2 border-victory-border" />)}
+          </div>
+          <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.openLoop", "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area.", { days, name })}</p>
+        </div>
         <CommitHold days={days} partnerName={name} onDone={commit} />
         <p className="text-victory-muted text-xs">{tx("ui.onboardingFlow.commitChange", "You can change it any time on the Team tab.")}</p>
       </section>
@@ -718,13 +752,16 @@ export default function OnboardingFlow() {
   const totalQuestions = 4;
   const totalPartnerSteps = 2;
 
+  // Goal gradient: people speed up as the finish gets closer, and a bar that starts at zero
+  // feels like a long road. Signing up really is the first step, so the bar starts with it
+  // counted (endowed progress), never with made-up credit.
   const getProgress = () => {
-    if (phase === "birth_date") return 2;
-    if (phase === "affirmation") return 5;
-    if (phase === "why_hook") return 10 + (currentQuestion / totalQuestions) * 40;
-    if (phase === "personalized") return 55;
-    if (phase === "partner") return 60 + (currentPartnerStep / totalPartnerSteps) * 25;
-    if (phase === "naming") return 95;
+    if (phase === "birth_date") return 10;
+    if (phase === "affirmation") return 14;
+    if (phase === "why_hook") return 18 + (currentQuestion / totalQuestions) * 36;
+    if (phase === "personalized") return 58;
+    if (phase === "partner") return 62 + (currentPartnerStep / totalPartnerSteps) * 24;
+    if (phase === "naming") return 90;
     if (phase === "your_plan") return 100;
     return 100;
   };
@@ -775,7 +812,7 @@ export default function OnboardingFlow() {
     setPhase(back.phase);
   };
 
-  const handlePartnerComplete = async (team) => {
+  const handlePartnerComplete = async (team, onStep = () => {}) => {
     const name = team.fight.name.trim();
     try {
       await axios.post(
@@ -788,6 +825,7 @@ export default function OnboardingFlow() {
         },
         { withCredentials: true }
       );
+      onStep(1);
       // The faces and names picked on "Meet your team". If the faces never loaded, the Fight Coach
       // gets a drawn picture as before.
       await axios.put(`${API}/team`, {
@@ -795,6 +833,7 @@ export default function OnboardingFlow() {
         sc: { name: team.sc.name.trim(), portrait: team.sc.portrait || null },
         promoter: { name: team.promoter.name.trim(), portrait: team.promoter.portrait || null },
       }).catch(() => {});
+      onStep(2);
       if (!team.fight.portrait) {
         axios.post(`${API}/onboarding/generate-avatar`, { favorite_fighter: answers.favorite_fighter }, { withCredentials: true }).catch(() => {});
       }
@@ -802,6 +841,7 @@ export default function OnboardingFlow() {
       sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
       setCreatedPartnerName(name);
       await handlePlanBuildingComplete();
+      onStep(3);
     } catch (e) {
       toast.error(t("onboarding.failedPartner"));
     }
@@ -890,6 +930,8 @@ export default function OnboardingFlow() {
 
         {phase === "your_plan" && (
           <YourPlanScreen partnerName={createdPartnerName} answers={answers}
+            answerCount={Object.values(answers).filter(Boolean).length
+              + Object.values(partnerData).filter((v) => (Array.isArray(v) ? v.length : v)).length}
             onNext={() => navigate("/paywall", { replace: true })} />
         )}
 

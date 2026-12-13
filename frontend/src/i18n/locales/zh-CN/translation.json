@@ -1122,7 +1122,12 @@
       "commitLine": "本周我会和{{name}}训练{{days}}天",
       "commitQuestion": "这周你会训练几天？",
       "commitDays": "{{n}}天",
-      "commitChange": "你可以随时在团队页更改。"
+      "commitChange": "你可以随时在团队页更改。",
+      "saveFight": "正在按你的风格和重点设置{{name}}",
+      "saveTeam": "正在保存你团队的头像和名字",
+      "savePlan": "正在加载你的计划",
+      "builtFromAnswers": "根据你的{{n}}个回答制定",
+      "openLoop": "已完成 0/{{days}}。开视频打完第 1 回合后，{{name}}会告诉你最强的方面。"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
