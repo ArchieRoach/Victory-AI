@@ -1101,7 +1101,8 @@
       "fightLine": "Entraîne ta boxe, round après round.",
       "scLine": "Te rend plus en forme, plus rapide et plus fort.",
       "promoterLine": "T'aide à te faire un nom.",
-      "meetThem": "C'est parti"
+      "meetThem": "C'est parti",
+      "matchedCoach": "Choisi pour ton style {{style}}. Touche un autre visage pour changer."
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",

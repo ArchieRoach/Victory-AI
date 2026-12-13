@@ -1101,7 +1101,8 @@
       "fightLine": "1ラウンドずつ、きみのボクシングを鍛える。",
       "scLine": "もっと体力をつけ、速く、強くする。",
       "promoterLine": "きみの名前を広めるのを手伝う。",
-      "meetThem": "はじめよう"
+      "meetThem": "はじめよう",
+      "matchedCoach": "{{style}}スタイルに合わせて選びました。別の顔をタップすると変更できます。"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",

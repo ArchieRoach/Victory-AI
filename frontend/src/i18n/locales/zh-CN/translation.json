@@ -1101,7 +1101,8 @@
       "fightLine": "一回合一回合地训练你的拳击。",
       "scLine": "让你更健康、更快、更强。",
       "promoterLine": "帮你打响名气。",
-      "meetThem": "开始吧"
+      "meetThem": "开始吧",
+      "matchedCoach": "按你的{{style}}风格挑选。点其他头像即可更换。"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",

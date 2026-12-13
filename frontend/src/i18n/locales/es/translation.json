@@ -1101,7 +1101,8 @@
       "fightLine": "Entrena tu boxeo, asalto a asalto.",
       "scLine": "Te pone más en forma, más rápido y más fuerte.",
       "promoterLine": "Te ayuda a hacerte un nombre.",
-      "meetThem": "Vamos"
+      "meetThem": "Vamos",
+      "matchedCoach": "Elegido para tu estilo {{style}}. Toca otra cara para cambiarlo."
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",

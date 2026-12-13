@@ -1101,7 +1101,8 @@
       "fightLine": "Trainiert dein Boxen, Runde für Runde.",
       "scLine": "Macht dich fitter, schneller und stärker.",
       "promoterLine": "Hilft dir, dir einen Namen zu machen.",
-      "meetThem": "Los geht's"
+      "meetThem": "Los geht's",
+      "matchedCoach": "Passend zu deinem Stil „{{style}}“ ausgewählt. Tippe auf ein anderes Gesicht, um zu wechseln."
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",
