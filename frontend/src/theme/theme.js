@@ -116,4 +116,12 @@ export function installTheme(doc = typeof document !== "undefined" ? document : 
     doc.head.prepend(el);
   }
   el.textContent = themeCss();
+  // Instant theme switch: when the phone flips light/dark, turn transitions off for one frame so
+  // every colour changes together instead of fading at different speeds.
+  const mq = doc.defaultView?.matchMedia?.("(prefers-color-scheme: dark)");
+  mq?.addEventListener?.("change", () => {
+    const root = doc.documentElement;
+    root.classList.add("theme-switching");
+    doc.defaultView.requestAnimationFrame(() => doc.defaultView.requestAnimationFrame(() => root.classList.remove("theme-switching")));
+  });
 }

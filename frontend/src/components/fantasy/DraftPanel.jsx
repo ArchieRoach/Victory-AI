@@ -68,7 +68,7 @@ export function DraftPanel({ card, me, service }) {
           </p>
         </div>
         <div className="h-1.5 rounded-full bg-victory-border overflow-hidden" aria-hidden="true">
-          <div className={`h-full rounded-full transition-[width] duration-300 ${check.overCap ? "bg-victory-danger" : "bg-victory-lime"}`} style={{ width: `${pct}%` }} />
+          <div className={`bar-fill h-full rounded-full ${check.overCap ? "bg-victory-danger" : "bg-victory-lime"}`} style={{ "--pct": pct }} />
         </div>
         {check.overCap && (
           <p className="text-victory-danger text-xs flex items-center gap-1.5" role="alert" data-testid="over-cap-warning">

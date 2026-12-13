@@ -289,7 +289,7 @@ export default function CreatePostPage() {
               <span>{uploadProgress}%</span>
             </div>
             <div className="h-1.5 bg-victory-border rounded-full overflow-hidden">
-              <div className="h-full bg-victory-lime rounded-full transition-all" style={{ width: `${uploadProgress}%` }} />
+              <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": uploadProgress }} />
             </div>
           </div>
         )}

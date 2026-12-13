@@ -519,3 +519,31 @@ html { scroll-padding-top: calc(env(safe-area-inset-top) + 72px); scroll-padding
 .field-error { color: rgb(var(--victory-danger)); font-size: 0.75rem; line-height: 1.35; }
 /* Disable on submit (BusyButton): a working button shows it's busy without changing size. */
 button[aria-busy="true"] { cursor: progress; opacity: 0.6; }
+
+/* Niche animation hacks (DESIGN.md §7): */
+/* Transform, not width: progress fills slide on the GPU instead of re-laying out the page each
+   frame. The fill is full width and slides in from the left (the track clips it), so its rounded
+   end keeps its shape. */
+.bar-fill { width: 100%; transform: translateX(calc(clamp(0, var(--pct, 0), 100) * 1% - 100%)); transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.bar-fill-linear { transition: transform 1s linear; }
+/* Shake on error: a field that turns invalid gives one short sideways shake, so the eye goes to it. */
+@keyframes field-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+[aria-invalid="true"] { animation: field-shake 300ms ease-out; }
+/* Directional slides: onboarding steps come in from the side you're moving towards. */
+@keyframes step-in-forward { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes step-in-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.step-in-forward { animation: step-in-forward 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.step-in-back { animation: step-in-back 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+/* Smooth height: auto. Folded sections (<details>) open and close smoothly where the browser
+   supports it, and simply snap where it doesn't. */
+:root { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: hidden; transition: block-size 250ms cubic-bezier(0.23, 1, 0.32, 1), content-visibility 250ms allow-discrete; }
+details[open]::details-content { block-size: auto; }
+/* Instant theme switch: when the phone flips light/dark, colours change at once instead of
+   every button fading at its own speed (theme.js adds this class for one frame). */
+.theme-switching, .theme-switching * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill { transition: none; }
+  [aria-invalid="true"], .step-in-forward, .step-in-back { animation: none; }
+  details::details-content { transition: none; }
+}

@@ -112,7 +112,7 @@ export function QuestList() {
 
           <p className="text-[12px] text-victory-muted">{tx("ui.questCard.reward", "Reward:")} {q.reward}.</p>
           <div className="h-2 rounded-full bg-victory-card-highlight overflow-hidden" role="progressbar" aria-valuenow={q.pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${q.name} mission progress`}>
-            <div className="h-full bg-victory-lime rounded-full transition-all" style={{ width: `${q.pct}%` }} />
+            <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": q.pct }} />
           </div>
           <ul className="flex flex-wrap gap-1.5">
             {q.members.map((m) => (

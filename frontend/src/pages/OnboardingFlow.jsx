@@ -43,7 +43,7 @@ const BirthDatePhase = ({ onNext }) => {
   };
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <div className="mb-6">
         <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{t("onboarding.birth_date.question")}</h1>
         <p className="text-victory-muted text-sm">{t("onboarding.birth_date.subtitle")}</p>
@@ -95,7 +95,7 @@ const RoundClip = () => {
 export const AffirmationPhase = ({ stats, onNext }) => {
   const { t } = useTranslation();
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <div className="text-center">
         <h1 className="text-2xl font-heading font-extrabold text-victory-text mb-2">
           {t("onboarding.affirmation.title")}
@@ -201,7 +201,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <div className="mb-6">
         <p className="text-victory-lime text-xs font-bold mb-2">
           {questionsLeft === 1
@@ -318,7 +318,7 @@ const PersonalizedAffirmation = ({ answers, onNext, onEdit }) => {
   const label = labelLines(answers);
 
   return (
-    <div className="animate-fade-in space-y-5">
+    <div className="space-y-5">
       {/* L: say it back as a question (NEPQ verbal cue first), O: it's not their fault. */}
       <div className="victory-card p-4 space-y-2 border-victory-border" data-testid="label-reflect">
         <p className="text-victory-text text-lg font-heading font-bold leading-snug">
@@ -395,7 +395,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
   };
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <div className="mb-6">
         <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{step.question}</h1>
         {step.subtitle && <p className="text-victory-muted text-sm">{step.subtitle}</p>}
@@ -503,7 +503,7 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
   };
 
   return (
-    <div className="animate-fade-in space-y-4" data-testid="team-setup">
+    <div className="space-y-4" data-testid="team-setup">
       <div className="text-center">
         <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.onboardingFlow.meetYourTeam", "Meet your team")}</h1>
         <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.meetYourTeamLine", "Three coaches, all yours. Pick a face and a name for each.")}</p>
@@ -635,7 +635,7 @@ const CommitHold = ({ days, partnerName, onDone }) => {
       onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !done) { e.preventDefault(); setDone(true); setProgress(1); haptic("success"); onDone(); } }}
       aria-label={tx("ui.onboardingFlow.commitAria", "Commit to training {{days}} days this week", { days })}
       className="relative w-full overflow-hidden rounded-xl min-h-[56px] bg-victory-card-highlight select-none touch-none">
-      <span className="absolute inset-y-0 left-0 bg-victory-lime" style={{ width: `${progress * 100}%` }} />
+      <span className="bar-fill absolute inset-y-0 left-0 bg-victory-lime" style={{ "--pct": progress * 100 }} />
       <span className={`relative font-heading font-bold ${progress > 0.5 ? "text-victory-bg" : "text-victory-text"}`}>
         {done ? <span className="inline-flex items-center gap-2">
             <Check className="w-5 h-5" style={{ transform: `scale(${0.5 + 0.5 * tickScale})`, opacity: Math.min(1, tickScale * 2) }} aria-hidden="true" />
@@ -658,7 +658,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
     setTimeout(onNext, 450);
   };
   return (
-    <div className="animate-fade-in space-y-5" data-testid="your-plan">
+    <div className="space-y-5" data-testid="your-plan">
       <div>
         {/* Investment (the honest side of sunk cost): name the real work they've put in, so the
             plan reads as theirs. A true count of their answers, never padded. */}
@@ -721,6 +721,9 @@ export default function OnboardingFlow() {
   const { t } = useTranslation();
 
   const [phase, setPhase] = useState("birth_date");
+  // Directional slides: forward steps come in from the right, Back brings the last one in from
+  // the left, so the flow moves the way your thumb thinks it does.
+  const goingBack = useRef(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [currentPartnerStep, setCurrentPartnerStep] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -825,10 +828,19 @@ export default function OnboardingFlow() {
   };
 
 
+  // The slide direction is decided once per step, when the step changes.
+  const stepKey = `${phase}-${currentQuestion}-${currentPartnerStep}`;
+  const step = useRef({ key: stepKey, cls: "step-in-forward" });
+  if (step.current.key !== stepKey) {
+    step.current = { key: stepKey, cls: goingBack.current ? "step-in-back" : "step-in-forward" };
+    goingBack.current = false;
+  }
+
   const back = submittingAnswers ? null
     : previousStep({ phase, currentQuestion, currentPartnerStep }, { totalQuestions, totalPartnerSteps });
   const goBack = () => {
     if (!back) return;
+    goingBack.current = true;
     if (back.currentQuestion !== undefined) setCurrentQuestion(back.currentQuestion);
     if (back.currentPartnerStep !== undefined) setCurrentPartnerStep(back.currentPartnerStep);
     setPhase(back.phase);
@@ -900,7 +912,8 @@ export default function OnboardingFlow() {
         </header>
       )}
 
-      <main className="flex-1 p-6 overflow-y-auto">
+      <main className="flex-1 p-6 overflow-y-auto overflow-x-hidden">
+        <div key={stepKey} className={step.current.cls}>
         {phase === "birth_date" && (
           <BirthDatePhase
             onNext={(birthDate) => {
@@ -957,6 +970,7 @@ export default function OnboardingFlow() {
             onNext={() => navigate("/paywall", { replace: true })} />
         )}
 
+        </div>
       </main>
     </div>
   );

@@ -30,8 +30,8 @@ function UsageBanner({ usage, onUpgrade }) {
         </div>
         <div className="h-1 bg-victory-border rounded-full overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all ${low ? "bg-victory-danger" : "bg-victory-lime"}`}
-            style={{ width: `${pct}%` }}
+            className={`bar-fill h-full rounded-full ${low ? "bg-victory-danger" : "bg-victory-lime"}`}
+            style={{ "--pct": pct }}
           />
         </div>
       </div>

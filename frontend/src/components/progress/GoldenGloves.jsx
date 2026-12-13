@@ -57,7 +57,7 @@ export function GoldenGloves() {
         <>
           <div className="h-2 rounded-full bg-victory-card-highlight overflow-hidden" role="progressbar"
             aria-valuenow={g.pct} aria-valuemin={0} aria-valuemax={100} aria-label={tx("ui.goldenGloves.goldenGlovesProgress", "Golden Gloves progress")}>
-            <div className="h-full bg-victory-lime rounded-full transition-all" style={{ width: `${g.pct}%` }} />
+            <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": g.pct }} />
           </div>
           <div className="flex justify-between text-[11px] text-victory-muted">
             <span><span className="font-mono text-victory-text">{g.verified_hours}</span> / {g.target_hours} {tx("ui.goldenGloves.provenHours", "proven hours")}</span>
