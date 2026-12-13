@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { API } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { tx } from "@/i18n/tx";
+import { BusyButton } from "@/components/BusyButton";
 
 // Scanned from the QR poster on a gym wall. Only the code is sent: no GPS, no location saved.
 export default function CheckinPage() {
@@ -53,7 +54,7 @@ export default function CheckinPage() {
           <div className="victory-card p-6 space-y-3">
             <p className="text-victory-text font-heading font-bold">{tx("ui.checkinPage.youReAt", "You're at")} {res.gym}</p>
             <p className="text-victory-muted text-sm">{tx("ui.checkinPage.checkInsCountFor", "Check-ins count for members.")} {res.can_join ? tx("ui.checkinPage.joinToFightFor", "Join to fight for this gym.") : tx("ui.checkinPage.askTheGymFor", "Ask the gym for an invite code.")}</p>
-            {res.can_join && <button className="victory-btn-primary" onClick={join}>{tx("ui.checkinPage.join", "Join")} {res.gym}</button>}
+            {res.can_join && <BusyButton className="victory-btn-primary" onClick={join}>{tx("ui.checkinPage.join", "Join")} {res.gym}</BusyButton>}
           </div>
         )}
       </main>

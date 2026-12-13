@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { API } from "@/App";
 import { nextUnlockLine } from "@/lib/unlocks";
 import { tx } from "@/i18n/tx";
+import { BusyButton } from "@/components/BusyButton";
 
 // One line about what's coming next: a reason to come back, without showing it all at once.
 export function NextUnlock({ next }) {
@@ -37,8 +38,8 @@ export function TipForNewcomer() {
       <p className="text-[11px] text-victory-muted">{tip.from}</p>
       {!done && (
         <div className="flex gap-2">
-          <button className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-1.5" onClick={() => send("helpful")}><ThumbsUp className="w-3.5 h-3.5" /> {tx("ui.newcomerCards.helpful", "Helpful")}</button>
-          <button className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-1.5" onClick={() => send("report")} aria-label={tx("ui.newcomerCards.reportThisTip", "Report this tip")}><Flag className="w-3.5 h-3.5" /></button>
+          <BusyButton className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-1.5" onClick={() => send("helpful")}><ThumbsUp className="w-3.5 h-3.5" /> {tx("ui.newcomerCards.helpful", "Helpful")}</BusyButton>
+          <BusyButton className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-1.5" onClick={() => send("report")} aria-label={tx("ui.newcomerCards.reportThisTip", "Report this tip")}><Flag className="w-3.5 h-3.5" /></BusyButton>
         </div>
       )}
     </section>

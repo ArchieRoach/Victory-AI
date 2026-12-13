@@ -10,6 +10,7 @@ import { formatDistanceToNow } from "date-fns";
 import { DIMENSION_RUBRICS } from "@/pages/ScorePage";
 import { ReviewPromptModal, canShowReviewPrompt, reviewPromptAvailable } from "@/components/ReviewPromptModal";
 import { tx } from "@/i18n/tx";
+import { enterTo } from "@/lib/enterTo";
 
 const JUDGE_DIMENSIONS = [
   "Jab", "Cross", "Left Hook", "Right Hook",
@@ -229,6 +230,7 @@ export default function CompetitionDetailPage() {
                 <input
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
+                  onKeyDown={enterTo(submitVote, submitting)} enterKeyHint="send"
                   placeholder={t("compete.commentPlaceholder")}
                   className="victory-input flex-1 text-sm"
                   maxLength={200}

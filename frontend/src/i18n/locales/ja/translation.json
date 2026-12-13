@@ -3296,7 +3296,8 @@
       "serverUrl": "サーバーURL（rtmp://…）",
       "keepKey": "保存済みのキーを使う場合は空欄のまま",
       "pasteKey": "ストリームキーを貼り付け",
-      "save": "保存"
+      "save": "保存",
+      "badUrl": "サーバーURLではないようです。rtmp:// または rtmps:// で始まる必要があります"
     },
     "teamCards": {
       "yourTeam": "あなたのチーム"

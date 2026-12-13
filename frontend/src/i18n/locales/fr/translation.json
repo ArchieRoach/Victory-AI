@@ -3296,7 +3296,8 @@
       "serverUrl": "URL du serveur (rtmp://…)",
       "keepKey": "Laisse vide pour garder la clé enregistrée",
       "pasteKey": "Colle ta clé de flux",
-      "save": "Enregistrer"
+      "save": "Enregistrer",
+      "badUrl": "Ça ne ressemble pas à une URL de serveur. Elle doit commencer par rtmp:// ou rtmps://"
     },
     "teamCards": {
       "yourTeam": "Ton équipe"

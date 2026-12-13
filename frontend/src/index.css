@@ -508,3 +508,14 @@ img[src*="image.pollinations.ai/prompt"]:not([src*="transparent=true"]) {
 @media (prefers-reduced-motion: reduce) {
   .icon-swap-item, .rolling-strip { transition: none; }
 }
+
+/* Niche design hacks (DESIGN.md §7): */
+/* Scroll margin: anything scrolled into view (a field with an error, a #link) stops below the
+   sticky header and above the bottom nav instead of hiding under them. */
+html { scroll-padding-top: calc(env(safe-area-inset-top) + 72px); scroll-padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
+/* Error states: a field marked aria-invalid shows it in the field itself, with the message under
+   it (.field-error), not only in a toast that disappears. */
+[aria-invalid="true"] { border-color: rgb(var(--victory-danger)); box-shadow: 0 0 0 2px rgb(var(--victory-danger) / 0.35); }
+.field-error { color: rgb(var(--victory-danger)); font-size: 0.75rem; line-height: 1.35; }
+/* Disable on submit (BusyButton): a working button shows it's busy without changing size. */
+button[aria-busy="true"] { cursor: progress; opacity: 0.6; }

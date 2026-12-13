@@ -303,6 +303,20 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
 - Tap areas are at least 48px (`touch-target`), even when the icon is small.
 - Animated transforms set `will-change: transform` while moving, so text doesn't shake.
 
+### Forms and sharing
+- Buttons that save, send or buy are `BusyButton`: they lock until the server answers (no double
+  submits).
+- A text box outside a `<form>` submits on Enter with `enterTo(action, blocked)` and an
+  `enterKeyHint`.
+- Validate on blur: no error while someone is still typing. After they leave the field, re-check
+  as they fix it. Show the error on the field (`aria-invalid="true"`) with a `.field-error` line
+  under it, not only a toast.
+- The page background is painted in `index.html` before any CSS loads (no theme flash).
+- Scrolling something into view stops clear of the sticky header and bottom nav
+  (`scroll-padding` on `html`).
+- Images keep their shape while loading (fixed size or `aspect-*`), so nothing jumps.
+- Link previews use `public/og-image.jpg` (1200×630), a real frame from a real round.
+
 ### Flash effects (post-action feedback)
 
 ```jsx
