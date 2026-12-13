@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, Zap } from "lucide-react";
 import { API } from "@/App";
 import { BragButton } from "@/components/progress/BragButton";
 import { createSpring, createVelocityTracker, project, rubberband, prefersReducedMotion, SPRING } from "@/lib/motion";
@@ -114,7 +114,7 @@ export default function SeasonWrappedPage() {
         {!w && <div className="skeleton-shimmer h-96 rounded-2xl" />}
         {w && !w.ready && (
           <div className="victory-card p-6 text-center space-y-2">
-            <Sparkles className="w-8 h-8 mx-auto text-victory-lime" />
+            <Zap className="w-8 h-8 mx-auto text-victory-lime" />
             <p className="text-victory-text font-heading font-bold">{tx("ui.seasonWrappedPage.yourWrappedArrivesWhen", "Your Wrapped arrives when the season ends")}</p>
             {w.opens_in_days != null && <p className="text-victory-muted text-sm">{w.next || tx("ui.seasonWrappedPage.wrapped2", "Wrapped")} {tx("ui.seasonWrappedPage.in", "in")} {w.opens_in_days} {tx("ui.seasonWrappedPage.daysEverySessionAdds", "days. Every session adds to the story.")}</p>}
           </div>

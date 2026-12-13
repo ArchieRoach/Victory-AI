@@ -422,7 +422,7 @@ function Runner({ run, onExit }) {
       {filming && <div className="absolute inset-0 bg-black/45" aria-hidden="true" />}
 
       <div className="relative flex-1 flex flex-col items-center justify-center px-6 text-center" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-        {filming && <p className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-1.5 text-white text-xs font-semibold"><span className="w-2 h-2 rounded-full bg-victory-danger animate-pulse" /> {tx("ui.timerPage.rec", "REC")}</p>}
+        {filming && <p className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-1.5 text-white text-xs font-semibold"><span className="w-2 h-2 rounded-full bg-victory-danger" /> {tx("ui.timerPage.rec", "REC")}</p>}
         <p className={`text-sm font-semibold ${sub}`}>{where}</p>
         <p className={`font-heading font-extrabold text-2xl mt-1 ${fg}`}>{seg ? seg.label : tx("ui.timerPage.done", "Done")}</p>
         <p className={`font-mono font-bold leading-none mt-3 tabular-nums ${tone} ${warning ? "animate-pulse" : ""}`}

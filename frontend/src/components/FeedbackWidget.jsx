@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import axios from "axios";
 import { API } from "@/App";
 import { toast } from "sonner";
-import { MessageSquarePlus, X, Bug, Lightbulb, MessageCircle, Star, MessagesSquare, ChevronRight, Sparkles } from "lucide-react";
+import { MessageSquarePlus, X, Bug, Lightbulb, MessageCircle, Star, MessagesSquare, ChevronRight, Zap } from "lucide-react";
 import { HelpChat } from "@/components/HelpChat";
 import { useFeaturebase } from "featurebase-js/react";
 import { useTranslation } from "react-i18next";
@@ -126,7 +126,7 @@ export default function FeedbackWidget() {
               className="w-full touch-target flex items-center gap-3 rounded-xl bg-victory-bg px-3 text-left hover:border-victory-border transition-colors"
               data-testid="open-help"
             >
-              <Sparkles className="w-4 h-4 text-victory-lime flex-shrink-0" />
+              <Zap className="w-4 h-4 text-victory-lime flex-shrink-0" />
               <span className="flex-1 text-victory-text text-sm">{t("feedback.ask", "Ask Victory: quick answers")}</span>
               <ChevronRight className="w-4 h-4 text-victory-muted" />
             </button>

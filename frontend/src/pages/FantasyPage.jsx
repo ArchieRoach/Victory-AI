@@ -79,7 +79,7 @@ export default function FantasyPage() {
           </button>
           <div className="min-w-0">
             <h1 className="text-xl font-heading font-extrabold text-victory-text">{tx("ui.fantasyPage.fantasyBoxing", "Fantasy Boxing")}</h1>
-            <p className="text-victory-muted text-sm">{tx("ui.fantasyPage.realFightsFreeTo", "Real fights. Free to play. No money, ever.")}</p>
+            <p className="text-victory-muted text-sm">{tx("ui.fantasyPage.realFightsFreeTo", "Pro fights. Free to play. No money, ever.")}</p>
           </div>
         </header>
       </div>

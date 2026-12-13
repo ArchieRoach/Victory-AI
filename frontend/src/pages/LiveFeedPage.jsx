@@ -137,7 +137,7 @@ function StreamCard({ stream, muted, onToggleMute }) {
       <div className="absolute top-16 left-4 flex items-center gap-2 z-20 pointer-events-none">
         {isLive ? (
           <span className="flex items-center gap-1.5 bg-victory-danger text-white text-xs font-bold px-2.5 py-1 rounded">
-            <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+            <span className="w-1.5 h-1.5 bg-white rounded-full" />
             {tx("ui.liveFeedPage.live", "LIVE")}
           </span>
         ) : (
@@ -307,7 +307,7 @@ export default function LiveFeedPage() {
           </button>
           {liveCount > 0 && (
             <span className="flex-shrink-0 ml-auto flex items-center gap-1 text-victory-danger text-xs font-semibold">
-              <span className="w-1.5 h-1.5 bg-victory-danger rounded-full animate-pulse" />
+              <span className="w-1.5 h-1.5 bg-victory-danger rounded-full" />
               {liveCount} {tx("ui.liveFeedPage.live2", "live")}
             </span>
           )}

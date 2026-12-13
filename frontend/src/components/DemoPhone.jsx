@@ -36,7 +36,7 @@ export function DemoPhone({ className = "" }) {
           <source src="/demo/app-demo.mp4" type="video/mp4" />
         </video>
       </div>
-      <figcaption className="text-victory-muted text-xs mt-2">{tx("ui.demoPhone.caption", "Real app screens. Sample scores.")}</figcaption>
+      <figcaption className="text-victory-muted text-xs mt-2">{tx("ui.demoPhone.caption", "App screens with sample scores.")}</figcaption>
     </figure>
   );
 }

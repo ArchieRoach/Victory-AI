@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API } from "@/App";
 import { toast } from "sonner";
-import { Trophy, Target, ScanSearch, Lock, Sparkles, Shield, Video, Megaphone, Crown, UserPlus, Check, Skull, Mountain, Music, CalendarCheck, LockOpen, Egg, PartyPopper, Vote, Telescope, Eye } from "lucide-react";
+import { Trophy, Target, ScanSearch, Lock, Zap, Shield, Video, Megaphone, Crown, UserPlus, Check, Skull, Mountain, Music, CalendarCheck, LockOpen, Egg, PartyPopper, Vote, Telescope, Eye } from "lucide-react";
 import { analytics } from "@/lib/analytics";
 import { seasonProgress, inviteMoment } from "@/lib/rewards";
 import { FighterCardButton } from "@/components/FighterCard";
@@ -113,7 +113,7 @@ function ScoutingReport({ report }) {
     >
       <div className="flex items-center justify-between">
         <span className={`flex items-center gap-1 text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md border ${rarity.cls}`}>
-          {report.rarity === "common" ? <ScanSearch className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} {rarity.label}
+          {report.rarity === "common" ? <ScanSearch className="w-3 h-3" /> : <Zap className="w-3 h-3" />} {rarity.label}
         </span>
         {report.types_total > 0 && (
           <span className="text-victory-muted text-[10px] font-mono">{report.types_found}/{report.types_total} {tx("ui.sessionRewards.reportTypesFound", "report types found")}</span>
@@ -275,7 +275,7 @@ function GlovesTrophy({ gloves }) {
   const [show, setShow] = useState(() => firstTime(id));
   if (!show || !id) return null;
   const item = { id, name: gloves.just_earned, emoji: "🥊", tier: "legend",
-    desc: tx("ui.sessionRewards.glovesDesc", "One per season, earned with 20 hours of real training.") };
+    desc: tx("ui.sessionRewards.glovesDesc", "One per season, earned with 20 hours of training.") };
   return <TrophyCelebration items={[item]} onDone={() => { markSeen(id); setShow(false); }} />;
 }
 
@@ -288,7 +288,7 @@ function StatusEarned({ status, quests, gloves }) {
   return (
     <section className={`victory-card p-4 space-y-2 ${status.leveled_up ? "border-victory-border bg-victory-card-highlight" : ""}`} data-testid="status-earned">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><Sparkles className="w-3 h-3" /> {tx("ui.sessionRewards.status", "Status")}</p>
+        <p className="section-label flex items-center gap-1.5"><Zap className="w-3 h-3" /> {tx("ui.sessionRewards.status", "Status")}</p>
         <span className="font-mono font-bold text-victory-lime">+{status.earned}</span>
       </div>
       {status.booster && <p className="text-[11px] text-victory-teal">{status.booster} {tx("ui.sessionRewards.doubledIt", "doubled it")}</p>}

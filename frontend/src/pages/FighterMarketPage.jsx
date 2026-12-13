@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, BadgeCheck, ShieldCheck, Sparkles, Store } from "lucide-react";
+import { ArrowLeft, BadgeCheck, ShieldCheck, Zap, Store } from "lucide-react";
 import { API } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { MerchSheet } from "@/components/pro/MerchSheet";
@@ -51,7 +51,7 @@ export default function FighterMarketPage() {
                   <p className="text-victory-text font-heading font-extrabold text-sm leading-tight truncate">{p.alias}</p>
                   <p className="text-victory-muted text-[11px] truncate">{p.ring_name}</p>
                   <p className="text-victory-muted text-[11px]">{p.division} · <span className="font-mono">{p.record}</span></p>
-                  {p.spotlight && <span className="text-[10px] text-victory-orange font-bold flex items-center gap-1"><Sparkles className="w-3 h-3" /> {tx("ui.fighterMarketPage.spotlight", "Spotlight")}</span>}
+                  {p.spotlight && <span className="text-[10px] text-victory-orange font-bold flex items-center gap-1"><Zap className="w-3 h-3" /> {tx("ui.fighterMarketPage.spotlight", "Spotlight")}</span>}
                 </button>
               ))}
             </div>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { Flame, Zap, Dumbbell, Repeat, Plus, RotateCw, Sparkles, BookOpen } from "lucide-react";
+import { Flame, Zap, Dumbbell, Repeat, Plus, RotateCw, BookOpen } from "lucide-react";
 import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
@@ -35,14 +35,13 @@ export default function SCHubPage() {
               <RotateCw className="w-5 h-5 text-victory-teal" />
             </div>
             <div className="min-w-0">
-              <p className="section-label text-victory-teal">{tx("ui.scHub.featured", "Featured")}</p>
               <p className="text-victory-text font-heading font-bold text-lg leading-tight">{tx("ui.scHub.rotational", "Rotational strength")}</p>
               <p className="text-victory-muted text-xs leading-snug">{tx("ui.scHub.rotationalLine", "The turn behind every hook and cross. A 4-move circuit built for your kit and level.")}</p>
             </div>
           </div>
           <button type="button" onClick={() => navigate("/sc/rotational")} data-testid="sc-rotational-generate"
             className="victory-btn-primary w-full flex items-center justify-center gap-2">
-            <Sparkles className="w-5 h-5" /> {tx("ui.scHub.generate", "Generate my rotational program")}
+            <Zap className="w-5 h-5" /> {tx("ui.scHub.generate", "Generate my rotational program")}
           </button>
         </section>
         <p className="section-label">{tx("ui.scHub.sessions", "Live sessions")}</p>

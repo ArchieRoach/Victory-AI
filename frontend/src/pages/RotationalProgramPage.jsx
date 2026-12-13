@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
-import { ArrowLeft, Sparkles, Play, Shuffle, Repeat, Info, ChevronRight, BookOpen } from "lucide-react";
+import { ArrowLeft, Zap, Play, Shuffle, Repeat, Info, ChevronRight, BookOpen } from "lucide-react";
 import { API } from "@/App";
 import { tx } from "@/i18n/tx";
 import { analytics } from "@/lib/analytics";
@@ -97,7 +97,7 @@ export default function RotationalProgramPage() {
 
         <button type="button" onClick={() => generate(!!program)} disabled={busy} data-testid="rotational-generate"
           className="victory-btn-primary w-full flex items-center justify-center gap-2">
-          {program ? <Shuffle className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
+          {program ? <Shuffle className="w-5 h-5" /> : <Zap className="w-5 h-5" />}
           {program ? tx("ui.rotational.again", "Generate a new one") : tx("ui.rotational.generate", "Generate my rotational program")}
         </button>
 

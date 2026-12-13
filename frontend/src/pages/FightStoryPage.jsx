@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { ArrowLeft, Download, Printer, BookOpen, Sparkles } from "lucide-react";
+import { ArrowLeft, Download, Printer, BookOpen, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { API } from "@/App";
 import { tx } from "@/i18n/tx";
@@ -53,7 +53,7 @@ export default function FightStoryPage() {
           <p className="text-victory-muted text-sm">{tx("ui.fightStoryPage.everythingYouVeBuilt", "Everything you've built here. Yours to keep.")}</p>
         </div>
         <button className="ml-auto text-[12px] text-victory-lime font-semibold flex items-center gap-1 min-h-[44px]" onClick={() => navigate("/wrapped")}>
-          <Sparkles className="w-3.5 h-3.5" /> {tx("ui.fightStoryPage.seasonWrapped", "Season Wrapped")}
+          <Zap className="w-3.5 h-3.5" /> {tx("ui.fightStoryPage.seasonWrapped", "Season Wrapped")}
         </button>
       </header>
 

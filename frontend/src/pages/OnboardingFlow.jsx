@@ -10,7 +10,7 @@ const GOAL_ICONS = [Activity, TrendingUp, Shield, Zap, Swords, Trophy, Smile];
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { toast } from "sonner";
-import { ChevronRight, ChevronLeft, Check, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile } from "lucide-react";
+import { ChevronLeft, Check, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
@@ -58,7 +58,6 @@ const BirthDatePhase = ({ onNext }) => {
       />
       <button onClick={handleContinue} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="birth-date-continue">
         {t("onboarding.birth_date.cta")}
-        <ChevronRight className="w-5 h-5" />
       </button>
       <p className="text-victory-muted text-xs text-center leading-relaxed">
         {t("onboarding.birth_date.legalPrefix")}{" "}
@@ -101,7 +100,7 @@ export const AffirmationPhase = ({ stats, onNext }) => {
         <h1 className="text-2xl font-heading font-extrabold text-victory-text mb-2">
           {t("onboarding.affirmation.title")}
         </h1>
-        <p className="text-victory-muted">{tx("ui.onboardingFlow.roundClipLine", "This is a real round: your partner calls the combo, you throw it.")}</p>
+        <p className="text-victory-muted">{tx("ui.onboardingFlow.roundClipLine", "One round in the app: your partner calls the combo, you throw it.")}</p>
       </div>
       <RoundClip />
 
@@ -122,7 +121,6 @@ export const AffirmationPhase = ({ stats, onNext }) => {
 
       <button onClick={onNext} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="affirmation-next">
         {t("onboarding.affirmation.cta")}
-        <ChevronRight className="w-5 h-5" />
       </button>
     </div>
   );
@@ -323,15 +321,14 @@ const PersonalizedAffirmation = ({ answers, onNext, onEdit }) => {
     <div className="animate-fade-in space-y-5">
       {/* L: say it back as a question (NEPQ verbal cue first), O: it's not their fault. */}
       <div className="victory-card p-4 space-y-2 border-victory-border" data-testid="label-reflect">
-        <p className="section-label">{tx("ui.onboardingFlow.yourPartner", "Your partner")}</p>
         <p className="text-victory-text text-lg font-heading font-bold leading-snug">
           {withCue(label.reflect, `label:${answers.primary_goal}`)}
         </p>
       </div>
-      <div className="victory-card p-4 border-l-4 border-victory-teal">
+      <div className="victory-card p-4">
         <p className="text-victory-text text-sm">{label.notYourFault}</p>
       </div>
-      <div className="victory-card p-4 border-l-4 border-victory-orange space-y-2">
+      <div className="victory-card p-4 space-y-2">
         <p className="text-victory-text text-sm">{aff.fighter}</p>
         <p className="text-victory-muted text-sm">{aff.honesty}</p>
       </div>
@@ -339,7 +336,7 @@ const PersonalizedAffirmation = ({ answers, onNext, onEdit }) => {
       <div className="grid grid-cols-2 gap-2">
         <button onClick={onEdit} className="victory-btn-ghost min-h-[48px]" data-testid="label-not-quite">{tx("ui.onboardingFlow.notQuite", "Not quite")}</button>
         <button onClick={onNext} className="victory-btn-primary min-h-[48px] flex items-center justify-center gap-1" data-testid="affirmation-continue">
-          {tx("ui.onboardingFlow.thatSMe", "That's me")} <ChevronRight className="w-4 h-4" />
+          {tx("ui.onboardingFlow.thatSMe", "That's me")}
         </button>
       </div>
     </div>
@@ -445,7 +442,6 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
           data-testid="multi-continue"
         >
           {t("common.continue")}
-          <ChevronRight className="w-5 h-5" />
         </button>
       )}
     </div>
@@ -525,7 +521,7 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
       {loading && <SavingSteps done={doneSteps} name={team.fight.name.trim()} />}
       <button onClick={finish} disabled={!ready || loading} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="complete-partner">
         {loading ? <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
-          : <>{tx("ui.onboardingFlow.meetThem", "Let's go")}<ChevronRight className="w-5 h-5" /></>}
+          : <>{tx("ui.onboardingFlow.meetThem", "Let's go")}</>}
       </button>
     </div>
   );
@@ -666,10 +662,12 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
       <div>
         {/* Investment (the honest side of sunk cost): name the real work they've put in, so the
             plan reads as theirs. A true count of their answers, never padded. */}
-        <p className="section-label" data-testid="answer-count">{answerCount > 0
-          ? tx("ui.onboardingFlow.builtFromAnswers", "Built from your {{n}} answers", { n: answerCount })
-          : tx("ui.onboardingFlow.ready", "Ready")}</p>
         <h1 className="text-2xl font-heading font-extrabold text-victory-text leading-tight">{plan.headline}</h1>
+        {answerCount > 0 && (
+          <p className="text-victory-muted text-sm mt-1" data-testid="answer-count">
+            {tx("ui.onboardingFlow.builtFromAnswers", "Built from your {{n}} answers", { n: answerCount })}
+          </p>
+        )}
       </div>
       <ol className="space-y-3">
         {plan.steps.map((step) => (

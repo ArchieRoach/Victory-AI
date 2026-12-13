@@ -1254,7 +1254,7 @@ export default function TrainPage() {
                     </p>
                   </div>
                   {sessionMode === "public" && (
-                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-victory-danger animate-pulse" />
+                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-victory-danger" />
                   )}
                 </button>
               </div>
@@ -1424,7 +1424,7 @@ export default function TrainPage() {
                 </button>
                 {!isResting && recordVideo && (
                   <span className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-md">
-                    <span className="w-1.5 h-1.5 bg-victory-danger rounded-full animate-pulse" />
+                    <span className="w-1.5 h-1.5 bg-victory-danger rounded-full" />
                     {t("train.recording")}
                   </span>
                 )}

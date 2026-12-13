@@ -115,7 +115,7 @@ export default function ComboBuilderPage() {
 
         {data?.combos?.length > 0 && (
           <section className="space-y-2">
-            <p className="section-label">{tx("ui.comboBuilderPage.yourCombinations", "Your combinations ·")} {data.combos.length}/{data.max}</p>
+            <p className="section-label">{tx("ui.comboBuilderPage.yourCombinations", "Your combinations")} ({data.combos.length}/{data.max})</p>
             {data.combos.map((c) => {
               const active = data.active?.combo_id === c.combo_id;
               return (

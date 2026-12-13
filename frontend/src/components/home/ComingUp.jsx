@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { CalendarClock, Telescope, Sparkles, ChevronRight, X } from "lucide-react";
+import { CalendarClock, Telescope, Zap, ChevronRight, X } from "lucide-react";
 import { API } from "@/App";
 import { tx } from "@/i18n/tx";
 
@@ -60,7 +60,7 @@ export function WrappedCard() {
   const close = () => { try { localStorage.setItem(SEEN_KEY, String(w.season)); } catch {} setHidden(true); };
   return (
     <section className="victory-card p-4 border-victory-border bg-victory-card-highlight flex items-center gap-3" data-testid="wrapped-card">
-      <Sparkles className="w-6 h-6 text-victory-lime flex-shrink-0" />
+      <Zap className="w-6 h-6 text-victory-lime flex-shrink-0" />
       <button className="flex-1 text-left min-h-[44px]" onClick={() => { close(); navigate("/wrapped"); }}>
         <span className="block text-victory-text font-heading font-bold">{w.name} {tx("ui.comingUp.wrappedIsHere", "Wrapped is here")}</span>
         <span className="block text-[12px] text-victory-muted">{tx("ui.comingUp.yourSeasonToldFrom", "Your season, told from your own training.")}</span>

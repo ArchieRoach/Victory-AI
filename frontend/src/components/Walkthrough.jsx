@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/App";
 import { claim, dismiss } from "@/lib/coachMarks";
 import { createSpring, prefersReducedMotion, SPRING } from "@/lib/motion";
@@ -125,7 +124,6 @@ export function Walkthrough({ enabled }) {
           <button ref={nextRef} type="button" onClick={() => (last ? finish() : setI(i + 1))}
             className="victory-btn-primary !w-auto shrink-0 px-5 min-h-[44px] flex items-center gap-1.5" data-testid="walkthrough-next">
             {last ? tx("ui.walkthrough.done", "Let's go") : tx("ui.walkthrough.next", "Next")}
-            {!last && <ArrowRight className="w-4 h-4" />}
           </button>
           </div>
         </div>
