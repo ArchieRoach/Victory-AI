@@ -40,10 +40,10 @@ export function GoldenGloves() {
   if (!g) return <div className="skeleton-shimmer h-32 rounded-lg" />;
 
   return (
-    <section className={`victory-card p-4 space-y-3 ${g.earned ? "border-victory-lime/40 bg-victory-lime/5" : ""}`} data-testid="golden-gloves">
+    <section className={`victory-card p-4 space-y-3 ${g.earned ? "border-victory-border bg-victory-card-highlight" : ""}`} data-testid="golden-gloves">
       <div className="flex items-center gap-3">
         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 border ${
-          g.earned ? "bg-victory-lime/15 border-victory-lime/40" : "bg-victory-card-highlight border-victory-border"}`}>
+          g.earned ? "bg-victory-card-highlight border-victory-border" : "bg-victory-card-highlight border-victory-border"}`}>
           {g.earned ? <Trophy className="w-7 h-7 text-victory-lime" /> : <Lock className="w-6 h-6 text-victory-muted" />}
         </div>
         <div className="min-w-0">

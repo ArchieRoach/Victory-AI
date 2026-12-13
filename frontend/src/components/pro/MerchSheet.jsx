@@ -53,7 +53,7 @@ export function MerchSheet({ item, onClose }) {
           <div className="flex justify-between"><dt className="text-victory-muted">{tx("ui.merchSheet.item", "Item")}</dt><dd className="font-mono">{gbp(t.item)}</dd></div>
           <div className="flex justify-between"><dt className="text-victory-muted">{tx("ui.merchSheet.delivery", "Delivery")}</dt><dd className="font-mono">{t.shipping ? gbp(t.shipping) : tx("ui.merchSheet.free", "Free")}</dd></div>
           <div className="flex justify-between"><dt className="text-victory-muted flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5 text-victory-teal" /> {tx("ui.merchSheet.buyerProtection", "Buyer Protection")}</dt><dd className="font-mono">{gbp(t.buyerProtection)}</dd></div>
-          <div className="flex justify-between border-t border-victory-border pt-1 font-semibold"><dt>{tx("ui.merchSheet.total", "Total")}</dt><dd className="font-mono text-victory-lime">{gbp(t.total)}</dd></div>
+          <div className="flex justify-between pt-1 font-semibold"><dt>{tx("ui.merchSheet.total", "Total")}</dt><dd className="font-mono text-victory-lime">{gbp(t.total)}</dd></div>
         </dl>
         <p className="text-victory-muted text-xs">{tx("ui.merchSheet.buyerProtectionWeHold", "Buyer Protection: we hold your money until you confirm it arrived. If it doesn't, or it's not as described, you get a refund.")}</p>
         <button className="victory-btn-primary" disabled={busy || size === null} onClick={buy} data-testid="buy-merch">

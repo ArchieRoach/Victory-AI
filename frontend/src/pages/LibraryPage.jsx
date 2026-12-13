@@ -97,7 +97,7 @@ export default function LibraryPage() {
           ))
         ) : (
           <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
               <BookOpen className="w-8 h-8 text-victory-lime/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">

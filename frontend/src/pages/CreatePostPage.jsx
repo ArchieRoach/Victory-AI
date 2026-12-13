@@ -124,7 +124,7 @@ export default function CreatePostPage() {
   return (
     <div className="min-h-screen bg-victory-bg pb-40" data-testid="create-post-page">
       <header className="p-4 flex items-center gap-3 border-b border-victory-border">
-        <button onClick={() => navigate("/feed")} aria-label={tx("ui.createPostPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target">
+        <button onClick={() => navigate("/feed")} aria-label={tx("ui.createPostPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <h1 className="text-lg font-heading font-bold text-victory-text">
@@ -143,7 +143,7 @@ export default function CreatePostPage() {
                   key={key}
                   onClick={() => setPostType(key)}
                   className={`flex items-center gap-1.5 touch-target px-3 rounded-xl text-sm font-medium transition-colors flex-1 justify-center ${
-                    postType === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-muted"
+                    postType === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -171,7 +171,7 @@ export default function CreatePostPage() {
           ) : (
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="w-full aspect-video rounded-xl border-2 border-dashed border-victory-border flex flex-col items-center justify-center gap-3 text-victory-muted hover:border-victory-lime/50 hover:text-victory-lime transition-colors"
+              className="w-full aspect-video rounded-xl border-2 border-dashed border-victory-border flex flex-col items-center justify-center gap-3 text-victory-muted hover:border-victory-border hover:text-victory-lime transition-colors"
             >
               <Video className="w-10 h-10" />
               <p className="text-sm">{t("createPost.tapToUpload")}</p>
@@ -216,7 +216,7 @@ export default function CreatePostPage() {
                     key={key}
                     onClick={() => setCompType(key)}
                     className={`flex-1 touch-target flex items-center justify-center rounded-xl text-sm font-medium transition-colors ${
-                      compType === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-muted"
+                      compType === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
                     }`}
                   >
                     {label}
@@ -269,7 +269,7 @@ export default function CreatePostPage() {
                   className={`touch-target px-3 flex items-center justify-center rounded-full text-xs font-medium transition-colors ${
                     tags.includes(tag)
                       ? "bg-victory-lime text-victory-bg"
-                      : "bg-victory-card border border-victory-border text-victory-muted"
+                      : "bg-victory-card text-victory-muted"
                   }`}
                 >
                   #{tag}

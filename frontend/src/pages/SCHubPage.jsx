@@ -29,9 +29,9 @@ export default function SCHubPage() {
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="sc-hub">
       <CoachHeader id="sc" name={user?.team?.sc?.name} avatarUrl={user?.team?.sc?.avatar_url} />
       <main className="px-4 space-y-3 max-w-md mx-auto">
-        <section className="victory-card p-4 space-y-3 border-victory-teal/30" data-testid="sc-rotational">
+        <section className="victory-card p-4 space-y-3 border-victory-border" data-testid="sc-rotational">
           <div className="flex items-start gap-3">
-            <div className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 bg-victory-teal/10 border-victory-teal/25">
+            <div className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 bg-victory-card-highlight border-victory-border">
               <RotateCw className="w-5 h-5 text-victory-teal" />
             </div>
             <div className="min-w-0">

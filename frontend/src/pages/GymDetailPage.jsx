@@ -113,7 +113,7 @@ export default function GymDetailPage() {
   return (
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="gym-detail-page">
       <header className="p-4 flex items-center gap-3 border-b border-victory-border">
-        <button onClick={() => navigate("/gyms")} aria-label={tx("ui.gymDetailPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target">
+        <button onClick={() => navigate("/gyms")} aria-label={tx("ui.gymDetailPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <div className="flex-1 min-w-0">
@@ -207,7 +207,7 @@ export default function GymDetailPage() {
           <div className="victory-card p-4 flex items-center justify-between">
             <div>
               <p className="text-victory-muted text-xs mb-1">{t("gym.inviteCode")}</p>
-              <p className="font-mono font-bold text-victory-lime tracking-widest">{gym.invite_code}</p>
+              <p className="font-mono font-bold text-victory-lime">{gym.invite_code}</p>
             </div>
             <button onClick={copyInviteCode} className="flex items-center gap-1.5 text-xs text-victory-muted border border-victory-border rounded-full px-3 py-1.5 touch-target">
               <Copy className="w-3.5 h-3.5" />
@@ -223,7 +223,7 @@ export default function GymDetailPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`touch-target px-4 rounded-full text-sm font-medium transition-colors flex items-center justify-center ${
-                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-muted"
+                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
               }`}
             >
               {t(`gym.tab_${tab}`)}
@@ -239,14 +239,14 @@ export default function GymDetailPage() {
                   key={scope}
                   onClick={() => setLeaderboardScope(scope)}
                   className={`touch-target px-3 rounded-full text-xs font-medium transition-colors flex items-center justify-center ${
-                    leaderboardScope === scope ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-muted"
+                    leaderboardScope === scope ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
                   }`}
                 >
                   {t(`gym.scope_${scope}`)}
                 </button>
               ))}
             </div>
-            <div className="victory-card divide-y divide-victory-border">
+            <div className="victory-card space-y-1">
               {[...(gym.members_detail || [])]
                 .sort((a, b) =>
                   leaderboardScope === "week"
@@ -263,7 +263,7 @@ export default function GymDetailPage() {
                   {member.picture || member.avatar_url ? (
                     <img src={member.avatar_url || member.picture} alt={member.display_name} className="w-9 h-9 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
                   ) : (
-                    <div className="w-9 h-9 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                       <span className="text-victory-lime text-xs font-bold">{(member.display_name || member.name || "?")[0].toUpperCase()}</span>
                     </div>
                   )}
@@ -273,10 +273,10 @@ export default function GymDetailPage() {
                         {member.display_name || member.name}
                       </p>
                       {gym.owner_id === member.user_id && (
-                        <span className="text-xs bg-victory-lime/20 text-victory-lime px-1.5 py-0.5 rounded-full">{t("gym.owner")}</span>
+                        <span className="text-xs bg-victory-card-highlight text-victory-lime px-1.5 py-0.5 rounded-md">{t("gym.owner")}</span>
                       )}
                       {(gym.coaches || []).includes(member.user_id) && (
-                        <span className="text-xs bg-victory-teal/15 text-victory-teal px-1.5 py-0.5 rounded-full">{tx("ui.gymDetailPage.coach", "Coach")}</span>
+                        <span className="text-xs bg-victory-card-highlight text-victory-teal px-1.5 py-0.5 rounded-md">{tx("ui.gymDetailPage.coach", "Coach")}</span>
                       )}
                     </div>
                     <p className="text-victory-muted text-xs">{member.total_sessions} {t("gym.sessions")}</p>
@@ -312,7 +312,7 @@ export default function GymDetailPage() {
               gym.recent_posts?.map((post) => (
                 <div key={post.post_id} className="victory-card p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-7 h-7 rounded-full bg-victory-lime/20 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center">
                       <span className="text-victory-lime text-xs font-bold">
                         {(post.author?.display_name || post.author?.name || "?")[0].toUpperCase()}
                       </span>

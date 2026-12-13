@@ -13,7 +13,7 @@ export function NextFightCard({ userId, fight, fighterName }) {
     ? tx("ui.nextFight.vs", "{{name}} vs {{opponent}}", { name: fighterName || "", opponent: fight.opponent }).trim()
     : fight.event;
   return (
-    <section className="victory-card p-4 border-victory-orange/30" data-testid="next-fight">
+    <section className="victory-card p-4 border-victory-border" data-testid="next-fight">
       <p className="section-label text-victory-orange flex items-center gap-1.5"><Ticket className="w-4 h-4" /> {tx("ui.nextFight.label", "Next fight")}</p>
       <h2 className="font-heading font-extrabold text-victory-text text-xl leading-tight mt-1">{title}</h2>
       {fight.opponent && fight.event && <p className="text-victory-muted text-sm">{fight.event}</p>}

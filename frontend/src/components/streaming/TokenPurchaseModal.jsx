@@ -21,7 +21,7 @@ function TokenStorePrompt({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-4 pb-4 sm:pb-0">
-      <div className="w-full max-w-md bg-victory-bg border border-victory-border rounded-2xl overflow-hidden shadow-2xl">
+      <div className="w-full max-w-md bg-victory-bg rounded-2xl overflow-hidden shadow-2xl">
 
         <div className="flex items-center justify-between px-5 py-4 border-b border-victory-border">
           <div className="flex items-center gap-2">
@@ -49,16 +49,16 @@ function TokenStorePrompt({ onClose }) {
               <div
                 key={p.label}
                 className={`relative p-3 rounded-xl border text-left ${
-                  p.popular ? "border-victory-lime/50 bg-victory-lime/5" : "border-victory-border bg-victory-card"
+                  p.popular ? "border-victory-border bg-victory-card-highlight" : "border-victory-border bg-victory-card"
                 }`}
               >
                 {p.popular && (
-                  <span className="absolute -top-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-full bg-victory-lime text-victory-bg">
+                  <span className="absolute -top-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-md bg-victory-lime text-victory-bg">
                     {tx("ui.tokenPurchaseModal.popular", "Popular")}
                   </span>
                 )}
                 {p.save && (
-                  <span className="absolute -top-2 right-2 text-[9px] font-bold px-2 py-0.5 rounded-full bg-violet-500 text-white">
+                  <span className="absolute -top-2 right-2 text-[9px] font-bold px-2 py-0.5 rounded-md bg-violet-500 text-white">
                     {tx("ui.tokenPurchaseModal.save", "Save")} {p.save}
                   </span>
                 )}

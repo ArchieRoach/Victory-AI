@@ -28,7 +28,7 @@ export function GymSeasonHours({ gymId }) {
       {g.is_member && g.contributors.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">
           {g.contributors.map((c, i) => (
-            <li key={`${c.name}-${i}`} className={`text-[11px] px-2 py-1 rounded-full ${c.name === "You" ? "bg-victory-lime/15 text-victory-lime" : "bg-victory-card-highlight text-victory-text"}`}>
+            <li key={`${c.name}-${i}`} className={`text-[11px] px-2 py-1 rounded-md ${c.name === "You" ? "bg-victory-card-highlight text-victory-lime" : "bg-victory-card-highlight text-victory-text"}`}>
               {c.name} · <span className="font-mono">{c.hours}h</span>
             </li>
           ))}
@@ -43,7 +43,7 @@ export function GymSeasonHours({ gymId }) {
 // Peak-end and epic meaning: when a season ends, the gym gets the story of what it fought for.
 function SeasonStory({ s }) {
   return (
-    <section className="victory-card p-4 space-y-2 border-victory-lime/30 bg-victory-lime/5" data-testid="season-story">
+    <section className="victory-card p-4 space-y-2 border-victory-border bg-victory-card-highlight" data-testid="season-story">
       <p className="section-label flex items-center gap-1.5"><BookOpen className="w-3 h-3" /> {tx("ui.gymSeasonHours.season2", "Season")} {s.season}{tx("ui.gymSeasonHours.theStoryOf", ": the story of")} {s.gym}</p>
       <p className="text-victory-text text-sm">
         <span className="font-mono font-bold">{s.fighters}</span> {tx("ui.gymSeasonHours.fightersPutIn", "fighters put in")} <span className="font-mono font-bold">{s.hours}</span> {tx("ui.gymSeasonHours.provenHoursThatS", "proven hours. That's about")} <span className="font-mono">{s.rounds.toLocaleString()}</span> {tx("ui.gymSeasonHours.threeMinuteRounds", "three-minute rounds")}{s.rank ? <>{tx("ui.gymSeasonHours.finishing", ", finishing")} <span className="font-mono">#{s.rank}</span> {tx("ui.gymSeasonHours.ofThePublicGyms", "of the public gyms")}</> : null}.

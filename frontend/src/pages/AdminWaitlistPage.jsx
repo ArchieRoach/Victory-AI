@@ -85,7 +85,7 @@ export default function AdminWaitlistPage() {
                 <Download className="w-4 h-4" /> CSV
               </button>
             </div>
-            <div className="victory-card divide-y divide-victory-border">
+            <div className="victory-card space-y-1">
               {list.map((e) => (
                 <div key={e.email} className="p-3 flex items-start justify-between gap-3">
                   <div className="min-w-0">

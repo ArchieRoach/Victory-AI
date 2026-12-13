@@ -36,7 +36,7 @@ export function CoachPicker({ role, line, value, faces, names, onChange, nameTes
         {names.map((n) => (
           <button key={n} type="button" onClick={() => onChange({ ...value, name: n })}
             className={`touch-target px-3 flex items-center justify-center rounded-full text-sm transition-colors ${
-              value.name === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-text"}`}>
+              value.name === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-text"}`}>
             {n}
           </button>
         ))}

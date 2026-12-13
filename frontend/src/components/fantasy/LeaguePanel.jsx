@@ -10,7 +10,7 @@ export function LeaguePanel({ league, movement }) {
   if (!league.length) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center px-6">
-        <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
           <Users className="w-8 h-8 text-victory-lime/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.leaguePanel.noFriendsHereYet", "No friends here yet")}</p>
@@ -27,7 +27,7 @@ export function LeaguePanel({ league, movement }) {
         return (
           <div
             key={m.user_id}
-            className={`victory-card px-3 py-2 flex items-center gap-3 ${m.isMe ? "border-victory-lime/40 bg-victory-lime/5" : ""}`}
+            className={`victory-card px-3 py-2 flex items-center gap-3 ${m.isMe ? "border-victory-border bg-victory-card-highlight" : ""}`}
           >
             <span className={`font-mono font-bold w-6 text-center ${m.rank === 1 ? "text-victory-lime" : "text-victory-muted"}`}>{m.rank}</span>
             <div className="flex-1 min-w-0">

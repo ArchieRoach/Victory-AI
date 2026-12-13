@@ -28,11 +28,11 @@ export function teamFor(user) {
 }
 
 const Face = ({ src, size = "w-10 h-10" }) => (
-  <img src={src} alt="" className={`${size} rounded-full object-cover border border-victory-border bg-victory-card-highlight`} />
+  <img src={src} alt="" className={`${size} rounded-full object-cover bg-victory-card-highlight`} />
 );
 
 const Example = () => (
-  <span className="text-[9px] uppercase tracking-wider text-victory-muted">{tx("ui.paywallCards.example", "Example")}</span>
+  <span className="text-[9px] text-victory-muted">{tx("ui.paywallCards.example", "Example")}</span>
 );
 
 function TeamScreen({ team }) {
@@ -130,8 +130,8 @@ function CircuitScreen({ coach }) {
 
 function PosterScreen({ name }) {
   return (
-    <div className="rounded-2xl overflow-hidden border border-victory-lime/40 bg-gradient-to-b from-victory-lime/20 to-victory-bg p-3 text-center">
-      <p className="text-victory-lime text-[9px] font-bold tracking-[0.2em] uppercase">{tx("ui.paywallCards.fightNight", "Fight night")}</p>
+    <div className="rounded-2xl overflow-hidden bg-victory-bg p-3 text-center">
+      <p className="text-victory-lime text-[9px] font-bold">{tx("ui.paywallCards.fightNight", "Fight night")}</p>
       <p className="text-victory-text font-heading font-extrabold text-lg leading-tight mt-2 break-words">{name}</p>
       <p className="text-victory-muted text-[10px] font-bold my-1">VS</p>
       <p className="text-victory-text font-heading font-extrabold text-sm">{tx("ui.paywallCards.opponent", "Your next opponent")}</p>
@@ -167,7 +167,7 @@ export function PaywallScreenCards({ user }) {
         className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 px-6 pb-1">
         {cards.map((card) => (
           <figure key={card.key} className="snap-center flex-shrink-0 w-[62%] max-w-[230px]">
-            <div className="rounded-[28px] border border-victory-border bg-victory-card p-3 aspect-[4/5] flex flex-col justify-center shadow-lg">
+            <div className="rounded-[28px] bg-victory-card p-3 aspect-[4/5] flex flex-col justify-center shadow-lg">
               {card.body}
             </div>
             <figcaption className="text-victory-text text-sm font-heading font-bold text-center mt-2">{card.title}</figcaption>

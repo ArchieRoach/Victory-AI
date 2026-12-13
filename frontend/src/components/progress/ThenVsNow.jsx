@@ -60,7 +60,7 @@ export function ThenVsNow() {
               ) : (
                 <p className="absolute inset-0 flex items-center justify-center text-[11px] text-victory-muted p-2 text-center">{tx("ui.thenVsNow.noClipSaved", "No clip saved")}</p>
               )}
-              <span className="absolute top-1.5 left-1.5 text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded-full bg-victory-bg/80 text-victory-text">{label}</span>
+              <span className="absolute top-1.5 left-1.5 text-[10px] font-heading font-bold px-2 py-0.5 rounded-md bg-victory-bg/80 text-victory-text">{label}</span>
             </div>
             <p className="text-[11px] text-victory-muted">{fmt(side.date)}</p>
             <p className="font-mono font-bold text-xl text-victory-lime">{side.overall?.toFixed(1) ?? "–"}</p>
@@ -96,7 +96,7 @@ export function ThenVsNow() {
         </ul>
       )}
       {t.slipped.length > 0 && (
-        <ul className="space-y-1 pt-1 border-t border-victory-border">
+        <ul className="space-y-1 pt-1">
           {t.slipped.map((g) => (
             <li key={g.dimension} className="flex items-center justify-between text-[12px]">
               <span className="text-victory-muted flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-victory-orange" /> {g.dimension}{tx("ui.thenVsNow.workOnThisNext", ": work on this next")}</span>

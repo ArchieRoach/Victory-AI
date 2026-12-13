@@ -48,7 +48,7 @@ function GiftSubCheckout({ streamId, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-4 pb-4 sm:pb-0">
-      <div className="w-full max-w-md bg-victory-bg border border-victory-border rounded-2xl overflow-hidden shadow-2xl">
+      <div className="w-full max-w-md bg-victory-bg rounded-2xl overflow-hidden shadow-2xl">
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-victory-border">
@@ -70,8 +70,8 @@ function GiftSubCheckout({ streamId, onClose }) {
                 onClick={() => setSelected(t.count)}
                 className={`p-3 rounded-xl border text-left transition-all ${
                   selected === t.count
-                    ? "border-victory-lime bg-victory-lime/10 scale-[1.02]"
-                    : "border-victory-border bg-victory-card hover:border-victory-lime/30"
+                    ? "border-victory-lime bg-victory-card-highlight scale-[1.02]"
+                    : "border-victory-border bg-victory-card hover:border-victory-border"
                 }`}
               >
                 <p className={`font-bold text-sm ${selected === t.count ? "text-victory-lime" : "text-victory-text"}`}>{t.label}</p>
@@ -82,8 +82,8 @@ function GiftSubCheckout({ streamId, onClose }) {
           </div>
 
           {/* Gifter badge progression */}
-          <div className="bg-victory-card border border-victory-border rounded-xl p-3">
-            <p className="text-victory-muted text-xs font-semibold uppercase tracking-wider mb-2">{tx("ui.giftSubModal.gifterBadges", "Gifter Badges")}</p>
+          <div className="bg-victory-card rounded-xl p-3">
+            <p className="text-victory-muted text-xs font-semibold mb-2">{tx("ui.giftSubModal.gifterBadges", "Gifter Badges")}</p>
             <div className="flex justify-between">
               {BADGE_THRESHOLDS.map((b) => (
                 <div key={b.min} className={`flex flex-col items-center gap-1 ${selected >= b.min ? "opacity-100" : "opacity-30"}`}>

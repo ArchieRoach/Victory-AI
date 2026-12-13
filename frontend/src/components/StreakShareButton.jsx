@@ -42,17 +42,17 @@ async function drawStreakCard(c) {
   ctx.fillText(c.line, W / 2, 1220, W - 140);
   if (c.best) {
     ctx.fillStyle = dark.muted;
-    ctx.font = "600 36px 'JetBrains Mono', monospace";
+    ctx.font = "600 36px 'Space Grotesk', Inter, sans-serif";
     ctx.fillText(c.best, W / 2, 1290, W - 140);
   }
 
   ctx.fillStyle = dark.text;
   ctx.font = "800 64px 'Space Grotesk', sans-serif";
-  ctx.fillText(c.name.toUpperCase(), W / 2, 1560, W - 120);
+  ctx.fillText(c.name, W / 2, 1560, W - 120);
   if (c.squad) {
     ctx.fillStyle = dark.teal;
     ctx.font = "700 36px 'Space Grotesk', sans-serif";
-    ctx.fillText(c.squad.toUpperCase(), W / 2, 1620, W - 120);
+    ctx.fillText(c.squad, W / 2, 1620, W - 120);
   }
   ctx.fillStyle = dark.text;
   ctx.font = "800 44px 'Space Grotesk', sans-serif";

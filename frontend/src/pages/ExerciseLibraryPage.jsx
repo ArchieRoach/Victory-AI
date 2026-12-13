@@ -14,7 +14,7 @@ function Chips({ options, value, onChange, label, testId }) {
       {options.map(([v, l]) => (
         <button key={v || "all"} type="button" onClick={() => onChange(v)} aria-pressed={value === v} aria-label={`${label}: ${l}`}
           className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-95 motion-safe:transition-transform ${
-            value === v ? "border-victory-lime bg-victory-lime/10 text-victory-lime" : "border-victory-border text-victory-muted"}`}>
+            value === v ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
           {l}
         </button>
       ))}

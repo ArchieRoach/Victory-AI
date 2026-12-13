@@ -171,7 +171,7 @@ export default function FighterBuddyCreator() {
                     onClick={() => setBuddyData({ ...buddyData, stance })}
                     className={`p-4 rounded-lg border text-center touch-target transition-all ${
                       buddyData.stance === stance
-                        ? "bg-victory-lime/10 border-victory-lime text-victory-lime"
+                        ? "bg-victory-card-highlight border-victory-lime text-victory-lime"
                         : "bg-victory-card border-victory-border text-victory-text"
                     }`}
                     data-testid={`stance-${stance.toLowerCase()}`}
@@ -237,7 +237,7 @@ export default function FighterBuddyCreator() {
                   onClick={() => setBuddyData({ ...buddyData, archetype: key })}
                   className={`w-full p-4 rounded-lg border text-left transition-all ${
                     buddyData.archetype === key
-                      ? "bg-victory-lime/10 border-victory-lime"
+                      ? "bg-victory-card-highlight border-victory-lime"
                       : "bg-victory-card border-victory-border hover:border-victory-muted"
                   }`}
                   data-testid={`archetype-${key}`}

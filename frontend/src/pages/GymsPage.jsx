@@ -140,7 +140,7 @@ function JoinByCodeModal({ onClose, onJoined }) {
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          className="victory-input font-mono text-center tracking-widest text-xl uppercase"
+          className="victory-input font-mono text-center text-xl"
           placeholder={tx("ui.gymsPage.xxxxxxxx", "XXXXXXXX")}
           maxLength={8}
         />
@@ -165,7 +165,7 @@ function GymRow({ gym, canJoin, joining, onOpen, onJoin }) {
   return (
     <div className="victory-card p-4 flex items-center gap-3">
       <button onClick={onOpen} className="flex items-center gap-3 flex-1 min-w-0 text-left">
-        <div className="w-10 h-10 rounded-xl bg-victory-card border border-victory-border flex items-center justify-center flex-shrink-0">
+        <div className="w-10 h-10 rounded-xl bg-victory-card flex items-center justify-center flex-shrink-0">
           <Building2 className="w-5 h-5 text-victory-muted" />
         </div>
         <div className="min-w-0">
@@ -185,7 +185,7 @@ function GymRow({ gym, canJoin, joining, onOpen, onJoin }) {
         <button
           onClick={onJoin}
           disabled={joining}
-          className="touch-target flex flex-col items-center justify-center text-xs text-victory-lime border border-victory-lime/40 rounded-full px-3 disabled:opacity-50 flex-shrink-0"
+          className="touch-target flex flex-col items-center justify-center text-xs text-victory-lime border border-victory-border rounded-full px-3 disabled:opacity-50 flex-shrink-0"
         >
           {joining ? (
             <span className="w-3 h-3 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
@@ -309,7 +309,7 @@ export default function GymsPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`touch-target px-4 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
-                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-muted"
+                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
               }`}
             >
               {t(`gyms.tab_${tab}`)}
@@ -322,12 +322,12 @@ export default function GymsPage() {
         {/* My gym card */}
         {myGym && (
           <section>
-            <p className="text-victory-muted text-xs uppercase tracking-wider mb-2">{t("gyms.myGym")}</p>
+            <p className="text-victory-muted text-xs mb-2">{t("gyms.myGym")}</p>
             <button
               onClick={() => navigate(`/gyms/${myGym.gym_id}`)}
-              className="victory-card w-full p-4 flex items-center gap-4 text-left border border-victory-lime/30 bg-victory-lime/5"
+              className="victory-card w-full p-4 flex items-center gap-4 text-left bg-victory-card-highlight"
             >
-              <div className="w-12 h-12 rounded-xl bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                 <Building2 className="w-6 h-6 text-victory-lime" />
               </div>
               <div className="flex-1 min-w-0">
@@ -349,7 +349,7 @@ export default function GymsPage() {
             {!myGym && !city && (
               <button
                 onClick={() => navigate("/profile")}
-                className="victory-card w-full p-4 flex items-center gap-3 text-left border border-victory-lime/30 bg-victory-lime/5"
+                className="victory-card w-full p-4 flex items-center gap-3 text-left bg-victory-card-highlight"
               >
                 <MapPin className="w-5 h-5 text-victory-lime flex-shrink-0" />
                 <div className="flex-1 min-w-0">
@@ -362,7 +362,7 @@ export default function GymsPage() {
 
             {city && (
               <section>
-                <p className="text-victory-muted text-xs uppercase tracking-wider mb-2">{t("gyms.nearYou", { city })}</p>
+                <p className="text-victory-muted text-xs mb-2">{t("gyms.nearYou", { city })}</p>
                 {localGyms.length === 0 ? (
                   <p className="text-victory-muted text-sm">{t("gyms.noLocalGyms")}</p>
                 ) : (
@@ -373,7 +373,7 @@ export default function GymsPage() {
 
             {/* Everywhere else — join by reputation, still capacity-gated */}
             <section>
-              <p className="text-victory-muted text-xs uppercase tracking-wider mb-2">
+              <p className="text-victory-muted text-xs mb-2">
                 {city ? t("gyms.otherGyms") : t("gyms.findGym")}
               </p>
               {otherGyms.length === 0 ? (
@@ -389,7 +389,7 @@ export default function GymsPage() {
         ) : (
           /* Leaderboard tab */
           <section>
-            <div className="victory-card divide-y divide-victory-border">
+            <div className="victory-card space-y-1">
               {gyms.length === 0 ? (
                 <div className="text-center py-8">
                   <p className="text-victory-muted">{t("gyms.noGyms")}</p>

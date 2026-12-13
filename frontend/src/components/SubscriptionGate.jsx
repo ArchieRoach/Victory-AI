@@ -37,7 +37,7 @@ function UsageBanner({ usage, onUpgrade }) {
       </div>
       <button
         onClick={onUpgrade}
-        className="text-xs text-victory-lime font-semibold whitespace-nowrap border border-victory-lime/30 rounded-lg px-2.5 touch-target flex items-center justify-center hover:bg-victory-lime/10 transition-colors"
+        className="text-xs text-victory-lime font-semibold whitespace-nowrap border border-victory-border rounded-lg px-2.5 touch-target flex items-center justify-center hover:bg-victory-card-highlight transition-colors"
       >
         {tx("ui.subscriptionGate.goPro", "Go Pro")}
       </button>
@@ -83,7 +83,7 @@ function NoSubscriptionScreen({ feature }) {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-victory-bg flex flex-col items-center justify-center p-6 text-center">
-      <div className="w-20 h-20 rounded-full bg-victory-lime/10 border border-victory-lime/30 flex items-center justify-center mb-6">
+      <div className="w-20 h-20 rounded-full bg-victory-card-highlight flex items-center justify-center mb-6">
         <Lock className="w-9 h-9 text-victory-lime" />
       </div>
       <h2 className="font-heading font-extrabold text-2xl text-victory-text mb-2">
@@ -92,8 +92,8 @@ function NoSubscriptionScreen({ feature }) {
       <p className="text-victory-muted text-sm mb-6 max-w-xs leading-relaxed">
         <span className="text-victory-lime font-semibold">{feature}</span> {tx("ui.subscriptionGate.usesAiCreditsFree", "uses AI credits. Free users get 10,000 credits per month — enough for ~5 full training analyses.")}
       </p>
-      <div className="bg-victory-card border border-victory-border rounded-xl p-4 mb-6 w-full max-w-xs text-left space-y-2">
-        <p className="text-victory-muted text-xs uppercase tracking-wider font-semibold mb-3">
+      <div className="bg-victory-card rounded-xl p-4 mb-6 w-full max-w-xs text-left space-y-2">
+        <p className="text-victory-muted text-xs font-semibold mb-3">
           {tx("ui.subscriptionGate.alwaysFree", "Always free")}
         </p>
         {FREE_FEATURES.map((f) => (

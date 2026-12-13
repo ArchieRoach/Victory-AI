@@ -105,7 +105,7 @@ export default function SeasonWrappedPage() {
     <div className="min-h-screen bg-victory-bg flex flex-col" data-testid="wrapped-page">
       <header className="p-4 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.seasonWrappedPage.goBack", "Go back")}
-          className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center">
+          className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <h1 className="flex-1 text-lg font-heading font-bold text-victory-text">{w?.name ? tx("ui.seasonWrappedPage.wrapped", "{{name}} Wrapped", { name: w.name }) : tx("ui.seasonWrappedPage.seasonWrapped", "Season Wrapped")}</h1>

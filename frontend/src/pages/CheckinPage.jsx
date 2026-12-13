@@ -42,7 +42,7 @@ export default function CheckinPage() {
           </div>
         )}
         {res?.checked_in && (
-          <div className="victory-card p-6 space-y-3 border-victory-lime/40 bg-victory-lime/5">
+          <div className="victory-card p-6 space-y-3 border-victory-border bg-victory-card-highlight">
             <CheckCircle2 className="w-12 h-12 mx-auto text-victory-lime" />
             <p className="text-victory-text font-heading font-extrabold text-xl">{res.gym}</p>
             <p className="text-victory-text text-sm">{res.line}</p>

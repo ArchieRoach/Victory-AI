@@ -60,7 +60,7 @@ const AnalysisOverlay = ({ progress, stepIndex }) => {
   ];
   return (
     <div className="fixed inset-0 z-50 bg-victory-bg flex flex-col items-center justify-center p-8">
-      <div className="w-24 h-24 rounded-full bg-victory-lime/10 flex items-center justify-center mb-8 relative">
+      <div className="w-24 h-24 rounded-full bg-victory-card-highlight flex items-center justify-center mb-8 relative">
         <div className="w-20 h-20 rounded-full border-4 border-victory-lime border-t-transparent animate-spin absolute" />
         <Zap className="w-10 h-10 text-victory-lime" />
       </div>

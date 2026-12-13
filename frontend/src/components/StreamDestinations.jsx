@@ -65,17 +65,17 @@ export function StreamDestinations() {
       {data.destinations.map((d) => {
         const Icon = ICONS[d.platform];
         return (
-          <div key={d.platform} className="space-y-2 border-t border-victory-border pt-3" data-testid={`dest-${d.platform}`}>
+          <div key={d.platform} className="space-y-2 pt-3" data-testid={`dest-${d.platform}`}>
             <ToggleRow on={!!value(d, "enabled")} onToggle={(v) => set(d.platform, "enabled", v)} iconOn={Icon} iconOff={Icon}
               title={d.name} description={d.key_hint ? tx("ui.streamDestinations.keySaved", "Key saved ({{hint}})", { hint: d.key_hint }) : HELP[d.platform]} />
             {value(d, "enabled") && (
               <>
                 <input value={value(d, "url")} onChange={(e) => set(d.platform, "url", e.target.value)} inputMode="url" autoCapitalize="none" autoCorrect="off"
                   placeholder={tx("ui.streamDestinations.serverUrl", "Server URL (rtmp://…)")}
-                  className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight border border-victory-border px-3 text-sm text-victory-text" />
+                  className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight px-3 text-sm text-victory-text" />
                 <input value={value(d, "stream_key")} onChange={(e) => set(d.platform, "stream_key", e.target.value)} type="password" autoCapitalize="none" autoCorrect="off" autoComplete="off"
                   placeholder={d.key_hint ? tx("ui.streamDestinations.keepKey", "Leave empty to keep the saved key") : tx("ui.streamDestinations.pasteKey", "Paste your stream key")}
-                  className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight border border-victory-border px-3 text-sm text-victory-text" />
+                  className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight px-3 text-sm text-victory-text" />
                 {d.key_hint && <p className="text-victory-muted text-[11px]">{HELP[d.platform]}</p>}
               </>
             )}

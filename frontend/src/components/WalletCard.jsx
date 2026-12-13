@@ -56,7 +56,7 @@ export function WalletCard({ always = false }) {
         <span className="absolute left-1/2 w-[70%] max-w-[270px] h-32 rounded-2xl p-3 text-left flex flex-col justify-between"
           style={{ bottom: 20, transform: `translate(-50%, ${-58 * rise}px) rotate(${-2 * rise}deg)`,
             background: `linear-gradient(135deg, ${C("lime")}, ${C("teal")})`, color: C("bg"), boxShadow: `0 12px 30px ${C("lime", 0.25 * rise)}` }}>
-          <span className="text-[10px] font-heading font-bold tracking-[0.18em] uppercase opacity-80">{tx("ui.walletCard.yourBalance", "Your balance")}</span>
+          <span className="text-[10px] font-heading font-bold opacity-80">{tx("ui.walletCard.yourBalance", "Your balance")}</span>
           <span className="font-mono font-bold text-3xl leading-none" data-testid="wallet-balance">{gbp(shown)}</span>
           <span className="text-[10px] font-semibold opacity-80">
             {w.ready_pence > 0 ? tx("ui.walletCard.readyLine", "{{ready}} ready to pay out", { ready: gbp(w.ready_pence) }) : tx("ui.walletCard.onItsWay", "On its way to you")}

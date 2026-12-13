@@ -49,7 +49,7 @@ export function EarningsCard() {
   }
 
   return (
-    <section className="victory-card p-4 space-y-3 border-victory-lime/30 bg-victory-lime/5" data-testid="earnings">
+    <section className="victory-card p-4 space-y-3 border-victory-border bg-victory-card-highlight" data-testid="earnings">
       <div>
         <p className="section-label flex items-center gap-1.5"><Banknote className="w-3 h-3" /> {tx("ui.earningsCard.yourMoney", "Your money")}</p>
         <p className="font-mono text-victory-lime text-4xl font-bold mt-1">{gbp(e.this_month_pence)}</p>

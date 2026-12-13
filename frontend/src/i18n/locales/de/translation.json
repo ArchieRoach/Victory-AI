@@ -26,7 +26,7 @@
     "live": "Live"
   },
   "welcome": {
-    "headline": "Dein KI-Trainingspartner wartet auf dich.",
+    "headline": "Dein KI-Trainingspartner wartet auf dich",
     "subheadline": "Trainiere mit sofortigem Feedback. Verfolge deinen Fortschritt. Werde nach jeder Runde besser.",
     "feature1": "KI-Partner gibt dir sofortiges Feedback zu deiner Technik",
     "feature2": "Zeichne deine Runden automatisch auf und verfolge den Fortschritt",
@@ -111,7 +111,7 @@
     "stepOf": "Schritt {{n}} von 3",
     "next": "Weiter",
     "back": "Zurück",
-    "valueHeadline": "Trainiere, als hättest du einen Coach in deiner Ecke.",
+    "valueHeadline": "Trainiere, als hättest du einen Coach in deiner Ecke",
     "valueSubheadline": "Victory AI bewertet deine Technik, zeigt dir, was dich zurückhält, und macht daraus Übungen, die du noch heute machen kannst — in jeder Einheit.",
     "valuePoints": {
       "scores": "16 Techniken, bewertet anhand deines Trainingsvideos",
@@ -145,7 +145,7 @@
       "legalPrefix": "Mit dem Fortfahren akzeptierst du unsere"
     },
     "affirmation": {
-      "title": "Kluge Entscheidung, Champ.",
+      "title": "Kluge Entscheidung, Champ",
       "subtitle": "Du hast dich gerade Tausenden von Kämpfern angeschlossen, die nach jeder Runde besser werden.",
       "roundsRecorded": "Aufgezeichnete Runden",
       "avgImprovement": "Durchschnittliche Verbesserung",
@@ -312,9 +312,9 @@
     }
   },
   "results": {
-    "baselineTitle": "Deine Ausgangslage ist festgelegt.",
+    "baselineTitle": "Deine Ausgangslage ist festgelegt",
     "baselineSubtitle": "Alles ab jetzt ist Fortschritt.",
-    "sessionComplete": "Einheit abgeschlossen.",
+    "sessionComplete": "Einheit abgeschlossen",
     "pointsUp": "{{points}} Punkte seit der letzten Einheit",
     "letsLookWhy": " — lass uns schauen warum",
     "highlights": "Deine Highlights",
@@ -1973,7 +1973,7 @@
       "advertiseOnVictoryAi": "Werben auf Victory AI",
       "reachSeriousBoxingFans": "Erreiche echte Boxfans mitten im Training",
       "sponsorBanner": "Sponsor-Banner",
-      "yourBrandLiveIn": "Deine Marke, live im Ring.",
+      "yourBrandLiveIn": "Deine Marke, live im Ring",
       "victoryAiStreamsReach": "Victory AI Streams erreichen engagierte Boxer im aufmerksamsten Moment — mitten im Training, Handschuhe an, Handy vor sich.",
       "livePreview": "Live-Vorschau",
       "updatesAsYouType": "Aktualisiert sich, während du unten tippst",

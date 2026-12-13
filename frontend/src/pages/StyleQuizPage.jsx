@@ -74,16 +74,16 @@ export default function StyleQuizPage() {
 
         {done && (
           <>
-            <section className="victory-card p-6 text-center border-victory-lime/30 bg-victory-lime/5" data-testid="style-result">
-              <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mx-auto mb-4">
+            <section className="victory-card p-6 text-center border-victory-border bg-victory-card-highlight" data-testid="style-result">
+              <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mx-auto mb-4">
                 <Swords className="w-8 h-8 text-victory-lime" />
               </div>
               <p className="section-label">{tx("ui.styleQuizPage.youFightLike", "You fight like")} {style.legend}</p>
-              <p className="text-gradient font-heading font-extrabold text-4xl mt-1">{style.name}</p>
+              <p className="text-victory-lime font-heading font-extrabold text-4xl mt-1">{style.name}</p>
               <p className="text-victory-text text-sm mt-3">{style.blurb}</p>
               <div className="flex flex-wrap justify-center gap-1.5 mt-4">
                 {style.focus.map((f) => (
-                  <span key={f} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-full bg-victory-lime/10 text-victory-lime">{f}</span>
+                  <span key={f} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-lime">{f}</span>
                 ))}
               </div>
             </section>

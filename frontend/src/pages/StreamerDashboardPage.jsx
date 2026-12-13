@@ -29,8 +29,8 @@ function fmt(n) {
 
 function StatCard({ icon: Icon, label, value, sub, accent }) {
   return (
-    <div className="bg-victory-card border border-victory-border rounded-2xl p-4 flex flex-col gap-1">
-      <div className={`w-8 h-8 rounded-lg flex items-center justify-center mb-1 ${accent || "bg-victory-lime/10"}`}>
+    <div className="bg-victory-card rounded-2xl p-4 flex flex-col gap-1">
+      <div className={`w-8 h-8 rounded-lg flex items-center justify-center mb-1 ${accent || "bg-victory-card-highlight"}`}>
         <Icon className={`w-4 h-4 ${accent ? "text-white" : "text-victory-lime"}`} />
       </div>
       <p className="text-2xl font-bold text-victory-text">{value}</p>
@@ -81,7 +81,7 @@ function EarningsChart({ data: rawData }) {
               {/* Tooltip */}
               {!isEmpty && (
                 <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col items-center z-10 pointer-events-none">
-                  <div className="bg-victory-bg border border-victory-border rounded-lg px-2 py-1 text-[10px] whitespace-nowrap text-center shadow-lg">
+                  <div className="bg-victory-bg rounded-lg px-2 py-1 text-[10px] whitespace-nowrap text-center shadow-lg">
                     <p className="text-victory-text font-semibold">{fmt(d.total)} {tx("ui.streamerDashboardPage.tokens", "tokens")}</p>
                     {d.tips   > 0 && <p className="text-victory-lime">{tx("ui.streamerDashboardPage.tips", "Tips:")} {fmt(d.tips)}</p>}
                     {d.emotes > 0 && <p className="text-violet-400">{tx("ui.streamerDashboardPage.emotes", "Emotes:")} {fmt(d.emotes)}</p>}
@@ -149,7 +149,7 @@ function StreamRow({ stream }) {
   const dateStr = date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
   return (
-    <div className="flex items-center gap-3 py-3 border-b border-victory-border last:border-0">
+    <div className="flex items-center gap-3 py-3">
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
           <p className="text-victory-text text-sm font-medium truncate">{stream.title}</p>
@@ -177,7 +177,7 @@ function StreamRow({ stream }) {
 
 function EmoteRow({ emote }) {
   return (
-    <div className="flex items-center gap-3 py-3 border-b border-victory-border last:border-0">
+    <div className="flex items-center gap-3 py-3">
       <img
         src={emote.image_url}
         alt={emote.name}
@@ -233,7 +233,7 @@ export default function StreamerDashboardPage() {
           <p className="text-victory-muted text-xs">{tx("ui.streamerDashboardPage.earningsViewersEmotes", "Earnings · Viewers · Emotes")}</p>
         </div>
         {/* Period selector */}
-        <div className="flex items-center gap-2 bg-victory-card border border-victory-border rounded-xl p-1">
+        <div className="flex items-center gap-2 bg-victory-card rounded-xl p-1">
           {PERIODS.map((p) => (
             <button
               key={p.value}
@@ -263,9 +263,9 @@ export default function StreamerDashboardPage() {
           <EarningsCard />
 
           {/* ── All-time earnings hero ── */}
-          <div className="bg-gradient-to-br from-victory-lime/15 to-victory-lime/5 border border-victory-lime/30 rounded-2xl p-5 text-center">
+          <div className="bg-victory-card rounded-2xl p-5 text-center">
             <p className="text-victory-muted text-xs mb-1">{tx("ui.streamerDashboardPage.allTimeTokensFrom", "All-time tokens from fans")}</p>
-            <p className="text-4xl font-black text-victory-lime tracking-tight">
+            <p className="text-4xl font-black text-victory-lime">
               {fmt(ov.total_earned_alltime)}
             </p>
             <p className="text-victory-muted text-xs mt-1">{tx("ui.streamerDashboardPage.tokens", "tokens")}</p>
@@ -299,7 +299,7 @@ export default function StreamerDashboardPage() {
           </div>
 
           {/* ── Earnings chart ── */}
-          <div className="bg-victory-card border border-victory-border rounded-2xl p-4">
+          <div className="bg-victory-card rounded-2xl p-4">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h2 className="text-victory-text font-semibold text-sm">{tx("ui.streamerDashboardPage.earningsOverTime", "Earnings over time")}</h2>
@@ -311,7 +311,7 @@ export default function StreamerDashboardPage() {
             </div>
             {data.chart.every(d => d.total === 0) ? (
               <div className="flex flex-col items-center justify-center py-8 gap-2 text-center">
-                <div className="w-10 h-10 rounded-full bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center">
                   <TrendingUp className="w-5 h-5 text-victory-lime/50" />
                 </div>
                 <p className="text-victory-text font-semibold text-sm">{tx("ui.streamerDashboardPage.noEarningsYet", "No earnings yet")}</p>
@@ -324,9 +324,9 @@ export default function StreamerDashboardPage() {
 
           <button
             onClick={() => navigate("/highlights")}
-            className="w-full victory-card p-4 flex items-center gap-3 border-victory-lime/30 bg-victory-lime/5 active:scale-[0.99] transition-transform text-left"
+            className="w-full victory-card p-4 flex items-center gap-3 border-victory-border bg-victory-card-highlight active:scale-[0.99] transition-transform text-left"
           >
-            <div className="w-10 h-10 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
               <Scissors className="w-5 h-5 text-victory-lime" />
             </div>
             <div className="flex-1 min-w-0">
@@ -337,7 +337,7 @@ export default function StreamerDashboardPage() {
           </button>
 
           {/* ── Recent streams ── */}
-          <div className="bg-victory-card border border-victory-border rounded-2xl p-4">
+          <div className="bg-victory-card rounded-2xl p-4">
             <div className="flex items-center justify-between mb-1">
               <h2 className="text-victory-text font-semibold text-sm">{tx("ui.streamerDashboardPage.streamHistory", "Stream history")}</h2>
               <button
@@ -349,7 +349,7 @@ export default function StreamerDashboardPage() {
             </div>
             {data.streams.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-6 gap-2 text-center">
-                <div className="w-10 h-10 rounded-full bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center">
                   <Radio className="w-5 h-5 text-victory-lime/50" />
                 </div>
                 <p className="text-victory-text font-semibold text-sm">{tx("ui.streamerDashboardPage.noStreamsYet", "No streams yet")}</p>
@@ -361,7 +361,7 @@ export default function StreamerDashboardPage() {
           </div>
 
           {/* ── Emote performance ── */}
-          <div className="bg-victory-card border border-victory-border rounded-2xl p-4">
+          <div className="bg-victory-card rounded-2xl p-4">
             <div className="flex items-center justify-between mb-1">
               <h2 className="text-victory-text font-semibold text-sm">{tx("ui.streamerDashboardPage.emotePerformance", "Emote performance")}</h2>
               <button
@@ -373,7 +373,7 @@ export default function StreamerDashboardPage() {
             </div>
             {data.emote_performance.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-6 gap-2 text-center">
-                <div className="w-10 h-10 rounded-full bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center">
                   <Smile className="w-5 h-5 text-victory-lime/50" />
                 </div>
                 <p className="text-victory-text font-semibold text-sm">{tx("ui.streamerDashboardPage.noEmotesYet", "No emotes yet")}</p>

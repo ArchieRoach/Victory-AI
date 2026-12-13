@@ -69,12 +69,12 @@ export function TrophyShelf({ userId, isMe = false }) {
         <div className="flex flex-wrap gap-1.5">
           {shelf.gloves.map((g) => (
             <button type="button" key={g.season_id} onClick={() => pick(g.name, trophyHow("gloves"))}
-              className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-full bg-victory-lime/15 border border-victory-lime/40 text-victory-lime flex items-center gap-1">
+              className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-lime flex items-center gap-1">
               <Trophy className="w-3 h-3" /> {g.name}{g.hours ? tx("ui.trophyShelf.hEarned", " · {{hours}}h earned", { hours: g.hours }) : tx("ui.trophyShelf.earned", " · earned")}
             </button>
           ))}
           {shelf.gifted_gloves.map((g) => (
-            <span key={`gift-${g.season_id}`} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-full border border-victory-teal/40 text-victory-teal flex items-center gap-1">
+            <span key={`gift-${g.season_id}`} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-md border border-victory-border text-victory-teal flex items-center gap-1">
               <Gift className="w-3 h-3" /> {g.name} {tx("ui.trophyShelf.giftedBy", "· gifted by")} {g.count} {tx("ui.trophyShelf.fan", "fan")}{g.count === 1 ? "" : "s"}
             </span>
           ))}
@@ -98,12 +98,12 @@ export function TrophyShelf({ userId, isMe = false }) {
       {(shelf.titles.length > 0 || shelf.crowns.length > 0) && (
         <div className="flex flex-wrap gap-1.5">
           {shelf.titles.map((t) => (
-            <button type="button" key={t.name} onClick={() => pick(t.name, t.desc)} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-full bg-victory-teal/10 text-victory-teal flex items-center gap-1">
+            <button type="button" key={t.name} onClick={() => pick(t.name, t.desc)} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-teal flex items-center gap-1">
               <Sparkles className="w-3 h-3" /> {t.name}
             </button>
           ))}
           {shelf.crowns.map((c) => (
-            <button type="button" key={`${c.name}-${c.week_id}-${c.scope}`} onClick={() => pick(c.name, `Most points in ${c.scope} that week.`)} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-full bg-victory-lime/10 text-victory-lime flex items-center gap-1">
+            <button type="button" key={`${c.name}-${c.week_id}-${c.scope}`} onClick={() => pick(c.name, `Most points in ${c.scope} that week.`)} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-lime flex items-center gap-1">
               <Crown className="w-3 h-3" /> {c.name}
             </button>
           ))}
@@ -113,7 +113,7 @@ export function TrophyShelf({ userId, isMe = false }) {
       {shelf.belts.length > 0 && (
         <div className="grid grid-cols-4 gap-2">
           {shelf.belts.slice(0, 8).map((b) => (
-            <button type="button" key={b.belt_id} onClick={() => pick(b.name, b.desc)} className="rounded-lg bg-victory-card-highlight border border-victory-border p-2 text-center">
+            <button type="button" key={b.belt_id} onClick={() => pick(b.name, b.desc)} className="rounded-lg bg-victory-card-highlight p-2 text-center">
               <Award className="w-5 h-5 mx-auto text-victory-lime" />
               <p className="text-[10px] text-victory-text mt-1 leading-tight line-clamp-2">{b.name}</p>
             </button>

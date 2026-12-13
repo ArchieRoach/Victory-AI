@@ -102,7 +102,7 @@ export default function CompetitionDetailPage() {
   return (
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="competition-detail-page">
       <header className="p-4 flex items-center gap-3 border-b border-victory-border">
-        <button onClick={() => navigate("/compete")} aria-label={tx("ui.competitionDetailPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target">
+        <button onClick={() => navigate("/compete")} aria-label={tx("ui.competitionDetailPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <div className="flex-1 min-w-0">
@@ -130,7 +130,7 @@ export default function CompetitionDetailPage() {
             {comp.challenger?.picture || comp.challenger?.avatar_url ? (
               <img src={comp.challenger.avatar_url || comp.challenger.picture} alt={challengerName} className="w-10 h-10 rounded-full object-cover border border-victory-border" onError={(e) => { e.target.style.display = "none"; }} />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-victory-lime/20 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center">
                 <span className="text-victory-lime font-bold">{challengerName[0]?.toUpperCase()}</span>
               </div>
             )}
@@ -170,7 +170,7 @@ export default function CompetitionDetailPage() {
             )}
             {/* AI specific feedback */}
             {isAI && comp.ai_result && (
-              <div className="mt-4 space-y-2 pt-3 border-t border-victory-border">
+              <div className="mt-4 space-y-2 pt-3">
                 {comp.ai_result.feedback && <p className="text-victory-text text-sm">{comp.ai_result.feedback}</p>}
                 {comp.ai_result.highlight && (
                   <div className="flex items-start gap-1.5">
@@ -252,7 +252,7 @@ export default function CompetitionDetailPage() {
 
         {/* Already voted */}
         {comp.has_voted && (
-          <div className="victory-card p-4 flex items-center gap-3 border border-victory-lime/30">
+          <div className="victory-card p-4 flex items-center gap-3 border border-victory-border">
             <CheckCircle className="w-5 h-5 text-victory-lime flex-shrink-0" />
             <p className="text-victory-text text-sm">{t("compete.alreadyVoted")}</p>
           </div>
@@ -261,7 +261,7 @@ export default function CompetitionDetailPage() {
         {/* Real win, not just any closed competition — winner_id is only ever set by
             the backend when the crowd/AI actually scored it a win. */}
         {didWin && (
-          <div className="victory-card p-4 flex items-center gap-3 border border-victory-lime/40 bg-victory-lime/5">
+          <div className="victory-card p-4 flex items-center gap-3 bg-victory-card-highlight">
             <Trophy className="w-6 h-6 text-victory-lime flex-shrink-0" />
             <div>
               <p className="text-victory-text text-sm font-bold">{t("compete.youWon")}</p>
@@ -272,7 +272,7 @@ export default function CompetitionDetailPage() {
 
         {/* Own competition */}
         {isMine && isOpen && (
-          <div className="victory-card p-4 flex items-center gap-3 border border-victory-lime/20">
+          <div className="victory-card p-4 flex items-center gap-3 border border-victory-border">
             <Swords className="w-5 h-5 text-victory-lime flex-shrink-0" />
             <div>
               <p className="text-victory-text text-sm font-medium">{t("compete.yourChallenge")}</p>
@@ -284,10 +284,10 @@ export default function CompetitionDetailPage() {
         {/* Recent comments */}
         {comp.recent_comments?.length > 0 && (
           <div className="space-y-2">
-            <p className="text-victory-muted text-xs uppercase tracking-wider">{t("compete.judgeComments")}</p>
+            <p className="text-victory-muted text-xs">{t("compete.judgeComments")}</p>
             {comp.recent_comments.map((v) => (
               <div key={v.vote_id} className="victory-card p-3 flex gap-2">
-                <div className="w-7 h-7 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+                <div className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                   <span className="text-victory-lime text-xs font-bold">
                     {(v.voter?.display_name || v.voter?.name || "?")[0].toUpperCase()}
                   </span>

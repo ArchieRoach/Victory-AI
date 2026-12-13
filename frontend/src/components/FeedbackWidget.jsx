@@ -103,7 +103,7 @@ export default function FeedbackWidget() {
       <div className={`fixed bottom-0 left-0 right-0 z-50 bg-victory-card border-t border-victory-border rounded-t-2xl p-5 space-y-4 transition-transform duration-300 ${open ? "translate-y-0" : "translate-y-full"}`}>
         {done ? (
           <div className="flex flex-col items-center justify-center py-8 gap-3">
-            <div className="w-14 h-14 rounded-full bg-victory-lime/20 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-full bg-victory-card-highlight flex items-center justify-center">
               <Star className="w-7 h-7 text-victory-lime" />
             </div>
             <p className="font-heading font-bold text-victory-text text-lg">{t("feedback.thanks")}</p>
@@ -123,7 +123,7 @@ export default function FeedbackWidget() {
 
             <button
               onClick={() => { handleClose(); setHelpOpen(true); }}
-              className="w-full touch-target flex items-center gap-3 rounded-xl bg-victory-bg border border-victory-border px-3 text-left hover:border-victory-lime/40 transition-colors"
+              className="w-full touch-target flex items-center gap-3 rounded-xl bg-victory-bg px-3 text-left hover:border-victory-border transition-colors"
               data-testid="open-help"
             >
               <Sparkles className="w-4 h-4 text-victory-lime flex-shrink-0" />
@@ -135,7 +135,7 @@ export default function FeedbackWidget() {
             {unreadCount > 0 && (
               <button
                 onClick={() => { handleClose(); showMessenger(); }}
-                className="w-full touch-target flex items-center gap-3 rounded-xl bg-victory-bg border border-victory-border px-3 text-left hover:border-victory-lime/40 transition-colors"
+                className="w-full touch-target flex items-center gap-3 rounded-xl bg-victory-bg px-3 text-left hover:border-victory-border transition-colors"
               >
                 <MessagesSquare className="w-4 h-4 text-victory-lime flex-shrink-0" />
                 <span className="flex-1 text-victory-text text-sm">{t("feedback.chat", "Chat with the team")}</span>
@@ -153,7 +153,7 @@ export default function FeedbackWidget() {
                   key={key}
                   onClick={() => setType(key)}
                   className={`flex-1 touch-target flex items-center justify-center gap-1.5 rounded-xl text-sm font-medium transition-colors ${
-                    type === key ? "bg-victory-lime text-victory-bg" : "bg-victory-bg border border-victory-border text-victory-muted"
+                    type === key ? "bg-victory-lime text-victory-bg" : "bg-victory-bg text-victory-muted"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />

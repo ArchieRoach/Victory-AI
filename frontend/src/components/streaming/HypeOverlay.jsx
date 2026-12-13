@@ -101,13 +101,13 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
       {banner && (
         <button
           onClick={() => onOpenHighlight?.(banner.highlight_id)}
-          className="pointer-events-auto absolute top-3 left-1/2 animate-slide-down flex items-center gap-2 bg-victory-bg/90 backdrop-blur border border-victory-lime/40 rounded-full pl-2 pr-4 py-1.5 shadow-lg shadow-victory-lime/20 min-h-[44px]"
+          className="pointer-events-auto absolute top-3 left-1/2 animate-slide-down flex items-center gap-2 bg-victory-bg/90 backdrop-blur border border-victory-border rounded-full pl-2 pr-4 py-1.5 shadow-lg shadow-victory-lime/20 min-h-[44px]"
         >
           <span className="w-8 h-8 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
             <Scissors className="w-4 h-4 text-victory-bg" strokeWidth={2.5} />
           </span>
           <span className="text-left leading-tight">
-            <span className="block text-victory-lime text-[11px] font-heading font-extrabold tracking-wide">{tx("ui.hypeOverlay.highlightClipped", "HIGHLIGHT CLIPPED")}</span>
+            <span className="block text-victory-lime text-[11px] font-heading font-extrabold">{tx("ui.hypeOverlay.highlightClipped", "HIGHLIGHT CLIPPED")}</span>
             <span className="block text-victory-text text-xs">
               <span className="font-mono font-bold">{banner.reactions}</span> {tx("ui.hypeOverlay.reactionsAtOnce", "reactions at once")}
               {banner.wasPartOfIt && <span className="text-victory-teal"> {tx("ui.hypeOverlay.youWerePartOf", "· you were part of it")}</span>}
@@ -121,12 +121,12 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
           {meter && meter.ratio > 0 && (
             <div className="animate-fade-in mb-1 w-40 bg-victory-bg/80 backdrop-blur border border-victory-border rounded-xl px-2.5 py-2" role="status" aria-live="polite">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-heading font-extrabold tracking-wide text-victory-lime">{tx("ui.hypeOverlay.hype", "HYPE")}</span>
+                <span className="text-[10px] font-heading font-extrabold text-victory-lime">{tx("ui.hypeOverlay.hype", "HYPE")}</span>
                 <span className="font-mono text-[10px] text-victory-muted">{meter.reactors}/{meter.needed_reactors}</span>
               </div>
               <div className="h-1.5 rounded-full bg-victory-border overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-victory-teal to-victory-lime transition-[width] duration-300"
+                  className="h-full rounded-full bg-victory-lime transition-[width] duration-300"
                   style={{ width: `${Math.round(meter.ratio * 100)}%` }}
                 />
               </div>
@@ -141,7 +141,7 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
           <button
             onClick={tap}
             aria-label={tx("ui.hypeOverlay.sendHype", "Send hype")}
-            className="w-14 h-14 rounded-full bg-victory-bg/70 backdrop-blur border border-victory-lime/50 flex items-center justify-center active:scale-90 transition-transform no-select"
+            className="w-14 h-14 rounded-full bg-victory-bg/70 backdrop-blur border border-victory-border flex items-center justify-center active:scale-90 transition-transform no-select"
           >
             <Flame className="w-7 h-7 text-victory-lime fill-victory-lime/30" strokeWidth={2.5} />
           </button>

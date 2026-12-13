@@ -80,7 +80,7 @@ export default function SquadDetailPage() {
   return (
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="squad-detail-page">
       <header className="p-4 flex items-center gap-3 border-b border-victory-border">
-        <button onClick={() => navigate("/squads")} aria-label={tx("ui.squadDetailPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target">
+        <button onClick={() => navigate("/squads")} aria-label={tx("ui.squadDetailPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <div className="flex-1 min-w-0">
@@ -96,11 +96,11 @@ export default function SquadDetailPage() {
         <div className="victory-card p-4 flex items-center gap-3">
           <div className="flex-1 min-w-0">
             <p className="text-victory-muted text-xs mb-1">{t("squads.inviteCode")}</p>
-            <p className="font-mono text-xl font-bold text-victory-text tracking-widest">{squad.invite_code}</p>
+            <p className="font-mono text-xl font-bold text-victory-text">{squad.invite_code}</p>
           </div>
           <button
             onClick={copyCode}
-            className="touch-target px-3 flex items-center gap-1.5 justify-center rounded-xl text-xs font-bold border border-victory-lime text-victory-lime hover:bg-victory-lime/10 flex-shrink-0"
+            className="touch-target px-3 flex items-center gap-1.5 justify-center rounded-xl text-xs font-bold border border-victory-lime text-victory-lime hover:bg-victory-card-highlight flex-shrink-0"
           >
             <Copy className="w-3.5 h-3.5" />
             {copied ? t("squads.codeCopied") : t("squads.copyCode")}
@@ -110,8 +110,8 @@ export default function SquadDetailPage() {
         {/* Real weekly leaderboard — sessions_this_week comes straight from the sessions
             collection, same ground truth as the streak heatmap. No fabricated head start. */}
         <div>
-          <p className="text-victory-muted text-xs uppercase tracking-wider mb-2">{t("squads.thisWeek")}</p>
-          <div className="victory-card divide-y divide-victory-border">
+          <p className="text-victory-muted text-xs mb-2">{t("squads.thisWeek")}</p>
+          <div className="victory-card space-y-1">
             {squad.leaderboard.map((m, idx) => (
               <div key={m.user_id} className="p-4 flex items-center gap-3">
                 <span className="font-mono text-sm text-victory-muted w-6">#{idx + 1}</span>
@@ -120,7 +120,7 @@ export default function SquadDetailPage() {
                     className="w-10 h-10 rounded-full object-cover border border-victory-border flex-shrink-0"
                     onError={(e) => { e.target.style.display = "none"; }} />
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-victory-lime/20 flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
                     {(m.display_name || m.name || "F")[0].toUpperCase()}
                   </div>
                 )}

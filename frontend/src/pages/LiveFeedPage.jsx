@@ -234,7 +234,7 @@ function StreamCard({ stream, muted, onToggleMute }) {
 function EmptyCard({ onGoLive }) {
   return (
     <div className="h-screen w-full snap-start relative flex-shrink-0 bg-victory-bg flex flex-col items-center justify-center gap-6 text-center px-8">
-      <div className="w-20 h-20 rounded-full bg-victory-lime/10 border border-victory-lime/30 flex items-center justify-center">
+      <div className="w-20 h-20 rounded-full bg-victory-card-highlight flex items-center justify-center">
         <Tv className="w-10 h-10 text-victory-lime/60" />
       </div>
       <div className="space-y-2">
@@ -300,7 +300,7 @@ export default function LiveFeedPage() {
           ))}
           <button
             onClick={() => navigate("/fantasy")}
-            className="flex-shrink-0 flex items-center gap-1 text-sm font-semibold px-4 py-1.5 rounded-full text-victory-lime border border-victory-lime/40"
+            className="flex-shrink-0 flex items-center gap-1 text-sm font-semibold px-4 py-1.5 rounded-full text-victory-lime border border-victory-border"
           >
             <Swords className="w-3.5 h-3.5" /> {tx("ui.liveFeedPage.fantasy", "Fantasy")}
           </button>

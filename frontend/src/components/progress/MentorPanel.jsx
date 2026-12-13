@@ -35,7 +35,7 @@ export function MentorPanel() {
   return (
     <div className="space-y-4" data-testid="mentors">
       <section className="victory-card p-4 flex items-center gap-3">
-        <div className="w-11 h-11 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+        <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
           <Bot className="w-5 h-5 text-victory-lime" />
         </div>
         <div className="min-w-0">
@@ -53,7 +53,7 @@ export function MentorPanel() {
               <div className="flex items-center gap-3">
                 <GraduationCap className="w-5 h-5 text-victory-teal flex-shrink-0" />
                 <p className="flex-1 text-victory-text text-sm font-semibold truncate">{m.mentor.name}</p>
-                <span className="text-[10px] uppercase font-heading font-bold text-victory-muted">{m.status === "pending" ? tx("ui.mentorPanel.asked", "Asked") : tx("ui.mentorPanel.mentor", "Mentor")}</span>
+                <span className="text-[10px] font-heading font-bold text-victory-muted">{m.status === "pending" ? tx("ui.mentorPanel.asked", "Asked") : tx("ui.mentorPanel.mentor", "Mentor")}</span>
                 <button aria-label={tx("ui.mentorPanel.endMentorship", "End mentorship")} className="w-11 h-11 rounded-full flex items-center justify-center text-victory-muted"
                   onClick={() => act(() => axios.delete(`${API}/mentors/${m.link_id}`), "Ended")}><X className="w-4 h-4" /></button>
               </div>

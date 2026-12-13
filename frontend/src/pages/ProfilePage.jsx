@@ -261,7 +261,7 @@ export default function ProfilePage() {
       <header className="p-4 flex items-center gap-4">
         <button
           onClick={() => navigate("/home")}
-          className="w-10 h-10 rounded-full bg-victory-card border border-victory-border flex items-center justify-center text-victory-text touch-target"
+          className="w-10 h-10 rounded-full bg-victory-card flex items-center justify-center text-victory-text touch-target"
           data-testid="back-btn"
           aria-label={tx("ui.profilePage.goBack", "Go back")}
         >
@@ -479,7 +479,7 @@ export default function ProfilePage() {
           {/* Photo + display name row */}
           <div className="flex items-center gap-4">
             <div className="relative flex-shrink-0">
-              <div className="w-20 h-20 rounded-full overflow-hidden bg-victory-lime/10 border-2 border-victory-border flex items-center justify-center">
+              <div className="w-20 h-20 rounded-full overflow-hidden bg-victory-card-highlight border-2 border-victory-border flex items-center justify-center">
                 {avatarSrc ? (
                   <ProgressiveImage src={avatarSrc} alt={tx("ui.profilePage.profile", "Profile")} className="w-full h-full" />
                 ) : (
@@ -563,10 +563,10 @@ export default function ProfilePage() {
                   className={`touch-target px-5 flex items-center justify-center rounded-xl text-sm font-bold border transition-colors ${
                     extendedForm.weight_unit === unit
                       ? "bg-victory-lime text-victory-bg border-victory-lime"
-                      : "border-victory-border text-victory-muted hover:border-victory-lime/40 hover:text-victory-text"
+                      : "border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-text"
                   }`}
                 >
-                  {unit.toUpperCase()}
+                  {unit}
                 </button>
               ))}
               <span className="self-center text-victory-muted text-xs ml-1">
@@ -663,7 +663,7 @@ export default function ProfilePage() {
               {extendedForm.titles.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-3">
                   {extendedForm.titles.map((title, i) => (
-                    <span key={i} className="flex items-center gap-1.5 bg-victory-lime/15 border border-victory-lime/30 text-victory-lime text-xs font-medium px-3 py-1 rounded-full">
+                    <span key={i} className="flex items-center gap-1.5 bg-victory-card-highlight text-victory-lime text-xs font-medium px-3 py-1 rounded-full">
                       {title}
                       <button onClick={() => removeTitle(i)} className="p-2 -m-1 hover:text-red-400 transition-colors rounded-full" aria-label={tx("ui.profilePage.removeTitle", "Remove title")}>
                         <X className="w-3 h-3" />
@@ -732,14 +732,14 @@ export default function ProfilePage() {
             {/* Earned belts */}
             {beltCatalogue.some(b => b.earned) && (
               <div className="mb-4">
-                <p className="text-victory-muted text-xs font-semibold uppercase tracking-wider mb-2">{tx("ui.profilePage.earned2", "Earned")}</p>
+                <p className="text-victory-muted text-xs font-semibold mb-2">{tx("ui.profilePage.earned2", "Earned")}</p>
                 <div className="flex flex-wrap gap-2">
                   {beltCatalogue.filter(b => b.earned).map(belt => (
                     <div key={belt.belt_id} title={belt.desc} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${
-                      belt.tier === "legend"  ? "bg-yellow-500/15 border-yellow-400/40 text-yellow-300" :
-                      belt.tier === "diamond" ? "bg-blue-400/15  border-blue-400/40  text-blue-300"   :
-                      belt.tier === "gold"    ? "bg-amber-500/15 border-amber-400/40 text-amber-300"  :
-                      belt.tier === "silver"  ? "bg-slate-400/15 border-slate-400/40 text-slate-200"  :
+                      belt.tier === "legend" ? "bg-yellow-500/15 border-yellow-400/40 text-yellow-300" :
+                      belt.tier === "diamond" ? "bg-blue-400/15 border-blue-400/40 text-blue-300" :
+                      belt.tier === "gold" ? "bg-amber-500/15 border-amber-400/40 text-amber-300" :
+                      belt.tier === "silver" ? "bg-slate-400/15 border-slate-400/40 text-slate-200" :
                                                "bg-orange-700/15 border-orange-600/30 text-orange-300"
                     }`}>
                       <span>{belt.emoji}</span>
@@ -751,7 +751,7 @@ export default function ProfilePage() {
             )}
             {/* In-progress belts */}
             <div>
-              <p className="text-victory-muted text-xs font-semibold uppercase tracking-wider mb-2">{tx("ui.profilePage.inProgress", "In Progress")}</p>
+              <p className="text-victory-muted text-xs font-semibold mb-2">{tx("ui.profilePage.inProgress", "In Progress")}</p>
               <div className="space-y-2">
                 {beltCatalogue.filter(b => !b.earned && b.progress).slice(0, 4).map(belt => (
                   <div key={belt.belt_id} className="flex items-center gap-3 p-2 rounded-xl bg-victory-bg/60 border border-victory-border/40">
@@ -798,12 +798,12 @@ export default function ProfilePage() {
 
           {/* Push notifications */}
           {pushMode === 'install-ios' && (
-            <div className="mt-4 pt-4 border-t border-victory-border">
+            <div className="mt-4 pt-4">
               <InstallSteps />
             </div>
           )}
           {pushSupported && pushPermission !== 'denied' && (
-            <div className="flex items-center justify-between mt-4 pt-4 border-t border-victory-border">
+            <div className="flex items-center justify-between mt-4 pt-4">
               <div className="flex items-center gap-3">
                 {pushSubscribed
                   ? <Bell className="w-4 h-4 text-victory-lime flex-shrink-0" />
@@ -830,7 +830,7 @@ export default function ProfilePage() {
               />
             </div>
           )}
-          <div className="flex items-center justify-between mt-4 pt-4 border-t border-victory-border">
+          <div className="flex items-center justify-between mt-4 pt-4">
             <div>
               <p className="text-victory-text text-sm">{tx("ui.profilePage.squadReactions", "Squad reactions")}</p>
               <p className="text-victory-muted text-xs">{tx("ui.profilePage.s3PeopleReactedTo", "\"3 people reacted to your round\" and verdict requests")}</p>
@@ -843,7 +843,7 @@ export default function ProfilePage() {
             />
           </div>
           {pushPermission === 'denied' && (
-            <p className="text-victory-muted text-xs mt-3 pt-3 border-t border-victory-border">
+            <p className="text-victory-muted text-xs mt-3 pt-3">
               {tx("ui.profilePage.pushNotificationsAreBlocked", "Push notifications are blocked in your browser settings.")}
             </p>
           )}

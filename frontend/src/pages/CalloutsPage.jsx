@@ -72,7 +72,7 @@ export default function CalloutsPage() {
 
         {empty && (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-            <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
               <Megaphone className="w-8 h-8 text-victory-lime/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.calloutsPage.noCalloutsYet", "No callouts yet")}</p>
@@ -85,7 +85,7 @@ export default function CalloutsPage() {
           <section className="space-y-2">
             <p className="section-label">{tx("ui.calloutsPage.calledOut", "Called out")}</p>
             {data.received.map((c) => (
-              <div key={c.callout_id} className={`victory-card p-4 space-y-2 ${c.status === "open" ? "border-victory-lime/30" : ""}`}>
+              <div key={c.callout_id} className={`victory-card p-4 space-y-2 ${c.status === "open" ? "border-victory-border" : ""}`}>
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-victory-text text-sm">
                     <span className="font-semibold">{c.challenger_name}</span> {tx("ui.calloutsPage.daresYouToBeat", "dares you to beat")}{" "}

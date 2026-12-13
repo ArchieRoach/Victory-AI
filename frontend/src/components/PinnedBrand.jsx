@@ -16,7 +16,7 @@ export function PinnedBrand({ brand, isOwn, ticketPage = null }) {
     return (
       <button type="button" onClick={() => navigate("/brand")} data-testid="brand-empty"
         className="victory-card w-full p-4 flex items-center gap-3 text-left active:scale-[0.99] motion-safe:transition-transform">
-        <div className="w-11 h-11 rounded-2xl border flex items-center justify-center bg-victory-orange/10 border-victory-orange/25">
+        <div className="w-11 h-11 rounded-2xl border flex items-center justify-center bg-victory-card-highlight border-victory-border">
           <Palette className="w-5 h-5 text-victory-orange" />
         </div>
         <div className="min-w-0 flex-1">

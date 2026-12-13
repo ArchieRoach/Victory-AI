@@ -84,7 +84,7 @@ export function getPalette(scheme) {
   return scheme === "light" ? light : dark;
 }
 
-// "#E8FF47" -> "232 255 71": channels, so Tailwind's /opacity modifiers work (bg-victory-lime/20).
+// "#E8FF47" -> "232 255 71": channels, so Tailwind's /opacity modifiers work (e.g. text-victory-lime/60).
 export function hexToChannels(hex) {
   const n = parseInt(hex.slice(1), 16);
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;

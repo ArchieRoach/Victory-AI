@@ -70,7 +70,7 @@ function LiveStreamFeedCard({ stream }) {
       onClick={() => navigate(`/stream/${stream.stream_id}`)}
       className="w-full text-left group"
     >
-      <div className="relative w-full aspect-video bg-gradient-to-br from-[#1a1a2e] to-black overflow-hidden rounded-none">
+      <div className="relative w-full aspect-video bg-victory-card overflow-hidden rounded-none">
         {stream.user_avatar ? (
           <img src={stream.user_avatar} alt={name}
             className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity"
@@ -84,7 +84,7 @@ function LiveStreamFeedCard({ stream }) {
           {stream.user_avatar ? (
             <img src={stream.user_avatar} alt={name} className="w-16 h-16 rounded-full object-cover border-2 border-white/30 shadow-xl" onError={(e) => { e.target.style.display = "none"; }} />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-victory-lime/20 flex items-center justify-center text-victory-lime text-2xl font-bold">
+            <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-2xl font-bold">
               {name[0].toUpperCase()}
             </div>
           )}
@@ -127,7 +127,7 @@ function LiveStreamFeedCard({ stream }) {
         {stream.user_avatar ? (
           <img src={stream.user_avatar} alt={name} className="w-9 h-9 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
         ) : (
-          <div className="w-9 h-9 rounded-full bg-victory-lime/20 flex items-center justify-center text-victory-lime text-sm font-bold flex-shrink-0">
+          <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-sm font-bold flex-shrink-0">
             {name[0].toUpperCase()}
           </div>
         )}
@@ -204,7 +204,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
           {post.author?.avatar_url ? (
             <img src={post.author.avatar_url} alt={authorName} className="w-9 h-9 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+            <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
               <span className="text-victory-lime font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
             </div>
           )}
@@ -214,7 +214,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
           </div>
         </button>
         {post.tags?.slice(0, 1).map((tag) => (
-          <span key={tag} className="text-[10px] bg-victory-lime/10 text-victory-lime px-2 py-0.5 rounded-full flex-shrink-0">
+          <span key={tag} className="text-[10px] bg-victory-card-highlight text-victory-lime px-2 py-0.5 rounded-md flex-shrink-0">
             #{tag}
           </span>
         ))}
@@ -273,7 +273,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
             <p className="text-victory-muted text-xs text-center">{tx("ui.homePage.noCommentsYet", "No comments yet")}</p>
           ) : comments.map((c) => (
             <div key={c.comment_id} className="flex gap-2">
-              <div className="w-6 h-6 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+              <div className="w-6 h-6 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                 <span className="text-victory-lime text-[10px] font-bold">
                   {(c.author?.display_name || c.author?.name || "?")[0].toUpperCase()}
                 </span>
@@ -310,7 +310,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
 // ── Training tip card ─────────────────────────────────────────────────────────
 function TipFeedCard({ tip }) {
   return (
-    <div className="mx-4 my-2 bg-victory-card-highlight border border-victory-lime/20 rounded-2xl px-4 py-4 flex items-start gap-3">
+    <div className="mx-4 my-2 bg-victory-card-highlight rounded-2xl px-4 py-4 flex items-start gap-3">
       <div className="w-9 h-9 rounded-xl bg-victory-lime flex items-center justify-center flex-shrink-0 text-victory-bg text-base">
         🥊
       </div>
@@ -333,7 +333,7 @@ function NotifItem({ notif }) {
   return (
     <div onClick={open} role={open ? "link" : undefined} tabIndex={open ? 0 : undefined}
       onKeyDown={open ? (e) => { if (e.key === "Enter") open(); } : undefined}
-      className={`flex items-start gap-3 px-4 py-3.5 border-b border-victory-border ${open ? "cursor-pointer" : ""} ${!notif.read ? "bg-victory-lime/5" : ""}`}>
+      className={`flex items-start gap-3 px-4 py-3.5 border-b border-victory-border ${open ? "cursor-pointer" : ""} ${!notif.read ? "bg-victory-card-highlight" : ""}`}>
       {/* Actor avatar */}
       {notif.actor_avatar ? (
         <img src={notif.actor_avatar} alt={notif.actor_name}
@@ -366,7 +366,7 @@ function FeedEmpty({ onGoLive }) {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-5">
-      <div className="w-16 h-16 rounded-full bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center">
+      <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center">
         <Tv className="w-8 h-8 text-victory-lime/50" />
       </div>
       <div className="space-y-1.5">
@@ -384,7 +384,7 @@ function FeedEmpty({ onGoLive }) {
 function NotifEmpty() {
   return (
     <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-5">
-      <div className="w-20 h-20 rounded-full bg-victory-card border border-victory-border flex items-center justify-center">
+      <div className="w-20 h-20 rounded-full bg-victory-card flex items-center justify-center">
         <Bell className="w-10 h-10 text-victory-muted" />
       </div>
       <div className="space-y-2">
@@ -558,7 +558,7 @@ export default function HomePage() {
             {/* Trending clips link */}
             <button
               onClick={() => navigate("/clips")}
-              className="flex items-center gap-1 touch-target text-victory-orange text-xs font-bold px-2.5 rounded-full border border-victory-orange/30 bg-victory-orange/10 hover:bg-victory-orange/20 transition-colors"
+              className="flex items-center gap-1 touch-target text-victory-orange text-xs font-bold px-2.5 rounded-full bg-victory-card-highlight hover:bg-victory-card-highlight transition-colors"
             >
               <Flame className="w-3.5 h-3.5" />
               {tx("ui.homePage.trending", "Trending")}
@@ -580,7 +580,7 @@ export default function HomePage() {
             <button
               onClick={() => navigate("/profile")}
               aria-label={tx("ui.homePage.myProfile", "My profile")}
-              className="w-11 h-11 rounded-full bg-victory-card-highlight border border-victory-border flex items-center justify-center text-victory-text font-semibold text-sm touch-target"
+              className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-text font-semibold text-sm touch-target"
             >
               {user?.name?.[0]?.toUpperCase() || "U"}
             </button>
@@ -619,7 +619,7 @@ export default function HomePage() {
           >
             {tx("ui.homePage.notifications", "Notifications")}
             {unread > 0 && (
-              <span className="bg-red-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">
+              <span className="bg-red-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-md min-w-[18px] text-center">
                 {unread > 9 ? "9+" : unread}
               </span>
             )}
@@ -734,7 +734,7 @@ export default function HomePage() {
             </div>
           ) : followingFeed.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-5">
-              <div className="w-16 h-16 rounded-full bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center">
                 <Users className="w-8 h-8 text-victory-lime/50" />
               </div>
               <div className="space-y-1.5">

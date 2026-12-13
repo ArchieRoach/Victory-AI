@@ -42,7 +42,7 @@ export const ProgressChart = ({ sessions: allSessions }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="bg-victory-card border border-victory-border rounded-lg px-3 py-2">
+        <div className="bg-victory-card rounded-lg px-3 py-2">
           <p className="text-victory-text font-medium">{data.fullDate}</p>
           <p className="text-victory-lime font-mono">
             {data.score.toFixed(1)}/10

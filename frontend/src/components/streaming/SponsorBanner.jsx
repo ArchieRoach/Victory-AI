@@ -68,7 +68,7 @@ export function SponsorBanner({ className = "", simulateAd = false }) {
 
       <div className={`relative bg-[#0d0d14] border-y border-victory-border px-4 py-2.5 flex items-center justify-between gap-3 ${className}`}>
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-victory-lime/20 border border-victory-lime/30 flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
             <span className="text-victory-lime text-xs font-extrabold">{initial}</span>
           </div>
           <div className="min-w-0">
@@ -83,7 +83,7 @@ export function SponsorBanner({ className = "", simulateAd = false }) {
           {(isLive || !isNativeShell()) && (
             <button
               onClick={handleLearnMore}
-              className="text-[10px] font-semibold text-victory-lime border border-victory-lime/40 rounded-lg px-2.5 touch-target flex items-center justify-center hover:bg-victory-lime/10 transition-colors whitespace-nowrap"
+              className="text-[10px] font-semibold text-victory-lime border border-victory-border rounded-lg px-2.5 touch-target flex items-center justify-center hover:bg-victory-card-highlight transition-colors whitespace-nowrap"
             >
               {isLive ? tx("ui.sponsorBanner.learnMore", "Learn More") : tx("ui.sponsorBanner.advertiseHere", "Advertise Here")}
             </button>

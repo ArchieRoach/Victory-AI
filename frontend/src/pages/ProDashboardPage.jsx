@@ -117,7 +117,7 @@ export default function ProDashboardPage() {
     <div className="min-h-screen bg-victory-bg pb-12" data-testid="pro-dashboard">{header}
       <main className="px-4 space-y-5">
         <button className="victory-card p-4 w-full text-left" onClick={() => navigate(`/pro/${card.user_id}`)}>
-          <p className="font-heading font-extrabold text-victory-lime text-2xl uppercase leading-none">{card.alias}</p>
+          <p className="font-heading font-extrabold text-victory-lime text-2xl leading-none">{card.alias}</p>
           <p className="text-victory-muted text-sm">{card.ring_name} · {card.division} · <span className="font-mono">{card.record}</span></p>
           <p className="text-victory-lime text-xs mt-1">{tx("ui.proDashboardPage.seeYourFighterCard", "See your Fighter Card")}</p>
         </button>

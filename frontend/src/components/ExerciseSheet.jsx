@@ -19,7 +19,7 @@ export function ExerciseSheet({ exercise: e, onClose }) {
           </p>
           {e.tags?.length > 0 && (
             <div className="flex gap-1.5 flex-wrap mt-2">
-              {e.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-full border border-victory-border text-victory-muted">{t}</span>)}
+              {e.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-md border border-victory-border text-victory-muted">{t}</span>)}
             </div>
           )}
         </div>

@@ -90,7 +90,7 @@ export function ShareSheet({ post, onClose, onShared }) {
             <Share2 className="w-4 h-4 text-victory-lime" />
             <p className="text-victory-text font-bold text-sm">{tx("ui.shareSheet.shareClip", "Share Clip")}</p>
             {isViral && (
-              <span className="flex items-center gap-1 bg-victory-orange/20 text-victory-orange text-[10px] font-bold px-2 py-0.5 rounded-full border border-victory-orange/30">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-orange text-[10px] font-bold px-2 py-0.5 rounded-md border border-victory-border">
                 <Flame className="w-3 h-3" /> {tx("ui.shareSheet.viral", "VIRAL")}
               </span>
             )}
@@ -134,7 +134,7 @@ export function ShareSheet({ post, onClose, onShared }) {
             onClick={handleNativeShare}
             disabled={sharing}
             className={`w-full flex items-center gap-3 font-bold py-3.5 px-4 rounded-xl disabled:opacity-50 transition-opacity ${
-              post.share_video_url ? "bg-victory-card border border-victory-border text-victory-text" : "bg-victory-lime text-victory-bg"
+              post.share_video_url ? "bg-victory-card text-victory-text" : "bg-victory-lime text-victory-bg"
             }`}
           >
             <Share2 className="w-5 h-5 flex-shrink-0" />
@@ -144,7 +144,7 @@ export function ShareSheet({ post, onClose, onShared }) {
           {/* Copy link */}
           <button
             onClick={handleCopyLink}
-            className="w-full flex items-center gap-3 bg-victory-card border border-victory-border text-victory-text font-semibold py-3.5 px-4 rounded-xl hover:border-victory-lime/40 transition-colors"
+            className="w-full flex items-center gap-3 bg-victory-card text-victory-text font-semibold py-3.5 px-4 rounded-xl hover:border-victory-border transition-colors"
           >
             <Link className="w-5 h-5 flex-shrink-0 text-victory-muted" />
             <span className="flex-1 text-left">{copied ? tx("ui.shareSheet.copied", "Copied!") : tx("ui.shareSheet.copyLink", "Copy link")}</span>

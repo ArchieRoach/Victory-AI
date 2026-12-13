@@ -68,7 +68,7 @@ export function ReportModal({ contentType, contentId, onClose }) {
                 onClick={() => setReason(r.value)}
                 className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors ${
                   reason === r.value
-                    ? "bg-victory-lime/10 border-victory-lime text-victory-lime"
+                    ? "bg-victory-card-highlight border-victory-lime text-victory-lime"
                     : "bg-victory-card border-victory-border text-victory-text"
                 }`}
               >

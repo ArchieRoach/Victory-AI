@@ -70,7 +70,7 @@ module.exports = {
       fontFamily: {
         heading: ["Space Grotesk", "sans-serif"],
         body: ["Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        mono: ["Inter", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

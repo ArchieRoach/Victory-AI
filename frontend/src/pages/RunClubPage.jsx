@@ -52,7 +52,7 @@ export default function RunClubPage() {
     <div className="min-h-screen bg-victory-bg pb-28">
       <header className="px-4 pt-safe flex items-center gap-3 py-4">
         <button type="button" onClick={() => navigate(-1)} aria-label={tx("ui.runClubPage.goBack", "Go back")}
-          className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target">
+          className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <div className="min-w-0">
@@ -81,7 +81,7 @@ export default function RunClubPage() {
             {club.members && (
               <section className="space-y-2">
                 <p className="section-label flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> {tx("ui.runClubPage.members", "Members · {{count}}", { count: club.member_count })}</p>
-                <ul className="victory-card divide-y divide-victory-border">
+                <ul className="victory-card space-y-1">
                   {club.members.map((m) => (
                     <li key={m.user_id} className="flex items-center gap-3 px-4 min-h-[48px]">
                       <span className="flex-1 text-sm text-victory-text truncate">{m.name}</span>

@@ -73,7 +73,7 @@ export default function InvitePage() {
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="invite-page">
       <header className="p-4 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.invitePage.goBack", "Go back")}
-          className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center">
+          className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <h1 className="flex-1 text-lg font-heading font-bold text-victory-text">{tx("ui.invitePage.title", "Invite friends")}</h1>
@@ -92,7 +92,7 @@ export default function InvitePage() {
                 {qr ? <img src={qr} alt={tx("ui.invitePage.qrAlt", "Your invite QR code")} className="w-56 h-56" /> : <div className="w-56 h-56" />}
               </button>
               <p className="text-victory-muted text-xs">{tx("ui.invitePage.scanHint", "At the gym? Tap the code to make it big. They scan it with their phone camera.")}</p>
-              <p className="font-mono text-victory-lime text-2xl font-bold tracking-[0.3em]" data-testid="invite-code">{me.code}</p>
+              <p className="font-mono text-victory-lime text-2xl font-bold" data-testid="invite-code">{me.code}</p>
             </section>
 
             <button onClick={share} className="victory-btn-primary w-full flex items-center justify-center gap-2" data-testid="invite-share">
@@ -133,7 +133,7 @@ export default function InvitePage() {
       {big && qr && (
         <div className="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center p-6" onClick={() => setBig(false)} data-testid="invite-qr-big">
           <img src={qr} alt={tx("ui.invitePage.qrAlt", "Your invite QR code")} className="w-full max-w-sm aspect-square" />
-          <p className="mt-4 font-mono text-3xl font-bold tracking-[0.3em] text-black">{me.code}</p>
+          <p className="mt-4 font-mono text-3xl font-bold text-black">{me.code}</p>
           <p className="mt-2 text-sm text-black/60 text-center">{tx("ui.invitePage.scanWithCamera", "Scan with your phone camera to join {{name}} on Victory AI", { name: first || tx("ui.invitePage.me", "me") })}</p>
           <button type="button" aria-label={tx("ui.invitePage.close", "Close")} className="absolute top-6 right-6 w-11 h-11 rounded-full bg-black/10 flex items-center justify-center">
             <X className="w-5 h-5 text-black" />

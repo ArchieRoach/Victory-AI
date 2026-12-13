@@ -16,7 +16,7 @@ function StreakRow({ streak, squadName }) {
   if (!line) return null;
   const colour = line.tone === "safe" ? "text-victory-lime" : line.tone === "risk" ? "text-victory-orange" : "text-victory-muted";
   return (
-    <div className="flex items-center gap-2 pt-1 border-t border-victory-border" data-testid="week-streak">
+    <div className="flex items-center gap-2 pt-1" data-testid="week-streak">
       <Flame className={`w-4 h-4 flex-shrink-0 ${colour}`} />
       <p className="flex-1 text-[12px] text-victory-text">{line.text}</p>
       {canShareStreak(streak) && <StreakShareButton streak={streak} squadName={squadName} />}
@@ -85,7 +85,7 @@ export function WeekPlanCard() {
   }
 
   return (
-    <section className={`victory-card p-4 space-y-2 ${w.complete ? "border-victory-lime/30 bg-victory-lime/5" : ""}`} data-testid="week-plan">
+    <section className={`victory-card p-4 space-y-2 ${w.complete ? "border-victory-border bg-victory-card-highlight" : ""}`} data-testid="week-plan">
       <div className="flex items-center justify-between">
         <p className="section-label flex items-center gap-1.5"><CalendarCheck className="w-3 h-3" /> {tx("ui.weekPlanCard.yourWeek", "Your week")}</p>
         <button className="text-[11px] text-victory-muted min-h-[44px] px-2 -mr-2" onClick={() => setEditing(true)}>{tx("ui.weekPlanCard.change", "Change")}</button>
@@ -102,7 +102,7 @@ export function WeekPlanCard() {
       </p>
       <StreakRow streak={w.streak} squadName={w.squad_name} />
       {rem && (
-        <label className="flex items-center gap-2 text-[12px] text-victory-muted pt-1 border-t border-victory-border">
+        <label className="flex items-center gap-2 text-[12px] text-victory-muted pt-1">
           <Bell className="w-3.5 h-3.5 flex-shrink-0" />
           <span className="flex-1">{tx("ui.weekPlanCard.nudgeMe", "Nudge me")}</span>
           <select className="victory-input w-auto py-1 text-[12px]" aria-label={tx("ui.weekPlanCard.whenToNudgeYou", "When to nudge you")}

@@ -378,7 +378,7 @@ function Runner({ run, onExit }) {
         )}
         {/* Peak-end: a training record (effort, never a score), then the level bar. */}
         {result.bests?.[0] && (
-          <div className="mt-5 victory-card p-4 border-victory-lime/50 bg-victory-lime/10 w-full max-w-sm" data-testid="timer-best">
+          <div className="mt-5 victory-card p-4 border-victory-border bg-victory-card-highlight w-full max-w-sm" data-testid="timer-best">
             <p className="font-heading font-extrabold text-victory-text text-xl flex items-center justify-center gap-2">
               <Trophy className="w-5 h-5 text-victory-lime" /> {tx("ui.results.peak.pb", "New personal best!")}
             </p>
@@ -421,7 +421,7 @@ function Runner({ run, onExit }) {
 
       <div className="relative flex-1 flex flex-col items-center justify-center px-6 text-center" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         {filming && <p className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-1.5 text-white text-xs font-semibold"><span className="w-2 h-2 rounded-full bg-victory-danger animate-pulse" /> {tx("ui.timerPage.rec", "REC")}</p>}
-        <p className={`text-sm font-semibold uppercase tracking-wide ${sub}`}>{where}</p>
+        <p className={`text-sm font-semibold ${sub}`}>{where}</p>
         <p className={`font-heading font-extrabold text-2xl mt-1 ${fg}`}>{seg ? seg.label : tx("ui.timerPage.done", "Done")}</p>
         <p className={`font-mono font-bold leading-none mt-3 tabular-nums ${tone} ${warning ? "animate-pulse" : ""}`}
           style={{ fontSize: "min(34vw, 11rem)" }} aria-live="off" data-testid="timer-clock">{clock(pos.left)}</p>
@@ -526,7 +526,7 @@ export default function TimerPage() {
             <h1 className="text-xl font-heading font-extrabold text-victory-text">{tx("ui.timerPage.timer", "Timer")}</h1>
             <p className="text-victory-muted text-sm">{tx("ui.timerPage.bagPadsCircuitsHiit", "Bag, pads, circuits, HIIT. Film it on the same screen.")}</p>
           </div>
-          <button className="w-11 h-11 rounded-full bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center"
+          <button className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center"
             onClick={() => setEditing(newPreset("bag"))} aria-label={tx("ui.timerPage.newWorkout", "New workout")} data-testid="timer-new">
             <Plus className="w-5 h-5 text-victory-lime" />
           </button>
@@ -537,7 +537,7 @@ export default function TimerPage() {
         {data === null && [0, 1, 2].map((i) => <div key={i} className="skeleton-shimmer h-16 rounded-lg" />)}
         {data === false && (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
               <Timer className="w-8 h-8 text-victory-lime/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.timerPage.couldnTLoadYour", "Couldn't load your workouts")}</p>
@@ -565,7 +565,7 @@ export default function TimerPage() {
 function PresetCard({ p, types, onOpen }) {
   return (
     <button className="victory-card p-4 w-full flex items-center gap-3 text-left active:scale-[0.99] transition-transform" onClick={onOpen} data-testid="timer-preset">
-      <div className="w-11 h-11 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+      <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
         <Timer className="w-5 h-5 text-victory-lime" />
       </div>
       <div className="flex-1 min-w-0">

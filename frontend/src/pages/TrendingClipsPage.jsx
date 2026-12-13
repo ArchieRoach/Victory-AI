@@ -52,7 +52,7 @@ function ClipCard({ clip, onLike, onShare }) {
             <ProgressiveImage src={clip.author.avatar_url} alt={authorName}
               className="w-9 h-9 rounded-full border border-victory-border flex-shrink-0" />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+            <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
               <span className="text-victory-lime font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
             </div>
           )}
@@ -63,7 +63,7 @@ function ClipCard({ clip, onLike, onShare }) {
         </button>
 
         {clip.is_viral && (
-          <span className="flex items-center gap-1 bg-victory-orange/20 text-victory-orange text-[10px] font-bold px-2 py-0.5 rounded-full border border-victory-orange/30 flex-shrink-0">
+          <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-orange text-[10px] font-bold px-2 py-0.5 rounded-md border border-victory-border flex-shrink-0">
             <Flame className="w-3 h-3" /> {tx("ui.trendingClipsPage.viral", "VIRAL")}
           </span>
         )}
@@ -78,7 +78,7 @@ function ClipCard({ clip, onLike, onShare }) {
       {clip.share_video_url || clip.video_url ? (
         <div className={`relative bg-black ${clip.share_video_url ? "aspect-[9/16] max-h-[70vh] mx-auto" : "aspect-video"}`}>
           {clip.is_highlight && clip.peak_reactions > 0 && (
-            <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-victory-bg/80 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-victory-lime/30">
+            <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-victory-bg/80 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
               <Flame className="w-3 h-3" /> {clip.peak_reactions} {tx("ui.trendingClipsPage.reactionsAtOnce", "REACTIONS AT ONCE")}
             </span>
           )}
@@ -275,7 +275,7 @@ export default function TrendingClipsPage() {
       <main>
         {featured && (
           <div className="mb-1">
-            <p className="px-4 py-2 text-xs font-semibold text-victory-orange uppercase tracking-wide">{tx("ui.trendingClipsPage.sharedClip", "Shared clip")}</p>
+            <p className="px-4 py-2 text-xs font-semibold text-victory-orange">{tx("ui.trendingClipsPage.sharedClip", "Shared clip")}</p>
             <ClipCard clip={featured} onLike={handleLike} onShare={setShareTarget} />
           </div>
         )}

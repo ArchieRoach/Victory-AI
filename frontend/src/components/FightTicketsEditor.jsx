@@ -80,7 +80,7 @@ export function FightTicketsEditor() {
     return (
       <div className="victory-card p-4 space-y-3" data-testid="fight-tickets">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 bg-victory-orange/10 border-victory-orange/25">
+          <div className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 bg-victory-card-highlight border-victory-border">
             <Ticket className="w-5 h-5 text-victory-orange" />
           </div>
           <div className="min-w-0 flex-1">
@@ -117,7 +117,7 @@ export function FightTicketsEditor() {
     return (
       <button type="button" onClick={() => setEditing(true)} data-testid="fight-tickets-add"
         className="victory-card w-full p-4 flex items-center gap-3 text-left active:scale-[0.99] motion-safe:transition-transform">
-        <div className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 bg-victory-orange/10 border-victory-orange/25">
+        <div className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0 bg-victory-card-highlight border-victory-border">
           <Ticket className="w-5 h-5 text-victory-orange" />
         </div>
         <div className="min-w-0">

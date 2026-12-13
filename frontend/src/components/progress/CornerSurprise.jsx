@@ -17,7 +17,7 @@ export function CornerSurprise({ surprise }) {
   };
 
   return (
-    <section className="victory-card p-4 space-y-3 border-victory-orange/40" data-testid="corner-surprise">
+    <section className="victory-card p-4 space-y-3 border-victory-border" data-testid="corner-surprise">
       <div className="flex items-center justify-between">
         <p className="section-label flex items-center gap-1.5"><Gift className="w-3 h-3" /> {tx("ui.cornerSurprise.cornerSurprise", "Corner surprise")}</p>
         <button aria-label={tx("ui.cornerSurprise.seeTheOdds", "See the odds")} className="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-victory-muted" onClick={showOdds}>
@@ -30,7 +30,7 @@ export function CornerSurprise({ surprise }) {
           <span className="text-victory-text font-heading font-bold">{tx("ui.cornerSurprise.yourCornerLeftYou", "Your corner left you something. Tap to open.")}</span>
         </button>
       ) : (
-        <div className="rounded-xl bg-victory-orange/10 border border-victory-orange/30 p-4 space-y-1 animate-fade-in">
+        <div className="rounded-xl bg-victory-card-highlight p-4 space-y-1 animate-fade-in">
           <p className="text-victory-text font-heading font-extrabold flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-victory-orange" /> {surprise.title}</p>
           <p className="text-victory-text text-sm">{surprise.body}</p>
           {surprise.search && (

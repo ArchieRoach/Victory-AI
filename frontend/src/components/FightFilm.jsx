@@ -43,7 +43,7 @@ export function FightFilm({ userId, isOwn }) {
           onClick={() => navigate("/highlights")}
           className="w-full rounded-xl border border-dashed border-victory-border p-4 flex items-center gap-3 text-left active:scale-[0.99] transition-transform"
         >
-          <div className="w-10 h-10 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
             <Plus className="w-5 h-5 text-victory-lime" />
           </div>
           <div>
@@ -57,7 +57,7 @@ export function FightFilm({ userId, isOwn }) {
             <button
               key={hl.highlight_id}
               onClick={() => play(hl)}
-              className="relative flex-shrink-0 w-28 aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card-highlight border border-victory-border active:scale-[0.98] transition-transform text-left"
+              className="relative flex-shrink-0 w-28 aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card-highlight active:scale-[0.98] transition-transform text-left"
               aria-label={`Play ${hl.stream_title || "round"}`}
             >
               {hl.thumbnail_url && <img src={hl.thumbnail_url} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />}
@@ -91,17 +91,17 @@ export function FighterReputation({ profile }) {
   return (
     <div className="flex flex-wrap gap-2" data-testid="fighter-reputation">
       {traits.map((t) => (
-        <span key={t.name} className="flex items-center gap-1 bg-victory-teal/10 text-victory-teal border border-victory-teal/40 rounded-full px-2.5 py-1 text-xs font-heading font-bold">
+        <span key={t.name} className="flex items-center gap-1 bg-victory-card-highlight text-victory-teal border border-victory-border rounded-md px-2.5 py-1 text-xs font-heading font-bold">
           {t.name} <span className="font-mono">×{t.count}</span>
         </span>
       ))}
       {titles.map((t) => (
-        <span key={t} className="flex items-center gap-1 bg-victory-lime/15 text-victory-lime border border-victory-lime/40 rounded-full px-2.5 py-1 text-xs font-heading font-bold">
+        <span key={t} className="flex items-center gap-1 bg-victory-card-highlight text-victory-lime border border-victory-border rounded-md px-2.5 py-1 text-xs font-heading font-bold">
           {t}
         </span>
       ))}
       {(won > 0 || defended > 0) && (
-        <span className="bg-victory-card-highlight border border-victory-border rounded-full px-2.5 py-1 text-xs text-victory-muted">
+        <span className="bg-victory-card-highlight rounded-md px-2.5 py-1 text-xs text-victory-muted">
           {tx("ui.fightFilm.callouts", "Callouts:")} <span className="font-mono text-victory-text">{won}</span> {tx("ui.fightFilm.won", "won ·")} <span className="font-mono text-victory-text">{defended}</span> {tx("ui.fightFilm.defended", "defended")}
         </span>
       )}

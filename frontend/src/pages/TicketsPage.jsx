@@ -35,7 +35,7 @@ export default function TicketsPage() {
             <div className="flex items-center gap-3">
               {page.picture
                 ? <img src={page.picture} alt="" className="w-16 h-16 rounded-2xl object-cover border border-victory-border flex-shrink-0" />
-                : <div className="w-16 h-16 rounded-2xl border flex items-center justify-center bg-victory-orange/10 border-victory-orange/25 flex-shrink-0"><Ticket className="w-7 h-7 text-victory-orange" /></div>}
+                : <div className="w-16 h-16 rounded-2xl border flex items-center justify-center bg-victory-card-highlight border-victory-border flex-shrink-0"><Ticket className="w-7 h-7 text-victory-orange" /></div>}
               <div className="min-w-0">
                 <h1 className="text-2xl font-heading font-extrabold text-victory-text leading-tight truncate">{page.fighter}</h1>
                 <p className="text-victory-muted text-sm">{tx("ui.ticketsPage.line", "Come and watch me fight")}</p>

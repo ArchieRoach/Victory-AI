@@ -64,7 +64,7 @@ export default function FantasyPartnersPage() {
       <main className="max-w-lg mx-auto px-4 py-4 space-y-4">
         {sent ? (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-            <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
               <Check className="w-8 h-8 text-victory-lime/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.fantasyPartnersPage.thanksWeLlBe", "Thanks — we'll be in touch")}</p>
@@ -73,14 +73,14 @@ export default function FantasyPartnersPage() {
         ) : (
           <form onSubmit={submit} className="space-y-3">
             {promoterKey && (
-              <div className="victory-card p-3 text-[12px] text-victory-teal border-victory-teal/30" data-testid="trusted-promoter">
+              <div className="victory-card p-3 text-[12px] text-victory-teal border-victory-border" data-testid="trusted-promoter">
                 {tx("ui.fantasyPartnersPage.thisIsYourPromoter", "This is your promoter link. Add the date and your card below: it goes live straight away.")}
               </div>
             )}
             <div className="grid grid-cols-2 gap-2">
               {KINDS.map(({ key, icon: Icon, title, text }) => (
                 <button type="button" key={key} onClick={() => setForm((f) => ({ ...f, kind: key }))}
-                  className={`victory-card p-3 text-left flex flex-col items-start gap-1 ${form.kind === key ? "border-victory-lime/40 bg-victory-lime/5" : ""}`}>
+                  className={`victory-card p-3 text-left flex flex-col items-start gap-1 ${form.kind === key ? "border-victory-border bg-victory-card-highlight" : ""}`}>
                   <Icon className="w-4 h-4 text-victory-lime" />
                   <p className="text-victory-text text-sm font-semibold">{title}</p>
                   <p className="text-victory-muted text-[11px] leading-snug">{text}</p>

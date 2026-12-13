@@ -171,7 +171,7 @@ export function InviteSheet({ club, gymMembers, onClose, onSent }) {
         {options.length === 0 ? (
           <p className="text-sm text-victory-muted">{tx("ui.runClubs.everyoneIn", "Everyone at the gym is already in this run club.")}</p>
         ) : (
-          <ul className="max-h-64 overflow-y-auto divide-y divide-victory-border">
+          <ul className="max-h-64 overflow-y-auto space-y-1">
             {options.map((m) => (
               <li key={m.user_id}>
                 <label className="flex items-center gap-3 min-h-[44px] cursor-pointer">

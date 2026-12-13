@@ -131,7 +131,7 @@ function CardList({ cards, onOpen, onCamp }) {
   if (!cards.length) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-        <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
           <CalendarDays className="w-8 h-8 text-victory-lime/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.fantasyPage.noFightsThisFortnight", "No fights this fortnight")}</p>
@@ -145,8 +145,8 @@ function CardList({ cards, onOpen, onCamp }) {
     <div className="space-y-2" data-testid="fantasy-cards">
       {cards.map((c) => (
         <button key={c.card_id} onClick={() => onOpen(c.card_id)}
-          className={`victory-card p-3 w-full text-left flex items-center gap-3 active:scale-[0.99] transition-transform ${c.featured ? "border-victory-lime/30 bg-victory-lime/5" : ""}`}>
-          <div className="w-11 h-11 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+          className={`victory-card p-3 w-full text-left flex items-center gap-3 active:scale-[0.99] transition-transform ${c.featured ? "border-victory-border bg-victory-card-highlight" : ""}`}>
+          <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
             {c.reason === "world_title" ? <Trophy className="w-5 h-5 text-victory-lime" /> : <Swords className="w-5 h-5 text-victory-lime" />}
           </div>
           <div className="flex-1 min-w-0">
@@ -159,8 +159,8 @@ function CardList({ cards, onOpen, onCamp }) {
             )}
           </div>
           <div className="text-right flex-shrink-0">
-            <span className={`text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded-full ${
-              c.status === "live" ? "bg-victory-danger/15 text-victory-danger" : c.status === "complete" ? "bg-victory-card-highlight text-victory-muted" : "bg-victory-lime/15 text-victory-lime"
+            <span className={`text-[10px] font-heading font-bold px-2 py-0.5 rounded-md ${
+              c.status === "live" ? "bg-victory-danger/15 text-victory-danger" : c.status === "complete" ? "bg-victory-card-highlight text-victory-muted" : "bg-victory-card-highlight text-victory-lime"
             }`}>{STATUS[c.status]}</span>
             {c.entered && <p className="text-[10px] text-victory-lime mt-1">{tx("ui.fantasyPage.teamIn", "Team in")}</p>}
           </div>
@@ -175,7 +175,7 @@ function Season({ season }) {
   if (!season.standings.length) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-        <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
           <Trophy className="w-8 h-8 text-victory-lime/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.fantasyPage.seasonStartsWithYour", "Season starts with your first fight")}</p>
@@ -187,7 +187,7 @@ function Season({ season }) {
     <div className="space-y-1.5" data-testid="fantasy-season">
       <p className="section-label mb-2">{tx("ui.fantasyPage.last", "Last")} {season.days} {tx("ui.fantasyPage.days", "days")}</p>
       {season.standings.map((m) => (
-        <div key={m.user_id} className={`victory-card px-3 py-2 flex items-center gap-3 ${m.isMe ? "border-victory-lime/40 bg-victory-lime/5" : ""}`}>
+        <div key={m.user_id} className={`victory-card px-3 py-2 flex items-center gap-3 ${m.isMe ? "border-victory-border bg-victory-card-highlight" : ""}`}>
           <span className={`font-mono font-bold w-6 text-center ${m.rank === 1 ? "text-victory-lime" : "text-victory-muted"}`}>{m.rank}</span>
           <div className="flex-1 min-w-0">
             <p className="text-victory-text text-sm font-semibold truncate">{m.isMe ? tx("ui.fantasyPage.you", "{{name}} (you)", { name: m.name }) : m.name}</p>
@@ -203,7 +203,7 @@ function Season({ season }) {
 function SeasonLocked({ onUpgrade }) {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center px-6">
-      <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+      <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
         <Lock className="w-8 h-8 text-victory-lime/60" />
       </div>
       <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.fantasyPage.seasonTableIsA", "Season table is a Pro perk")}</p>

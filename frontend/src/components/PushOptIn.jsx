@@ -71,7 +71,7 @@ export function PushOptIn({ reason = "booking" }) {
 
   return (
     <section className="victory-card p-4 flex items-center gap-3" data-testid="push-opt-in">
-      <div className="w-10 h-10 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+      <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
         <Bell className="w-5 h-5 text-victory-lime" />
       </div>
       <div className="flex-1 min-w-0">

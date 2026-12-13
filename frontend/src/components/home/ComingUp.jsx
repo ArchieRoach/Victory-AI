@@ -36,7 +36,7 @@ export function OracleCard() {
   }, []);
   if (!o?.prediction) return null;
   return (
-    <section className="victory-card p-4 space-y-1 border-victory-teal/30" data-testid="oracle">
+    <section className="victory-card p-4 space-y-1 border-victory-border" data-testid="oracle">
       <p className="section-label flex items-center gap-1.5"><Telescope className="w-3 h-3" /> {tx("ui.comingUp.yourPartnerSPrediction", "Your partner's prediction")}</p>
       <p className="text-victory-text text-sm">{o.prediction.line}</p>
       <p className="text-[11px] text-victory-muted">{o.note}</p>
@@ -59,7 +59,7 @@ export function WrappedCard() {
   if (!w?.ready || hidden || seen === String(w.season)) return null;
   const close = () => { try { localStorage.setItem(SEEN_KEY, String(w.season)); } catch {} setHidden(true); };
   return (
-    <section className="victory-card p-4 border-victory-lime/40 bg-victory-lime/5 flex items-center gap-3" data-testid="wrapped-card">
+    <section className="victory-card p-4 border-victory-border bg-victory-card-highlight flex items-center gap-3" data-testid="wrapped-card">
       <Sparkles className="w-6 h-6 text-victory-lime flex-shrink-0" />
       <button className="flex-1 text-left min-h-[44px]" onClick={() => { close(); navigate("/wrapped"); }}>
         <span className="block text-victory-text font-heading font-bold">{w.name} {tx("ui.comingUp.wrappedIsHere", "Wrapped is here")}</span>

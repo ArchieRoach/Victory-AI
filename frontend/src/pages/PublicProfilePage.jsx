@@ -95,12 +95,12 @@ function FollowListModal({ userId, mode, onClose, weightUnit = "kg" }) {
             </div>
           ) : (
             users.map((u) => (
-              <div key={u.user_id} className="flex items-center gap-3 px-4 py-3 border-b border-victory-border last:border-0">
+              <div key={u.user_id} className="flex items-center gap-3 px-4 py-3">
                 <button onClick={() => { onClose(); navigate(`/profile/${u.user_id}`); }} className="flex items-center gap-3 flex-1 min-w-0">
                   {u.avatar_url ? (
                     <ProgressiveImage src={u.avatar_url} alt={u.display_name} className="w-10 h-10 rounded-full border border-victory-border flex-shrink-0" />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-victory-lime/20 flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
                       {(u.display_name || u.name || "F")[0].toUpperCase()}
                     </div>
                   )}
@@ -114,7 +114,7 @@ function FollowListModal({ userId, mode, onClose, weightUnit = "kg" }) {
                   className={`flex-shrink-0 touch-target px-3 flex items-center justify-center rounded-xl text-xs font-bold border transition-colors disabled:opacity-50 ${
                     isFollowing(u)
                       ? "border-victory-border text-victory-muted"
-                      : "border-victory-lime text-victory-lime hover:bg-victory-lime/10"
+                      : "border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
                   }`}
                 >
                   {isFollowing(u) ? tx("ui.publicProfilePage.following", "Following") : tx("ui.publicProfilePage.follow", "Follow")}
@@ -160,7 +160,7 @@ export function ClipsTab({ userId }) {
   if (clips.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-4">
-        <div className="w-16 h-16 rounded-full bg-victory-card border border-victory-border flex items-center justify-center">
+        <div className="w-16 h-16 rounded-full bg-victory-card flex items-center justify-center">
           <Clapperboard className="w-8 h-8 text-victory-muted" />
         </div>
         <div>
@@ -205,7 +205,7 @@ export function ClipsTab({ userId }) {
             </div>
             {(clip.share_count || 0) >= 50 && (
               <div className="absolute top-1 right-1">
-                <span className="flex items-center gap-0.5 bg-victory-orange text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-0.5 bg-victory-orange text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
                   <Flame className="w-2.5 h-2.5" />
                 </span>
               </div>
@@ -229,7 +229,7 @@ export function ClipsTab({ userId }) {
               <div className="flex items-center gap-3">
                 <span className="text-victory-muted text-xs">{timeAgo(clip.created_at)}</span>
                 {clip.tags?.map((t) => (
-                  <span key={t} className="text-[10px] bg-victory-lime/10 text-victory-lime px-2 py-0.5 rounded-full">
+                  <span key={t} className="text-[10px] bg-victory-card-highlight text-victory-lime px-2 py-0.5 rounded-md">
                     #{t}
                   </span>
                 ))}
@@ -418,7 +418,7 @@ export function ScheduleTab({ userId, isOwn, onScheduleChange, weightUnit = "kg"
         </div>
       ) : items.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-victory-card border border-victory-border flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-victory-card flex items-center justify-center">
             <CalendarDays className="w-8 h-8 text-victory-muted" />
           </div>
           <div>
@@ -435,10 +435,10 @@ export function ScheduleTab({ userId, isOwn, onScheduleChange, weightUnit = "kg"
             const soon  = !isPast(dt) && (dt - Date.now()) < 24 * 60 * 60 * 1000; // within 24h
             return (
               <div key={item.schedule_id}
-                className={`victory-card p-4 flex items-start gap-4 ${soon ? "border-victory-lime/40 bg-victory-lime/5" : ""}`}>
+                className={`victory-card p-4 flex items-start gap-4 ${soon ? "border-victory-border bg-victory-card-highlight" : ""}`}>
                 {/* Date block */}
                 <div className={`flex-shrink-0 w-14 rounded-xl flex flex-col items-center py-2 ${soon ? "bg-victory-lime text-black" : "bg-victory-card-highlight text-victory-text"}`}>
-                  <span className="text-[10px] font-bold uppercase tracking-wide">
+                  <span className="text-[10px] font-bold">
                     {format(dt, "MMM")}
                   </span>
                   <span className="text-2xl font-extrabold font-mono leading-tight">
@@ -453,12 +453,12 @@ export function ScheduleTab({ userId, isOwn, onScheduleChange, weightUnit = "kg"
                   <p className="text-victory-text font-bold text-sm leading-tight truncate">{item.title}</p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
                     {item.category && (
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                        item.category === "Professional" ? "bg-victory-lime/20 text-victory-lime" : "bg-victory-card text-victory-muted border border-victory-border"
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md ${
+                        item.category === "Professional" ? "bg-victory-card-highlight text-victory-lime" : "bg-victory-card text-victory-muted border border-victory-border"
                       }`}>{item.category}</span>
                     )}
                     {item.weight_class && (
-                      <span className="text-[10px] text-victory-muted bg-victory-card border border-victory-border px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] text-victory-muted bg-victory-card px-2 py-0.5 rounded-md">
                         {formatWeightClass(item.weight_class, weightUnit)}
                       </span>
                     )}
@@ -662,7 +662,7 @@ export default function PublicProfilePage() {
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <header className="p-4 flex items-center gap-3 relative">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.publicProfilePage.goBack", "Go back")}
-          className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target">
+          className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <h1 className="text-lg font-heading font-bold text-victory-text flex-1 truncate">{displayName}</h1>
@@ -679,14 +679,14 @@ export default function PublicProfilePage() {
         <button
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={tx("ui.publicProfilePage.moreOptions", "More options")}
-          className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target flex-shrink-0"
+          className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target flex-shrink-0"
         >
           <MoreVertical className="w-5 h-5 text-victory-muted" />
         </button>
         {menuOpen && (
           <>
             <div className="fixed inset-0 z-30" onClick={() => setMenuOpen(false)} />
-            <div className="absolute right-4 top-16 z-40 bg-victory-card border border-victory-border rounded-xl overflow-hidden shadow-lg min-w-[160px]">
+            <div className="absolute right-4 top-16 z-40 bg-victory-card rounded-xl overflow-hidden shadow-lg min-w-[160px]">
               <button
                 onClick={() => { setMenuOpen(false); setShowReport(true); }}
                 className="w-full px-4 py-3 flex items-center gap-2 text-sm text-victory-text hover:bg-victory-card-highlight text-left"
@@ -721,10 +721,10 @@ export default function PublicProfilePage() {
               <h2 className="font-heading font-bold text-xl text-victory-text truncate">{displayName}</h2>
               <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                 {profile.stance && (
-                  <span className="text-xs text-victory-muted bg-victory-card border border-victory-border px-2 py-0.5 rounded-full capitalize">{profile.stance}</span>
+                  <span className="text-xs text-victory-muted bg-victory-card px-2 py-0.5 rounded-md capitalize">{profile.stance}</span>
                 )}
                 {profile.weight_class && (
-                  <span className="text-xs text-victory-muted bg-victory-card border border-victory-border px-2 py-0.5 rounded-full">
+                  <span className="text-xs text-victory-muted bg-victory-card px-2 py-0.5 rounded-md">
                     {formatWeightClass(profile.weight_class, weightUnit)}
                   </span>
                 )}
@@ -733,7 +733,7 @@ export default function PublicProfilePage() {
             </div>
           </div>
           {/* Follower stats */}
-          <div className="flex gap-6 mt-4 pt-4 border-t border-victory-border">
+          <div className="flex gap-6 mt-4 pt-4">
             <button onClick={() => setFollowModal("followers")} className="touch-target flex flex-col items-center justify-center hover:opacity-70 transition-opacity">
               <p className="font-mono font-bold text-victory-text">{profile.follower_count}</p>
               <p className="text-victory-muted text-xs">{t("publicProfile.followers")}</p>
@@ -817,7 +817,7 @@ export default function PublicProfilePage() {
               </div>
             </div>
             {(hasRealRecord || hasVirtRecord) && (
-              <div className="pt-3 border-t border-victory-border space-y-2">
+              <div className="pt-3 space-y-2">
                 {hasRealRecord && (
                   <div className="flex items-center justify-between gap-3" data-testid="amateur-line">
                     <span className="text-victory-muted text-sm flex items-center gap-2"><Trophy className="w-4 h-4 text-victory-lime" />{t("publicProfile.amateurRecord")}</span>
@@ -848,10 +848,10 @@ export default function PublicProfilePage() {
               <div className="flex flex-wrap gap-2">
                 {profile.belts.map((belt) => (
                   <div key={belt.belt_id} title={belt.desc} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${
-                    belt.tier === "legend"  ? "bg-yellow-500/15 border-yellow-400/40 text-yellow-300" :
-                    belt.tier === "diamond" ? "bg-blue-400/15  border-blue-400/40  text-blue-300"   :
-                    belt.tier === "gold"    ? "bg-amber-500/15 border-amber-400/40 text-amber-300"  :
-                    belt.tier === "silver"  ? "bg-slate-400/15 border-slate-400/40 text-slate-200"  :
+                    belt.tier === "legend" ? "bg-yellow-500/15 border-yellow-400/40 text-yellow-300" :
+                    belt.tier === "diamond" ? "bg-blue-400/15 border-blue-400/40 text-blue-300" :
+                    belt.tier === "gold" ? "bg-amber-500/15 border-amber-400/40 text-amber-300" :
+                    belt.tier === "silver" ? "bg-slate-400/15 border-slate-400/40 text-slate-200" :
                                              "bg-orange-700/15 border-orange-600/30 text-orange-300"
                   }`}>
                     <span>{belt.emoji}</span>

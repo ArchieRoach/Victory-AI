@@ -6,14 +6,14 @@ import { tx } from "@/i18n/tx";
 // Punch counts are never shown (they only steer the combo calls, silently).
 export function LiveCoachOverlay({ status, stats, airpods, minimal = false }) {
   if (status === "loading") {
-    return <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded-full">{tx("ui.liveCoachPanel.liveCoachWarmingUp", "Live Coach warming up…")}</span>;
+    return <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded-md">{tx("ui.liveCoachPanel.liveCoachWarmingUp", "Live Coach warming up…")}</span>;
   }
   if (status === "error") {
-    return <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded-full">{tx("ui.liveCoachPanel.liveCoachUnavailableOn", "Live Coach unavailable on this device")}</span>;
+    return <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded-md">{tx("ui.liveCoachPanel.liveCoachUnavailableOn", "Live Coach unavailable on this device")}</span>;
   }
   if (status !== "ready") return null;
   if (stats && !stats.inFrame) {
-    return <span className={`absolute ${minimal ? "top-11" : "bottom-2"} left-2 bg-black/70 text-victory-orange text-xs font-bold px-2 py-1 rounded-full`}>{tx("ui.liveCoachPanel.stepBackSoYour", "Step back so your shoulders and hands are in frame")}</span>;
+    return <span className={`absolute ${minimal ? "top-11" : "bottom-2"} left-2 bg-black/70 text-victory-orange text-xs font-bold px-2 py-1 rounded-md`}>{tx("ui.liveCoachPanel.stepBackSoYour", "Step back so your shoulders and hands are in frame")}</span>;
   }
   if (minimal) return null;
   return (

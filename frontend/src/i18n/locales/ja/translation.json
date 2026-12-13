@@ -26,7 +26,7 @@
     "live": "ライブ"
   },
   "welcome": {
-    "headline": "AIトレーニングパートナーがあなたを待っています。",
+    "headline": "AIトレーニングパートナーがあなたを待っています",
     "subheadline": "即時フィードバックでトレーニング。進捗を追跡。毎ラウンド上達。",
     "feature1": "AIパートナーがテクニックへの即時フィードバックを提供",
     "feature2": "ラウンドを自動録画して進捗を追跡",
@@ -111,7 +111,7 @@
     "stepOf": "ステップ {{n}} / 3",
     "next": "続ける",
     "back": "戻る",
-    "valueHeadline": "コーナーにコーチがいるつもりでトレーニングを。",
+    "valueHeadline": "コーナーにコーチがいるつもりでトレーニングを",
     "valueSubheadline": "Victory AI があなたの技術を採点し、伸び悩みの原因を示し、今日できるドリルに変えます — 毎回のセッションで。",
     "valuePoints": {
       "scores": "セッション動画から16の技術を採点",
@@ -145,7 +145,7 @@
       "legalPrefix": "続行すると、当社の"
     },
     "affirmation": {
-      "title": "賢い選択ですね、チャンプ。",
+      "title": "賢い選択ですね、チャンプ",
       "subtitle": "毎ラウンド上達している数千人のファイターに仲間入りしました。",
       "roundsRecorded": "記録されたラウンド",
       "avgImprovement": "平均改善率",
@@ -312,9 +312,9 @@
     }
   },
   "results": {
-    "baselineTitle": "ベースラインが設定されました。",
+    "baselineTitle": "ベースラインが設定されました",
     "baselineSubtitle": "ここからすべてが進歩です。",
-    "sessionComplete": "セッション完了。",
+    "sessionComplete": "セッション完了",
     "pointsUp": "前回のセッションから{{points}}ポイント",
     "letsLookWhy": " — 原因を調べましょう",
     "highlights": "あなたのハイライト",
@@ -1973,7 +1973,7 @@
       "advertiseOnVictoryAi": "Victory AIに広告を出す",
       "reachSeriousBoxingFans": "トレーニング中の本気のボクシングファンに届ける",
       "sponsorBanner": "スポンサーバナー",
-      "yourBrandLiveIn": "あなたのブランドを、リングでライブに。",
+      "yourBrandLiveIn": "あなたのブランドを、リングでライブに",
       "victoryAiStreamsReach": "Victory AIの配信は、熱心なボクサーが最も集中している瞬間に届きます — トレーニング中、グローブを着けて、スマホを前に。",
       "livePreview": "ライブプレビュー",
       "updatesAsYouType": "下に入力すると更新されます",

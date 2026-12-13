@@ -56,7 +56,7 @@ function Chips({ options, value, onChange, names, testId }) {
       {options.map((o) => (
         <button key={o} type="button" onClick={() => onChange(o)} aria-pressed={value === o}
           className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-95 motion-safe:transition-transform ${
-            value === o ? "border-victory-lime bg-victory-lime/10 text-victory-lime" : "border-victory-border text-victory-muted"}`}>
+            value === o ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
           {names[o] || o}
         </button>
       ))}
@@ -190,7 +190,7 @@ export default function BrandStudioPage() {
       </header>
 
       <div className="px-4 max-w-md mx-auto">
-        <div className="flex p-1 rounded-full bg-victory-card border border-victory-border mb-4" role="tablist">
+        <div className="flex p-1 rounded-full bg-victory-card mb-4" role="tablist">
           {tabs.map(([k, t]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} data-testid={`brand-tab-${k}`}
               className={`flex-1 min-h-[40px] rounded-full text-sm font-bold motion-safe:transition-colors ${tab === k ? "bg-victory-lime text-victory-bg" : "text-victory-muted"}`}>{t}</button>

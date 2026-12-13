@@ -13,7 +13,7 @@ export function ScorecardPanel({ myStable, me }) {
   if (!me.saved) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center px-6">
-        <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
           <Trophy className="w-8 h-8 text-victory-lime/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.scorecardPanel.noTeamYet", "No team yet")}</p>
@@ -24,7 +24,7 @@ export function ScorecardPanel({ myStable, me }) {
 
   return (
     <div className="space-y-3" data-testid="fantasy-scorecard">
-      <div className={`victory-card p-4 flex items-center justify-between transition-colors ${flash ? "border-victory-lime bg-victory-lime/10" : ""}`}>
+      <div className={`victory-card p-4 flex items-center justify-between transition-colors ${flash ? "border-victory-lime bg-victory-card-highlight" : ""}`}>
         <div>
           <p className="section-label">{tx("ui.scorecardPanel.yourTeam", "Your team")}</p>
           <p className="text-victory-muted text-xs">{myStable.decided} {tx("ui.scorecardPanel.of", "of")} {myStable.fighters.length} {tx("ui.scorecardPanel.fightsFinished", "fights finished")}</p>
@@ -48,10 +48,10 @@ export function ScorecardPanel({ myStable, me }) {
               {score.lines.map((l) => (
                 <span
                   key={l.label}
-                  className={`text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border ${
+                  className={`text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border ${
                     l.kind === "bonus"
-                      ? "border-victory-lime/50 bg-victory-lime/15 text-victory-lime"
-                      : score.outcome === "loss" ? "border-victory-border text-victory-muted" : "border-victory-teal/40 bg-victory-teal/10 text-victory-teal"
+                      ? "border-victory-border bg-victory-card-highlight text-victory-lime"
+                      : score.outcome === "loss" ? "border-victory-border text-victory-muted" : "border-victory-border bg-victory-card-highlight text-victory-teal"
                   }`}
                 >
                   {l.kind === "bonus" && <Sparkles className="w-2.5 h-2.5 inline mr-0.5 -mt-0.5" />}
@@ -73,7 +73,7 @@ function BoutStatus({ bout, score }) {
   }
   if (bout?.status === "live") {
     return (
-      <span className="flex items-center gap-1 text-victory-danger text-[10px] font-heading font-bold uppercase">
+      <span className="flex items-center gap-1 text-victory-danger text-[10px] font-heading font-bold">
         <Radio className="w-3 h-3 animate-pulse" /> {tx("ui.scorecardPanel.fightingNow", "Fighting now")}
       </span>
     );
