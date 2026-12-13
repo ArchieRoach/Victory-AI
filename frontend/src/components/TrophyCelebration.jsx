@@ -86,7 +86,7 @@ export function TrophyCelebration({ items, onDone }) {
         style={{ background: C("bg", 0.88), backgroundImage: `radial-gradient(ellipse at center, ${C(tone, 0.3)} 0%, transparent 65%)` }} />
       <div key={item.id} className="relative flex flex-col items-center text-center max-w-sm w-full">
         <TrophyCup badge={item.emoji} tone={tone} />
-        <p className="streak-reveal font-heading font-extrabold tracking-widest text-sm uppercase mt-1" style={{ color: C(tone) }}>
+        <p className="streak-reveal font-heading font-extrabold text-sm mt-1" style={{ color: C(tone) }}>
           {tx("ui.trophyCelebration.youEarned", "Trophy earned")}
         </p>
         <p className="streak-reveal font-heading font-extrabold text-3xl text-victory-text mt-1">{item.name}</p>

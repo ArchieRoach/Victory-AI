@@ -26,7 +26,7 @@
     "profile": "Profile"
   },
   "welcome": {
-    "headline": "Your AI training partner is waiting.",
+    "headline": "Your AI training partner is waiting",
     "subheadline": "Train with instant feedback. Track your progress. Get better every round.",
     "feature1": "AI training partner gives you instant technique feedback",
     "feature2": "Auto-record your rounds and track progress",
@@ -111,7 +111,7 @@
     "stepOf": "Step {{n}} of 3",
     "next": "Continue",
     "back": "Back",
-    "valueHeadline": "Train like you've got a coach in your corner.",
+    "valueHeadline": "Train like you've got a coach in your corner",
     "valueSubheadline": "Victory AI scores your technique, shows what's holding you back, and turns it into drills you can do today — every single session.",
     "valuePoints": {
       "scores": "16 techniques scored from your session video",
@@ -145,7 +145,7 @@
       "legalPrefix": "By continuing, you agree to our"
     },
     "affirmation": {
-      "title": "Smart move, champ.",
+      "title": "Smart move, champ",
       "subtitle": "You just joined thousands of fighters who are getting better every round.",
       "roundsRecorded": "Rounds Recorded",
       "avgImprovement": "Avg Improvement",
@@ -312,9 +312,9 @@
     }
   },
   "results": {
-    "baselineTitle": "Your baseline is set.",
+    "baselineTitle": "Your baseline is set",
     "baselineSubtitle": "Everything from here is progress.",
-    "sessionComplete": "Session complete.",
+    "sessionComplete": "Session complete",
     "pointsUp": "{{points}} points since last session",
     "letsLookWhy": " — let's look at why",
     "highlights": "Your Highlights",
@@ -1672,7 +1672,7 @@
       "advertiseOnVictoryAi": "Advertise on Victory AI",
       "reachSeriousBoxingFans": "Reach serious boxing fans mid-session",
       "sponsorBanner": "Sponsor Banner",
-      "yourBrandLiveIn": "Your brand, live in the ring.",
+      "yourBrandLiveIn": "Your brand, live in the ring",
       "victoryAiStreamsReach": "Victory AI streams reach dedicated boxers at their most engaged moment — mid-session, gloves on, phone up.",
       "livePreview": "Live Preview",
       "sponsoredBy": "Sponsored by",

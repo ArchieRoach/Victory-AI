@@ -2,17 +2,17 @@ import { useEffect, useState } from "react";
 import { tx } from "@/i18n/tx";
 
 const TIER_STYLES = {
-  bronze:   { bg: "from-amber-900/95 to-amber-800/90",   ring: "ring-amber-500/50",   text: "text-amber-300",  duration: 3000 },
-  silver:   { bg: "from-slate-800/95 to-slate-700/90",   ring: "ring-slate-400/50",   text: "text-slate-200",  duration: 3500 },
-  gold:     { bg: "from-yellow-900/95 to-yellow-800/90", ring: "ring-yellow-400/60",  text: "text-yellow-300", duration: 4000 },
-  platinum: { bg: "from-cyan-900/95 to-cyan-800/90",     ring: "ring-cyan-400/70",    text: "text-cyan-300",   duration: 5000 },
-  diamond:  { bg: "from-violet-900/95 to-purple-900/90", ring: "ring-violet-400/80",  text: "text-violet-200", duration: 6000 },
+  bronze:   { bg: "bg-victory-card",   ring: "ring-victory-lime/50",   text: "text-victory-lime",  duration: 3000 },
+  silver:   { bg: "bg-victory-card",   ring: "ring-victory-lime/50",   text: "text-victory-lime",  duration: 3500 },
+  gold:     { bg: "bg-victory-card", ring: "ring-victory-lime/60",  text: "text-victory-lime", duration: 4000 },
+  platinum: { bg: "bg-victory-card",     ring: "ring-victory-lime/70",    text: "text-victory-lime",   duration: 5000 },
+  diamond:  { bg: "bg-victory-card", ring: "ring-victory-lime/80",  text: "text-victory-lime", duration: 6000 },
 };
 
 // Tier badge colors for the combo badge
 const COMBO_TIER_BADGE = {
-  silver: "from-slate-700 to-slate-600 text-slate-100  ring-slate-400/50",
-  gold:   "from-yellow-700 to-yellow-600 text-yellow-100 ring-yellow-400/60",
+  silver: "bg-victory-card text-victory-lime ring-victory-lime/50",
+  gold:   "bg-victory-card text-victory-lime ring-victory-lime/50",
 };
 
 // ── Gift sub banner ───────────────────────────────────────────────────────────
@@ -79,12 +79,12 @@ function ComboAlert({ event, onDone }) {
       {/* Combo badge */}
       {badgeVisible && (
         <div className={`flex flex-col items-center gap-1 animate-scale-in`}>
-          <div className={`bg-gradient-to-r ${badgeStyle} ring-1 font-extrabold text-2xl tracking-widest px-6 py-2 rounded-2xl shadow-2xl uppercase`}>
+          <div className={`${badgeStyle} ring-1 font-extrabold text-2xl px-6 py-2 rounded-2xl shadow-2xl`}>
             {label} {tx("ui.punchAlert.combo", "COMBO!")}
           </div>
           <p className="text-white/80 text-sm font-semibold">{event.user_name} · {event.amount?.toLocaleString()} {tx("ui.punchAlert.tokens", "tokens")}</p>
           {event.message && (
-            <p className="text-white/50 text-xs italic max-w-[220px] text-center">"{event.message}"</p>
+            <p className="text-white/50 text-xs max-w-[220px] text-center">"{event.message}"</p>
           )}
         </div>
       )}
@@ -106,12 +106,12 @@ function TipBanner({ event, onDone }) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.35)_0%,transparent_70%)]" />
-        <div className={`relative flex flex-col items-center gap-4 bg-gradient-to-b ${tier.bg} p-8 rounded-3xl ring-4 ${tier.ring} shadow-[0_0_80px_rgba(139,92,246,0.6)] max-w-sm mx-4 animate-scale-in`}>
+        <div className={`relative flex flex-col items-center gap-4 ${tier.bg} p-8 rounded-3xl ring-4 ${tier.ring} shadow-2xl max-w-sm mx-4 animate-scale-in`}>
           <span className="text-6xl animate-bounce-slow">🏆</span>
           <p className={`font-heading font-extrabold text-3xl ${tier.text} text-center`}>{tx("ui.punchAlert.titleShot", "TITLE SHOT!")}</p>
           <p className="text-white/90 font-bold text-base text-center">{event.user_name}</p>
           <p className={`font-mono font-extrabold text-2xl ${tier.text}`}>{event.amount?.toLocaleString()} {tx("ui.punchAlert.tokens", "tokens")}</p>
-          {event.message && <p className="text-white/80 text-sm text-center italic">"{event.message}"</p>}
+          {event.message && <p className="text-white/80 text-sm text-center">"{event.message}"</p>}
         </div>
       </div>
     );
@@ -120,13 +120,13 @@ function TipBanner({ event, onDone }) {
   if (event.punch_tier === "platinum") {
     return (
       <div className="fixed inset-x-0 top-1/4 z-50 flex justify-center pointer-events-none px-4">
-        <div className={`flex flex-col items-center gap-3 bg-gradient-to-b ${tier.bg} px-8 py-6 rounded-2xl ring-2 ${tier.ring} shadow-2xl max-w-xs w-full animate-scale-in`}>
+        <div className={`flex flex-col items-center gap-3 ${tier.bg} px-8 py-6 rounded-2xl ring-2 ${tier.ring} shadow-2xl max-w-xs w-full animate-scale-in`}>
           <div className="flex items-center gap-2">
             <span className="text-3xl">{event.punch_emoji || "🐐"}</span>
             <p className={`font-heading font-extrabold text-xl ${tier.text}`}>{event.punch_action || tx("ui.punchAlert.goatStatus", "GOAT STATUS")}</p>
           </div>
           <p className="text-white font-semibold text-sm">{event.user_name} · {event.amount?.toLocaleString()} {tx("ui.punchAlert.tokens", "tokens")}</p>
-          {event.message && <p className="text-white/70 text-xs italic">"{event.message}"</p>}
+          {event.message && <p className="text-white/70 text-xs">"{event.message}"</p>}
         </div>
       </div>
     );
@@ -136,7 +136,7 @@ function TipBanner({ event, onDone }) {
   return (
     <div className="fixed inset-x-0 top-1/4 z-50 overflow-hidden pointer-events-none">
       <div
-        className={`inline-flex items-center gap-3 bg-gradient-to-r ${tier.bg} ring-1 ${tier.ring} px-5 py-3 rounded-2xl shadow-2xl max-w-xs animate-fly-across`}
+        className={`inline-flex items-center gap-3 ${tier.bg} ring-1 ${tier.ring} px-5 py-3 rounded-2xl shadow-2xl max-w-xs animate-fly-across`}
         style={{ animationDuration: `${tier.duration}ms` }}
       >
         <span className="text-2xl">{event.punch_emoji}</span>
@@ -144,7 +144,7 @@ function TipBanner({ event, onDone }) {
           <p className={`font-bold text-sm ${tier.text}`}>{event.user_name} · {event.amount?.toLocaleString()} {tx("ui.punchAlert.tokens", "tokens")}</p>
           <p className="text-white/80 text-xs">{event.punch_action}</p>
           {event.message && (
-            <p className="text-white/60 text-xs italic truncate max-w-[180px]">"{event.message}"</p>
+            <p className="text-white/60 text-xs truncate max-w-[180px]">"{event.message}"</p>
           )}
         </div>
       </div>

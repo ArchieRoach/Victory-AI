@@ -24,7 +24,7 @@ export function ScoreComing({ sessionId, state = "pending", reason, onRetry, ret
   if (state === "failed") {
     const f = FAILURES[reason] || FAILURES.service;
     return (
-      <section className="victory-card p-4 space-y-3 border-victory-orange/40" data-testid="score-failed" role="alert">
+      <section className="victory-card p-4 space-y-3 border-victory-border" data-testid="score-failed" role="alert">
         <p className="text-victory-text font-heading font-bold text-sm flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 text-victory-orange" /> {tx("ui.results.fail.title", "We couldn't score this round")}
         </p>

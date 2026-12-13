@@ -9,7 +9,7 @@ export function TimerCard() {
   return (
     <button className="victory-card p-4 w-full flex items-center gap-3 text-left active:scale-[0.99] transition-transform"
       onClick={() => navigate("/timer")} data-testid="timer-card">
-      <div className="w-11 h-11 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+      <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
         <Timer className="w-5 h-5 text-victory-lime" />
       </div>
       <div className="flex-1 min-w-0">

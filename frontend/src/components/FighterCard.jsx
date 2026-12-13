@@ -55,10 +55,10 @@ async function drawCard(c) {
 
   ctx.fillStyle = TEXT;
   ctx.font = "800 104px 'Space Grotesk', sans-serif";
-  ctx.fillText(c.name.toUpperCase(), W / 2, 1210, W - 100);
+  ctx.fillText(c.name, W / 2, 1210, W - 100);
   if (c.tags.length) {
     ctx.fillStyle = MUTED;
-    ctx.font = "600 34px 'JetBrains Mono', monospace";
+    ctx.font = "600 34px 'Space Grotesk', Inter, sans-serif";
     ctx.fillText(c.tags.join("  ·  "), W / 2, 1270, W - 120);
   }
 
@@ -75,7 +75,7 @@ async function drawCard(c) {
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = LIME;
-      ctx.font = "700 96px 'JetBrains Mono', monospace";
+      ctx.font = "700 96px 'Space Grotesk', Inter, sans-serif";
       ctx.fillText(s.value, x + boxW / 2, top + 130, boxW - 20);
       ctx.fillStyle = MUTED;
       ctx.font = "700 28px 'Space Grotesk', sans-serif";

@@ -64,7 +64,7 @@ function EmoteCard({ emote, onDelete }) {
     }
   };
   return (
-    <div className="bg-victory-card border border-victory-border rounded-xl p-3 flex flex-col items-center gap-2">
+    <div className="bg-victory-card rounded-xl p-3 flex flex-col items-center gap-2">
       <EmoteImage
         src={emote.image_url}
         emoji={emote.emoji}
@@ -207,11 +207,11 @@ export default function EmoteStudioPage() {
 
         {/* Training partner card */}
         {partner ? (
-          <div className="bg-victory-card border border-victory-border rounded-2xl p-4 flex items-center gap-4">
+          <div className="bg-victory-card rounded-2xl p-4 flex items-center gap-4">
             {partner.avatar_url ? (
               <img src={partner.avatar_url} alt={partner.name} className="w-16 h-16 rounded-full object-cover border-2 border-victory-lime flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-victory-lime/20 flex items-center justify-center text-3xl flex-shrink-0">🥊</div>
+              <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center text-3xl flex-shrink-0">🥊</div>
             )}
             <div className="flex-1 min-w-0">
               <p className="text-victory-text font-bold">{partner.name}</p>
@@ -220,7 +220,7 @@ export default function EmoteStudioPage() {
             </div>
             <button
               onClick={openAppearance}
-              className="flex-shrink-0 flex items-center gap-1.5 touch-target px-3 rounded-xl bg-victory-bg border border-victory-border text-victory-muted text-xs hover:border-victory-lime/40 hover:text-victory-lime transition-colors"
+              className="flex-shrink-0 flex items-center gap-1.5 touch-target px-3 rounded-xl bg-victory-bg text-victory-muted text-xs hover:border-victory-border hover:text-victory-lime transition-colors"
             >
               <Palette className="w-3.5 h-3.5" />
               {tx("ui.emoteStudioPage.customize", "Customize")}
@@ -237,7 +237,7 @@ export default function EmoteStudioPage() {
         )}
 
         {/* Generator form */}
-        <div className="bg-victory-card border border-victory-border rounded-2xl p-4 space-y-4">
+        <div className="bg-victory-card rounded-2xl p-4 space-y-4">
           <h2 className="text-victory-text font-semibold text-sm">{tx("ui.emoteStudioPage.createNewEmote", "Create New Emote")}</h2>
 
           {/* Reaction picker */}
@@ -250,8 +250,8 @@ export default function EmoteStudioPage() {
                   onClick={() => setReaction(r.key)}
                   className={`flex flex-col items-center gap-0.5 py-2 rounded-xl border text-xs transition-colors ${
                     reaction === r.key
-                      ? "border-victory-lime bg-victory-lime/10 text-victory-lime"
-                      : "border-victory-border text-victory-muted hover:border-victory-lime/40"
+                      ? "border-victory-lime bg-victory-card-highlight text-victory-lime"
+                      : "border-victory-border text-victory-muted hover:border-victory-border"
                   }`}
                 >
                   <span className="text-lg">{r.emoji}</span>
@@ -269,7 +269,7 @@ export default function EmoteStudioPage() {
               onChange={(e) => setEmoteName(e.target.value.toUpperCase().slice(0, 20))}
               placeholder={tx("ui.emoteStudioPage.eGGogohype", "e.g. GOGOHYPE")}
               maxLength={20}
-              className="w-full bg-victory-bg border border-victory-border rounded-xl px-3 py-2.5 text-victory-text text-sm placeholder:text-victory-muted focus:outline-none focus:border-victory-lime uppercase tracking-wide"
+              className="w-full bg-victory-bg rounded-xl px-3 py-2.5 text-victory-text text-sm placeholder:text-victory-muted focus:outline-none focus:border-victory-lime"
             />
             <p className="text-victory-muted text-[10px] mt-1">{emoteName.length}/20 · Will appear as :{emoteName || tx("ui.emoteStudioPage.name", "NAME")}:</p>
           </div>
@@ -284,8 +284,8 @@ export default function EmoteStudioPage() {
                   onClick={() => setPrice(p.value)}
                   className={`flex items-center gap-2 touch-target px-3 rounded-xl border text-xs transition-colors ${
                     price === p.value
-                      ? "border-victory-lime bg-victory-lime/10 text-victory-lime"
-                      : "border-victory-border text-victory-muted hover:border-victory-lime/40"
+                      ? "border-victory-lime bg-victory-card-highlight text-victory-lime"
+                      : "border-victory-border text-victory-muted hover:border-victory-border"
                   }`}
                 >
                   <Coins className="w-3 h-3 flex-shrink-0" />
@@ -297,7 +297,7 @@ export default function EmoteStudioPage() {
 
           {/* Preview */}
           {preview && (
-            <div className="flex items-center gap-4 p-3 bg-victory-bg rounded-xl border border-victory-lime/30">
+            <div className="flex items-center gap-4 p-3 bg-victory-bg rounded-xl border border-victory-border">
               <EmoteImage src={preview.image_url} emoji={preview.emoji} alt={preview.name} className="w-16 h-16 flex-shrink-0" />
               <div>
                 <p className="text-victory-text font-bold text-sm">{preview.name}</p>
@@ -352,14 +352,14 @@ export default function EmoteStudioPage() {
           <div className="relative bg-victory-card border-t border-victory-border rounded-t-2xl p-5 space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-victory-text">{tx("ui.emoteStudioPage.customiseCharacter", "Customise Character")}</h2>
-              <button onClick={() => setShowAppearance(false)} aria-label={tx("ui.emoteStudioPage.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target rounded-full bg-victory-bg border border-victory-border text-victory-muted">
+              <button onClick={() => setShowAppearance(false)} aria-label={tx("ui.emoteStudioPage.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target rounded-full bg-victory-bg text-victory-muted">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Gender */}
             <div>
-              <p className="text-victory-muted text-xs font-semibold uppercase tracking-wider mb-2">{tx("ui.emoteStudioPage.gender", "Gender")}</p>
+              <p className="text-victory-muted text-xs font-semibold mb-2">{tx("ui.emoteStudioPage.gender", "Gender")}</p>
               <div className="flex gap-2">
                 {GENDERS.map(({ value, label, icon }) => (
                   <button
@@ -379,7 +379,7 @@ export default function EmoteStudioPage() {
 
             {/* Skin tone */}
             <div>
-              <p className="text-victory-muted text-xs font-semibold uppercase tracking-wider mb-3">{tx("ui.emoteStudioPage.skinTone", "Skin Tone")}</p>
+              <p className="text-victory-muted text-xs font-semibold mb-3">{tx("ui.emoteStudioPage.skinTone", "Skin Tone")}</p>
               <div className="flex gap-3 justify-between">
                 {SKIN_TONES.map(({ value, label, color }) => (
                   <button

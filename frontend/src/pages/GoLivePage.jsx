@@ -302,7 +302,7 @@ export default function GoLivePage() {
                 {tx("ui.goLivePage.live", "LIVE")}
               </span>
               {streamInfo?.audience === "squad" && (
-                <span className="flex items-center gap-1 bg-victory-bg/80 backdrop-blur-sm border border-victory-teal/40 text-victory-teal text-xs font-bold px-3 py-1.5 rounded-full">
+                <span className="flex items-center gap-1 bg-victory-bg/80 backdrop-blur-sm border border-victory-border text-victory-teal text-xs font-bold px-3 py-1.5 rounded-full">
                   <Lock className="w-3 h-3" /> {tx("ui.goLivePage.squadOnly", "SQUAD ONLY")}
                 </span>
               )}
@@ -317,7 +317,7 @@ export default function GoLivePage() {
           </div>
           {highlightCount > 0 && (
             <div className="absolute top-16 right-4 pointer-events-none">
-              <span className="flex items-center gap-1.5 bg-victory-bg/80 backdrop-blur-sm border border-victory-lime/40 text-victory-lime text-xs font-bold px-3 py-1.5 rounded-full">
+              <span className="flex items-center gap-1.5 bg-victory-bg/80 backdrop-blur-sm border border-victory-border text-victory-lime text-xs font-bold px-3 py-1.5 rounded-full">
                 <Scissors className="w-3 h-3" />
                 <span key={highlightCount} className="font-mono animate-scale-in">{highlightCount}</span>
                 {highlightCount === 1 ? tx("ui.goLivePage.highlight", "highlight") : tx("ui.goLivePage.highlights", "highlights")}
@@ -383,7 +383,7 @@ export default function GoLivePage() {
                   onError={(e) => { e.target.style.display = "none"; }}
                 />
               ) : (
-                <div className="w-20 h-20 rounded-full bg-victory-lime/20 flex items-center justify-center text-victory-lime text-3xl font-bold">
+                <div className="w-20 h-20 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-3xl font-bold">
                   {(user?.name || "F")[0].toUpperCase()}
                 </div>
               )}
@@ -418,7 +418,7 @@ export default function GoLivePage() {
                       }}
                       className={`min-h-[48px] rounded-xl border flex items-center justify-center gap-2 font-heading font-bold text-sm transition-colors ${needsSquad ? "opacity-40" : ""} ${
                         active
-                          ? "bg-victory-lime/15 border-victory-lime text-victory-lime"
+                          ? "bg-victory-card-highlight border-victory-lime text-victory-lime"
                           : "bg-victory-card border-victory-border text-victory-muted"
                       }`}
                     >

@@ -26,7 +26,7 @@
     "live": "直播"
   },
   "welcome": {
-    "headline": "你的AI训练伙伴正在等你。",
+    "headline": "你的AI训练伙伴正在等你",
     "subheadline": "带着即时反馈训练。跟踪你的进步。每一轮都在提升。",
     "feature1": "AI训练伙伴提供即时技术反馈",
     "feature2": "自动录制你的回合并跟踪进度",
@@ -111,7 +111,7 @@
     "stepOf": "第 {{n}} 步，共 3 步",
     "next": "继续",
     "back": "返回",
-    "valueHeadline": "像有教练在你角落一样训练。",
+    "valueHeadline": "像有教练在你角落一样训练",
     "valueSubheadline": "Victory AI 为你的技术评分，指出是什么在拖你后腿，并把它转化为你今天就能做的训练 — 每一次训练都是如此。",
     "valuePoints": {
       "scores": "根据你的训练视频为 16 项技术评分",
@@ -145,7 +145,7 @@
       "legalPrefix": "继续即表示您同意我们的"
     },
     "affirmation": {
-      "title": "明智之举，冠军。",
+      "title": "明智之举，冠军",
       "subtitle": "你刚刚加入了数千名每轮都在进步的拳手。",
       "roundsRecorded": "已记录回合",
       "avgImprovement": "平均提升",
@@ -312,9 +312,9 @@
     }
   },
   "results": {
-    "baselineTitle": "你的基准线已建立。",
+    "baselineTitle": "你的基准线已建立",
     "baselineSubtitle": "从这里开始的一切都是进步。",
-    "sessionComplete": "训练完成。",
+    "sessionComplete": "训练完成",
     "pointsUp": "自上次训练提升了{{points}}分",
     "letsLookWhy": " — 让我们看看原因",
     "highlights": "你的亮点",
@@ -1973,7 +1973,7 @@
       "advertiseOnVictoryAi": "在 Victory AI 投放广告",
       "reachSeriousBoxingFans": "在训练中触达认真的拳击爱好者",
       "sponsorBanner": "赞助横幅",
-      "yourBrandLiveIn": "你的品牌，现场登上擂台。",
+      "yourBrandLiveIn": "你的品牌，现场登上擂台",
       "victoryAiStreamsReach": "Victory AI 直播在拳手最投入的时刻触达他们 — 训练中、戴着拳套、手机就在眼前。",
       "livePreview": "实时预览",
       "updatesAsYouType": "随你在下方输入而更新",

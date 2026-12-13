@@ -48,7 +48,7 @@ export default function FantasyAdminPage() {
   if (denied) {
     return (
       <div className="min-h-screen bg-victory-bg flex flex-col items-center justify-center text-center px-6">
-        <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
           <ShieldAlert className="w-8 h-8 text-victory-lime/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">Admins only</p>

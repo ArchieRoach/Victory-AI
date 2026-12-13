@@ -41,8 +41,8 @@ export function PushPrompt() {
 
   return (
     <div className="fixed bottom-20 left-4 right-4 z-50 max-w-sm mx-auto">
-      <div className="bg-victory-card border border-victory-lime/30 rounded-2xl p-4 shadow-2xl flex gap-3 items-start">
-        <div className="w-10 h-10 rounded-xl bg-victory-lime/10 flex items-center justify-center flex-shrink-0">
+      <div className="bg-victory-card rounded-2xl p-4 shadow-2xl flex gap-3 items-start">
+        <div className="w-10 h-10 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
           <Bell className="w-5 h-5 text-victory-lime" />
         </div>
         <div className="flex-1 min-w-0">

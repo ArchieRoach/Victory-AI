@@ -109,7 +109,7 @@ function BuddyPrompt({ msg, name, open, setOpen, fight, onDone }) {
   const dismiss = () => axios.post(`${API}/amateur/messages/${msg.msg_id}/dismiss`).then(() => onDone());
   const showForm = (msg.action === "checkin" && open?.checkin === msg.fight_id) || (msg.action === "result" && open?.result === msg.fight_id);
   return (
-    <div className="victory-card p-3 space-y-2 border-victory-lime/40 bg-victory-lime/5" data-testid="buddy-prompt">
+    <div className="victory-card p-3 space-y-2 border-victory-border bg-victory-card-highlight" data-testid="buddy-prompt">
       <div className="flex gap-2">
         <MessageCircle className="w-4 h-4 text-victory-lime flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
@@ -211,7 +211,7 @@ function NextFight({ fight, isMinor, onCheckin, onDone }) {
       </div>
       {fight.camp_goals?.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {fight.camp_goals.map((g) => <span key={g} className="text-[11px] px-2 py-1 rounded-full bg-victory-card-highlight text-victory-text">{g}</span>)}
+          {fight.camp_goals.map((g) => <span key={g} className="text-[11px] px-2 py-1 rounded-md bg-victory-card-highlight text-victory-text">{g}</span>)}
         </div>
       )}
       <div className="flex gap-2">
@@ -340,7 +340,7 @@ function CampLog({ checkins }) {
   return (
     <section className="space-y-2">
       <p className="section-label flex items-center gap-1.5"><Dumbbell className="w-3 h-3" /> {tx("ui.fightCampPage.thisCamp", "This camp")}</p>
-      <div className="victory-card divide-y divide-victory-border">
+      <div className="victory-card space-y-1">
         {checkins.map((c) => (
           <div key={c.created_at} className="px-3 py-2 flex items-center gap-3 text-[12px]">
             <span className="text-victory-muted w-14">{new Date(c.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>
@@ -437,7 +437,7 @@ function History({ fights }) {
   return (
     <section className="space-y-2">
       <p className="section-label flex items-center gap-1.5"><Swords className="w-3 h-3" /> {tx("ui.fightCampPage.fights", "Fights")}</p>
-      <div className="victory-card divide-y divide-victory-border">
+      <div className="victory-card space-y-1">
         {fights.map((f) => (
           <div key={f.fight_id} className="px-3 py-2 flex items-center gap-3 text-[12px]">
             <span className={`font-mono font-bold w-6 ${f.result?.outcome === "win" ? "text-victory-lime" : f.result?.outcome === "loss" ? "text-victory-danger" : "text-victory-muted"}`}>{label[f.result?.outcome] || "?"}</span>

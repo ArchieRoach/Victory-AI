@@ -34,4 +34,4 @@ export const COACH_FOR_TYPE = { bag: "fight", shadowboxing: "fight", pads: "figh
   circuit: "sc", hiit: "sc", skipping: "sc", strength: "sc" };
 
 export const TONE_TEXT = { lime: "text-victory-lime", teal: "text-victory-teal", orange: "text-victory-orange" };
-export const TONE_BG = { lime: "bg-victory-lime/10 border-victory-lime/25", teal: "bg-victory-teal/10 border-victory-teal/25", orange: "bg-victory-orange/10 border-victory-orange/25" };
+export const TONE_BG = { lime: "bg-victory-card-highlight border-victory-border", teal: "bg-victory-card-highlight border-victory-border", orange: "bg-victory-card-highlight border-victory-border" };

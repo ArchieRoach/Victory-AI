@@ -53,7 +53,7 @@ export function ComboDisplay({ combo, stance, startedAt, getPunches, overlay = f
             <span className={`${colour(tk)} inline-block origin-bottom motion-safe:transition-transform motion-safe:duration-150 ${
               i === idx ? "scale-125" : i < idx ? "opacity-35" : "opacity-80"
             } ${tk.punch ? "" : overlay ? "text-lg" : "text-4xl"}`}>
-              {tk.punch ? tk.label : tk.label.toUpperCase()}
+              {tk.label}
             </span>
           </span>
         ))}

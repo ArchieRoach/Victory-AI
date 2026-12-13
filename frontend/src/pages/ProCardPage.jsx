@@ -49,12 +49,12 @@ export default function ProCardPage() {
       <main className="px-4 space-y-5">
         <section className="text-center space-y-2">
           {f.picture && <img src={f.picture} alt="" className="w-24 h-24 rounded-full object-cover mx-auto border-2 border-victory-lime" />}
-          <h1 className="font-heading font-extrabold text-victory-lime text-3xl uppercase tracking-wide leading-none">{f.alias}</h1>
+          <h1 className="font-heading font-extrabold text-victory-lime text-3xl leading-none">{f.alias}</h1>
           <p className="text-victory-text font-semibold flex items-center justify-center gap-1.5">{f.ring_name} {f.verified && <BadgeCheck className="w-4 h-4 text-victory-teal" aria-label={tx("ui.proCardPage.verifiedPro", "Verified pro")} />}</p>
           <p className="text-victory-muted text-sm">{f.division} · <span className="font-mono">{f.record}</span></p>
           {f.titles.length > 0 && (
             <div className="flex flex-wrap justify-center gap-1.5 pt-1">
-              {f.titles.map((t) => <span key={t} className="text-[11px] px-2.5 py-1 rounded-full bg-victory-lime/10 text-victory-lime border border-victory-lime/30 flex items-center gap-1"><Trophy className="w-3 h-3" /> {t}</span>)}
+              {f.titles.map((t) => <span key={t} className="text-[11px] px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-lime border border-victory-border flex items-center gap-1"><Trophy className="w-3 h-3" /> {t}</span>)}
             </div>
           )}
           {f.bio && <p className="text-victory-text text-sm max-w-md mx-auto">{f.bio}</p>}
@@ -65,7 +65,7 @@ export default function ProCardPage() {
         </section>
 
         {f.alias_partner && !isMe && (
-          <section className="victory-card p-4 flex items-center gap-3 border-victory-lime/40" data-testid="train-with">
+          <section className="victory-card p-4 flex items-center gap-3 border-victory-border" data-testid="train-with">
             {f.alias_partner.avatar_url && <img src={f.alias_partner.avatar_url} alt="" className="w-16 h-16 rounded-xl object-cover flex-shrink-0" />}
             <div className="flex-1 min-w-0">
               <p className="text-victory-text font-heading font-bold">{tx("ui.proCardPage.trainWith", "Train with")} {f.alias}</p>

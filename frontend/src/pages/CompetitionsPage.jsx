@@ -28,7 +28,7 @@ function CompetitionCard({ comp, onClick }) {
   return (
     <button onClick={onClick} className="victory-card w-full p-4 flex items-center gap-3 text-left">
       {/* Thumbnail / avatar */}
-      <div className="w-16 h-16 rounded-xl bg-victory-card border border-victory-border overflow-hidden flex-shrink-0 flex items-center justify-center">
+      <div className="w-16 h-16 rounded-xl bg-victory-card overflow-hidden flex-shrink-0 flex items-center justify-center">
         {comp.thumbnail_url ? (
           <img src={comp.thumbnail_url} alt={comp.title} className="w-full h-full object-cover" />
         ) : (
@@ -40,7 +40,7 @@ function CompetitionCard({ comp, onClick }) {
         <div className="flex items-center gap-2 mb-0.5">
           <p className="font-semibold text-victory-text truncate">{comp.title}</p>
           {isAI && (
-            <span className="text-xs bg-victory-lime/20 text-victory-lime px-1.5 py-0.5 rounded-full flex-shrink-0">{tx("ui.competitionsPage.ai", "AI")}</span>
+            <span className="text-xs bg-victory-card-highlight text-victory-lime px-1.5 py-0.5 rounded-md flex-shrink-0">{tx("ui.competitionsPage.ai", "AI")}</span>
           )}
         </div>
         <p className="text-victory-muted text-xs truncate">{challenger}</p>
@@ -126,7 +126,7 @@ export default function CompetitionsPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`touch-target px-4 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
-                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card border border-victory-border text-victory-muted"
+                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
               }`}
             >
               {t(`compete.tab_${tab}`)}
@@ -142,7 +142,7 @@ export default function CompetitionsPage() {
                 key={s}
                 onClick={() => setStatusFilter(s)}
                 className={`touch-target px-3 flex items-center justify-center rounded-full text-xs font-medium transition-colors ${
-                  statusFilter === s ? "bg-victory-lime/20 text-victory-lime border border-victory-lime/40" : "text-victory-muted border border-victory-border"
+                  statusFilter === s ? "bg-victory-card-highlight text-victory-lime border border-victory-border" : "text-victory-muted border border-victory-border"
                 }`}
               >
                 {t(`compete.status_${s}`)}
@@ -155,8 +155,8 @@ export default function CompetitionsPage() {
       <main className="p-4 space-y-3">
         {/* AI judge promo banner */}
         {!hasSubscription && (
-          <div className="victory-card p-4 border border-victory-lime/20 bg-victory-lime/5 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+          <div className="victory-card p-4 bg-victory-card-highlight flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
               <Star className="w-5 h-5 text-victory-lime" />
             </div>
             <div className="flex-1 min-w-0">
@@ -164,7 +164,7 @@ export default function CompetitionsPage() {
               <p className="text-victory-muted text-xs">{t("compete.aiJudgeBannerDesc")}</p>
             </div>
             {!isNativeShell() && (
-              <button onClick={() => navigate("/paywall")} className="flex items-center gap-1 touch-target text-xs text-victory-lime border border-victory-lime/40 rounded-full px-3 flex-shrink-0">
+              <button onClick={() => navigate("/paywall")} className="flex items-center gap-1 touch-target text-xs text-victory-lime border border-victory-border rounded-full px-3 flex-shrink-0">
                 <Lock className="w-3 h-3" />
                 {tx("ui.competitionsPage.pro", "Pro")}
               </button>

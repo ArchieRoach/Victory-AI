@@ -10,7 +10,7 @@ export function FounderLockedCard({ billing }) {
   const terms = founderTerms(billing);
   if (!terms) return null;
   return (
-    <section className="victory-card p-4 text-left space-y-2 border-victory-lime/40 bg-victory-lime/5" data-testid="founder-locked">
+    <section className="victory-card p-4 text-left space-y-2 border-victory-border bg-victory-card-highlight" data-testid="founder-locked">
       <p className="section-label flex items-center gap-1.5"><Lock className="w-3 h-3" /> {tx("ui.founderPrice.founderPriceLockedIn", "Founder price locked in")}</p>
       <p className="text-victory-text font-heading font-extrabold text-2xl">
         {terms.now} <span className="text-victory-muted text-sm font-body font-normal line-through">{terms.regular}</span>

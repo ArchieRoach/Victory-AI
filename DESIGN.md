@@ -26,7 +26,7 @@ The hex values in the table below are the dark palette; the light palette lives 
 | `victory-card-highlight` | `#1A1A26` | Elevated cards, inputs, secondary surfaces |
 | `victory-border` | `#2A2A3A` | All borders and dividers |
 | `victory-lime` | `#E8FF47` | Primary accent — CTAs, active states, highlights |
-| `victory-teal` | `#47E8C8` | Secondary accent — gradients, badges, streaks |
+| `victory-teal` | `#47E8C8` | Secondary accent — badges, streaks |
 | `victory-orange` | `#FF6B35` | Energy, warnings, fight metrics |
 | `victory-danger` | `#FF4757` | Destructive actions, errors, losses |
 | `victory-text` | `#F0F0F5` | Primary body text |
@@ -36,7 +36,7 @@ The hex values in the table below are the dark palette; the light palette lives 
 
 - **Backgrounds**: Always `bg-victory-bg`. Never white, never gray-900.
 - **Lime** is the primary action color — one dominant lime element per screen, not scattered everywhere.
-- **Opacity variants**: Use Tailwind opacity modifiers (`victory-lime/10`, `victory-lime/20`) for subtle tints. Common: `/5` hover bg, `/10` icon box bg, `/15` active nav pill, `/20` tints, `/30` glow shadows.
+- **No tint washes**: don't put see-through accent colours behind things (`bg-victory-lime/10` and friends). Use the neutral `bg-victory-card-highlight` surface instead, and keep the accent colour for the thing itself (text, icon, a selected border). Overlays on photos and video (`from-black/80 to-transparent`) are fine: they make text readable.
 - **Text hierarchy**: `text-victory-text` → `text-victory-muted` → nothing else.
 - **Never**: generic Tailwind colors (`blue-500`, `gray-700`, `white`) on Victory AI surfaces.
 
@@ -49,7 +49,7 @@ The hex values in the table below are the dark palette; the light palette lives 
 fontFamily: {
   heading: ["Space Grotesk", "sans-serif"],  // font-heading
   body:    ["Inter", "sans-serif"],           // font-body (default)
-  mono:    ["JetBrains Mono", "monospace"],   // font-mono
+  mono:    ["Inter", "sans-serif"],           // font-mono: tabular digits only, no code typeface
 }
 ```
 
@@ -57,13 +57,13 @@ fontFamily: {
 
 | Use case | Class |
 |---|---|
-| Page titles, section headers | `font-heading font-extrabold tracking-tight` |
+| Page titles, section headers | `font-heading font-extrabold` (natural letter spacing, no full stop at the end) |
 | Buttons, tab labels, filter pills | `font-heading font-bold` or `font-heading font-semibold` |
 | Body text, descriptions | `font-body` (default — no class needed) |
-| Scores, stats, numeric data, timers | `font-mono font-bold` |
-| Small labels above sections | `.section-label` (lime, 10px, uppercase, tracked) |
+| Scores, stats, numeric data, timers | `font-mono font-bold` (even-width digits; no typewriter look) |
+| Small headings above sections | `.section-label` (muted, sm, semibold, sentence case: never ALL CAPS) |
 
-- All `h1`–`h6` automatically get `font-heading font-extrabold tracking-tight` via base styles.
+- All `h1`–`h6` automatically get `font-heading font-extrabold` via base styles. Never squeeze letters (`tracking-tight`, negative letter-spacing) and never add `uppercase` or wide tracking.
 - Never use `font-sans` — it bypasses the Inter stack.
 - The `.timer-display` class handles the session timer: `Space Grotesk 800 clamp(6rem,20vw,12rem)`.
 
@@ -120,7 +120,7 @@ Always use one of these three — never write a bare `<button className="bg-blue
 ```jsx
 // Standard card
 <div className="victory-card p-4">…</div>
-// bg-victory-card border border-victory-border rounded-lg
+// bg-victory-card rounded-lg: set apart by fill, no outline
 
 // Elevated / highlighted card
 <div className="victory-card-highlight p-4">…</div>
@@ -129,7 +129,7 @@ Always use one of these three — never write a bare `<button className="bg-blue
 <div className="victory-card p-4 cursor-pointer active:scale-[0.99] transition-transform">…</div>
 
 // Lime-accented card (e.g. current user's rank)
-<div className="victory-card p-4 border border-victory-lime/30 bg-victory-lime/5">…</div>
+<div className="victory-card p-4 border border-victory-lime">…</div>
 ```
 
 ### Inputs
@@ -147,14 +147,14 @@ Always use one of these three — never write a bare `<button className="bg-blue
   <span className="font-mono font-bold text-xl text-victory-lime">87</span>
   <span className="text-victory-muted text-xs mt-1">Avg Score</span>
 </div>
-// bg-victory-card-highlight border border-victory-border rounded-lg px-4 py-3
+// bg-victory-card-highlight rounded-lg px-4 py-3
 ```
 
 ### Section labels
 
 ```jsx
-<p className="section-label mb-3">This Week</p>
-// text-victory-lime text-[10px] font-bold uppercase tracking-[0.18em]
+<p className="section-label mb-3">This week</p>
+// text-victory-muted text-sm font-semibold
 ```
 
 ### Filter pills
@@ -169,14 +169,6 @@ Always use one of these three — never write a bare `<button className="bg-blue
 // bg-victory-card border text-victory-muted
 ```
 
-### Gradient text
-
-```jsx
-<span className="text-gradient">Victory</span>
-// lime → teal, bg-clip-text
-```
-
----
 
 ## 5. Patterns
 
@@ -186,7 +178,7 @@ Every empty list, zero results, or first-run state must use this pattern:
 
 ```jsx
 <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-  <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+  <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
     <IconName className="w-8 h-8 text-victory-lime/60" />
   </div>
   <p className="text-victory-text font-bold text-lg mb-1">Nothing here yet</p>
@@ -208,7 +200,7 @@ Every empty list, zero results, or first-run state must use this pattern:
 <div className="skeleton-shimmer h-16 rounded-lg" />
 
 // Animated pulse alternative (Tailwind)
-<div className="bg-victory-card border border-victory-border rounded-2xl p-4 animate-pulse">
+<div className="bg-victory-card rounded-2xl p-4 animate-pulse">
   <div className="w-14 h-14 rounded-full bg-victory-border" />
 </div>
 ```
@@ -334,7 +326,7 @@ export default function ExamplePage() {
         {/* Empty state */}
         {!loading && items.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
               <Icon className="w-8 h-8 text-victory-lime/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">Nothing here yet</p>
@@ -455,8 +447,8 @@ The tools live in `src/lib/motion.js`, `src/lib/haptics.js` and `src/components/
   app and vibration on Android.
 
 **Typography**
-- Tracking and leading change with size: big text tightens, tiny text opens up a little.
-- An explicit `tracking-*` or `leading-*` class still wins.
+- Line height tightens on big text; letter spacing is never changed.
+- An explicit `leading-*` class still wins.
 - Headings use `text-wrap: balance`.
 
 **Reduced motion**
@@ -498,3 +490,13 @@ The tools live in `src/lib/motion.js`, `src/lib/haptics.js` and `src/components/
 - Tokens: card 24px, tile 16px, sheet 28px (top corners only). Capsules (`rounded-full`) are left
   alone.
 - Don't fight it with a bigger radius on an inner element.
+
+## 14. Not the generated look
+Things that make a screen look machine-made. Don't use them:
+- ALL CAPS labels, wide letter spacing, lime "eyebrow" labels above headings, and squeezed (negative) letter spacing.
+- A typewriter/code font for ordinary text. Digits use `font-mono`, which is Inter with even-width numbers.
+- A border round every box, boxes inside boxes, and divider lines between every row. Cards are set apart by fill and space.
+- See-through colour tints and decorative gradients (overlays on photos or video are fine).
+- Little pill-shaped tags for decoration. Use `rounded-md` for small tags, and pills only for things you tap.
+- Italics for emphasis, and full stops at the end of titles.
+- Pretend progress ("Analysing your goals…") when nothing is running. Only show steps that are really happening.

@@ -76,7 +76,7 @@ function ForYou({ p }) {
         <p className="text-[12px] text-victory-teal">{f.mentor_note.mentor_name.split(" ")[0]}: “{f.mentor_note.text}”</p>
       )}
       {p.peers && (
-        <p className="text-[12px] text-victory-muted flex items-start gap-1.5 pt-1 border-t border-victory-border">
+        <p className="text-[12px] text-victory-muted flex items-start gap-1.5 pt-1">
           <Users2 className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
           <span>{p.peers.text} {tx("ui.leaderboardPage.youReOn", "You're on")} <span className="font-mono text-victory-text">{p.peers.mine_per_week}</span>.</span>
         </p>

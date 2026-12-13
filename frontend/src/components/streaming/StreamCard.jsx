@@ -84,14 +84,14 @@ export function StreamCard({ stream }) {
       onClick={() => navigate(`/stream/${stream.stream_id}`)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="victory-card overflow-hidden text-left w-full group transition-all hover:border-victory-lime/40 hover:shadow-lg hover:shadow-black/30"
+      className="victory-card overflow-hidden text-left w-full group transition-all hover:border-victory-border hover:shadow-lg hover:shadow-black/30"
     >
       {/* ── Thumbnail area ── */}
       <div className="w-full aspect-video bg-black relative overflow-hidden">
 
         {/* Static gradient background */}
         <div
-          className={`absolute inset-0 bg-gradient-to-br from-[#1a1a2e] to-black transition-opacity duration-500 ${
+          className={`absolute inset-0 bg-victory-card transition-opacity duration-500 ${
             previewing ? "opacity-0" : "opacity-100"
           }`}
         />
@@ -109,7 +109,7 @@ export function StreamCard({ stream }) {
               className="w-16 h-16 rounded-full border-2 border-victory-border"
             />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-victory-lime/20 flex items-center justify-center text-victory-lime text-2xl font-bold border-2 border-victory-lime/20">
+            <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-2xl font-bold border-2 border-victory-border">
               {initial}
             </div>
           )}
@@ -168,7 +168,7 @@ export function StreamCard({ stream }) {
       {/* ── Card info ── */}
       <div className="p-3 flex items-start gap-3">
         {/* Small avatar for info row */}
-        <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-victory-lime/10 border border-victory-border flex items-center justify-center">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-victory-card-highlight flex items-center justify-center">
           {stream.user_avatar ? (
             <ProgressiveImage src={stream.user_avatar} alt={name} className="w-full h-full" />
           ) : (

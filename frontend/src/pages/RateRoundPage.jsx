@@ -64,7 +64,7 @@ export default function RateRoundPage() {
       <main className="max-w-lg mx-auto px-4 py-4 space-y-4">
         {missing && (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-            <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
               <Swords className="w-8 h-8 text-victory-lime/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.rateRoundPage.thisRoundIsnT", "This round isn't available")}</p>
@@ -76,7 +76,7 @@ export default function RateRoundPage() {
 
         {hl && (
           <>
-            <div className="mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card border border-victory-border">
+            <div className="mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card">
               <video src={hl.share_video_url} poster={hl.thumbnail_url} className="w-full h-full object-cover" autoPlay muted loop playsInline controls />
             </div>
 
@@ -91,7 +91,7 @@ export default function RateRoundPage() {
                     aria-checked={active}
                     onClick={() => setPicked(key)}
                     className={`min-h-[52px] rounded-xl border flex items-center justify-center gap-2 font-heading font-bold text-sm transition-colors ${
-                      active ? "bg-victory-lime/15 border-victory-lime text-victory-lime" : "bg-victory-card border-victory-border text-victory-text"
+                      active ? "bg-victory-card-highlight border-victory-lime text-victory-lime" : "bg-victory-card border-victory-border text-victory-text"
                     }`}
                   >
                     <Icon className="w-4 h-4" /> {label}

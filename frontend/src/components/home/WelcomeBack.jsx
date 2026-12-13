@@ -23,7 +23,7 @@ export function WelcomeBack() {
   const { headline, built, missed } = welcomeBackLines(data, name);
 
   return (
-    <section className="victory-card p-4 space-y-3 border-victory-lime/40 bg-victory-lime/5 animate-slide-up" data-testid="welcome-back">
+    <section className="victory-card p-4 space-y-3 border-victory-border bg-victory-card-highlight animate-slide-up" data-testid="welcome-back">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="section-label">{tx("ui.welcomeBack.welcomeBack", "Welcome back")}</p>

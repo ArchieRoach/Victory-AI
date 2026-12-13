@@ -25,7 +25,7 @@ export default function SchoolLeaderboardPage() {
   return (
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="school-leaderboard-page">
       <header className="p-4 flex items-center gap-3 border-b border-victory-border">
-        <button onClick={() => navigate(-1)} aria-label={tx("ui.schoolLeaderboardPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center touch-target">
+        <button onClick={() => navigate(-1)} aria-label={tx("ui.schoolLeaderboardPage.goBack", "Go back")} className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center touch-target">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <div className="flex-1 min-w-0">
@@ -41,7 +41,7 @@ export default function SchoolLeaderboardPage() {
         {!user?.school_name && (
           <button
             onClick={() => navigate("/profile")}
-            className="victory-card w-full p-4 flex items-center gap-3 text-left border border-victory-lime/30 bg-victory-lime/5"
+            className="victory-card w-full p-4 flex items-center gap-3 text-left bg-victory-card-highlight"
           >
             <GraduationCap className="w-5 h-5 text-victory-lime flex-shrink-0" />
             <div className="flex-1 min-w-0">
@@ -59,7 +59,7 @@ export default function SchoolLeaderboardPage() {
             <p className="text-victory-muted">{t("schools.noSchools")}</p>
           </div>
         ) : (
-          <div className="victory-card divide-y divide-victory-border">
+          <div className="victory-card space-y-1">
             {schools.map((s, idx) => (
               <div key={s.school_name} className="p-4 flex items-center gap-3">
                 <span className="font-mono text-sm text-victory-muted w-6">#{idx + 1}</span>

@@ -20,8 +20,8 @@ import { tx } from "@/i18n/tx";
 
 const RARITY = {
   common: { get label() { return tx("ui.sessionRewards.scoutingReport", "SCOUTING REPORT"); }, cls: "bg-victory-card-highlight text-victory-muted border-victory-border" },
-  rare:   { get label() { return tx("ui.sessionRewards.rareReport", "RARE REPORT"); },     cls: "bg-victory-teal/15 text-victory-teal border-victory-teal/40" },
-  epic:   { get label() { return tx("ui.sessionRewards.epicReport", "EPIC REPORT"); },     cls: "bg-victory-lime/15 text-victory-lime border-victory-lime/50" },
+  rare:   { get label() { return tx("ui.sessionRewards.rareReport", "RARE REPORT"); },     cls: "bg-victory-card-highlight text-victory-teal border-victory-border" },
+  epic:   { get label() { return tx("ui.sessionRewards.epicReport", "EPIC REPORT"); },     cls: "bg-victory-card-highlight text-victory-lime border-victory-border" },
 };
 
 function PersonalBests({ pb }) {
@@ -30,7 +30,7 @@ function PersonalBests({ pb }) {
   if (!fresh.length && !near.length && !baselines) return null;
   return (
     <section
-      className={`victory-card p-4 space-y-3 ${fresh.length ? "border-victory-lime/40 bg-victory-lime/5" : ""}`}
+      className={`victory-card p-4 space-y-3 ${fresh.length ? "border-victory-border bg-victory-card-highlight" : ""}`}
       data-testid="personal-bests"
     >
       {fresh.length > 0 && (
@@ -53,7 +53,7 @@ function PersonalBests({ pb }) {
       )}
       {near.length > 0 && (
         <div>
-          <p className="text-victory-orange text-[10px] font-bold uppercase tracking-[0.18em] mb-2 flex items-center gap-1.5">
+          <p className="text-victory-orange text-[10px] font-bold mb-2 flex items-center gap-1.5">
             <Target className="w-3 h-3" /> {tx("ui.sessionRewards.soClose", "So close")}
           </p>
           <div className="space-y-1.5">
@@ -70,7 +70,7 @@ function PersonalBests({ pb }) {
       )}
       {!fresh.length && !near.length && baselines > 0 && (
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
             <Trophy className="w-5 h-5 text-victory-lime" />
           </div>
           <div>
@@ -90,7 +90,7 @@ function ScoutingReport({ report }) {
   if (report.locked) {
     return (
       <section className="victory-card p-4 flex items-start gap-3" data-testid="scouting-report-locked">
-        <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight border border-victory-border flex items-center justify-center flex-shrink-0">
+        <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
           <Lock className="w-5 h-5 text-victory-muted" />
         </div>
         <div className="flex-1">
@@ -108,11 +108,11 @@ function ScoutingReport({ report }) {
   const rarity = RARITY[report.rarity] || RARITY.common;
   return (
     <section
-      className={`victory-card p-4 space-y-2 animate-slide-up ${report.rarity === "epic" ? "border-victory-lime/50" : report.rarity === "rare" ? "border-victory-teal/40" : ""}`}
+      className={`victory-card p-4 space-y-2 animate-slide-up ${report.rarity === "epic" ? "border-victory-border" : report.rarity === "rare" ? "border-victory-border" : ""}`}
       data-testid="scouting-report"
     >
       <div className="flex items-center justify-between">
-        <span className={`flex items-center gap-1 text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-full border ${rarity.cls}`}>
+        <span className={`flex items-center gap-1 text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md border ${rarity.cls}`}>
           {report.rarity === "common" ? <ScanSearch className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} {rarity.label}
         </span>
         {report.types_total > 0 && (
@@ -144,7 +144,7 @@ function SeasonProgress({ season: initial }) {
         <p className="font-heading font-extrabold text-xl text-victory-text">
           {season.rank}
           {season.ranked_up && (
-            <span className="ml-2 align-middle text-[10px] font-heading font-extrabold bg-victory-lime text-victory-bg px-2 py-0.5 rounded-full animate-scale-in">{tx("ui.sessionRewards.rankedUp", "RANKED UP")}</span>
+            <span className="ml-2 align-middle text-[10px] font-heading font-extrabold bg-victory-lime text-victory-bg px-2 py-0.5 rounded-md animate-scale-in">{tx("ui.sessionRewards.rankedUp", "RANKED UP")}</span>
           )}
         </p>
         <p className="font-mono text-sm text-victory-lime font-bold">
@@ -152,7 +152,7 @@ function SeasonProgress({ season: initial }) {
         </p>
       </div>
       <div className="h-2 rounded-full bg-victory-border overflow-hidden" aria-hidden="true">
-        <div className="h-full rounded-full bg-gradient-to-r from-victory-teal to-victory-lime" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-victory-lime" style={{ width: `${pct}%` }} />
       </div>
       <p className="text-victory-muted text-xs">
         {season.earned ? <><span className="font-mono text-victory-lime">+{season.earned}</span> {tx("ui.sessionRewards.thisSession", "this session ·")} </> : null}
@@ -201,7 +201,7 @@ function CalloutButton({ pbs }) {
 function CalloutsBeaten({ beaten }) {
   if (!beaten?.length) return null;
   return (
-    <section className="victory-card p-4 space-y-2 border-victory-lime/50 bg-victory-lime/5 animate-scale-in" data-testid="callouts-beaten">
+    <section className="victory-card p-4 space-y-2 border-victory-border bg-victory-card-highlight animate-scale-in" data-testid="callouts-beaten">
       {beaten.map((b) => (
         <div key={b.callout_id} className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-victory-lime flex items-center justify-center flex-shrink-0">
@@ -250,7 +250,7 @@ function BringYourCrew({ moment }) {
   };
   return (
     <section className="victory-card p-4 flex items-center gap-3" data-testid="bring-your-crew">
-      <div className="w-10 h-10 rounded-2xl bg-victory-teal/10 border border-victory-teal/30 flex items-center justify-center flex-shrink-0">
+      <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
         {state === "sent" ? <Check className="w-5 h-5 text-victory-teal" /> : <UserPlus className="w-5 h-5 text-victory-teal" />}
       </div>
       <div className="flex-1 min-w-0">
@@ -286,7 +286,7 @@ function StatusEarned({ status, quests, gloves }) {
   const win = sessionWin({ status, quests });
   const quest = (quests || [])[0];
   return (
-    <section className={`victory-card p-4 space-y-2 ${status.leveled_up ? "border-victory-lime/30 bg-victory-lime/5" : ""}`} data-testid="status-earned">
+    <section className={`victory-card p-4 space-y-2 ${status.leveled_up ? "border-victory-border bg-victory-card-highlight" : ""}`} data-testid="status-earned">
       <div className="flex items-center justify-between">
         <p className="section-label flex items-center gap-1.5"><Sparkles className="w-3 h-3" /> {tx("ui.sessionRewards.status", "Status")}</p>
         <span className="font-mono font-bold text-victory-lime">+{status.earned}</span>
@@ -359,7 +359,7 @@ function Reflection({ sessionId, tags }) {
 function BossResult({ boss }) {
   if (!boss) return null;
   return (
-    <section className={`victory-card p-4 space-y-2 ${boss.beaten ? "border-victory-lime/40 bg-victory-lime/5" : "border-victory-orange/30"}`} data-testid="boss-result">
+    <section className={`victory-card p-4 space-y-2 ${boss.beaten ? "border-victory-border bg-victory-card-highlight" : "border-victory-border"}`} data-testid="boss-result">
       <p className="section-label flex items-center gap-1.5"><Skull className="w-3 h-3" /> {tx("ui.sessionRewards.bossRound", "Boss Round")}</p>
       <p className="text-victory-text font-heading font-extrabold text-lg">{boss.line}</p>
       <p className="text-[12px] text-victory-muted">{boss.target?.line}{tx("ui.sessionRewards.youGot", ". You got:")} {Object.entries(boss.got || {}).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(", ") || tx("ui.sessionRewards.nothingCounted", "nothing counted")}.</p>
@@ -374,7 +374,7 @@ function BossResult({ boss }) {
 function Unlocked({ features }) {
   if (!features?.length) return null;
   return (
-    <section className="victory-card p-4 space-y-2 border-victory-lime/40" data-testid="unlocked">
+    <section className="victory-card p-4 space-y-2 border-victory-border" data-testid="unlocked">
       <p className="section-label flex items-center gap-1.5"><LockOpen className="w-3 h-3" /> {tx("ui.sessionRewards.unlocked", "Unlocked")}</p>
       {features.map((f) => (
         <div key={f.key}>
@@ -390,7 +390,7 @@ function Unlocked({ features }) {
 function EasterEgg({ eggs }) {
   if (!eggs?.new?.length) return null;
   return (
-    <section className="victory-card p-4 space-y-1 border-victory-orange/40" data-testid="easter-egg">
+    <section className="victory-card p-4 space-y-1 border-victory-border" data-testid="easter-egg">
       <p className="section-label flex items-center gap-1.5"><Egg className="w-3 h-3" /> {tx("ui.sessionRewards.hiddenEggFound", "Hidden egg found")}</p>
       {eggs.new.map((e) => <p key={e.key} className="text-victory-text text-sm"><span className="font-heading font-bold">{e.name}</span> · {e.desc}</p>)}
       <p className="text-[11px] text-victory-muted"><span className="font-mono">{eggs.found}</span> {tx("ui.sessionRewards.of", "of")} {eggs.total} {tx("ui.sessionRewards.foundTheRestAre", "found. The rest are still hidden.")}</p>
@@ -402,7 +402,7 @@ function EasterEgg({ eggs }) {
 function OracleProved({ oracle }) {
   if (!oracle) return null;
   return (
-    <section className="victory-card p-4 space-y-1 border-victory-teal/40 bg-victory-teal/5" data-testid="oracle-proved">
+    <section className="victory-card p-4 space-y-1 border-victory-border bg-victory-card-highlight" data-testid="oracle-proved">
       <p className="section-label flex items-center gap-1.5"><Telescope className="w-3 h-3" /> {tx("ui.sessionRewards.predictionProved", "Prediction proved")}</p>
       <p className="text-victory-text text-sm font-semibold">{oracle.line}</p>
       <p className="text-[12px] text-victory-lime">+{oracle.status} {tx("ui.sessionRewards.status2", "status")}</p>
@@ -467,7 +467,7 @@ function BossVote() {
   if (!v) return null;
   const vote = (key) => axios.post(`${API}/boss/vote`, { key }).then((r) => setV(r.data)).catch(() => toast.error(tx("ui.sessionRewards.couldnTCountThat", "Couldn't count that vote")));
   return (
-    <div className="pt-2 border-t border-victory-border space-y-2" data-testid="boss-vote">
+    <div className="pt-2 space-y-2" data-testid="boss-vote">
       <p className="text-[12px] text-victory-muted flex items-center gap-1.5"><Vote className="w-3.5 h-3.5" /> {tx("ui.sessionRewards.pickNextWeekS", "Pick next week's boss. Most votes wins.")}</p>
       <div className="grid grid-cols-2 gap-2">
         {v.options.map((o) => (
@@ -507,7 +507,7 @@ function FirstWins({ rewards, liveStats }) {
   if (rewards?.personal_bests?.new?.length) lines.push("You set your first personal bests. Every session from now is measured against you, not anyone else.");
   if (!lines.length) return null;
   return (
-    <section className="victory-card p-4 space-y-1 border-victory-lime/40 bg-victory-lime/5" data-testid="first-wins">
+    <section className="victory-card p-4 space-y-1 border-victory-border bg-victory-card-highlight" data-testid="first-wins">
       <p className="text-victory-text font-heading font-extrabold text-lg">{lines[0]}</p>
       {lines.slice(1).map((l) => <p key={l} className="text-victory-text text-sm">{l}</p>)}
     </section>

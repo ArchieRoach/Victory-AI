@@ -232,7 +232,7 @@ export default function StreamViewPage() {
           >
             <div className="w-10 h-1 rounded-full bg-victory-border mx-auto" />
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                 <Scissors className="w-5 h-5 text-victory-lime" />
               </div>
               <div>
@@ -337,7 +337,7 @@ export default function StreamViewPage() {
             {stream.user_avatar ? (
               <img src={stream.user_avatar} alt={stream.user_name} className="w-8 h-8 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-victory-lime/20 flex items-center justify-center text-victory-lime text-sm font-bold flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-sm font-bold flex-shrink-0">
                 {(stream.display_name || stream.user_name || "F")[0].toUpperCase()}
               </div>
             )}
@@ -357,7 +357,7 @@ export default function StreamViewPage() {
                 className={`flex items-center gap-1 touch-target px-3 rounded-xl border transition-colors disabled:opacity-50 text-xs font-bold ${
                   following
                     ? "border-victory-border text-victory-muted hover:border-red-500/40 hover:text-red-400"
-                    : "border-victory-lime text-victory-lime hover:bg-victory-lime/10"
+                    : "border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
                 }`}
               >
                 {following ? <UserCheck className="w-3 h-3" /> : <UserPlus className="w-3 h-3" />}
@@ -368,7 +368,7 @@ export default function StreamViewPage() {
             {/* Token balance chip — tap to top up */}
             <button
               onClick={() => setShowTopUp(true)}
-              className="flex items-center gap-1 touch-target bg-victory-lime/10 border border-victory-lime/30 text-victory-lime text-xs font-mono font-bold px-2.5 rounded-full hover:bg-victory-lime/20 transition-colors"
+              className="flex items-center gap-1 touch-target bg-victory-card-highlight text-victory-lime text-xs font-mono font-bold px-2.5 rounded-full hover:bg-victory-card-highlight transition-colors"
             >
               <Zap className="w-3 h-3" />
               {tokenBalance.toLocaleString()}
@@ -446,7 +446,7 @@ export default function StreamViewPage() {
         {tokenBalance < 50 && (
           <button
             onClick={() => setShowTopUp(true)}
-            className="w-full touch-target rounded-xl border border-victory-lime/30 text-victory-lime text-xs font-semibold flex items-center justify-center gap-2 hover:bg-victory-lime/10 transition-colors"
+            className="w-full touch-target rounded-xl border border-victory-border text-victory-lime text-xs font-semibold flex items-center justify-center gap-2 hover:bg-victory-card-highlight transition-colors"
           >
             <Zap className="w-3.5 h-3.5" />
             {tx("ui.streamViewPage.topUpTokensTo", "Top up tokens to tip the streamer")}

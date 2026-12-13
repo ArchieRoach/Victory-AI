@@ -25,7 +25,7 @@ function Pill({ active, onClick, children }) {
       className={`text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap transition-colors flex-shrink-0 ${
         active
           ? "bg-victory-lime text-victory-bg"
-          : "bg-victory-card border border-victory-border text-victory-muted hover:border-victory-lime/40 hover:text-victory-text"
+          : "bg-victory-card text-victory-muted hover:border-victory-border hover:text-victory-text"
       }`}
     >
       {children}
@@ -36,7 +36,7 @@ function Pill({ active, onClick, children }) {
 function FilterGroup({ label, options, active, onToggle }) {
   return (
     <div>
-      <p className="text-victory-muted text-xs font-semibold uppercase tracking-wider mb-2">{label}</p>
+      <p className="text-victory-muted text-xs font-semibold mb-2">{label}</p>
       <div className="flex flex-wrap gap-2">
         {options.map((opt) => (
           <Pill key={opt} active={active === opt} onClick={() => onToggle(opt)}>
@@ -81,8 +81,8 @@ export function DeepTaggingMatrix({ filters, onChange }) {
           onClick={() => setExpanded((v) => !v)}
           className={`flex-shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors ${
             activeCount > 0 || expanded
-              ? "border-victory-lime text-victory-lime bg-victory-lime/10"
-              : "border-victory-border text-victory-muted hover:border-victory-lime/40"
+              ? "border-victory-lime text-victory-lime bg-victory-card-highlight"
+              : "border-victory-border text-victory-muted hover:border-victory-border"
           }`}
         >
           <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -108,7 +108,7 @@ export function DeepTaggingMatrix({ filters, onChange }) {
               <button
                 key={key}
                 onClick={() => onChange({ ...filters, [key]: null })}
-                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-victory-lime/15 border border-victory-lime/30 text-victory-lime flex-shrink-0"
+                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-victory-card-highlight text-victory-lime flex-shrink-0"
               >
                 {val}
                 <X className="w-3 h-3" />
@@ -125,7 +125,7 @@ export function DeepTaggingMatrix({ filters, onChange }) {
 
       {/* Expanded panel */}
       {expanded && (
-        <div className="mx-4 bg-victory-card border border-victory-border rounded-xl p-4 space-y-4">
+        <div className="mx-4 bg-victory-card rounded-xl p-4 space-y-4">
           <FilterGroup
             label={tx("ui.deepTaggingMatrix.category", "Category")}
             options={CATEGORIES}

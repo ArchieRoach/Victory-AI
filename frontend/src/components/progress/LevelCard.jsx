@@ -33,8 +33,8 @@ export function LevelCard({ p }) {
       </div>
 
       {p.next_milestone && (
-        <div className="flex items-center gap-3 rounded-lg bg-victory-card-highlight border border-victory-border p-3">
-          <div className="w-10 h-10 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+        <div className="flex items-center gap-3 rounded-lg bg-victory-card-highlight p-3">
+          <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
             <Lock className="w-4 h-4 text-victory-lime/70" />
           </div>
           <div className="min-w-0">
@@ -53,7 +53,7 @@ export function LevelCard({ p }) {
       {p.unlocked?.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {p.unlocked.map((m) => (
-            <span key={m.name} className="text-[10px] font-heading font-bold px-2 py-1 rounded-full bg-victory-lime/10 text-victory-lime flex items-center gap-1">
+            <span key={m.name} className="text-[10px] font-heading font-bold px-2 py-1 rounded-md bg-victory-card-highlight text-victory-lime flex items-center gap-1">
               <Sparkles className="w-3 h-3" /> {m.name}
             </span>
           ))}
@@ -77,7 +77,7 @@ function WeeklyChart({ weeks }) {
             <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: palette.muted }} />
             <Tooltip cursor={{ fill: `${palette.lime}14` }}
               content={({ active, payload }) => active && payload?.length ? (
-                <div className="bg-victory-card border border-victory-border rounded-lg px-3 py-2 text-[11px]">
+                <div className="bg-victory-card rounded-lg px-3 py-2 text-[11px]">
                   <p className="text-victory-text font-mono font-bold">{payload[0].payload.points} {tx("ui.levelCard.pts", "pts")}</p>
                   <p className="text-victory-muted">{payload[0].payload.sessions} {tx("ui.levelCard.sessions2", "sessions")}</p>
                 </div>

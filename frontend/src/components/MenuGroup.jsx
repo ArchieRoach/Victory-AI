@@ -10,7 +10,7 @@ export function MenuGroup({ title, items }) {
   return (
     <section data-testid="menu-group">
       {title && <p className="section-label mb-2 px-1">{title}</p>}
-      <div className="victory-card divide-y divide-victory-border overflow-hidden">
+      <div className="victory-card space-y-1 overflow-hidden">
         {rows.map(({ icon: Icon, label, to, state, onClick, testId }) => (
           <button key={label} type="button" data-testid={testId}
             onClick={onClick || (() => navigate(to, state ? { state } : undefined))}

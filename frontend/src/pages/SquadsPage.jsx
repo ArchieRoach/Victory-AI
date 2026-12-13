@@ -80,7 +80,7 @@ function JoinSquadModal({ onClose, onJoined }) {
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          className="victory-input font-mono text-center tracking-widest text-xl uppercase"
+          className="victory-input font-mono text-center text-xl"
           placeholder={tx("ui.squadsPage.xxxxxxxx", "XXXXXXXX")}
           maxLength={8}
         />
@@ -150,7 +150,7 @@ export default function SquadsPage() {
           className="victory-card w-full p-4 flex items-center gap-3 text-left active:scale-[0.99] transition-transform"
           data-testid="squads-invite"
         >
-          <div className="w-11 h-11 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
             <QrCode className="w-5 h-5 text-victory-lime" />
           </div>
           <div className="min-w-0">
@@ -161,9 +161,9 @@ export default function SquadsPage() {
         {squads.length > 0 && (
           <button
             onClick={() => navigate("/callouts")}
-            className="victory-card w-full p-4 flex items-center gap-3 text-left border-victory-lime/30 bg-victory-lime/5 active:scale-[0.99] transition-transform"
+            className="victory-card w-full p-4 flex items-center gap-3 text-left border-victory-border bg-victory-card-highlight active:scale-[0.99] transition-transform"
           >
-            <div className="w-11 h-11 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
               <Megaphone className="w-5 h-5 text-victory-lime" />
             </div>
             <div className="flex-1 min-w-0">
@@ -184,7 +184,7 @@ export default function SquadsPage() {
                   <button
                     key={h.highlight_id}
                     onClick={() => navigate(`/rate/${h.highlight_id}`)}
-                    className="relative flex-shrink-0 w-28 aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card border border-victory-border active:scale-[0.98] transition-transform text-left"
+                    className="relative flex-shrink-0 w-28 aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card active:scale-[0.98] transition-transform text-left"
                   >
                     {h.thumbnail_url && <img src={h.thumbnail_url} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-victory-bg via-transparent to-transparent" />
@@ -218,7 +218,7 @@ export default function SquadsPage() {
               onClick={() => navigate(`/squads/${squad.squad_id}`)}
               className="victory-card w-full p-4 flex items-center gap-3 text-left"
             >
-              <div className="w-11 h-11 rounded-xl bg-victory-lime/10 flex items-center justify-center flex-shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                 <Swords className="w-5 h-5 text-victory-lime" />
               </div>
               <div className="flex-1 min-w-0">

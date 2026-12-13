@@ -10,7 +10,7 @@ const GOAL_ICONS = ["🏃", "📈", "🛡️", "⚡", "🥊", "🏆", "😄"];
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { toast } from "sonner";
-import { ChevronRight, ChevronLeft, Star, Users, Target, Zap, Check } from "lucide-react";
+import { ChevronRight, ChevronLeft, Check } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
@@ -177,7 +177,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <p className="text-victory-lime text-xs font-bold uppercase tracking-wider mb-2">
+        <p className="text-victory-lime text-xs font-bold mb-2">
           {questionsLeft === 1
             ? t("onboarding.lastQuestion")
             : t("onboarding.questionOf", { current: currentQuestion + 1, total: questions.length })}
@@ -294,7 +294,7 @@ const PersonalizedAffirmation = ({ answers, onNext, onEdit }) => {
   return (
     <div className="animate-fade-in space-y-5">
       {/* L: say it back as a question (NEPQ verbal cue first), O: it's not their fault. */}
-      <div className="victory-card p-4 space-y-2 border-victory-lime/40" data-testid="label-reflect">
+      <div className="victory-card p-4 space-y-2 border-victory-border" data-testid="label-reflect">
         <p className="section-label">{tx("ui.onboardingFlow.yourPartner", "Your partner")}</p>
         <p className="text-victory-text text-lg font-heading font-bold leading-snug">
           {withCue(label.reflect, `label:${answers.primary_goal}`)}
@@ -389,7 +389,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
               onClick={() => handleSelect(option.value)}
               className={`w-full p-4 rounded-lg border text-left transition-all ${
                 isSelected
-                  ? "bg-victory-lime/10 border-victory-lime"
+                  ? "bg-victory-card-highlight border-victory-lime"
                   : "bg-victory-card border-victory-border hover:border-victory-muted"
               }`}
               data-testid={`partner-option-${option.value}`}
@@ -424,66 +424,6 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
   );
 };
 
-// PHASE 5: GENERATING SCREEN
-const GeneratingScreen = ({ partnerData, styles, onComplete }) => {
-  const { t } = useTranslation();
-  const [progress, setProgress] = useState(0);
-  const [currentStep, setCurrentStep] = useState(0);
-
-  const steps = [
-    t("onboarding.generating.step0"),
-    t("onboarding.generating.step1"),
-    t("onboarding.generating.step2"),
-    t("onboarding.generating.step3"),
-    t("onboarding.generating.step4"),
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(onComplete, 500);
-          return 100;
-        }
-        return prev + 2;
-      });
-    }, 80);
-
-    const stepInterval = setInterval(() => {
-      setCurrentStep((prev) => Math.min(prev + 1, steps.length - 1));
-    }, 800);
-
-    return () => {
-      clearInterval(interval);
-      clearInterval(stepInterval);
-    };
-  }, [onComplete]);
-
-  const styleName = styles?.[partnerData.training_partner_style]?.name || "Training Partner";
-
-  return (
-    <div className="animate-fade-in flex flex-col items-center justify-center min-h-[60vh]">
-      <div className="w-24 h-24 rounded-full bg-victory-lime/20 flex items-center justify-center mb-6 relative">
-        <div className="w-20 h-20 rounded-full border-4 border-victory-lime border-t-transparent animate-spin absolute" />
-        <Zap className="w-10 h-10 text-victory-lime" />
-      </div>
-
-      <h2 className="text-xl font-heading font-bold text-victory-text mb-2 text-center">
-        {t("onboarding.generating.title", { style: styleName })}
-      </h2>
-
-      <p className="text-victory-muted text-sm mb-6 text-center animate-pulse">
-        {steps[currentStep]}
-      </p>
-
-      <div className="w-full max-w-xs">
-        <Progress value={progress} className="h-2" />
-        <p className="text-victory-muted text-xs text-center mt-2">{progress}%</p>
-      </div>
-    </div>
-  );
-};
 
 // PHASE 6: PARTNER NAMING (CoachPicker lives in components/, shared with the coach pages)
 
@@ -554,95 +494,6 @@ const FIGHT_NAMES = ["Coach", "Champ", "Ace", "Iron", "Duke", "Pops"];
 const SC_NAMES = ["Dre", "Kai", "Jas", "Mo"];
 const PROMOTER_NAMES = ["Don", "Lou", "Vee", "Sal"];
 
-const PlanBuildingScreen = ({ partnerName, answers, onComplete }) => {
-  const { t } = useTranslation();
-  const [progress, setProgress] = useState(0);
-  const [currentStep, setCurrentStep] = useState(0);
-
-  const focus = answers?.focus_areas?.join(" & ") || "technique";
-  const level = answers?.experience_level?.replace(/_/g, " ") || "your level";
-  const frustration = answers?.biggest_frustration?.replace(/_/g, " ") || "goals";
-
-  const planSteps = [
-    t("onboarding.planBuilding.step0", { name: partnerName || "your partner" }),
-    t("onboarding.planBuilding.step1"),
-    t("onboarding.planBuilding.step2", { frustration }),
-    t("onboarding.planBuilding.step3"),
-    t("onboarding.planBuilding.step4"),
-    t("onboarding.planBuilding.step5"),
-  ];
-
-  const planItems = [
-    t("onboarding.planBuilding.item_drills", { focus }),
-    t("onboarding.planBuilding.item_feedback", { name: partnerName || "Your partner" }),
-    t("onboarding.planBuilding.item_progression"),
-    t("onboarding.planBuilding.item_tracking"),
-  ];
-
-  useEffect(() => {
-    const progressInterval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval);
-          setTimeout(onComplete, 800);
-          return 100;
-        }
-        return prev + 1.5;
-      });
-    }, 60);
-
-    const stepInterval = setInterval(() => {
-      setCurrentStep((prev) => Math.min(prev + 1, planSteps.length - 1));
-    }, 700);
-
-    return () => {
-      clearInterval(progressInterval);
-      clearInterval(stepInterval);
-    };
-  }, [onComplete]);
-
-  return (
-    <div className="animate-fade-in flex flex-col items-center justify-center min-h-[70vh] px-4">
-      <div className="w-20 h-20 rounded-full bg-victory-lime/10 flex items-center justify-center mb-6 relative">
-        <div className="w-16 h-16 rounded-full border-4 border-victory-lime border-t-transparent animate-spin absolute" />
-        <Target className="w-8 h-8 text-victory-lime" />
-      </div>
-
-      <h2 className="text-2xl font-heading font-extrabold text-victory-text mb-1 text-center">
-        {t("onboarding.planBuilding.title")}
-      </h2>
-      <p className="text-victory-muted text-sm mb-6 text-center">
-        {t("onboarding.planBuilding.subtitle", { level })}
-      </p>
-
-      <p className="text-victory-lime text-sm mb-8 text-center h-5 animate-pulse">
-        {planSteps[currentStep]}
-      </p>
-
-      <div className="w-full max-w-xs mb-6">
-        <Progress value={progress} className="h-3" />
-        <p className="text-victory-muted text-xs text-center mt-1">{Math.round(progress)}%</p>
-      </div>
-
-      <div className="w-full max-w-xs victory-card p-4 space-y-2">
-        <p className="text-victory-muted text-xs font-semibold uppercase tracking-wide mb-3">
-          {t("onboarding.planBuilding.includes")}
-        </p>
-        {planItems.map((item, i) => (
-          <div
-            key={i}
-            className={`flex items-center gap-2 text-sm transition-opacity duration-500 ${i <= currentStep ? "opacity-100" : "opacity-20"}`}
-          >
-            <div className="w-4 h-4 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
-              <Check className="w-2.5 h-2.5 text-victory-lime" />
-            </div>
-            <span className="text-victory-text">{item}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
 
 // S: sell the destination, not the plane ride. Their plan, in their words, made only of things
 // the app really does. The paywall then reads as "how to unlock this", not a toll booth.
@@ -657,7 +508,7 @@ const YourPlanScreen = ({ partnerName, answers, onNext }) => {
       <ol className="space-y-3">
         {plan.steps.map((step) => (
           <li key={step.when} className="victory-card p-4">
-            <p className="text-victory-lime text-xs font-heading font-bold uppercase tracking-wide">{step.when}</p>
+            <p className="text-victory-lime text-xs font-heading font-bold">{step.when}</p>
             <p className="text-victory-text text-sm mt-1">{step.what}</p>
           </li>
         ))}
@@ -748,7 +599,6 @@ export default function OnboardingFlow() {
     if (phase === "why_hook") return 10 + (currentQuestion / totalQuestions) * 40;
     if (phase === "personalized") return 55;
     if (phase === "partner") return 60 + (currentPartnerStep / totalPartnerSteps) * 25;
-    if (phase === "generating") return 90;
     if (phase === "naming") return 95;
     if (phase === "your_plan") return 100;
     return 100;
@@ -784,7 +634,8 @@ export default function OnboardingFlow() {
       if (currentPartnerStep < totalPartnerSteps - 1) {
         setTimeout(() => setCurrentPartnerStep(currentPartnerStep + 1), 200);
       } else {
-        setPhase("generating");
+        // Straight to naming the team: the old "Analysing your goals…" wait was theatre, nothing ran.
+        setPhase("naming");
       }
     }
   };
@@ -797,10 +648,6 @@ export default function OnboardingFlow() {
     if (back.currentQuestion !== undefined) setCurrentQuestion(back.currentQuestion);
     if (back.currentPartnerStep !== undefined) setCurrentPartnerStep(back.currentPartnerStep);
     setPhase(back.phase);
-  };
-
-  const handleGeneratingComplete = () => {
-    setPhase("naming");
   };
 
   const handlePartnerComplete = async (team) => {
@@ -829,7 +676,7 @@ export default function OnboardingFlow() {
 
       sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
       setCreatedPartnerName(name);
-      setPhase("plan_building");
+      await handlePlanBuildingComplete();
     } catch (e) {
       toast.error(t("onboarding.failedPartner"));
     }
@@ -845,7 +692,7 @@ export default function OnboardingFlow() {
 
   return (
     <div className="min-h-screen bg-victory-bg flex flex-col" data-testid="onboarding-flow">
-      {phase !== "generating" && phase !== "plan_building" && (
+      {(
         <header className="p-4 border-b border-victory-border">
           <div className="flex items-center gap-2">
             {back ? (
@@ -907,13 +754,6 @@ export default function OnboardingFlow() {
           />
         )}
 
-        {phase === "generating" && (
-          <GeneratingScreen
-            partnerData={partnerData}
-            styles={partnerStyles}
-            onComplete={handleGeneratingComplete}
-          />
-        )}
 
         {phase === "naming" && (
           <TeamSetupPhase
@@ -928,13 +768,6 @@ export default function OnboardingFlow() {
             onNext={() => navigate("/paywall", { replace: true })} />
         )}
 
-        {phase === "plan_building" && (
-          <PlanBuildingScreen
-            partnerName={createdPartnerName}
-            answers={answers}
-            onComplete={handlePlanBuildingComplete}
-          />
-        )}
       </main>
     </div>
   );

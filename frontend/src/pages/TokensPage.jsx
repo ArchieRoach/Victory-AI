@@ -47,10 +47,10 @@ function PackageCard({ pkg, selected, onSelect }) {
       onClick={() => onSelect(pkg.id)}
       className={`relative w-full text-left rounded-2xl border-2 p-4 transition-all ${
         isSelected
-          ? "border-victory-lime bg-victory-lime/10 scale-[1.01]"
+          ? "border-victory-lime bg-victory-card-highlight scale-[1.01]"
           : pkg.highlight
-          ? "border-victory-lime/40 bg-victory-card"
-          : "border-victory-border bg-victory-card hover:border-victory-lime/30"
+          ? "border-victory-border bg-victory-card"
+          : "border-victory-border bg-victory-card hover:border-victory-border"
       }`}
     >
       {/* Badge */}
@@ -164,7 +164,7 @@ export default function TokensPage() {
           <p className="text-victory-muted text-xs">{tx("ui.tokensPage.fuelYourFight", "Fuel your fight")}</p>
         </div>
         {balance !== null && (
-          <div className="flex items-center gap-1.5 bg-victory-lime/10 border border-victory-lime/30 rounded-full px-3 py-1">
+          <div className="flex items-center gap-1.5 bg-victory-card-highlight rounded-full px-3 py-1">
             <Zap className="w-3.5 h-3.5 text-victory-lime" />
             <span className="text-victory-lime text-xs font-bold font-mono">{balance.toLocaleString()}</span>
           </div>
@@ -176,7 +176,7 @@ export default function TokensPage() {
         {/* What tokens do */}
         <div className="grid grid-cols-2 gap-3">
           {TOKEN_USES.map((u) => (
-            <div key={u.label} className="bg-victory-card border border-victory-border rounded-xl p-3 flex items-start gap-2">
+            <div key={u.label} className="bg-victory-card rounded-xl p-3 flex items-start gap-2">
               <span className="text-xl flex-shrink-0">{u.emoji}</span>
               <div>
                 <p className="text-victory-text text-xs font-semibold">{u.label}</p>

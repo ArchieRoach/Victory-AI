@@ -101,7 +101,7 @@ export default function BillingPage() {
             </section>
 
             {billing.cancel_at_period_end && (
-              <section className="victory-card p-4 space-y-3 border-victory-orange/40" data-testid="cancel-pending">
+              <section className="victory-card p-4 space-y-3 border-victory-border" data-testid="cancel-pending">
                 <p className="text-victory-text text-sm">
                   {tx("ui.billingPage.yourSubscriptionEndsOn", "Your subscription ends on")} {endsOn || tx("ui.billingPage.theEndOfThis", "the end of this period")}.
                   {terms && <> {tx("ui.billingPage.yourFounderPriceOf", "Your founder price of")} {terms.now} {tx("ui.billingPage.endsWithItAnd", "ends with it and can't be got back afterwards.")}</>}

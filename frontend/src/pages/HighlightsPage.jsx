@@ -45,19 +45,19 @@ function HighlightCard({ hl, isBest, onOpen, onDelete }) {
 
       <div className="absolute top-2 left-2 right-1 flex items-start justify-between gap-1">
         {isBest ? (
-          <span className="flex items-center gap-1 bg-victory-lime text-victory-bg text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-full">
+          <span className="flex items-center gap-1 bg-victory-lime text-victory-bg text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md">
             <Trophy className="w-3 h-3" /> {tx("ui.highlightsPage.best", "BEST")}
           </span>
         ) : hl.source === "auto" ? (
-          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-victory-lime/30">
+          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
             <Flame className="w-3 h-3" /> {tx("ui.highlightsPage.auto", "AUTO")}
           </span>
         ) : hl.source === "training" ? (
-          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-teal text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-victory-teal/30">
+          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-teal text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
             <Dumbbell className="w-3 h-3" /> {tx("ui.highlightsPage.round", "ROUND")}
           </span>
         ) : (
-          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-muted text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-victory-border">
+          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-muted text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
             <Scissors className="w-3 h-3" /> {tx("ui.highlightsPage.clip", "CLIP")}
           </span>
         )}
@@ -239,7 +239,7 @@ export default function HighlightsPage() {
 
         {!loading && items.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-            <div className="w-16 h-16 rounded-2xl bg-victory-lime/10 border border-victory-lime/20 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
               <Scissors className="w-8 h-8 text-victory-lime/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.highlightsPage.noHighlightsYet", "No highlights yet")}</p>

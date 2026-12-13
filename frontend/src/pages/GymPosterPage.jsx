@@ -43,7 +43,7 @@ export default function GymPosterPage() {
     <div className="min-h-screen bg-victory-bg" data-testid="gym-poster-page">
       <header className="p-4 flex items-center gap-3 print:hidden">
         <button onClick={() => navigate(`/gyms/${gymId}`)} aria-label={tx("ui.gymPosterPage.goBack", "Go back")}
-          className="w-11 h-11 rounded-full bg-victory-card border border-victory-border flex items-center justify-center">
+          className="w-11 h-11 rounded-full bg-victory-card flex items-center justify-center">
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <h1 className="flex-1 text-lg font-heading font-bold text-victory-text">{tx("ui.gymPosterPage.checkInPoster", "Check-in poster")}</h1>
@@ -52,7 +52,7 @@ export default function GymPosterPage() {
         {!poster ? <div className="skeleton-shimmer h-96 rounded-lg" /> : (
           <>
             <section className="rounded-2xl bg-white text-black p-6 text-center space-y-3 print:shadow-none">
-              <p className="text-xs font-bold uppercase tracking-[0.2em]">{tx("ui.gymPosterPage.victoryAi", "Victory AI")}</p>
+              <p className="text-xs font-bold">{tx("ui.gymPosterPage.victoryAi", "Victory AI")}</p>
               <h2 className="text-2xl font-extrabold leading-tight">{tx("ui.gymPosterPage.trainingAt", "Training at")} {poster.gym}?</h2>
               <p className="text-sm">{tx("ui.gymPosterPage.scanBeforeYouTrain", "Scan before you train. Your verified time today counts")} <b>{poster.multiplier}x</b> {tx("ui.gymPosterPage.forTheGym", "for the gym.")}</p>
               {qr ? <img src={qr} alt={`Check-in code for ${poster.gym}`} className="w-64 h-64 mx-auto" /> : <div className="w-64 h-64 mx-auto bg-gray-100" />}

@@ -64,11 +64,11 @@ export default function RotationalProgramPage() {
         <section className="space-y-2">
           <p className="section-label">{tx("ui.rotational.kit", "What have you got?")}</p>
           <div className="flex gap-2 flex-wrap" data-testid="rotational-kit">
-            <span className="px-3 min-h-[40px] inline-flex items-center rounded-full border border-victory-lime bg-victory-lime/10 text-victory-lime text-sm font-semibold">{equipmentLabel("bodyweight")}</span>
+            <span className="px-3 min-h-[40px] inline-flex items-center rounded-full border border-victory-lime bg-victory-card-highlight text-victory-lime text-sm font-semibold">{equipmentLabel("bodyweight")}</span>
             {KIT.map((k) => (
               <button key={k} type="button" onClick={() => toggleKit(k)} aria-pressed={prefs.equipment.includes(k)}
                 className={`px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-95 motion-safe:transition-transform ${
-                  prefs.equipment.includes(k) ? "border-victory-lime bg-victory-lime/10 text-victory-lime" : "border-victory-border text-victory-muted"}`}>
+                  prefs.equipment.includes(k) ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
                 {equipmentLabel(k)}
               </button>
             ))}
@@ -76,7 +76,7 @@ export default function RotationalProgramPage() {
         </section>
         <section className="space-y-2">
           <p className="section-label">{tx("ui.rotational.level", "Your level")}</p>
-          <div className="flex p-1 rounded-full bg-victory-card border border-victory-border">
+          <div className="flex p-1 rounded-full bg-victory-card">
             {LEVELS.map((l) => (
               <button key={l} type="button" onClick={() => setPrefs((p) => ({ ...p, level: l }))} aria-pressed={prefs.level === l}
                 className={`flex-1 min-h-[40px] rounded-full text-sm font-bold ${prefs.level === l ? "bg-victory-lime text-victory-bg" : "text-victory-muted"}`}>{levelLabel(l)}</button>
@@ -88,7 +88,7 @@ export default function RotationalProgramPage() {
           <div className="flex gap-2">
             {[3, 4, 5].map((r) => (
               <button key={r} type="button" onClick={() => setPrefs((p) => ({ ...p, rounds: r }))} aria-pressed={prefs.rounds === r}
-                className={`flex-1 min-h-[52px] rounded-2xl border text-sm font-semibold ${prefs.rounds === r ? "border-victory-lime bg-victory-lime/10 text-victory-lime" : "border-victory-border text-victory-muted"}`}>
+                className={`flex-1 min-h-[52px] rounded-2xl border text-sm font-semibold ${prefs.rounds === r ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
                 {tx("ui.rotational.rounds", "{{n}} rounds", { n: r })}<br /><span className="font-mono text-xs">{clock(programSeconds(r))}</span>
               </button>
             ))}
@@ -110,9 +110,9 @@ export default function RotationalProgramPage() {
             {program.exercises.map((e, i) => (
               <button key={e.id} type="button" onClick={() => setOpen(e)} data-testid={`rotational-move-${i}`}
                 className="victory-card w-full p-4 flex items-center gap-3 text-left active:scale-[0.99] motion-safe:transition-transform">
-                <span className="w-9 h-9 rounded-xl bg-victory-teal/10 border border-victory-teal/25 text-victory-teal font-mono font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
+                <span className="w-9 h-9 rounded-xl bg-victory-card-highlight text-victory-teal font-mono font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] uppercase tracking-wider text-victory-teal font-bold">{categoryLabel(e.category)}</p>
+                  <p className="text-[11px] text-victory-teal font-bold">{categoryLabel(e.category)}</p>
                   <p className="text-victory-text font-heading font-bold leading-tight">{e.name}</p>
                   <p className="text-victory-muted text-xs">{sourceLabel(e.sources[e.sources.length - 1])}{e.sides ? ` · ${tx("ui.rotational.swap", "swap sides each round")}` : ""}</p>
                 </div>
@@ -120,7 +120,7 @@ export default function RotationalProgramPage() {
               </button>
             ))}
             {program.notes.length > 0 && (
-              <div className="victory-card p-3 flex gap-2 border-victory-orange/30" data-testid="rotational-notes">
+              <div className="victory-card p-3 flex gap-2 border-victory-border" data-testid="rotational-notes">
                 <Info className="w-4 h-4 text-victory-orange flex-shrink-0 mt-0.5" />
                 <div className="space-y-1">{program.notes.map((n, i) => <p key={i} className="text-victory-text text-sm">{noteLine(n)}</p>)}</div>
               </div>

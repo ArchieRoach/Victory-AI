@@ -69,7 +69,7 @@ export default function TokenSuccessPage() {
 
         {status === "checking" && (
           <>
-            <div className="w-20 h-20 rounded-full bg-victory-lime/10 border-2 border-victory-lime/30 flex items-center justify-center mx-auto">
+            <div className="w-20 h-20 rounded-full bg-victory-card-highlight border-2 border-victory-border flex items-center justify-center mx-auto">
               <Loader2 className="w-10 h-10 text-victory-lime animate-spin" />
             </div>
             <div>
@@ -81,14 +81,14 @@ export default function TokenSuccessPage() {
 
         {status === "success" && (
           <>
-            <div className="w-20 h-20 rounded-full bg-victory-lime/10 border-2 border-victory-lime flex items-center justify-center mx-auto animate-bounce">
+            <div className="w-20 h-20 rounded-full bg-victory-card-highlight border-2 border-victory-lime flex items-center justify-center mx-auto animate-bounce">
               <CheckCircle className="w-10 h-10 text-victory-lime" />
             </div>
             <div>
               <h1 className="text-victory-text font-black text-2xl">{tx("ui.tokenSuccessPage.paymentConfirmed", "Payment confirmed!")}</h1>
               <p className="text-victory-muted text-sm mt-2">{tx("ui.tokenSuccessPage.yourTokensAreOn", "Your tokens are on the way — your balance will update within a moment.")}</p>
             </div>
-            <div className="bg-victory-card border border-victory-lime/30 rounded-2xl p-5">
+            <div className="bg-victory-card rounded-2xl p-5">
               <p className="text-victory-muted text-xs mb-1">{confirmedPkg?.label || ""} {tx("ui.tokenSuccessPage.pack", "Pack")}</p>
               <div className="flex items-center justify-center gap-2">
                 <Zap className="w-6 h-6 text-victory-lime" />

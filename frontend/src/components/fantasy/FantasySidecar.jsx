@@ -52,8 +52,8 @@ export function FantasySidecar({ cardId = "card_demo", user, showAdmin = false, 
             <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" /> {tx("ui.fantasySidecar.freeGameNoMoney", "Free game · no money, ever · just for fun with friends")}
           </p>
         </div>
-        <span className={`text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded-full flex-shrink-0 ${
-          card.status === "live" ? "bg-victory-danger/15 text-victory-danger" : card.status === "complete" ? "bg-victory-card-highlight text-victory-muted" : "bg-victory-lime/15 text-victory-lime"
+        <span className={`text-[10px] font-heading font-bold px-2 py-0.5 rounded-md flex-shrink-0 ${
+          card.status === "live" ? "bg-victory-danger/15 text-victory-danger" : card.status === "complete" ? "bg-victory-card-highlight text-victory-muted" : "bg-victory-card-highlight text-victory-lime"
         }`}>
           {card.status === "upcoming" ? tx("ui.fantasySidecar.pickNow", "Pick now") : card.status === "live" ? tx("ui.fantasySidecar.fightsOn", "Fights on") : tx("ui.fantasySidecar.finished", "Finished")}
         </span>
@@ -97,7 +97,7 @@ function PracticeBar({ card, me, service, onPlayed }) {
     setPlaying(false);
   };
   return (
-    <div className="victory-card p-3 space-y-2 border-victory-teal/30" data-testid="practice-bar">
+    <div className="victory-card p-3 space-y-2 border-victory-border" data-testid="practice-bar">
       <p className="text-[11px] text-victory-muted">{tx("ui.fantasySidecar.practiceCardMadeUp", "Practice card: made-up boxers, just to learn the game.")}</p>
       {card.status === "complete" ? (
         <button className="victory-btn-ghost w-full" onClick={() => service.admin.reset()}>{tx("ui.fantasySidecar.playAgain", "Play again")}</button>

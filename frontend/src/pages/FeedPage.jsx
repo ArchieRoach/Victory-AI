@@ -80,7 +80,7 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
               className="w-10 h-10 rounded-full object-cover border border-victory-border flex-shrink-0"
             />
           ) : (
-            <div className="w-10 h-10 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
               <span className="text-victory-lime font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
             </div>
           )}
@@ -126,7 +126,7 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
       {post.tags?.length > 0 && (
         <div className="flex flex-wrap gap-1 px-4 pt-3">
           {post.tags.map((tag) => (
-            <span key={tag} className="text-xs bg-victory-lime/10 text-victory-lime px-2 py-0.5 rounded-full">
+            <span key={tag} className="text-xs bg-victory-card-highlight text-victory-lime px-2 py-0.5 rounded-md">
               #{tag}
             </span>
           ))}
@@ -164,7 +164,7 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
           ) : (
             comments.map((c) => (
               <div key={c.comment_id} className="flex gap-2">
-                <div className="w-7 h-7 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+                <div className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                   <span className="text-victory-lime text-xs font-bold">
                     {(c.author?.display_name || c.author?.name || "?")[0].toUpperCase()}
                   </span>
@@ -335,7 +335,7 @@ export default function FeedPage() {
               className={`flex items-center gap-1.5 touch-target px-3 rounded-full text-sm font-medium transition-colors ${
                 feedType === key
                   ? "bg-victory-lime text-victory-bg"
-                  : "bg-victory-card border border-victory-border text-victory-muted"
+                  : "bg-victory-card text-victory-muted"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />

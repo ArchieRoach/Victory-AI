@@ -104,7 +104,7 @@ export default function SessionDetailPage() {
       <header className="p-4 flex items-center gap-4">
         <button
           onClick={() => navigate("/home")}
-          className="w-10 h-10 rounded-full bg-victory-card border border-victory-border flex items-center justify-center text-victory-text touch-target"
+          className="w-10 h-10 rounded-full bg-victory-card flex items-center justify-center text-victory-text touch-target"
           data-testid="back-btn"
           aria-label={tx("ui.sessionDetailPage.goBack", "Go back")}
         >
@@ -165,7 +165,7 @@ export default function SessionDetailPage() {
         {/* Dimension Scores */}
         <section>
           <p className="section-label mb-3">{t("sessionDetail.allScores")}</p>
-          <div className="victory-card divide-y divide-victory-border">
+          <div className="victory-card space-y-1">
             {session.dimension_scores
               .filter((d) => d.score !== null)
               .map((dim) => {
@@ -220,7 +220,7 @@ export default function SessionDetailPage() {
             data-testid="replay-btn"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-victory-lime/20 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center">
                 <Play className="w-5 h-5 text-victory-lime" />
               </div>
               <div>
@@ -252,7 +252,7 @@ export default function SessionDetailPage() {
                       className="w-full p-4 flex items-center justify-between text-left"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-victory-lime/20 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-victory-card-highlight flex items-center justify-center">
                           <span className="text-victory-lime font-bold text-sm">{round.round_number}</span>
                         </div>
                         <div>
@@ -268,7 +268,7 @@ export default function SessionDetailPage() {
                     </button>
 
                     {expandedRound === round.round_number && (
-                      <div className="px-4 pb-4 border-t border-victory-border space-y-3 pt-3">
+                      <div className="px-4 pb-4 space-y-3 pt-3">
                         {/* Video link */}
                         {round.video_url && (
                           <a
@@ -290,7 +290,7 @@ export default function SessionDetailPage() {
                         )}
 
                         {/* AI Commentary */}
-                        <div className="bg-victory-lime/5 rounded-lg p-3 border border-victory-lime/20">
+                        <div className="bg-victory-card-highlight rounded-lg p-3 border border-victory-border">
                           <p className="text-victory-muted text-xs mb-1">{round.partner_name || t("common.champ")} {t("sessionDetail.says")}</p>
                           <p className="text-victory-text text-sm">{round.commentary}</p>
                         </div>

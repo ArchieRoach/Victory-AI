@@ -14,7 +14,7 @@ const COPY = {
 function NoticeBody() {
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="w-16 h-16 rounded-full bg-victory-lime/10 flex items-center justify-center mb-5">
+      <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center mb-5">
         <Lock className="w-7 h-7 text-victory-lime" />
       </div>
       <h2 className="font-heading font-extrabold text-victory-text text-xl mb-2">{COPY.title}</h2>
@@ -42,7 +42,7 @@ export function NativePurchaseNoticePage() {
 export function NativePurchaseNoticeModal({ onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-4 pb-4 sm:pb-0">
-      <div className="w-full max-w-md bg-victory-bg border border-victory-border rounded-2xl overflow-hidden shadow-2xl">
+      <div className="w-full max-w-md bg-victory-bg rounded-2xl overflow-hidden shadow-2xl">
         <div className="flex justify-end px-2 pt-2">
           <button onClick={onClose} aria-label={tx("ui.nativePurchaseNotice.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target">
             <X className="w-5 h-5 text-victory-muted hover:text-victory-text" />

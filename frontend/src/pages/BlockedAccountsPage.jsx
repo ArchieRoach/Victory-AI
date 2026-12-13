@@ -61,7 +61,7 @@ export default function BlockedAccountsPage() {
                   className="w-11 h-11 rounded-full object-cover border border-victory-border flex-shrink-0"
                   onError={(e) => { e.target.style.display = "none"; }} />
               ) : (
-                <div className="w-11 h-11 rounded-full bg-victory-lime/10 flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
+                <div className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
                   {(u.display_name || u.name || "F")[0].toUpperCase()}
                 </div>
               )}
@@ -69,7 +69,7 @@ export default function BlockedAccountsPage() {
               <button
                 onClick={() => handleUnblock(u.user_id)}
                 disabled={unblocking[u.user_id]}
-                className="touch-target px-3 flex items-center justify-center rounded-xl text-xs font-bold border border-victory-border text-victory-muted hover:border-victory-lime/40 hover:text-victory-text disabled:opacity-50 flex-shrink-0"
+                className="touch-target px-3 flex items-center justify-center rounded-xl text-xs font-bold border border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-text disabled:opacity-50 flex-shrink-0"
               >
                 {unblocking[u.user_id] ? "…" : tx("ui.blockedAccountsPage.unblock", "Unblock")}
               </button>

@@ -151,15 +151,15 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
         <div className="flex items-center justify-between px-4 py-2">
           <div className="flex items-center gap-2 min-w-0">
             {hl?.source === "auto" ? (
-              <span className="flex items-center gap-1 bg-victory-lime/15 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-victory-lime/30">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
                 <Flame className="w-3 h-3" /> {tx("ui.highlightShareSheet.autoHighlight", "AUTO HIGHLIGHT")}
               </span>
             ) : hl?.source === "training" ? (
-              <span className="flex items-center gap-1 bg-victory-teal/15 text-victory-teal text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-victory-teal/30">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-teal text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
                 <Dumbbell className="w-3 h-3" /> {tx("ui.highlightShareSheet.yourRound", "YOUR ROUND")}
               </span>
             ) : (
-              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-muted text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-victory-border">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-muted text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
                 <Scissors className="w-3 h-3" /> {tx("ui.highlightShareSheet.clip", "CLIP")}
               </span>
             )}
@@ -171,7 +171,7 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
         </div>
 
         <div className="px-4">
-          <div className="relative mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card border border-victory-border">
+          <div className="relative mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card">
             {status === "ready" && hl?.share_video_url ? (
               <video
                 src={hl.share_video_url}
@@ -302,7 +302,7 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
               disabled={busy === "film"}
               aria-pressed={!!hl.on_fight_film}
               className={`w-full min-h-[48px] rounded-xl border flex items-center justify-center gap-2 font-heading font-bold text-sm transition-colors disabled:opacity-50 ${
-                hl.on_fight_film ? "bg-victory-lime/15 border-victory-lime text-victory-lime" : "bg-victory-card border-victory-border text-victory-text"
+                hl.on_fight_film ? "bg-victory-card-highlight border-victory-lime text-victory-lime" : "bg-victory-card border-victory-border text-victory-text"
               }`}
             >
               <Film className="w-4 h-4" /> {hl.on_fight_film ? tx("ui.highlightShareSheet.onYourFightFilm", "On your Fight Film") : tx("ui.highlightShareSheet.addToYourFight", "Add to your Fight Film")}

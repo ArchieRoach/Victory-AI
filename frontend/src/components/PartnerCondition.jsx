@@ -28,11 +28,11 @@ export function PartnerCondition() {
   const slipping = c.comeback;
 
   return (
-    <section className={`victory-card overflow-hidden ${slipping ? "border-victory-orange/40" : ""}`} data-testid="partner-condition">
+    <section className={`victory-card overflow-hidden ${slipping ? "border-victory-border" : ""}`} data-testid="partner-condition">
       <div className="flex gap-3 p-3">
         <PartnerScene state={c.state} avatar={c.avatar_url} name={c.partner_name} label={c.label} />
         <div className="flex-1 min-w-0">
-          <p className={`text-[11px] font-heading font-bold uppercase ${ACCENT[c.state]}`}>{c.label}</p>
+          <p className={`text-[11px] font-heading font-bold ${ACCENT[c.state]}`}>{c.label}</p>
           <p className="text-victory-text text-sm leading-snug mt-0.5">{c.line}</p>
         </div>
       </div>

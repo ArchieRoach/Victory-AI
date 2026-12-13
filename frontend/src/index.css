@@ -23,17 +23,19 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-extrabold tracking-tight;
+    @apply font-heading font-extrabold;
   }
 }
 
 @layer components {
+  /* Surfaces are set apart by fill, not outlines: a border on every box is the boxy, generated
+     look. Borders stay only where they mean something (a selected choice, an input). */
   .victory-card {
-    @apply bg-victory-card border border-victory-border rounded-lg;
+    @apply bg-victory-card rounded-lg;
   }
   
   .victory-card-highlight {
-    @apply bg-victory-card-highlight border border-victory-border rounded-lg;
+    @apply bg-victory-card-highlight rounded-lg;
   }
   
   .victory-btn-primary {
@@ -44,7 +46,7 @@
 
   .victory-btn-secondary {
     @apply bg-transparent border border-victory-lime text-victory-lime font-heading font-semibold py-3 px-6 rounded-xl min-h-[52px]
-    transition-colors duration-100 ease-out hover:bg-victory-lime/10 active:bg-victory-lime/20;
+    transition-colors duration-100 ease-out hover:bg-victory-card-highlight active:bg-victory-card-highlight;
   }
 
   .victory-btn-ghost {
@@ -67,16 +69,12 @@
     @apply min-h-[48px] min-w-[48px];
   }
   
-  .text-gradient {
-    @apply bg-gradient-to-r from-victory-lime to-victory-teal bg-clip-text text-transparent;
-  }
-  
   .stat-pill {
-    @apply bg-victory-card-highlight border border-victory-border rounded-lg px-4 py-3 flex flex-col items-center justify-center;
+    @apply bg-victory-card-highlight rounded-lg px-4 py-3 flex flex-col items-center justify-center;
   }
   
   .dimension-tag {
-    @apply bg-victory-lime/20 text-victory-lime text-xs font-medium px-2 py-1 rounded;
+    @apply bg-victory-card-highlight text-victory-lime text-xs font-medium px-2 py-1 rounded;
   }
   
   .filter-pill {
@@ -184,8 +182,14 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* Section header label — small lime all-caps above a section */
+/* A plain small heading in sentence case: no lime all-caps "eyebrow" above every block. */
 .section-label {
-  @apply text-victory-lime text-[10px] font-bold uppercase tracking-[0.18em];
+  @apply text-victory-muted text-sm font-semibold;
+}
+
+/* Digits keep an even width so timers and scores don't jitter, without a code-style typeface. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Respect prefers-reduced-motion app-wide — the app uses motion (animate-pulse,
@@ -257,15 +261,11 @@ a.pressable:active { scale: 0.97; }
   .material-sheet { background: rgb(var(--victory-card)); backdrop-filter: none; -webkit-backdrop-filter: none; border-top: 1px solid rgb(var(--victory-text) / 0.6); }
 }
 
-/* Typography: tracking and leading change with size. Big text tightens, tiny text opens up a
-   touch. Explicit tracking-* and leading-* classes still win. */
+/* Typography: line height tightens on big text; letters keep their natural spacing (squeezed,
+   negative tracking is the generated look). Explicit leading-* classes still win. */
 h1, h2, h3 { font-optical-sizing: auto; text-wrap: balance; }
-:where(.text-4xl, .text-5xl, .text-6xl, .timer-display):not([class*="tracking-"]) { letter-spacing: -0.022em; }
 :where(.text-4xl, .text-5xl, .text-6xl):not([class*="leading-"]) { line-height: 1.08; }
-:where(.text-2xl, .text-3xl):not([class*="tracking-"]) { letter-spacing: -0.018em; }
 :where(.text-2xl, .text-3xl):not([class*="leading-"]) { line-height: 1.15; }
-:where(.text-lg, .text-xl):not([class*="tracking-"]) { letter-spacing: -0.01em; }
-:where(.text-xs, .text-\[10px\], .text-\[11px\]):not([class*="tracking-"]) { letter-spacing: 0.01em; }
 
 /* Reduced motion still keeps status: spinners keep turning (they say "working"). */
 @media (prefers-reduced-motion: reduce) {
@@ -487,3 +487,9 @@ img[src*="image.pollinations.ai/prompt"]:not([src*="transparent=true"]) {
 .orb-wave { animation: orb-wave 1s ease-out infinite; }
 .orb-orbit { animation: orb-spin 2.4s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .orb-core, .orb-halo, .orb-wave, .orb-orbit { animation: none !important; } }
+
+/* Without outlines, a card-coloured box inside a card would vanish: inner surfaces take the
+   lighter fill instead (DESIGN.md §14: set apart by fill, not borders). */
+:is(.victory-card, .bg-victory-card) :is(.victory-card, .bg-victory-card) {
+  background-color: rgb(var(--victory-card-highlight));
+}

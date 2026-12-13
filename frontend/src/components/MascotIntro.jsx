@@ -105,7 +105,7 @@ export function MascotIntro({ className = "h-60", wordmark = true }) {
         </button>
       </div>
       {wordmark && (
-        <p ref={title} className="mt-3 font-heading font-extrabold tracking-[0.12em] text-2xl text-victory-text" style={still ? undefined : { opacity: 0 }} data-testid="mascot-wordmark">
+        <p ref={title} className="mt-3 font-heading font-extrabold text-2xl text-victory-text" style={still ? undefined : { opacity: 0 }} data-testid="mascot-wordmark">
           VICTORY <span className="text-victory-lime">AI</span>
         </p>
       )}

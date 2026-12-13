@@ -85,7 +85,7 @@ export function DraftPanel({ card, me, service }) {
       <div className="space-y-2">
         {card.bouts.map((bout) => (
           <div key={bout.bout_id} className="victory-card p-2.5">
-            <p className="text-[10px] text-victory-muted uppercase tracking-wider mb-1.5">{tx("ui.draftPanel.fight", "Fight")} {bout.order} · {bout.division}</p>
+            <p className="text-[10px] text-victory-muted mb-1.5">{tx("ui.draftPanel.fight", "Fight")} {bout.order} · {bout.division}</p>
             <div className="grid grid-cols-2 gap-2">
               {bout.fighters.map((f) => {
                 const picked = picks.includes(f.fighter_id);
@@ -98,7 +98,7 @@ export function DraftPanel({ card, me, service }) {
                     aria-pressed={picked}
                     aria-label={`${f.name}, ${formatCoins(f.salary)}${picked ? ", picked" : ""}`}
                     className={`text-left rounded-lg border p-2 min-h-[64px] transition-colors disabled:cursor-default ${
-                      picked ? "border-victory-lime bg-victory-lime/10" : "border-victory-border bg-victory-card-highlight"
+                      picked ? "border-victory-lime bg-victory-card-highlight" : "border-victory-border bg-victory-card-highlight"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1">

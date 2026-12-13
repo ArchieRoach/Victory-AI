@@ -63,7 +63,7 @@ export function SquadVerdict({ highlightId, sentToSquad = 0 }) {
         </div>
       ) : (
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight border border-victory-border flex items-center justify-center flex-shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
             <Lock className="w-5 h-5 text-victory-muted" />
           </div>
           <p className="text-victory-text text-sm">
@@ -75,7 +75,7 @@ export function SquadVerdict({ highlightId, sentToSquad = 0 }) {
       {data.count > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {STAMPS.filter((s) => data.tally[s.key] > 0).map(({ key, label, icon: Icon }) => (
-            <span key={key} className="flex items-center gap-1 bg-victory-card-highlight border border-victory-border rounded-full px-2.5 py-1 text-xs text-victory-text">
+            <span key={key} className="flex items-center gap-1 bg-victory-card-highlight rounded-md px-2.5 py-1 text-xs text-victory-text">
               <Icon className="w-3 h-3 text-victory-lime" /> {label} <span className="font-mono text-victory-muted">{data.tally[key]}</span>
             </span>
           ))}

@@ -107,7 +107,7 @@ export function Walkthrough({ enabled }) {
         style={{ borderRadius: RADIUS, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.68)", left: rect?.x, top: rect?.y, width: rect?.w, height: rect?.h }} />
       <div className="absolute inset-0" aria-hidden="true" />
       <div className="absolute left-4 right-4 mx-auto max-w-sm victory-card p-5 animate-fade-in" style={cardPos} key={i} aria-live="polite">
-        <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-victory-lime">{step.label}</p>
+        <p className="text-[11px] font-bold text-victory-lime">{step.label}</p>
         <h2 className="font-heading font-bold text-xl text-victory-text mt-1">{step.title}</h2>
         <p className="text-sm text-victory-muted mt-2 leading-relaxed">{step.body}</p>
         <div className="flex items-center justify-between mt-4">

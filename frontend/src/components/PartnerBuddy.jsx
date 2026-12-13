@@ -197,7 +197,7 @@ export function PartnerBuddy({ coach = "fight" }) {
             {canDigDeeper(thread) ? tx("ui.partnerBuddy.noDeeper", "No, go deeper") : tx("ui.partnerBuddy.no", "No")}
           </button>
           <button type="button" onClick={() => helped(true)} data-testid="buddy-yes"
-            className="rounded-full px-3 min-h-[34px] text-xs font-semibold bg-victory-lime/15 text-victory-lime">
+            className="rounded-full px-3 min-h-[34px] text-xs font-semibold bg-victory-card-highlight text-victory-lime">
             {tx("ui.partnerBuddy.yes", "Yes")}
           </button>
         </div>

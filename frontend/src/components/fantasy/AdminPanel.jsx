@@ -15,7 +15,7 @@ export function AdminPanel({ card, service }) {
 
   return (
     <div className="space-y-3" data-testid="fantasy-admin">
-      <div className="victory-card p-3 border-victory-orange/40 bg-victory-orange/5">
+      <div className="victory-card p-3 border-victory-border bg-victory-card-highlight">
         <p className="text-victory-orange text-xs flex items-center gap-1.5 font-semibold">
           <FlaskConical className="w-3.5 h-3.5" /> Test controls — mock data only
         </p>
@@ -58,7 +58,7 @@ function BoutResultForm({ bout, service, run, disabled }) {
     <div className="victory-card p-3 space-y-2">
       <div className="flex items-center justify-between">
         <p className="text-victory-text text-xs font-semibold">{a.name.split(" ").slice(-1)} vs {b.name.split(" ").slice(-1)}</p>
-        <span className="text-[10px] uppercase font-heading font-bold text-victory-muted">{bout.status}</span>
+        <span className="text-[10px] font-heading font-bold text-victory-muted">{bout.status}</span>
       </div>
       <div className="grid grid-cols-3 gap-1.5">
         <select className="victory-input min-h-[40px] text-xs px-2" value={noWinner ? "" : winner} disabled={noWinner} onChange={(e) => setWinner(e.target.value)} aria-label="Winner">

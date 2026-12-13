@@ -287,7 +287,7 @@ export default function SessionResultsPage() {
 
         ctx.fillStyle = "#8888A0";
         ctx.font = "bold 13px Arial";
-        ctx.fillText(label.toUpperCase(), rcx, rcy + ringR + 26);
+        ctx.fillText(label, rcx, rcy + ringR + 26);
       });
 
       ctx.strokeStyle = "#2A2A3A";
@@ -377,7 +377,7 @@ export default function SessionResultsPage() {
         <main className="p-4 space-y-4">
           <h1 className="text-2xl font-heading font-extrabold text-victory-text text-center pt-6">{t("results.sessionComplete")}</h1>
           {saveFailed ? (
-            <section className="victory-card p-4 space-y-3 border-victory-orange/40" role="alert" data-testid="save-failed">
+            <section className="victory-card p-4 space-y-3 border-victory-border" role="alert" data-testid="save-failed">
               <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.results.saveFailed", "Couldn't save your session yet: the signal dropped.")}</p>
               <button type="button" onClick={retrySave} className="victory-btn-primary w-full">{tx("ui.results.fail.retry", "Try again")}</button>
             </section>
@@ -462,7 +462,7 @@ export default function SessionResultsPage() {
               </h1>
               {scoreDiff !== null && (
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold ${
-                  scoreDiff >= 0 ? "bg-victory-lime/15 text-victory-lime" : "bg-red-500/15 text-red-400"
+                  scoreDiff >= 0 ? "bg-victory-card-highlight text-victory-lime" : "bg-red-500/15 text-red-400"
                 }`}>
                   {scoreDiff >= 0 ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />}
                   {t("results.pointsUp", { points: Math.abs(scoreDiff).toFixed(1) })}
@@ -493,12 +493,12 @@ export default function SessionResultsPage() {
             </div>
           </div>
           {fixes.length > 0 && (
-            <div className="border-t border-victory-border pt-4">
+            <div className="pt-4">
               <p className="section-label mb-2">{goal ? tx("ui.results.fixNextFor", "Fix next · {{goal}}", { goal: goalLabel(goal) }) : tx("ui.results.fixNext", "Fix next")}</p>
               <ol className="space-y-2" data-testid="fix-next">
                 {fixes.map((f, i) => (
                   <li key={f.text} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-victory-orange/15 text-victory-orange text-xs font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
+                    <span className="w-6 h-6 rounded-full bg-victory-card-highlight text-victory-orange text-xs font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
                     <span className="text-victory-text text-sm leading-6">{f.text}</span>
                   </li>
                 ))}
@@ -546,7 +546,7 @@ export default function SessionResultsPage() {
 
         {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar. */}
         <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 animate-scale-in ${
-          peak.kind === "done" ? "" : "border-victory-lime/50 bg-victory-lime/10"}`} data-testid="peak-moment">
+          peak.kind === "done" ? "" : "border-victory-border bg-victory-card-highlight"}`} data-testid="peak-moment">
           <Trophy className="w-8 h-8 text-victory-lime mx-auto mb-1" />
           <p className="font-heading font-extrabold text-2xl text-victory-text">{peak.title}</p>
           {peak.line && <p className="text-victory-muted text-sm">{peak.line}</p>}

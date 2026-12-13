@@ -10,7 +10,7 @@
   font-weight: 800;
   font-size: clamp(6rem, 20vw, 12rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Radar chart center score */
@@ -21,8 +21,9 @@
 
 /* Score value display */
 .score-value {
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 600;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Confetti animation */

@@ -42,9 +42,9 @@ function StorePlanList({ plans, selected, onSelect }) {
         return (
           <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => onSelect(p.id)}
             data-testid={`store-plan-${p.plan}`}
-            className={`w-full p-4 rounded-2xl border text-left relative transition-colors ${on ? "bg-victory-lime/10 border-victory-lime" : "bg-victory-card border-victory-border"}`}>
+            className={`w-full p-4 rounded-2xl border text-left relative transition-colors ${on ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"}`}>
             {i === 0 && p.plan === "annual" && plans.length > 1 && (
-              <span className="absolute -top-2 right-4 bg-victory-lime text-victory-bg text-xs font-semibold px-2 py-0.5 rounded-full">
+              <span className="absolute -top-2 right-4 bg-victory-lime text-victory-bg text-xs font-semibold px-2 py-0.5 rounded-md">
                 {tx("ui.paywallPage.bestValue", "Best value")}
               </span>
             )}
@@ -220,7 +220,7 @@ export default function PaywallPage() {
       <header className="p-4 flex items-center gap-3 sticky top-0 material-header z-10">
         <button
           onClick={back}
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-victory-card border border-victory-border text-victory-muted hover:text-victory-text transition-colors touch-target"
+          className="w-10 h-10 flex items-center justify-center rounded-full bg-victory-card text-victory-muted hover:text-victory-text transition-colors touch-target"
           aria-label={t("paywall.back")}
         >
           <ArrowLeft className="w-5 h-5" />
@@ -241,7 +241,7 @@ export default function PaywallPage() {
                 reads as the next step towards their goal, not a toll booth. */}
             <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-victory-text mt-1">
               {user?.primary_goal && user?.training_partner?.name
-                ? `${user.training_partner.name} has your plan to ${goalPhrase(user.primary_goal)} ready.`
+                ? `${user.training_partner.name} has your plan to ${goalPhrase(user.primary_goal)} ready`
                 : t("paywall.valueHeadline")}
             </h1>
             <div className="mt-3 mb-6">
@@ -264,7 +264,7 @@ export default function PaywallPage() {
             <ul className="space-y-3 mb-8">
               {valuePoints.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-victory-lime/20 flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                     <Icon className="w-4 h-4 text-victory-lime" />
                   </div>
                   <span className="text-victory-text text-sm">{text}</span>
@@ -311,7 +311,7 @@ export default function PaywallPage() {
             </h1>
 
             {founder && (
-              <div className="victory-card p-3 mb-4 border-victory-lime/40 bg-victory-lime/5" data-testid="founder-offer">
+              <div className="victory-card p-3 mb-4 border-victory-border bg-victory-card-highlight" data-testid="founder-offer">
                 <p className="text-victory-lime text-sm font-semibold">
                   {tx("ui.paywallPage.foundingMember", "Founding member:")} {founder.percent_off}{tx("ui.paywallPage.offPro", "% off Pro")}{founder.lifetime ? tx("ui.paywallPage.lockedInForLife", ", locked in for life") : ""}
                 </p>
@@ -329,7 +329,7 @@ export default function PaywallPage() {
               <button
                 onClick={() => setSelectedPlan("annual")}
                 className={`w-full p-4 rounded-lg border text-left relative transition-all ${
-                  selectedPlan === "annual" ? "bg-victory-lime/10 border-victory-lime" : "bg-victory-card border-victory-border"
+                  selectedPlan === "annual" ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"
                 }`}
                 data-testid="plan-annual"
               >
@@ -357,7 +357,7 @@ export default function PaywallPage() {
               <button
                 onClick={() => setSelectedPlan("monthly")}
                 className={`w-full p-4 rounded-lg border text-left transition-all ${
-                  selectedPlan === "monthly" ? "bg-victory-lime/10 border-victory-lime" : "bg-victory-card border-victory-border"
+                  selectedPlan === "monthly" ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"
                 }`}
                 data-testid="plan-monthly"
               >
