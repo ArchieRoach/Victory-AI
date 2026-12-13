@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft, Banknote, Film, Rocket, Sparkles, Store, Swords, Trash2, Truck } from "lucide-react";
+import { ArrowLeft, Banknote, Film, Rocket, Zap, Store, Swords, Trash2, Truck } from "lucide-react";
 import { API } from "@/App";
 import { isNativeShell } from "@/lib/nativeShell";
 import { CLIP_MOMENTS, ORDER_STATUS, gbp, uploadFile } from "@/lib/proShop";
@@ -166,7 +166,7 @@ export default function ProDashboardPage() {
           </form>
           {!native && (
             <button className="victory-card p-3 w-full flex items-center gap-3 text-left" onClick={() => go("/pro/spotlight")}>
-              <Sparkles className="w-5 h-5 text-victory-orange flex-shrink-0" />
+              <Zap className="w-5 h-5 text-victory-orange flex-shrink-0" />
               <span className="flex-1 text-sm text-victory-text">{tx("ui.proDashboardPage.spotlightPutYourShop", "Spotlight: put your shop first in the Fighter Market for 7 days")}</span>
               <span className="font-mono text-sm text-victory-lime">£5.99</span>
             </button>

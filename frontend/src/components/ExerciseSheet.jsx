@@ -11,7 +11,7 @@ export function ExerciseSheet({ exercise: e, onClose }) {
     <BottomSheet onClose={onClose} label={e.name} testId="exercise-sheet">
       <div className="p-5 pb-8 space-y-4 max-w-md mx-auto">
         <div>
-          <p className="section-label text-victory-teal">{categoryLabel(e.category)}</p>
+          <p className="section-label">{categoryLabel(e.category)}</p>
           <h2 className="text-xl font-heading font-extrabold text-victory-text leading-tight">{e.name}</h2>
           <p className="text-victory-muted text-sm mt-1">
             {levelLabel(e.level)} · {e.equipment.map(equipmentLabel).join(", ")}

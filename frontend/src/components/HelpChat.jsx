@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
-import { Send, Sparkles, Mail } from "lucide-react";
+import { Send, Zap, Mail } from "lucide-react";
 import { API } from "@/App";
 import { BottomSheet } from "@/components/BottomSheet";
 import { tx } from "@/i18n/tx";
@@ -58,7 +58,7 @@ export function HelpChat({ onClose }) {
     <BottomSheet onClose={onClose} label={tx("ui.helpChat.askVictory", "Ask Victory")} className="w-full max-w-lg mx-auto" testId="help-chat">
       <div className="p-4 flex flex-col gap-3 max-h-[78vh]">
         <h2 className="font-heading font-bold text-victory-text flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-victory-lime" /> {tx("ui.helpChat.askVictory", "Ask Victory")}
+          <Zap className="w-4 h-4 text-victory-lime" /> {tx("ui.helpChat.askVictory", "Ask Victory")}
         </h2>
         <div className="flex-1 overflow-y-auto space-y-2 min-h-[160px]" aria-live="polite">
           {messages.map((m, i) => (

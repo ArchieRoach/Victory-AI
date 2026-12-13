@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { toast } from "sonner";
-import { ChevronRight, Sparkles, User } from "lucide-react";
+import { ChevronRight, Zap, User } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -247,7 +247,7 @@ export default function FighterBuddyCreator() {
                       {archetype.name}
                     </h3>
                     {buddyData.archetype === key && (
-                      <Sparkles className="w-5 h-5 text-victory-lime" />
+                      <Zap className="w-5 h-5 text-victory-lime" />
                     )}
                   </div>
                   <p className="text-victory-muted text-sm mb-2">
@@ -289,7 +289,7 @@ export default function FighterBuddyCreator() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-5 h-5" />
+                  <Zap className="w-5 h-5" />
                   {tx("ui.fighterBuddyCreator.create", "Create")} {buddyData.name || tx("ui.fighterBuddyCreator.trainingPartner", "Training Partner")}
                 </>
               )}

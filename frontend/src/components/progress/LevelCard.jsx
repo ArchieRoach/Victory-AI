@@ -1,5 +1,5 @@
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
-import { Lock, Zap, Sparkles } from "lucide-react";
+import { Lock, Zap } from "lucide-react";
 import { usePalette } from "@/hooks/useColorScheme";
 import { weekLabel } from "@/lib/progression";
 import { tx } from "@/i18n/tx";
@@ -54,7 +54,7 @@ export function LevelCard({ p }) {
         <div className="flex flex-wrap gap-1.5">
           {p.unlocked.map((m) => (
             <span key={m.name} className="text-[10px] font-heading font-bold px-2 py-1 rounded-md bg-victory-card-highlight text-victory-lime flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> {m.name}
+              <Zap className="w-3 h-3" /> {m.name}
             </span>
           ))}
         </div>

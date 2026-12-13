@@ -536,3 +536,12 @@ Things that make a screen look machine-made. Don't use them:
 - Little pill-shaped tags for decoration. Use `rounded-md` for small tags, and pills only for things you tap.
 - Italics for emphasis, and full stops at the end of titles.
 - Pretend progress ("Analysing your goals…") when nothing is running. Only show steps that are really happening.
+- Arrows on buttons that just go forward. The words say where it goes; chevrons only on rows that open
+  another screen.
+- Sparkle icons, coloured left-border accents, coloured eyebrows, an eyebrow over every heading.
+- Pulsing dots. A live or recording dot stays still; only loaders and a last-seconds warning may pulse.
+- Sections that fade in as you scroll. Only a real big win moves (the results stamp).
+- Hype words: "real", "quiet", two-word punchlines. Say the plain fact instead. "Real" only when it
+  means not fake (real money, a real photo of the item).
+- Dots as decoration between words in titles. A `·` may separate facts in a small meta line.
+- Made-up stats, cream backgrounds, display serifs, blurry glows, dithering: never.

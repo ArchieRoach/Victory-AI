@@ -26,7 +26,6 @@ export function WelcomeBack() {
     <section className="victory-card p-4 space-y-3 border-victory-border bg-victory-card-highlight animate-slide-up" data-testid="welcome-back">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="section-label">{tx("ui.welcomeBack.welcomeBack", "Welcome back")}</p>
           <p className="text-victory-text font-heading font-extrabold text-lg leading-tight">{headline}</p>
         </div>
         <button aria-label={tx("ui.welcomeBack.hide", "Hide")} onClick={() => setHidden(true)} className="w-11 h-11 -mr-2 -mt-2 flex items-center justify-center text-victory-muted flex-shrink-0">

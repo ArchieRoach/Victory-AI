@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowDown, Users, Sparkles, Trophy, Circle } from "lucide-react";
+import { ArrowUp, ArrowDown, Users, Zap, Trophy, Circle } from "lucide-react";
 import { tx } from "@/i18n/tx";
 
 // Goal: the reason to play with friends — where you stand, right now.
@@ -55,7 +55,7 @@ export function LeaguePanel({ league, movement }) {
 
 // Bought cosmetics are looks only: the badge never changes a score or a rank.
 const COSMETIC = {
-  gold: { Icon: Sparkles, className: "text-victory-orange", get title() { return tx("ui.leaguePanel.goldGloves", "Gold Gloves"); } },
+  gold: { Icon: Zap, className: "text-victory-orange", get title() { return tx("ui.leaguePanel.goldGloves", "Gold Gloves"); } },
   belt: { Icon: Trophy, className: "text-victory-orange", get title() { return tx("ui.leaguePanel.titleBelt", "Title Belt"); } },
   red: { Icon: Circle, className: "text-victory-danger fill-current", get title() { return tx("ui.leaguePanel.redCorner", "Red Corner"); } },
   blue: { Icon: Circle, className: "text-victory-teal fill-current", get title() { return tx("ui.leaguePanel.blueCorner", "Blue Corner"); } },

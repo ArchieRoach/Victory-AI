@@ -72,7 +72,7 @@ export default function ReferralLandingPage() {
               </p>
             </div>
             <p className="text-victory-muted text-sm">{tx("ui.referralLanding.pitch", "An AI coach calls your combos and scores every round you film.")}</p>
-            <p className="text-victory-text text-sm border-l-2 border-victory-lime pl-3">
+            <p className="text-victory-text text-sm">
               {tx("ui.referralLanding.reward", "Finish your first session and you both get {{tokens}} tokens.", { tokens: invite.reward_tokens })}
             </p>
             <button onClick={start} disabled={busy || loading} className="victory-btn-primary w-full disabled:opacity-50" data-testid="referral-start">

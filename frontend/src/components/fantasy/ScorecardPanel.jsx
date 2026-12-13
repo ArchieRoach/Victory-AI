@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Radio, Trophy, Clock, Sparkles } from "lucide-react";
+import { Radio, Trophy, Clock, Zap } from "lucide-react";
 import { formatCoins } from "@/lib/fantasyScoring";
 import { tx } from "@/i18n/tx";
 
@@ -54,7 +54,7 @@ export function ScorecardPanel({ myStable, me }) {
                       : score.outcome === "loss" ? "border-victory-border text-victory-muted" : "border-victory-border bg-victory-card-highlight text-victory-teal"
                   }`}
                 >
-                  {l.kind === "bonus" && <Sparkles className="w-2.5 h-2.5 inline mr-0.5 -mt-0.5" />}
+                  {l.kind === "bonus" && <Zap className="w-2.5 h-2.5 inline mr-0.5 -mt-0.5" />}
                   {l.label} <span className="font-mono">+{l.pts}</span>
                 </span>
               ))}

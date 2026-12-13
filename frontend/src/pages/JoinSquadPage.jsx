@@ -72,7 +72,7 @@ export default function JoinSquadPage() {
                 <p className="text-victory-text font-heading font-extrabold text-xl truncate">{invite.squad_name}</p>
               </div>
             </div>
-            <p className="text-victory-text text-sm border-l-2 border-victory-lime pl-3">{invite.brag}</p>
+            <p className="text-victory-text text-sm">{invite.brag}</p>
             <p className="text-victory-muted text-xs flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" /> <span className="font-mono">{invite.member_count}</span>/8 fighters · weekly leaderboard, callouts, round reactions
             </p>

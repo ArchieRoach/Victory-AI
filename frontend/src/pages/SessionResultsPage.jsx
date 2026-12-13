@@ -91,7 +91,9 @@ function PeakStamp({ kind, children }) {
     };
     shakeFrame.current = requestAnimationFrame(step);
   }, [stamp, big]);
-  const scale = big ? 1.5 - 0.5 * stamp : 0.94 + 0.06 * stamp;
+  // Only real big wins move; an ordinary result just sits there (no fade-in on scroll).
+  if (!big) return <div ref={ref} data-testid="peak-stamp">{children}</div>;
+  const scale = 1.5 - 0.5 * stamp;
   return (
     <div ref={ref} style={{ transform: `translateX(${shakeAt(shakeT)}px) scale(${scale})`, opacity: Math.min(1, stamp * 1.6),
         willChange: stamp < 1 || shakeT < 1 ? "transform" : "auto" }}

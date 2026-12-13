@@ -53,3 +53,11 @@ test("no glow embellishments and no faded, hard-to-read text", () => {
   expect(offenders(/shadow-victory-(lime|danger|teal|orange)\/|shadow-\[[^\]]*rgba\(232,\s*255,\s*71/)).toEqual([]);
   expect(offenders(/text-victory-muted\/[1-6]0\b|text-victory-text\/[1-8]0\b/)).toEqual([]);
 });
+
+test("no slop tells from the 20-indicator list", () => {
+  // Sparkle icons, coloured left-border accents, coloured eyebrows and pulsing status dots.
+  expect(offenders(/\bSparkles\b/)).toEqual([]);
+  expect(offenders(/border-l-[248]\b/)).toEqual([]);
+  expect(offenders(/section-label text-victory-(lime|teal|orange)/)).toEqual([]);
+  expect(offenders(/(w-1\.5 h-1\.5|w-2 h-2)[^"]*rounded-full[^"]*animate-pulse|animate-pulse[^"]*(w-1\.5 h-1\.5|w-2 h-2)[^"]*rounded-full/)).toEqual([]);
+});

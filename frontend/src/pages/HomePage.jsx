@@ -94,7 +94,7 @@ function LiveStreamFeedCard({ stream }) {
         <div className="absolute top-3 left-3 flex items-center gap-2">
           {isLive ? (
             <span className="flex items-center gap-1.5 bg-victory-danger text-white text-xs font-bold px-2.5 py-1 rounded shadow">
-              <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />{tx("ui.homePage.live", "LIVE")}
+              <span className="w-1.5 h-1.5 bg-white rounded-full" />{tx("ui.homePage.live", "Live")}
             </span>
           ) : (
             <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded">
@@ -659,7 +659,7 @@ export default function HomePage() {
         <div className="px-4 pt-3">
           <button
             onClick={() => navigate("/train")}
-            className="victory-card border-l-2 border-victory-orange w-full flex items-center gap-3 p-3 text-left touch-target"
+            className="victory-card w-full flex items-center gap-3 p-3 text-left touch-target"
           >
             <Flame className="w-6 h-6 text-victory-orange flex-shrink-0" />
             <div className="flex-1 min-w-0">

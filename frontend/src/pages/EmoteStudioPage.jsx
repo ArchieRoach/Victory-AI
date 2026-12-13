@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
-import { ArrowLeft, Sparkles, Trash2, Coins, RefreshCw, Palette, X, RotateCcw } from "lucide-react";
+import { ArrowLeft, Zap, Trash2, Coins, RefreshCw, Palette, X, RotateCcw } from "lucide-react";
 import { API, useAuth } from "@/App";
 import { tx } from "@/i18n/tx";
 
@@ -315,7 +315,7 @@ export default function EmoteStudioPage() {
             {generating ? (
               <><RefreshCw className="w-4 h-4 animate-spin" /> {tx("ui.emoteStudioPage.generating", "Generating…")}</>
             ) : (
-              <><Sparkles className="w-4 h-4" /> {tx("ui.emoteStudioPage.generateEmote", "Generate Emote")}</>
+              <><Zap className="w-4 h-4" /> {tx("ui.emoteStudioPage.generateEmote", "Generate Emote")}</>
             )}
           </button>
         </div>

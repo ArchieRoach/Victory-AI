@@ -331,8 +331,8 @@
     "scoreMediumHigh": "Solid foundation — a few tweaks here.",
     "scoreMedium": "Room to grow — try this drill.",
     "scoreLow": "Starting point. Here's how to build.",
-    "sessionLogged": "{{rounds}} rounds logged. That's real work in the books.",
-    "sessionLogged_one": "{{count}} round logged. That's real work in the books.",
+    "sessionLogged": "{{rounds}} rounds logged. That work is in the books.",
+    "sessionLogged_one": "{{count}} round logged. That work is in the books.",
     "streakLine": "🔥 {{count}}-day streak",
     "sessionExpired": "Couldn't find that session — it may have expired."
   },
@@ -788,7 +788,7 @@
   },
   "schools": {
     "title": "School Leaderboard",
-    "subtitle": "Represent your school. Real training, ranked.",
+    "subtitle": "Represent your school. Train, then climb the table.",
     "yourSchool": "School",
     "namePlaceholder": "e.g. Lincoln High School",
     "privacyHint": "Only counted toward your school's total — never shown on your profile or to other people individually.",
@@ -1131,7 +1131,7 @@
       "scoutingReport": "SCOUTING REPORT",
       "rareReport": "RARE REPORT",
       "epicReport": "EPIC REPORT",
-      "glovesDesc": "One per season, earned with 20 hours of real training."
+      "glovesDesc": "One per season, earned with 20 hours of training."
     },
     "shareSheet": {
       "savedPostItFrom": "Saved — post it from your camera roll",
@@ -1291,7 +1291,7 @@
       "orWriteYourOwn": "Or write your own",
       "whatGetsInYour": "What gets in your way? Pick up to 3.",
       "saveMyBigWin": "Save my big win",
-      "privateYourCoachMentions": "Private. Your coach mentions it only after a real win.",
+      "privateYourCoachMentions": "Private. Your coach only mentions it after a win you earned.",
       "change": "Change"
     },
     "newcomerCards": {
@@ -1926,7 +1926,7 @@
       "paymentStillProcessingIt": "Payment still processing: it'll appear shortly.",
       "back": "Back",
       "fantasyBoxing": "Fantasy Boxing",
-      "realFightsFreeTo": "Real fights. Free to play. No money, ever.",
+      "realFightsFreeTo": "Pro fights. Free to play. No money, ever.",
       "promoterOrBrand": "Promoter or brand?",
       "featureYourShowOr": "Feature your show or sponsor a league",
       "noFightsThisFortnight": "No fights this fortnight",
@@ -2377,7 +2377,7 @@
       "openLoop": "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area.",
       "roundClipAria": "A fighter on the bag while the app calls out combos",
       "roundClipCaption": "Filmed by our founder on a normal training day",
-      "roundClipLine": "This is a real round: your partner calls the combo, you throw it."
+      "roundClipLine": "One round in the app: your partner calls the combo, you throw it."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter's been paid.",
@@ -3260,7 +3260,7 @@
     },
     "demoPhone": {
       "label": "A round in Victory AI: the coach calls combos, then your score and breakdown",
-      "caption": "Real app screens. Sample scores."
+      "caption": "App screens with sample scores."
     },
     "comboDisplay": {
       "last": "Last one",

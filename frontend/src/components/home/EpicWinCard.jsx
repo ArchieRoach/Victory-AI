@@ -53,7 +53,7 @@ export function EpicWinCard() {
           ))}
         </div>
         <button className="victory-btn-primary" disabled={!goal && !custom.trim()} onClick={save}>{tx("ui.epicWinCard.saveMyBigWin", "Save my big win")}</button>
-        <p className="text-[11px] text-victory-muted">{tx("ui.epicWinCard.privateYourCoachMentions", "Private. Your coach mentions it only after a real win.")}</p>
+        <p className="text-[11px] text-victory-muted">{tx("ui.epicWinCard.privateYourCoachMentions", "Private. Your coach only mentions it after a win you earned.")}</p>
       </section>
     );
   }

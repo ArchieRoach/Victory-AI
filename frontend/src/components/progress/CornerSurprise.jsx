@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { Gift, Sparkles, Info } from "lucide-react";
+import { Gift, Zap, Info } from "lucide-react";
 import { API } from "@/App";
 import { tx } from "@/i18n/tx";
 
@@ -31,7 +31,7 @@ export function CornerSurprise({ surprise }) {
         </button>
       ) : (
         <div className="rounded-xl bg-victory-card-highlight p-4 space-y-1 animate-fade-in">
-          <p className="text-victory-text font-heading font-extrabold flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-victory-orange" /> {surprise.title}</p>
+          <p className="text-victory-text font-heading font-extrabold flex items-center gap-1.5"><Zap className="w-4 h-4 text-victory-orange" /> {surprise.title}</p>
           <p className="text-victory-text text-sm">{surprise.body}</p>
           {surprise.search && (
             <a className="text-[12px] text-victory-lime font-semibold inline-flex min-h-[44px] items-center" target="_blank" rel="noreferrer"

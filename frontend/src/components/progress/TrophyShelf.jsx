@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
-import { Crown, Award, Heart, Sparkles, Flame, Medal, Trophy, Gift, Egg } from "lucide-react";
+import { Crown, Award, Heart, Zap, Flame, Medal, Trophy, Gift, Egg } from "lucide-react";
 import { toast } from "sonner";
 import { API } from "@/App";
 import { BragButton } from "./BragButton";
@@ -99,7 +99,7 @@ export function TrophyShelf({ userId, isMe = false }) {
         <div className="flex flex-wrap gap-1.5">
           {shelf.titles.map((t) => (
             <button type="button" key={t.name} onClick={() => pick(t.name, t.desc)} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-teal flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> {t.name}
+              <Zap className="w-3 h-3" /> {t.name}
             </button>
           ))}
           {shelf.crowns.map((c) => (
