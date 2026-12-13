@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "Mądra decyzja, mistrzu",
-      "subtitle": "Właśnie dołączyłeś do tysięcy wojowników, którzy poprawiają się z każdą rundą.",
       "roundsRecorded": "Nagranych rund",
       "avgImprovement": "Średnia poprawa",
       "cta": "Stwórzmy Twojego partnera treningowego AI"
@@ -1127,7 +1126,10 @@
       "saveTeam": "Zapisuję twarze i imiona twojej drużyny",
       "savePlan": "Wczytuję twój plan",
       "builtFromAnswers": "Zbudowany z twoich odpowiedzi ({{n}})",
-      "openLoop": "Zrobione: 0 z {{days}}. Po rundzie 1 z wideo {{name}} pokaże ci twoją najmocniejszą stronę."
+      "openLoop": "Zrobione: 0 z {{days}}. Po rundzie 1 z wideo {{name}} pokaże ci twoją najmocniejszą stronę.",
+      "roundClipLine": "To prawdziwa runda: partner podaje kombinację, ty ją bijesz.",
+      "roundClipAria": "Bokser przy worku, a aplikacja podaje kombinacje",
+      "roundClipCaption": "Nagrane przez naszego założyciela w zwykły dzień treningowy"
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",

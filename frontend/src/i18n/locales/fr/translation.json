@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "Bon choix, champion",
-      "subtitle": "Tu viens de rejoindre des milliers de combattants qui progressent à chaque round.",
       "roundsRecorded": "Rounds enregistrés",
       "avgImprovement": "Amélioration moy.",
       "cta": "Créons ton partenaire d'entraînement IA"
@@ -1127,7 +1126,10 @@
       "saveTeam": "Enregistrement des visages et des noms de ton équipe",
       "savePlan": "Chargement de ton plan",
       "builtFromAnswers": "Construit à partir de tes {{n}} réponses",
-      "openLoop": "0 sur {{days}} fait. Après le round 1 en vidéo, {{name}} te montre ton point le plus fort."
+      "openLoop": "0 sur {{days}} fait. Après le round 1 en vidéo, {{name}} te montre ton point le plus fort.",
+      "roundClipLine": "Voici un vrai round : ton partenaire annonce l'enchaînement, tu le frappes.",
+      "roundClipAria": "Un boxeur au sac pendant que l'appli annonce les enchaînements",
+      "roundClipCaption": "Filmé par notre fondateur lors d'un entraînement normal"
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",

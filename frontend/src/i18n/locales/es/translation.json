@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "Buena decisión, campeón",
-      "subtitle": "Acabas de unirte a miles de luchadores que mejoran cada asalto.",
       "roundsRecorded": "Asaltos registrados",
       "avgImprovement": "Mejora promedio",
       "cta": "Creemos tu compañero de entrenamiento con IA"
@@ -1127,7 +1126,10 @@
       "saveTeam": "Guardando las caras y los nombres de tu equipo",
       "savePlan": "Cargando tu plan",
       "builtFromAnswers": "Hecho con tus {{n}} respuestas",
-      "openLoop": "0 de {{days}} hechos. Tras el asalto 1 con vídeo, {{name}} te muestra tu punto más fuerte."
+      "openLoop": "0 de {{days}} hechos. Tras el asalto 1 con vídeo, {{name}} te muestra tu punto más fuerte.",
+      "roundClipLine": "Este es un asalto real: tu compañero canta el combo y tú lo lanzas.",
+      "roundClipAria": "Un boxeador en el saco mientras la app canta combos",
+      "roundClipCaption": "Grabado por nuestro fundador en un día normal de entreno"
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",

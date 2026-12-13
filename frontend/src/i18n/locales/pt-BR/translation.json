@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "Boa escolha, campeão",
-      "subtitle": "Você acabou de se juntar a milhares de lutadores que melhoram a cada round.",
       "roundsRecorded": "Rounds registrados",
       "avgImprovement": "Melhora média",
       "cta": "Vamos criar seu parceiro de treino com IA"
@@ -1127,7 +1126,10 @@
       "saveTeam": "Salvando os rostos e nomes do seu time",
       "savePlan": "Carregando seu plano",
       "builtFromAnswers": "Feito com suas {{n}} respostas",
-      "openLoop": "0 de {{days}} feitos. Depois do round 1 com vídeo, {{name}} mostra seu ponto mais forte."
+      "openLoop": "0 de {{days}} feitos. Depois do round 1 com vídeo, {{name}} mostra seu ponto mais forte.",
+      "roundClipLine": "Este é um round de verdade: seu parceiro fala o combo, você solta.",
+      "roundClipAria": "Um lutador no saco enquanto o app fala os combos",
+      "roundClipCaption": "Filmado pelo nosso fundador num dia normal de treino"
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",

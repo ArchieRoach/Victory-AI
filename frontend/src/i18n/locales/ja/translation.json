@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "賢い選択ですね、チャンプ",
-      "subtitle": "毎ラウンド上達している数千人のファイターに仲間入りしました。",
       "roundsRecorded": "記録されたラウンド",
       "avgImprovement": "平均改善率",
       "cta": "AIトレーニングパートナーを作りましょう"
@@ -1127,7 +1126,10 @@
       "saveTeam": "チームの顔と名前を保存中",
       "savePlan": "プランを読み込み中",
       "builtFromAnswers": "あなたの{{n}}個の回答から作成",
-      "openLoop": "{{days}}回中0回完了。動画ありでラウンド1を終えると、{{name}}があなたの一番の強みを見せます。"
+      "openLoop": "{{days}}回中0回完了。動画ありでラウンド1を終えると、{{name}}があなたの一番の強みを見せます。",
+      "roundClipLine": "これは本物のラウンドです。パートナーがコンビネーションを伝え、あなたが打ちます。",
+      "roundClipAria": "アプリがコンビネーションを伝える中、サンドバッグを打つボクサー",
+      "roundClipCaption": "創業者が普段の練習日に撮影"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",

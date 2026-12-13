@@ -72,18 +72,36 @@ const BirthDatePhase = ({ onNext }) => {
   );
 };
 
+// Goal: more people finish onboarding and do their first round.
+// Psychology: mirror neurons / observational learning: watching someone do the exact thing
+//   rehearses it in your head, so round 1 feels familiar before you've started.
+// Design: a real, unedited clip of a round in the app (filmed by the founder) right after
+//   sign-up. Muted and looping; with reduced motion it waits for a tap instead of playing.
+const RoundClip = () => {
+  const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return (
+    <figure className="space-y-2" data-testid="round-clip">
+      <video src="/media/onboarding-round.mp4" poster="/media/onboarding-round.jpg"
+        muted loop playsInline autoPlay={!still} controls={still} preload="metadata"
+        aria-label={tx("ui.onboardingFlow.roundClipAria", "A fighter on the bag while the app calls out combos")}
+        className="mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl object-cover bg-victory-card" />
+      <figcaption className="text-victory-muted text-xs text-center">{tx("ui.onboardingFlow.roundClipCaption", "Filmed by our founder on a normal training day")}</figcaption>
+    </figure>
+  );
+};
+
 // PHASE 1: AFFIRMATION
-const AffirmationPhase = ({ stats, onNext }) => {
+export const AffirmationPhase = ({ stats, onNext }) => {
   const { t } = useTranslation();
   return (
     <div className="animate-fade-in space-y-6">
-      <div className="text-center mb-8">
-        <img src="/victory-logo.png" alt={tx("ui.onboardingFlow.victoryAi", "Victory AI")} className="w-40 h-40 mx-auto mb-4 object-contain" />
+      <div className="text-center">
         <h1 className="text-2xl font-heading font-extrabold text-victory-text mb-2">
           {t("onboarding.affirmation.title")}
         </h1>
-        <p className="text-victory-muted">{t("onboarding.affirmation.subtitle")}</p>
+        <p className="text-victory-muted">{tx("ui.onboardingFlow.roundClipLine", "This is a real round: your partner calls the combo, you throw it.")}</p>
       </div>
+      <RoundClip />
 
       {/* Social proof only when it's real: live counts from the server, shown once they're
           big enough to mean something. No invented numbers or testimonials. */}
