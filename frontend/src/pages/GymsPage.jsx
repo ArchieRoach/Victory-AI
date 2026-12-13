@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
 import { isNativeShell } from "@/lib/nativeShell";
 import { tx } from "@/i18n/tx";
+import { enterTo } from "@/lib/enterTo";
 
 const GYM_DEFAULT_CAP = 50;
 
@@ -140,6 +141,7 @@ function JoinByCodeModal({ onClose, onJoined }) {
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
+          onKeyDown={enterTo(submit, loading || !code.trim())} enterKeyHint="go"
           className="victory-input font-mono text-center text-xl"
           placeholder={tx("ui.gymsPage.xxxxxxxx", "XXXXXXXX")}
           maxLength={8}

@@ -8,6 +8,7 @@ import { isNativeShell } from "@/lib/nativeShell";
 import { CLIP_MOMENTS, ORDER_STATUS, gbp, uploadFile } from "@/lib/proShop";
 import { tx } from "@/i18n/tx";
 import { WalletCard } from "@/components/WalletCard";
+import { BusyButton } from "@/components/BusyButton";
 
 const STYLES = [["tough_love", "Tough love"], ["supportive_mentor", "Supportive mentor"], ["analytical_technician", "Technician"],
   ["hype_man", "Hype man"], ["old_school_trainer", "Old-school trainer"]];
@@ -205,7 +206,7 @@ export default function ProDashboardPage() {
             </label>
           )}
           <div className="grid grid-cols-2 gap-2">
-            {ap.enabled && <button className="victory-btn-ghost min-h-[44px] text-sm" onClick={() => savePartner(false)}>{tx("ui.proDashboardPage.switchOff", "Switch off")}</button>}
+            {ap.enabled && <BusyButton className="victory-btn-ghost min-h-[44px] text-sm" onClick={() => savePartner(false)}>{tx("ui.proDashboardPage.switchOff", "Switch off")}</BusyButton>}
             <button className="victory-btn-primary min-h-[44px] text-sm col-span-1" disabled={!ap.enabled && !partner.consent} onClick={() => savePartner(true)}>{ap.enabled ? tx("ui.proDashboardPage.saveChanges", "Save changes") : tx("ui.proDashboardPage.switchOn", "Switch on")}</button>
           </div>
         </section>

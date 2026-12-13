@@ -8,6 +8,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { STAMPS } from "@/lib/stamps";
 import { analytics } from "@/lib/analytics";
 import { tx } from "@/i18n/tx";
+import { enterTo } from "@/lib/enterTo";
 
 export default function RateRoundPage() {
   const { highlightId } = useParams();
@@ -106,6 +107,7 @@ export default function RateRoundPage() {
               maxLength={80}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
+              onKeyDown={enterTo(submit, !picked || sending)} enterKeyHint="send"
             />
 
             <button onClick={submit} disabled={!picked || sending} className="victory-btn-primary disabled:opacity-50 flex items-center justify-center gap-2">

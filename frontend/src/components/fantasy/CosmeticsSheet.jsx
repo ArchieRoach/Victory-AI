@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Check, ShoppingBag, Palette } from "lucide-react";
 import { isNativeShell } from "@/lib/nativeShell";
 import { tx } from "@/i18n/tx";
+import { BusyButton } from "@/components/BusyButton";
 
 // Goal: identity expression — your team looks like yours on every leaderboard.
 // Psychology: people value what shows who they are, but anything that changes the
@@ -66,9 +67,9 @@ export function CosmeticsSheet({ api }) {
             ) : native ? (
               <span className="text-victory-muted text-[11px]">{tx("ui.cosmeticsSheet.notOwned", "Not owned")}</span>
             ) : (
-              <button className="victory-btn-ghost w-auto px-3 min-h-[44px] text-xs flex items-center gap-1" onClick={() => buy(item)}>
+              <BusyButton className="victory-btn-ghost w-auto px-3 min-h-[44px] text-xs flex items-center gap-1" onClick={() => buy(item)}>
                 <ShoppingBag className="w-3.5 h-3.5" /> £{item.price_gbp.toFixed(2)}
-              </button>
+              </BusyButton>
             )}
           </div>
           {item.owned && item.id === "team_name" && (

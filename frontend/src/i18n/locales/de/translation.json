@@ -3296,7 +3296,8 @@
       "serverUrl": "Server-URL (rtmp://…)",
       "keepKey": "Leer lassen, um den gespeicherten Schlüssel zu behalten",
       "pasteKey": "Füge deinen Streamschlüssel ein",
-      "save": "Speichern"
+      "save": "Speichern",
+      "badUrl": "Das sieht nicht nach einer Server-URL aus. Sie sollte mit rtmp:// oder rtmps:// beginnen"
     },
     "teamCards": {
       "yourTeam": "Dein Team"

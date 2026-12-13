@@ -3296,7 +3296,8 @@
       "serverUrl": "服务器网址（rtmp://…）",
       "keepKey": "留空以保留已保存的密钥",
       "pasteKey": "粘贴你的推流密钥",
-      "save": "保存"
+      "save": "保存",
+      "badUrl": "这看起来不像服务器地址。它应以 rtmp:// 或 rtmps:// 开头"
     },
     "teamCards": {
       "yourTeam": "你的团队"

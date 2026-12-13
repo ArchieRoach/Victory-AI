@@ -8,6 +8,7 @@ import { Swords, Plus, Users, ChevronRight, X, Flame, Gavel, Check, Megaphone, Q
 import { stampByKey } from "@/lib/stamps";
 import { useTranslation } from "react-i18next";
 import { tx } from "@/i18n/tx";
+import { enterTo } from "@/lib/enterTo";
 
 function CreateSquadModal({ onClose, onCreated }) {
   const { t } = useTranslation();
@@ -39,7 +40,7 @@ function CreateSquadModal({ onClose, onCreated }) {
         </div>
         <div>
           <label className="victory-label">{t("squads.nameLabel")}</label>
-          <input value={name} onChange={(e) => setName(e.target.value)} className="victory-input" placeholder={t("squads.namePlaceholder")} maxLength={40} />
+          <input value={name} onChange={(e) => setName(e.target.value)} onKeyDown={enterTo(submit, loading)} enterKeyHint="go" className="victory-input" placeholder={t("squads.namePlaceholder")} maxLength={40} />
         </div>
         <button onClick={submit} disabled={loading} className="victory-btn-primary w-full">
           {loading ? t("common.saving") : t("squads.createBtn")}
@@ -80,6 +81,7 @@ function JoinSquadModal({ onClose, onJoined }) {
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
+          onKeyDown={enterTo(submit, loading || !code.trim())} enterKeyHint="go"
           className="victory-input font-mono text-center text-xl"
           placeholder={tx("ui.squadsPage.xxxxxxxx", "XXXXXXXX")}
           maxLength={8}

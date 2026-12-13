@@ -8,6 +8,7 @@ import {
 import { API } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { tx } from "@/i18n/tx";
+import { BusyButton } from "@/components/BusyButton";
 
 // Goal: one place for an amateur boxer's admin (record, next fight, camp, gym, training
 //   partners), so they never need a notes app or a spreadsheet.
@@ -158,7 +159,7 @@ function RecordCard({ record, editing, onEdit, onDone }) {
               </label>
             ))}
           </div>
-          <button className="victory-btn-primary w-full" onClick={save}>{tx("ui.fightCampPage.saveRecord", "Save record")}</button>
+          <BusyButton className="victory-btn-primary w-full" onClick={save}>{tx("ui.fightCampPage.saveRecord", "Save record")}</BusyButton>
         </div>
       ) : (
         <>
@@ -297,7 +298,7 @@ function CheckinForm({ fightId, onDone }) {
         ))}
       </div>
       <input className="victory-input" maxLength={300} placeholder={tx("ui.fightCampPage.anythingElseOptional", "Anything else? (optional)")} aria-label={tx("ui.fightCampPage.note", "Note")} value={c.note} onChange={set("note")} />
-      <button className="victory-btn-primary w-full" onClick={save}>{tx("ui.fightCampPage.sendCheckIn", "Send check-in")}</button>
+      <BusyButton className="victory-btn-primary w-full" onClick={save}>{tx("ui.fightCampPage.sendCheckIn", "Send check-in")}</BusyButton>
     </div>
   );
 }
@@ -331,7 +332,7 @@ function ResultForm({ fight, onDone }) {
       {needsMethod && ["KO", "TKO", "DQ"].includes(r.method) && (
         <label className="text-[11px] text-victory-muted block">{tx("ui.fightCampPage.round", "Round")}<input type="number" min={1} max={fight.scheduled_rounds} className="victory-input mt-1 text-base" value={r.round} onChange={(e) => setR({ ...r, round: e.target.value })} /></label>
       )}
-      <button className="victory-btn-primary w-full" onClick={save}>{tx("ui.fightCampPage.saveResult", "Save result")}</button>
+      <BusyButton className="victory-btn-primary w-full" onClick={save}>{tx("ui.fightCampPage.saveResult", "Save result")}</BusyButton>
     </div>
   );
 }

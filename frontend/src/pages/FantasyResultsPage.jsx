@@ -6,6 +6,7 @@ import { Bell, ShieldAlert } from "lucide-react";
 import { API } from "@/App";
 import { ResultRow } from "@/pages/FantasyAdminPage";
 import { tx } from "@/i18n/tx";
+import { BusyButton } from "@/components/BusyButton";
 
 // The promoter's private results desk for their own show (link emailed when the card is
 // published). Results come from the people at ringside, at no data-feed cost, and players'
@@ -58,9 +59,9 @@ export default function FantasyResultsPage() {
       <main className="max-w-lg mx-auto px-4 py-4 space-y-3">
         {card.hidden && <p className="victory-card p-3 text-[12px] text-victory-muted">{tx("ui.fantasyResultsPage.weReStillChecking", "We're still checking your card. You'll get an email when it's live.")}</p>}
         {!card.hidden && card.status === "upcoming" && (
-          <button className="victory-btn-primary w-full flex items-center justify-center gap-2" onClick={() => post("/start", {}, "Picks locked — good luck tonight")}>
+          <BusyButton className="victory-btn-primary w-full flex items-center justify-center gap-2" onClick={() => post("/start", {}, "Picks locked — good luck tonight")}>
             <Bell className="w-4 h-4" /> {tx("ui.fantasyResultsPage.firstBellLockPicks", "First bell — lock picks")}
-          </button>
+          </BusyButton>
         )}
         {!card.hidden && card.status !== "upcoming" && card.bouts.map((b) => (
           <ResultRow key={b.bout_id} bout={b} onSave={(body) => post(`/bouts/${b.bout_id}/result`, body, "Result saved")} />

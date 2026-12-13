@@ -20,6 +20,9 @@ export function StreamDestinations() {
   const [data, setData] = useState(null);
   const [edits, setEdits] = useState({});
   const [saving, setSaving] = useState(false);
+  // Validate on blur: a half-typed URL isn't an error yet. It's checked when you leave the box,
+  // then re-checked as you fix it, so the red goes away the moment it's right.
+  const [touched, setTouched] = useState({});
 
   useEffect(() => {
     axios.get(`${API}/promoter/destinations`).then((r) => setData(r.data)).catch(() => setData(false));
@@ -38,7 +41,16 @@ export function StreamDestinations() {
   const value = (d, field) => (edits[d.platform]?.[field] ?? (field === "stream_key" ? "" : d[field]));
   const set = (platform, field, v) => setEdits((e) => ({ ...e, [platform]: { ...e[platform], [field]: v } }));
 
+  const urlError = (d) => {
+    const url = (value(d, "url") || "").trim();
+    return value(d, "enabled") && url && !/^rtmps?:\/\/\S+$/i.test(url)
+      ? tx("ui.streamDestinations.badUrl", "That doesn't look like a server URL. It should start with rtmp:// or rtmps://")
+      : "";
+  };
+
   const save = async () => {
+    const bad = data.destinations.filter((d) => urlError(d));
+    if (bad.length) { setTouched((t) => ({ ...t, ...Object.fromEntries(bad.map((d) => [d.platform, true])) })); return; }
     setSaving(true);
     try {
       const destinations = data.destinations
@@ -71,8 +83,14 @@ export function StreamDestinations() {
             {value(d, "enabled") && (
               <>
                 <input value={value(d, "url")} onChange={(e) => set(d.platform, "url", e.target.value)} inputMode="url" autoCapitalize="none" autoCorrect="off"
+                  onBlur={() => setTouched((t) => ({ ...t, [d.platform]: true }))}
+                  aria-invalid={touched[d.platform] && urlError(d) ? "true" : undefined}
+                  aria-describedby={touched[d.platform] && urlError(d) ? `dest-err-${d.platform}` : undefined}
                   placeholder={tx("ui.streamDestinations.serverUrl", "Server URL (rtmp://…)")}
                   className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight px-3 text-sm text-victory-text" />
+                {touched[d.platform] && urlError(d) && (
+                  <p id={`dest-err-${d.platform}`} role="alert" className="field-error">{urlError(d)}</p>
+                )}
                 <input value={value(d, "stream_key")} onChange={(e) => set(d.platform, "stream_key", e.target.value)} type="password" autoCapitalize="none" autoCorrect="off" autoComplete="off"
                   placeholder={d.key_hint ? tx("ui.streamDestinations.keepKey", "Leave empty to keep the saved key") : tx("ui.streamDestinations.pasteKey", "Paste your stream key")}
                   className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight px-3 text-sm text-victory-text" />

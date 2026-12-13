@@ -24,6 +24,7 @@ import {
 import { tx } from "@/i18n/tx";
 import { getMedia } from "@/lib/audioSession";
 import { IconSwap } from "@/components/IconSwap";
+import { BusyButton } from "@/components/BusyButton";
 
 // The workout timer (reasoning in backend/workouts.py): saved round and circuit workouts, with the
 // clock, bells, voice and camera all on one screen, so nobody has to swap between a timer app and
@@ -390,9 +391,9 @@ function Runner({ run, onExit }) {
         {!result.logged && <p className="text-victory-muted text-xs mt-4">{tx("ui.timerPage.underAMinuteSo", "Under a minute, so it isn't saved to your week.")}</p>}
         <div className="w-full max-w-sm space-y-2 mt-8">
           {result.blob && (
-            <button className="victory-btn-secondary w-full flex items-center justify-center gap-2" onClick={saveVideo} data-testid="timer-save-video">
+            <BusyButton className="victory-btn-secondary w-full flex items-center justify-center gap-2" onClick={saveVideo} data-testid="timer-save-video">
               <Download className="w-4 h-4" /> {tx("ui.timerPage.saveTheVideo", "Save the video")}
-            </button>
+            </BusyButton>
           )}
           <button className="victory-btn-primary" onClick={onExit}>{tx("ui.timerPage.done", "Done")}</button>
         </div>

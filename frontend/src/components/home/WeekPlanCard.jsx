@@ -6,6 +6,7 @@ import { API } from "@/App";
 import { StreakShareButton } from "@/components/StreakShareButton";
 import { streakLine, canShareStreak } from "@/lib/streakCard";
 import { tx } from "@/i18n/tx";
+import { BusyButton } from "@/components/BusyButton";
 
 // Pick your week (autonomy) and a reminder you choose (Fogg's prompt). The reasoning for both
 // lives in backend/gamification.py next to the rules.
@@ -78,7 +79,7 @@ export function WeekPlanCard() {
               className={`filter-pill ${focus === s ? "filter-pill-active" : "filter-pill-inactive"}`}>{s}</button>
           ))}
         </div>
-        <button className="victory-btn-primary" onClick={save}>{tx("ui.weekPlanCard.lockInMyWeek", "Lock in my week")}</button>
+        <BusyButton className="victory-btn-primary" onClick={save}>{tx("ui.weekPlanCard.lockInMyWeek", "Lock in my week")}</BusyButton>
         <StreakRow streak={w.streak} squadName={w.squad_name} />
       </section>
     );

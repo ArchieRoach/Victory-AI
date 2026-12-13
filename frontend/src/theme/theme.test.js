@@ -32,6 +32,7 @@ test("no colour lives anywhere else: index.css has no palette, index.html matche
   const html = fs.readFileSync(path.join(__dirname, "..", "..", "public", "index.html"), "utf8");
   expect(html).toContain(`media="(prefers-color-scheme: light)" content="${light.bg}"`);
   expect(html).toContain(`media="(prefers-color-scheme: dark)" content="${dark.bg}"`);
+  expect(html).toContain(`html{background:${light.bg}}@media (prefers-color-scheme: dark){html{background:${dark.bg}}}`);
 });
 
 const lum = (hex) => {

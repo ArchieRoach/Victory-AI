@@ -10,6 +10,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F6F9" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0F" />
+    <!-- No theme flash: paint the page background in the right mode before any CSS or script
+         loads, so a dark-mode phone never sees a white frame (and a light one never a black one). -->
+    <style>html{background:#F6F6F9}@media (prefers-color-scheme: dark){html{background:#0A0A0F}}</style>
     <meta name="description" content="Victory AI - AI-assisted boxing technique tracker for amateur boxers" />
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,12 +28,15 @@
     <meta property="og:url" content="https://app.victoryai.co.uk" />
     <meta property="og:title" content="Victory AI - Boxing Technique Tracker" />
     <meta property="og:description" content="Train smarter with AI-powered technique feedback. Track your progress, get personalized drills, and rise up the leaderboard." />
-    <meta property="og:image" content="https://app.victoryai.co.uk/victory-logo.png" />
+    <meta property="og:image" content="https://app.victoryai.co.uk/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Victory AI calling combos during a real round on the bag" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Victory AI - Boxing Technique Tracker" />
     <meta name="twitter:description" content="Train smarter with AI-powered technique feedback. Track your progress, get personalized drills, and rise up the leaderboard." />
-    <meta name="twitter:image" content="https://app.victoryai.co.uk/victory-logo.png" />
+    <meta name="twitter:image" content="https://app.victoryai.co.uk/og-image.jpg" />
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
