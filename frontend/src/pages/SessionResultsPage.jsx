@@ -607,7 +607,9 @@ export default function SessionResultsPage() {
         {/* Variable reward: an earned surprise box, opened by a tap (odds one tap away). */}
         <CornerSurprise surprise={session.rewards?.surprise} />
 
-        {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar. */}
+        {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar.
+            Von Restorff: one lime button per screen. After a big win it's Share (the invite rule);
+            otherwise it's Train again. */}
         <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 ${
           peak.kind === "done" ? "" : "border-victory-border bg-victory-card-highlight"}`} data-testid="peak-moment">
           <PeakStamp kind={peak.kind}>
@@ -623,7 +625,7 @@ export default function SessionResultsPage() {
           )}
           {level && <LevelBar level={level} />}
           {/* Share straight after the win (the invite rule): the round's own clip, ready for Reels. */}
-          <div className="pt-3"><ShareRound sessionId={session.session_id} score={isScored ? session.overall_score : null} /></div>
+          <div className="pt-3"><ShareRound sessionId={session.session_id} score={isScored ? session.overall_score : null} primary={BIG_WINS.has(peak.kind)} /></div>
           {isScored && (
             <button onClick={handleShare} className="victory-btn-secondary w-full mt-3 flex items-center justify-center gap-2" data-testid="share-btn">
               <Share2 className="w-5 h-5" /> {t("results.shareBtn")}
@@ -646,7 +648,7 @@ export default function SessionResultsPage() {
           </button>
           <button
             onClick={() => navigate("/train")}
-            className="victory-btn-primary flex items-center justify-center gap-2"
+            className={`${BIG_WINS.has(peak.kind) ? "victory-btn-secondary" : "victory-btn-primary"} flex items-center justify-center gap-2`}
             data-testid="score-another-btn"
           >
             <Target className="w-5 h-5" />
