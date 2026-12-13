@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "明智之举，冠军",
-      "subtitle": "你刚刚加入了数千名每轮都在进步的拳手。",
       "roundsRecorded": "已记录回合",
       "avgImprovement": "平均提升",
       "cta": "创建你的AI训练伙伴"
@@ -1127,7 +1126,10 @@
       "saveTeam": "正在保存你团队的头像和名字",
       "savePlan": "正在加载你的计划",
       "builtFromAnswers": "根据你的{{n}}个回答制定",
-      "openLoop": "已完成 0/{{days}}。开视频打完第 1 回合后，{{name}}会告诉你最强的方面。"
+      "openLoop": "已完成 0/{{days}}。开视频打完第 1 回合后，{{name}}会告诉你最强的方面。",
+      "roundClipLine": "这是一个真实的回合：你的搭档喊出组合拳，你打出来。",
+      "roundClipAria": "应用喊出组合拳时，一名拳手在打沙袋",
+      "roundClipCaption": "由我们的创始人在平常的训练日拍摄"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",

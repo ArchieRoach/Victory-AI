@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "Smart move, champ",
-      "subtitle": "You just joined thousands of fighters who are getting better every round.",
       "roundsRecorded": "Rounds Recorded",
       "avgImprovement": "Avg Improvement",
       "cta": "Let's Build Your AI Training Partner"
@@ -2371,7 +2370,10 @@
       "saveTeam": "Saving your team's faces and names",
       "savePlan": "Loading your plan",
       "builtFromAnswers": "Built from your {{n}} answers",
-      "openLoop": "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area."
+      "openLoop": "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area.",
+      "roundClipAria": "A fighter on the bag while the app calls out combos",
+      "roundClipCaption": "Filmed by our founder on a normal training day",
+      "roundClipLine": "This is a real round: your partner calls the combo, you throw it."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter's been paid.",

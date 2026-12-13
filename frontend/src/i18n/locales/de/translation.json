@@ -146,7 +146,6 @@
     },
     "affirmation": {
       "title": "Kluge Entscheidung, Champ",
-      "subtitle": "Du hast dich gerade Tausenden von Kämpfern angeschlossen, die nach jeder Runde besser werden.",
       "roundsRecorded": "Aufgezeichnete Runden",
       "avgImprovement": "Durchschnittliche Verbesserung",
       "cta": "Lass uns deinen KI-Trainingspartner erstellen"
@@ -1127,7 +1126,10 @@
       "saveTeam": "Gesichter und Namen deines Teams werden gespeichert",
       "savePlan": "Dein Plan wird geladen",
       "builtFromAnswers": "Aus deinen {{n}} Antworten gebaut",
-      "openLoop": "0 von {{days}} erledigt. Nach Runde 1 mit Video zeigt dir {{name}} deine größte Stärke."
+      "openLoop": "0 von {{days}} erledigt. Nach Runde 1 mit Video zeigt dir {{name}} deine größte Stärke.",
+      "roundClipLine": "Das ist eine echte Runde: Dein Partner sagt die Kombi an, du schlägst sie.",
+      "roundClipAria": "Ein Boxer am Sandsack, während die App Kombis ansagt",
+      "roundClipCaption": "Von unserem Gründer an einem normalen Trainingstag gefilmt"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",
