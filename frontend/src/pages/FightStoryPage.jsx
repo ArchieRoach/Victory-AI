@@ -49,7 +49,7 @@ export default function FightStoryPage() {
           <ArrowLeft className="w-5 h-5 text-victory-text" />
         </button>
         <div>
-          <h1 className="text-xl font-heading font-extrabold text-victory-text">{tx("ui.fightStoryPage.yourFightStory", "Your Fight Story")}</h1>
+          <h1 className="text-xl font-heading font-extrabold text-victory-text">{tx("ui.fightStoryPage.yourFightStory", "Your fight story")}</h1>
           <p className="text-victory-muted text-sm">{tx("ui.fightStoryPage.everythingYouVeBuilt", "Everything you've built here. Yours to keep.")}</p>
         </div>
         <button className="ml-auto text-[12px] text-victory-lime font-semibold flex items-center gap-1 min-h-[44px]" onClick={() => navigate("/wrapped")}>

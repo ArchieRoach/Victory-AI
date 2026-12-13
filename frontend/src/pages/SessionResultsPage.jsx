@@ -529,7 +529,7 @@ export default function SessionResultsPage() {
               </h1>
               {scoreDiff !== null && (
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold ${
-                  scoreDiff >= 0 ? "bg-victory-card-highlight text-victory-lime" : "bg-red-500/15 text-red-400"
+                  scoreDiff >= 0 ? "bg-victory-card-highlight text-victory-lime" : "bg-victory-card-highlight text-victory-danger"
                 }`}>
                   {scoreDiff >= 0 ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />}
                   {t("results.pointsUp", { points: Math.abs(scoreDiff).toFixed(1) })}

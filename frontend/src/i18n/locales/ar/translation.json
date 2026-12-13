@@ -1005,7 +1005,8 @@
       "createYourFirstEmote": "أنشئ أول رمز تعبيري",
       "s7Days": "7 أيام",
       "s30Days": "30 يومًا",
-      "allTime": "منذ البداية"
+      "allTime": "منذ البداية",
+      "goLiveFirst": "ابدأ أول بث مباشر"
     },
     "streamCard": {
       "live": "مباشر"
@@ -1607,7 +1608,8 @@
       "timer": "المؤقت",
       "couldnTLoadYour": "تعذّر تحميل تمارينك",
       "yourWorkouts": "تمارينك",
-      "readyToGo": "جاهز للبدء"
+      "readyToGo": "جاهز للبدء",
+      "backToTimer": "العودة إلى المؤقت"
     },
     "fightFilm": {
       "fightFilm": "فيلم القتال",
@@ -2215,7 +2217,8 @@
       "loadMoreClips": "تحميل المزيد من المقاطع",
       "hot": "الأكثر سخونة 🔥",
       "rising": "الصاعدة",
-      "allTime": "كل الأوقات"
+      "allTime": "كل الأوقات",
+      "watchLive": "شاهد من يبث الآن"
     },
     "partnerCondition": {
       "rising": "في صعود",
@@ -2870,7 +2873,10 @@
       "joinAGymTo": "انضم إلى نادٍ لتقاتل من أجله في هذه اللوحة.",
       "pointsBetweenYour": "نقاط بين",
       "andTheNextOne": "والتالي في الترتيب.",
-      "member": "عضو"
+      "member": "عضو",
+      "findFighters": "ابحث عن ملاكمين لتتابعهم",
+      "startSquad": "ابدأ فريقًا",
+      "findGym": "ابحث عن ناديك"
     },
     "thenVsNow": {
       "thenVsNow": "قبل مقابل الآن",
@@ -3299,7 +3305,9 @@
       "keepKey": "اتركه فارغًا للإبقاء على المفتاح المحفوظ",
       "pasteKey": "الصق مفتاح البث",
       "save": "حفظ",
-      "badUrl": "لا يبدو هذا رابط خادم. يجب أن يبدأ بـ rtmp:// أو rtmps://"
+      "badUrl": "لا يبدو هذا رابط خادم. يجب أن يبدأ بـ rtmp:// أو rtmps://",
+      "urlLabel": "رابط الخادم",
+      "keyLabel": "مفتاح البث"
     },
     "teamCards": {
       "yourTeam": "فريقك"

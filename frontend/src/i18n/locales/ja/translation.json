@@ -1005,7 +1005,8 @@
       "createYourFirstEmote": "最初のエモートを作る",
       "s7Days": "7日間",
       "s30Days": "30日間",
-      "allTime": "全期間"
+      "allTime": "全期間",
+      "goLiveFirst": "初めてライブ配信する"
     },
     "streamCard": {
       "live": "ライブ"
@@ -1607,7 +1608,8 @@
       "timer": "タイマー",
       "couldnTLoadYour": "ワークアウトを読み込めませんでした",
       "yourWorkouts": "あなたのワークアウト",
-      "readyToGo": "準備完了"
+      "readyToGo": "準備完了",
+      "backToTimer": "タイマーに戻る"
     },
     "fightFilm": {
       "fightFilm": "ファイトフィルム",
@@ -2215,7 +2217,8 @@
       "loadMoreClips": "もっとクリップを読み込む",
       "hot": "人気 🔥",
       "rising": "上昇中",
-      "allTime": "全期間"
+      "allTime": "全期間",
+      "watchLive": "配信中の人を見る"
     },
     "partnerCondition": {
       "rising": "上昇中",
@@ -2870,7 +2873,10 @@
       "joinAGymTo": "ジムに参加して、このボードでジムのために戦おう。",
       "pointsBetweenYour": "ポイント差（あなたの",
       "andTheNextOne": "と一つ上の間）。",
-      "member": "人のメンバー"
+      "member": "人のメンバー",
+      "findFighters": "フォローするボクサーを探す",
+      "startSquad": "スクワッドを作る",
+      "findGym": "ジムを探す"
     },
     "thenVsNow": {
       "thenVsNow": "あの頃と今",
@@ -3299,7 +3305,9 @@
       "keepKey": "保存済みのキーを使う場合は空欄のまま",
       "pasteKey": "ストリームキーを貼り付け",
       "save": "保存",
-      "badUrl": "サーバーURLではないようです。rtmp:// または rtmps:// で始まる必要があります"
+      "badUrl": "サーバーURLではないようです。rtmp:// または rtmps:// で始まる必要があります",
+      "urlLabel": "サーバーURL",
+      "keyLabel": "ストリームキー"
     },
     "teamCards": {
       "yourTeam": "あなたのチーム"

@@ -71,7 +71,7 @@
       "annualSavings": "Save 37% vs monthly",
       "monthly": "Monthly",
       "monthlyFlexible": "Flexible option",
-      "bestValue": "BEST VALUE",
+      "bestValue": "Best value",
       "perYear": "/year",
       "perMonth": "/month",
       "weeklyAnnual": "£1.15/week",
@@ -86,7 +86,7 @@
       "trial": "14-day free trial on both paid plans",
       "billing": "Card required upfront — billing starts automatically after trial"
     },
-    "cta": "Start 14-Day Free Trial",
+    "cta": "Start 14-day free trial",
     "disclaimer": "Enter card details now. Free for 14 days — you won't be charged until after your trial. Cancel anytime.",
     "mockups": {
       "radar": "Technique scores",
@@ -146,9 +146,9 @@
     },
     "affirmation": {
       "title": "Smart move, champ",
-      "roundsRecorded": "Rounds Recorded",
-      "avgImprovement": "Avg Improvement",
-      "cta": "Let's Build Your AI Training Partner"
+      "roundsRecorded": "Rounds recorded",
+      "avgImprovement": "Avg improvement",
+      "cta": "Build my AI training partner"
     },
     "biggest_frustration": {
       "question": "What frustrates you most about training?",
@@ -200,7 +200,7 @@
       "realisticGoal": "Your realistic goal:",
       "withinWeeks": "within 8 weeks",
       "honestExpectation": "Honest expectation:",
-      "cta": "Now Let's Create Your AI Training Partner"
+      "cta": "Now let's create your AI training partner"
     },
     "partner_style": {
       "question": "What kind of training partner do you want?",
@@ -269,23 +269,23 @@
     "greetingMorning": "Good morning",
     "greetingAfternoon": "Good afternoon",
     "greetingEvening": "Good evening",
-    "title": "Your Boxing Today",
+    "title": "Your boxing today",
     "tapDimension": "Tap a dimension to see drill recommendations",
     "noSession": "Score your first round to see your chart.",
-    "scoreFirstRound": "Score My First Round",
-    "progressThisMonth": "Your Progress This Month",
+    "scoreFirstRound": "Score my first round",
+    "progressThisMonth": "Your progress this month",
     "twoSessionsNeeded": "Complete two sessions to unlock your trend chart.",
     "progressStarts": "Your progress story starts with one session.",
-    "sessionsThisMonth": "Sessions This Month",
+    "sessionsThisMonth": "Sessions this month",
     "bestScore": "Best Score",
     "mostImproved": "Most Improved",
-    "focusThisWeek": "Your Focus This Week",
+    "focusThisWeek": "Your focus this week",
     "drillsAppear": "Drill recommendations appear here after your first session.",
     "recentSessions": "Recent Sessions",
     "sessionHistoryAppear": "Your session history will appear here. Start with one round."
   },
   "score": {
-    "title": "Score This Round",
+    "title": "Score this round",
     "subtitle": "Be honest — your baseline is where progress begins",
     "videoLabel": "Paste a link to your video (optional)",
     "videoPlaceholder": "YouTube, Google Drive, or any video link",
@@ -299,7 +299,7 @@
       "Defensive Technique": "Defensive Technique",
       "Movement & Ring Craft": "Movement & Ring Craft"
     },
-    "submitBtn": "See My Scorecard",
+    "submitBtn": "See my scorecard",
     "analysis": {
       "title": "Analysing your session",
       "step0": "Preparing your scorecard...",
@@ -319,7 +319,7 @@
     "highlights": "Your Highlights",
     "breakdown": "Dimension Breakdown",
     "homework": "Your Homework",
-    "shareBtn": "Share My Scorecard",
+    "shareBtn": "Share my scorecard",
     "roundClipTitle": "Post your best round",
     "unscoredNote": "No AI score this time — nothing watched this session. Turn on video in Train and the AI will score every round.",
     "roundClipBody": "30s vertical clip with your AI score on it, ready for TikTok and Reels",
@@ -372,7 +372,7 @@
       "Just having fun": "Just having fun"
     },
     "fighterProfile": "Fighter Profile",
-    "viewPublic": "View Public Profile",
+    "viewPublic": "View public profile",
     "displayName": "Display Name",
     "bio": "Bio",
     "bioPlaceholder": "Tell us about yourself...",
@@ -402,7 +402,7 @@
     "termsOfService": "Terms of Service"
   },
   "train": {
-    "title": "Set Your Training",
+    "title": "Set your training",
     "roundDuration": "Round Duration",
     "restDuration": "Rest Duration",
     "numRounds": "Number of Rounds",
@@ -450,7 +450,7 @@
     "liveCoachOnly": "Live Coach · nothing is recorded"
   },
   "timer": {
-    "title": "Set Your Rounds",
+    "title": "Set your rounds",
     "roundDuration": "Round Duration",
     "restDuration": "Rest Duration",
     "numRounds": "Number of Rounds",
@@ -461,11 +461,11 @@
     "roundOf": "Round {{current}} of {{total}}",
     "roundComplete": "Round {{current}} Complete!",
     "greatWork": "Great work, champ!",
-    "scoreSession": "Score This Session",
+    "scoreSession": "Score this session",
     "resetTimer": "Reset Timer"
   },
   "library": {
-    "title": "Learn From the Greats",
+    "title": "Learn from the greats",
     "subtitle": "Technique breakdowns mapped to your scoring dimensions",
     "filterAll": "All",
     "filterOffensive": "Offensive",
@@ -498,7 +498,7 @@
     "drills": "Drill Recommendations",
     "replay": "Session Replay",
     "replayDesc": "Round-by-round AI commentary",
-    "rescoreBtn": "Re-score This Session",
+    "rescoreBtn": "Re-score this session",
     "noRounds": "No round data recorded for this session.",
     "watchRound": "Watch round recording",
     "roundScores": "Round scores",
@@ -512,7 +512,7 @@
     "tab_gym": "Gym",
     "empty": "Nothing here yet",
     "emptyHint": "Be the first to post a clip!",
-    "firstPost": "Post Your First Clip",
+    "firstPost": "Post your first clip",
     "loadMore": "Load More",
     "noComments": "No comments yet",
     "addComment": "Add a comment...",
@@ -545,7 +545,7 @@
     "judgePoll": "Community Poll",
     "judgeAI": "AI Judge (Pro)",
     "aiJudgeNote": "AI judging requires a Pro subscription",
-    "votingDuration": "Voting Open For",
+    "votingDuration": "Voting open for",
     "post": "Post",
     "posting": "Posting...",
     "posted": "Posted!",
@@ -573,7 +573,7 @@
     "joined": "Joined {{name}}!",
     "joinedGym": "Joined gym!",
     "joinCode": "Join by Code",
-    "joinByCode": "Join by Invite Code",
+    "joinByCode": "Join by invite code",
     "joinBtn": "Join",
     "proCreate": "Pro to create",
     "myGym": "My Gym",
@@ -641,7 +641,7 @@
     "aiJudgeBanner": "Get an AI judge verdict",
     "aiJudgeBannerDesc": "Upgrade to Pro for instant AI scoring",
     "unknownFighter": "Fighter",
-    "castVote": "Cast Your Vote",
+    "castVote": "Cast your vote",
     "comment": "Comment (optional)",
     "commentPlaceholder": "What did you notice?",
     "voteCast": "Vote cast!",
@@ -724,7 +724,7 @@
     "copyKey": "Copy Key",
     "keyCopied": "Copied!",
     "obsInstructions": "Paste into OBS → Settings → Stream → Custom…",
-    "watchMyStream": "Watch My Stream",
+    "watchMyStream": "Watch my stream",
     "chatPlaceholder": "Send a message...",
     "clipBtn": "Clip 30s",
     "clipCreated": "Clip saved!",
@@ -1485,7 +1485,10 @@
       "joinAGymTo": "Join a gym to fight for it on this board.",
       "pointsBetweenYour": "points between your",
       "andTheNextOne": "and the next one up.",
-      "member": "member"
+      "member": "member",
+      "findFighters": "Find fighters to follow",
+      "startSquad": "Start a squad",
+      "findGym": "Find your gym"
     },
     "thenVsNow": {
       "thenVsNow": "Then vs now",
@@ -1635,7 +1638,7 @@
       "heart": "Heart",
       "glassJaw": "Glass Jaw",
       "theyReGassed": "They're Gassed",
-      "theyGotHeart": "They Got Heart",
+      "theyGotHeart": "They got heart",
       "commands": "COMMANDS",
       "popTheJab": "Pop the Jab",
       "handsUp": "Hands Up",
@@ -1647,7 +1650,7 @@
       "combos": "COMBOS"
     },
     "tokenPurchaseModal": {
-      "topUpTokens": "Top Up Tokens",
+      "topUpTokens": "Top up tokens",
       "close": "Close",
       "useTokensToTip": "Use tokens to tip streamers, buy emotes, send punch alerts, and gift subscriptions.",
       "popular": "Popular",
@@ -1666,7 +1669,7 @@
     "advertisePage": {
       "campaignLive": "Campaign Live",
       "yourBannerIsNow": "Your banner is now appearing on Victory AI live streams. We've sent a receipt to your email.",
-      "watchLiveStreams": "Watch Live Streams",
+      "watchLiveStreams": "Watch live streams",
       "couldNotStartCheckout": "Could not start checkout — please try again.",
       "goBack": "Go back",
       "advertiseOnVictoryAi": "Advertise on Victory AI",
@@ -1875,7 +1878,7 @@
       "noTrainingPartnerYet": "No training partner yet",
       "createYourAiPartner": "Create your AI partner in the Train section first.",
       "goToTrain": "Go to Train",
-      "createNewEmote": "Create New Emote",
+      "createNewEmote": "Create new emote",
       "reactionType": "Reaction type",
       "emoteName": "Emote name",
       "eGGogohype": "e.g. GOGOHYPE",
@@ -2076,7 +2079,7 @@
       "couldnTSaveThat": "Couldn't save that, check the numbers",
       "couldnTLoadYour": "Couldn't load your Fight Story. Check your connection.",
       "back": "Back",
-      "yourFightStory": "Your Fight Story",
+      "yourFightStory": "Your fight story",
       "everythingYouVeBuilt": "Everything you've built here. Yours to keep.",
       "seasonWrapped": "Season Wrapped",
       "trainingOnVictoryAi": "Training on Victory AI since {{since}}",
@@ -2101,14 +2104,14 @@
       "pleaseCompleteAllFields": "Please complete all fields",
       "isReadyToTrain": "{{name}} is ready to train with you!",
       "failedToCreateTraining": "Failed to create training partner",
-      "createYourAiTraining": "Create Your AI Training Partner",
+      "createYourAiTraining": "Create your AI training partner",
       "aTrainingPartnerNot": "A training partner, not a coach — your AI sparring companion",
       "fighterName": "Fighter Name",
       "giveYourBuddyA": "Give your buddy a name",
       "weightClass": "Weight Class",
       "stance": "Stance",
       "favoritePunch": "Favorite Punch",
-      "chooseFightingStyle": "Choose Fighting Style",
+      "chooseFightingStyle": "Choose fighting style",
       "backToDetails": "← Back to details",
       "choose": "Choose",
       "sStyle": "'s Style",
@@ -2217,7 +2220,7 @@
     "homePage": {
       "live": "LIVE",
       "recent": "Recent",
-      "liveBoxingSession": "Live Boxing Session",
+      "liveBoxingSession": "Live boxing session",
       "watchNow": "Watch Now",
       "replay": "Replay",
       "couldNotPostComment": "Could not post comment",
@@ -2249,7 +2252,7 @@
       "findFighters": "Find Fighters",
       "stanceCheck": "Stance Check",
       "feetShoulderWidthApart": "Feet shoulder-width apart. Lead foot pointed forward, rear foot turned 45°. Weight on the balls of your feet.",
-      "theJabIsKing": "The Jab is King",
+      "theJabIsKing": "The jab is king",
       "yourJabSetsEverything": "Your jab sets everything up. Throw it with your shoulder, not just your arm — rotate and snap.",
       "breatheOut": "Breathe Out",
       "exhaleSharplyOnEvery": "Exhale sharply on every punch. It engages your core and resets your breathing rhythm automatically.",
@@ -2257,7 +2260,7 @@
       "watchTheChestNot": "Watch the chest, not the eyes. The chest telegraphs every punch and you'll see the whole body in peripheral vision.",
       "returnToGuard": "Return to Guard",
       "everyCombinationShouldEnd": "Every combination should end with both hands back at your chin. Punching out then dropping them costs you.",
-      "useYourLegs": "Use Your Legs",
+      "useYourLegs": "Use your legs",
       "powerComesFromThe": "Power comes from the ground up — push off your rear foot on the cross, pivot on your lead foot on the hook.",
       "headMovement": "Head Movement",
       "afterYouPunchMove": "After you punch, move your head. A stationary fighter is an easy target.",
@@ -2296,10 +2299,10 @@
       "unmute": "Unmute",
       "mute": "Mute",
       "goLive": "Go Live",
-      "liveBoxingSession": "Live Boxing Session",
-      "nobodySLiveYet": "Nobody's Live Yet",
+      "liveBoxingSession": "Live boxing session",
+      "nobodySLiveYet": "Nobody's live yet",
       "beTheFirstIn": "Be the first in the gym today.",
-      "goLiveNow": "Go Live Now",
+      "goLiveNow": "Go live now",
       "fantasy": "Fantasy",
       "live2": "live",
       "goLive2": "Go live",
@@ -2411,7 +2414,7 @@
       "lockedInForLife": ", locked in for life",
       "yoursForAsLong": "Yours for as long as you stay subscribed. If you cancel, it's gone for good.",
       "daysFreeThenYour": "{{trialDays}} days free, then your plan renews automatically. Cancel anytime before then and you pay nothing.",
-      "startDayFreeTrial": "Start {{trialDays}}-Day Free Trial",
+      "startDayFreeTrial": "Start {{trialDays}}-day free trial",
       "perYear": "/year",
       "perMonth": "/month",
       "perWeek": "/week",
@@ -2569,7 +2572,7 @@
       "done": "Done",
       "editProfile": "Edit profile",
       "yourBoxing": "Your boxing",
-      "fightStory": "Your Fight Story",
+      "fightStory": "Your fight story",
       "promoterTools": "Fighter & streamer tools",
       "account": "Account",
       "photoSaved": "New photo saved",
@@ -2598,9 +2601,9 @@
       "couldNotScheduleStream": "Could not schedule stream",
       "couldNotRemoveScheduled": "Could not remove scheduled stream",
       "scheduleAStream": "Schedule a Stream",
-      "newScheduledStream": "New Scheduled Stream",
+      "newScheduledStream": "New scheduled stream",
       "streamTitle": "Stream Title",
-      "eGSaturdayMorning": "e.g. Saturday Morning Sparring Session",
+      "eGSaturdayMorning": "e.g. Saturday morning sparring session",
       "dateTime": "Date & Time",
       "category": "Category",
       "any": "Any",
@@ -2761,7 +2764,8 @@
       "createYourFirstEmote": "Create your first emote",
       "s7Days": "7 days",
       "s30Days": "30 days",
-      "allTime": "All time"
+      "allTime": "All time",
+      "goLiveFirst": "Go live for the first time"
     },
     "styleQuizPage": {
       "copiedPasteItAnywhere": "Copied. Paste it anywhere.",
@@ -2833,7 +2837,8 @@
       "couldnTLoadYour": "Couldn't load your workouts",
       "tryAgain": "Try again",
       "yourWorkouts": "Your workouts",
-      "readyToGo": "Ready to go"
+      "readyToGo": "Ready to go",
+      "backToTimer": "Back to the timer"
     },
     "tokenSuccessPage": {
       "confirmingPayment": "Confirming payment…",
@@ -3001,7 +3006,7 @@
     },
     "trendingClipsPage": {
       "viral": "VIRAL",
-      "reactionsAtOnce": "REACTIONS AT ONCE",
+      "reactionsAtOnce": "reactions at once",
       "playVideo": "Play video",
       "pauseVideo": "Pause video",
       "fromStream": "From stream:",
@@ -3016,7 +3021,8 @@
       "loadMoreClips": "Load more clips",
       "hot": "Hot 🔥",
       "rising": "Rising",
-      "allTime": "All Time"
+      "allTime": "All Time",
+      "watchLive": "See who's live"
     },
     "welcomePage": {
       "victoryAi": "Victory AI",
@@ -3315,7 +3321,9 @@
       "keepKey": "Leave empty to keep the saved key",
       "pasteKey": "Paste your stream key",
       "save": "Save",
-      "badUrl": "That doesn't look like a server URL. It should start with rtmp:// or rtmps://"
+      "badUrl": "That doesn't look like a server URL. It should start with rtmp:// or rtmps://",
+      "urlLabel": "Server URL",
+      "keyLabel": "Stream key"
     },
     "teamCards": {
       "yourTeam": "Your team"

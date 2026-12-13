@@ -1005,7 +1005,8 @@
       "createYourFirstEmote": "创建你的第一个表情",
       "s7Days": "7 天",
       "s30Days": "30 天",
-      "allTime": "全部时间"
+      "allTime": "全部时间",
+      "goLiveFirst": "第一次开播"
     },
     "streamCard": {
       "live": "直播中"
@@ -1607,7 +1608,8 @@
       "timer": "计时器",
       "couldnTLoadYour": "无法加载你的训练",
       "yourWorkouts": "你的训练",
-      "readyToGo": "准备就绪"
+      "readyToGo": "准备就绪",
+      "backToTimer": "返回计时器"
     },
     "fightFilm": {
       "fightFilm": "战斗影集",
@@ -2215,7 +2217,8 @@
       "loadMoreClips": "加载更多短片",
       "hot": "热门 🔥",
       "rising": "上升中",
-      "allTime": "全部时间"
+      "allTime": "全部时间",
+      "watchLive": "看看谁在直播"
     },
     "partnerCondition": {
       "rising": "上升中",
@@ -2870,7 +2873,10 @@
       "joinAGymTo": "加入拳馆，在这个榜单上为它而战。",
       "pointsBetweenYour": "积分，介于你的",
       "andTheNextOne": "和上一名之间。",
-      "member": "名成员"
+      "member": "名成员",
+      "findFighters": "找拳手关注",
+      "startSquad": "创建小队",
+      "findGym": "找到你的拳馆"
     },
     "thenVsNow": {
       "thenVsNow": "过去 vs 现在",
@@ -3299,7 +3305,9 @@
       "keepKey": "留空以保留已保存的密钥",
       "pasteKey": "粘贴你的推流密钥",
       "save": "保存",
-      "badUrl": "这看起来不像服务器地址。它应以 rtmp:// 或 rtmps:// 开头"
+      "badUrl": "这看起来不像服务器地址。它应以 rtmp:// 或 rtmps:// 开头",
+      "urlLabel": "服务器地址",
+      "keyLabel": "推流密钥"
     },
     "teamCards": {
       "yourTeam": "你的团队"

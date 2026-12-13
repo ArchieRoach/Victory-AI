@@ -111,7 +111,7 @@ export default function FighterBuddyCreator() {
           </div>
           <div>
             <h1 className="text-lg font-heading font-bold text-victory-text">
-              {tx("ui.fighterBuddyCreator.createYourAiTraining", "Create Your AI Training Partner")}
+              {tx("ui.fighterBuddyCreator.createYourAiTraining", "Create your AI training partner")}
             </h1>
             <p className="text-victory-muted text-sm">
               {tx("ui.fighterBuddyCreator.aTrainingPartnerNot", "A training partner, not a coach — your AI sparring companion")}
@@ -213,7 +213,7 @@ export default function FighterBuddyCreator() {
               className="victory-btn-primary flex items-center justify-center gap-2"
               data-testid="next-step-btn"
             >
-              {tx("ui.fighterBuddyCreator.chooseFightingStyle", "Choose Fighting Style")}
+              {tx("ui.fighterBuddyCreator.chooseFightingStyle", "Choose fighting style")}
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>

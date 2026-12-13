@@ -1005,7 +1005,8 @@
       "createYourFirstEmote": "Crée ton premier emote",
       "s7Days": "7 jours",
       "s30Days": "30 jours",
-      "allTime": "Depuis le début"
+      "allTime": "Depuis le début",
+      "goLiveFirst": "Faire ton premier live"
     },
     "streamCard": {
       "live": "EN DIRECT"
@@ -1607,7 +1608,8 @@
       "timer": "Minuteur",
       "couldnTLoadYour": "Impossible de charger tes entraînements",
       "yourWorkouts": "Tes entraînements",
-      "readyToGo": "Prêt"
+      "readyToGo": "Prêt",
+      "backToTimer": "Retour au minuteur"
     },
     "fightFilm": {
       "fightFilm": "Film de combat",
@@ -2215,7 +2217,8 @@
       "loadMoreClips": "Charger plus de clips",
       "hot": "Chaud 🔥",
       "rising": "En hausse",
-      "allTime": "Depuis toujours"
+      "allTime": "Depuis toujours",
+      "watchLive": "Voir qui est en direct"
     },
     "partnerCondition": {
       "rising": "en hausse",
@@ -2870,7 +2873,10 @@
       "joinAGymTo": "Rejoins une salle pour te battre pour elle dans ce classement.",
       "pointsBetweenYour": "points entre ton",
       "andTheNextOne": "et le suivant.",
-      "member": "membre"
+      "member": "membre",
+      "findFighters": "Trouver des boxeurs à suivre",
+      "startSquad": "Créer une squad",
+      "findGym": "Trouver ta salle"
     },
     "thenVsNow": {
       "thenVsNow": "Avant vs maintenant",
@@ -3299,7 +3305,9 @@
       "keepKey": "Laisse vide pour garder la clé enregistrée",
       "pasteKey": "Colle ta clé de flux",
       "save": "Enregistrer",
-      "badUrl": "Ça ne ressemble pas à une URL de serveur. Elle doit commencer par rtmp:// ou rtmps://"
+      "badUrl": "Ça ne ressemble pas à une URL de serveur. Elle doit commencer par rtmp:// ou rtmps://",
+      "urlLabel": "URL du serveur",
+      "keyLabel": "Clé de stream"
     },
     "teamCards": {
       "yourTeam": "Ton équipe"

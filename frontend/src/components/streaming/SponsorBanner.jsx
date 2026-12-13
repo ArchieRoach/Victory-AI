@@ -60,9 +60,9 @@ export function SponsorBanner({ className = "", simulateAd = false }) {
     <>
       {/* Mid-roll countdown */}
       {midRollCountdown !== null && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-orange-900/95 border border-orange-500/50 text-orange-200 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold backdrop-blur-sm">
-          <Clock className="w-4 h-4 text-orange-400" />
-          <span>{tx("ui.sponsorBanner.adBreakIn", "Ad break in")} <strong className="text-orange-300 font-mono">{midRollCountdown}s</strong></span>
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-victory-card-highlight border border-victory-border text-victory-orange px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold backdrop-blur-sm">
+          <Clock className="w-4 h-4 text-victory-orange" />
+          <span>{tx("ui.sponsorBanner.adBreakIn", "Ad break in")} <strong className="text-victory-orange font-mono">{midRollCountdown}s</strong></span>
         </div>
       )}
 

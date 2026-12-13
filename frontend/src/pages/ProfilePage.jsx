@@ -665,7 +665,7 @@ export default function ProfilePage() {
                   {extendedForm.titles.map((title, i) => (
                     <span key={i} className="flex items-center gap-1.5 bg-victory-card-highlight text-victory-lime text-xs font-medium px-3 py-1 rounded-full">
                       {title}
-                      <button onClick={() => removeTitle(i)} className="touch-target -m-2 flex items-center justify-center hover:text-red-400 transition-colors rounded-full" aria-label={tx("ui.profilePage.removeTitle", "Remove title")}>
+                      <button onClick={() => removeTitle(i)} className="touch-target -m-2 flex items-center justify-center hover:text-victory-danger transition-colors rounded-full" aria-label={tx("ui.profilePage.removeTitle", "Remove title")}>
                         <X className="w-3 h-3" />
                       </button>
                     </span>
@@ -740,7 +740,7 @@ export default function ProfilePage() {
                       belt.tier === "diamond" ? "bg-blue-400/15 border-blue-400/40 text-blue-300" :
                       belt.tier === "gold" ? "bg-amber-500/15 border-amber-400/40 text-amber-300" :
                       belt.tier === "silver" ? "bg-slate-400/15 border-slate-400/40 text-slate-200" :
-                                               "bg-orange-700/15 border-orange-600/30 text-orange-300"
+                                               "bg-victory-card-highlight border-victory-border text-victory-orange"
                     }`}>
                       <span>{belt.emoji}</span>
                       {belt.name}
@@ -853,7 +853,7 @@ export default function ProfilePage() {
             instead of fifteen same-looking buttons in a row. */}
         <MenuGroup title={tx("ui.profilePage.yourBoxing", "Your boxing")} items={[
           { icon: CalendarDays, label: tx("ui.profilePage.myBoxingRecordFights", "My boxing: record, fights & camp"), to: "/camp" },
-          user?.user_id && { icon: Trophy, label: tx("ui.profilePage.fightStory", "Your Fight Story"), to: "/fight-story", testId: "fight-story-link" },
+          user?.user_id && { icon: Trophy, label: tx("ui.profilePage.fightStory", "Your fight story"), to: "/fight-story", testId: "fight-story-link" },
           { icon: Users, label: t("squads.title"), to: "/squads" },
           { icon: GraduationCap, label: t("schools.title"), to: "/schools" },
           { icon: QrCode, label: tx("ui.profilePage.inviteFriends", "Invite friends"), to: "/invite", testId: "profile-invite" },

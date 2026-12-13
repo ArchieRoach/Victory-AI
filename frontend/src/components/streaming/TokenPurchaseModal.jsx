@@ -26,7 +26,7 @@ function TokenStorePrompt({ onClose }) {
         <div className="flex items-center justify-between px-5 py-4 border-b border-victory-border">
           <div className="flex items-center gap-2">
             <Zap className="w-5 h-5 text-victory-lime" />
-            <h2 className="font-heading font-extrabold text-victory-text text-lg">{tx("ui.tokenPurchaseModal.topUpTokens", "Top Up Tokens")}</h2>
+            <h2 className="font-heading font-extrabold text-victory-text text-lg">{tx("ui.tokenPurchaseModal.topUpTokens", "Top up tokens")}</h2>
           </div>
           <button onClick={onClose} aria-label={tx("ui.tokenPurchaseModal.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target">
             <X className="w-5 h-5 text-victory-muted hover:text-victory-text" />

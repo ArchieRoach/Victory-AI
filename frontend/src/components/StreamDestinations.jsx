@@ -82,7 +82,8 @@ export function StreamDestinations() {
               title={d.name} description={d.key_hint ? tx("ui.streamDestinations.keySaved", "Key saved ({{hint}})", { hint: d.key_hint }) : HELP[d.platform]} />
             {value(d, "enabled") && (
               <>
-                <input value={value(d, "url")} onChange={(e) => set(d.platform, "url", e.target.value)} inputMode="url" autoCapitalize="none" autoCorrect="off"
+                <label htmlFor={`dest-url-${d.platform}`} className="block text-victory-muted text-xs">{tx("ui.streamDestinations.urlLabel", "Server URL")}</label>
+                <input id={`dest-url-${d.platform}`} value={value(d, "url")} onChange={(e) => set(d.platform, "url", e.target.value)} inputMode="url" autoCapitalize="none" autoCorrect="off"
                   onBlur={() => setTouched((t) => ({ ...t, [d.platform]: true }))}
                   aria-invalid={touched[d.platform] && urlError(d) ? "true" : undefined}
                   aria-describedby={touched[d.platform] && urlError(d) ? `dest-err-${d.platform}` : undefined}
@@ -91,7 +92,8 @@ export function StreamDestinations() {
                 {touched[d.platform] && urlError(d) && (
                   <p id={`dest-err-${d.platform}`} role="alert" className="field-error">{urlError(d)}</p>
                 )}
-                <input value={value(d, "stream_key")} onChange={(e) => set(d.platform, "stream_key", e.target.value)} type="password" autoCapitalize="none" autoCorrect="off" autoComplete="off"
+                <label htmlFor={`dest-key-${d.platform}`} className="block text-victory-muted text-xs">{tx("ui.streamDestinations.keyLabel", "Stream key")}</label>
+                <input id={`dest-key-${d.platform}`} value={value(d, "stream_key")} onChange={(e) => set(d.platform, "stream_key", e.target.value)} type="password" autoCapitalize="none" autoCorrect="off" autoComplete="off"
                   placeholder={d.key_hint ? tx("ui.streamDestinations.keepKey", "Leave empty to keep the saved key") : tx("ui.streamDestinations.pasteKey", "Paste your stream key")}
                   className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight px-3 text-sm text-victory-text" />
                 {d.key_hint && <p className="text-victory-muted text-[11px]">{HELP[d.platform]}</p>}

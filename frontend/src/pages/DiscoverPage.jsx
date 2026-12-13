@@ -26,8 +26,8 @@ const SORTS    = [
 ];
 
 const STANCE_COLORS = {
-  Orthodox: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-  Southpaw: "bg-orange-500/10 text-orange-400 border-orange-500/20",
+  Orthodox: "bg-victory-card-highlight text-victory-teal border-victory-border",
+  Southpaw: "bg-victory-card-highlight text-victory-orange border-victory-border",
   Switch:   "bg-violet-500/10 text-violet-400 border-violet-500/20",
 };
 
@@ -78,7 +78,7 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
           </div>
         )}
         {fighter.is_live && (
-          <span className="absolute -bottom-1 -right-1 flex items-center gap-0.5 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md leading-none">
+          <span className="absolute -bottom-1 -right-1 flex items-center gap-0.5 bg-victory-danger text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md leading-none">
             <Radio className="w-2 h-2" /> {tx("ui.discoverPage.live", "LIVE")}
           </span>
         )}
@@ -113,7 +113,7 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
             <span className="font-mono">
               <span className="text-victory-lime font-bold">{record}W</span>
               {" "}
-              <span className="text-red-400">{losses}L</span>
+              <span className="text-victory-danger">{losses}L</span>
             </span>
           )}
           <span className="flex items-center gap-1">
@@ -136,7 +136,7 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
         onClick={handleFollow}
         className={`flex-shrink-0 touch-target px-3 flex items-center justify-center rounded-xl text-xs font-bold border transition-colors disabled:opacity-50 ${
           following
-            ? "border-victory-border text-victory-muted hover:border-red-500/40 hover:text-red-400"
+            ? "border-victory-border text-victory-muted hover:border-victory-danger hover:text-victory-danger"
             : "border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
         }`}
       >
@@ -315,7 +315,7 @@ export default function DiscoverPage() {
             {activeFilters.length > 0 && (
               <button
                 onClick={() => { setWeightClass("All"); setStance("All"); }}
-                className="text-red-400 text-xs touch-target flex items-center hover:text-red-300"
+                className="text-victory-danger text-xs touch-target flex items-center hover:text-victory-danger"
               >
                 {tx("ui.discoverPage.clearFilters", "Clear filters")}
               </button>

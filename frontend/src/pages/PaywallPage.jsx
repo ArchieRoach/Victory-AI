@@ -442,8 +442,8 @@ export default function PaywallPage() {
                 <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
               ) : (
                 native
-                  ? (trialDays ? tx("ui.paywallPage.startDayFreeTrial", "Start {{trialDays}}-Day Free Trial", { trialDays }) : tx("ui.paywallPage.subscribe", "Subscribe"))
-                  : founder ? tx("ui.paywallPage.startDayFreeTrial", "Start {{trialDays}}-Day Free Trial", { trialDays }) : t("paywall.cta")
+                  ? (trialDays ? tx("ui.paywallPage.startDayFreeTrial", "Start {{trialDays}}-day free trial", { trialDays }) : tx("ui.paywallPage.subscribe", "Subscribe"))
+                  : founder ? tx("ui.paywallPage.startDayFreeTrial", "Start {{trialDays}}-day free trial", { trialDays }) : t("paywall.cta")
               )}
             </button>
 

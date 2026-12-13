@@ -6,6 +6,7 @@ import { API } from "@/App";
 import { rankHeadline, resetCountdown } from "@/lib/progression";
 import { BragButton } from "./BragButton";
 import { tx } from "@/i18n/tx";
+import { Link } from "react-router-dom";
 
 // Goal: a board that motivates the middle of the pack, not just the top ten.
 // Psychology: competition works with even matchups, rivals you care about and a fresh start;
@@ -77,6 +78,7 @@ export function RankBoard() {
           </div>
           <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.rankBoard.noRivalsYet", "No rivals yet")}</p>
           <p className="text-victory-muted text-sm">{tx("ui.rankBoard.followFightersOrJoin", "Follow fighters or join a squad, and they'll show up here. Beating people you know hits different.")}</p>
+          <Link to="/discover" className="victory-btn-primary w-auto px-6 mt-4 inline-flex items-center justify-center">{tx("ui.rankBoard.findFighters", "Find fighters to follow")}</Link>
         </div>
       ) : (
         <>
@@ -123,6 +125,9 @@ export function GroupBoard() {
           </div>
           <p className="text-victory-text font-bold text-lg mb-1">{kind === "squad" ? tx("ui.rankBoard.noSquadYet", "No squad yet") : tx("ui.rankBoard.noGymYet", "No gym yet")}</p>
           <p className="text-victory-muted text-sm">{kind === "squad" ? tx("ui.rankBoard.startASquadAnd", "Start a squad and climb together.") : tx("ui.rankBoard.joinAGymTo", "Join a gym to fight for it on this board.")}</p>
+          <Link to={kind === "squad" ? "/squads" : "/gyms"} className="victory-btn-primary w-auto px-6 mt-4 inline-flex items-center justify-center">
+            {kind === "squad" ? tx("ui.rankBoard.startSquad", "Start a squad") : tx("ui.rankBoard.findGym", "Find your gym")}
+          </Link>
         </div>
       ) : (
         <>

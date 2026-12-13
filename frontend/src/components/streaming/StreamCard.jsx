@@ -186,8 +186,8 @@ export function StreamCard({ stream }) {
           <span
             className={`text-[10px] font-semibold px-2 py-0.5 rounded flex-shrink-0 mt-0.5 ${
               stream.category === "Professional"
-                ? "bg-yellow-500/20 text-yellow-400"
-                : "bg-blue-500/20 text-blue-400"
+                ? "bg-victory-card-highlight text-victory-lime"
+                : "bg-victory-card-highlight text-victory-teal"
             }`}
           >
             {stream.category}

@@ -1236,12 +1236,12 @@ export default function TrainPage() {
                   onClick={() => setSessionMode("public")}
                   className={`relative flex flex-col items-start gap-2 p-4 rounded-2xl border-2 text-left transition-all ${
                     sessionMode === "public"
-                      ? "border-red-500 bg-red-500/10 ring-1 ring-red-500/30"
-                      : "border-victory-border bg-victory-card hover:border-red-500/30"
+                      ? "border-victory-danger bg-victory-card-highlight ring-1 ring-victory-danger"
+                      : "border-victory-border bg-victory-card hover:border-victory-danger"
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    sessionMode === "public" ? "bg-red-500" : "bg-victory-border/50"
+                    sessionMode === "public" ? "bg-victory-danger" : "bg-victory-border/50"
                   }`}>
                     <Radio className={`w-5 h-5 ${sessionMode === "public" ? "text-white" : "text-victory-muted"}`} />
                   </div>
@@ -1254,14 +1254,14 @@ export default function TrainPage() {
                     </p>
                   </div>
                   {sessionMode === "public" && (
-                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-victory-danger animate-pulse" />
                   )}
                 </button>
               </div>
 
               {/* Mode description */}
               {sessionMode === "public" && (
-                <p className="mt-3 text-sm text-red-400/80 text-center">
+                <p className="mt-3 text-sm text-victory-danger/80 text-center">
                   {tx("ui.trainPage.tappingStartWillOpen", "Tapping Start will open the Go Live screen.")}
                 </p>
               )}
@@ -1424,7 +1424,7 @@ export default function TrainPage() {
                 </button>
                 {!isResting && recordVideo && (
                   <span className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-md">
-                    <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
+                    <span className="w-1.5 h-1.5 bg-victory-danger rounded-full animate-pulse" />
                     {t("train.recording")}
                   </span>
                 )}
@@ -1615,7 +1615,7 @@ export default function TrainPage() {
                     // that's the line still fresh in the fighter's head at the bell.
                     <div className="space-y-3">
                       <div className="flex items-start gap-2">
-                        <Zap className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                        <Zap className="w-4 h-4 text-victory-orange mt-0.5 flex-shrink-0" />
                         <p className="text-victory-text text-sm">{feedback.what_to_tighten}</p>
                       </div>
                       <div className="flex items-start gap-2">
