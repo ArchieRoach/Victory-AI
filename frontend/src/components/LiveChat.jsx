@@ -38,7 +38,7 @@ function TipMessage({ msg }) {
       <span className="text-lg flex-shrink-0">{msg.punch_emoji || "⚡"}</span>
       <div className="min-w-0">
         <span className="text-victory-lime text-xs font-extrabold">{msg.user_name}</span>
-        <span className="text-victory-muted text-xs ml-1.5 font-mono">+{msg.amount?.toLocaleString()} {tx("ui.liveChat.tokens", "tokens")}</span>
+        <span className="text-victory-muted text-xs ml-1.5"><span className="font-mono">+{msg.amount?.toLocaleString()}</span> {tx("ui.liveChat.tokens", "tokens")}</span>
         {msg.message && <p className="text-victory-text text-xs mt-0.5 break-words">"{msg.message}"</p>}
         {msg.punch_action && <p className="text-victory-lime text-[10px] mt-0.5 opacity-70">{msg.punch_action}</p>}
       </div>

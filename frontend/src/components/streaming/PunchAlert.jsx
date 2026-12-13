@@ -110,7 +110,7 @@ function TipBanner({ event, onDone }) {
           <span className="text-6xl animate-bounce-slow">🏆</span>
           <p className={`font-heading font-extrabold text-3xl ${tier.text} text-center`}>{tx("ui.punchAlert.titleShot", "TITLE SHOT!")}</p>
           <p className="text-white/90 font-bold text-base text-center">{event.user_name}</p>
-          <p className={`font-mono font-extrabold text-2xl ${tier.text}`}>{event.amount?.toLocaleString()} {tx("ui.punchAlert.tokens", "tokens")}</p>
+          <p className={`font-heading font-extrabold text-2xl ${tier.text}`}><span className="font-mono">{event.amount?.toLocaleString()}</span> {tx("ui.punchAlert.tokens", "tokens")}</p>
           {event.message && <p className="text-white/80 text-sm text-center">"{event.message}"</p>}
         </div>
       </div>

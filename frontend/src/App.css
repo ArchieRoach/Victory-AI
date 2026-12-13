@@ -6,7 +6,7 @@
 
 /* Timer large display */
 .timer-display {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Switzer", "Inter", system-ui, sans-serif;
   font-weight: 800;
   font-size: clamp(6rem, 20vw, 12rem);
   line-height: 1;
@@ -15,13 +15,13 @@
 
 /* Radar chart center score */
 .radar-center-score {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Switzer", "Inter", system-ui, sans-serif;
   font-weight: 800;
 }
 
 /* Score value display */
 .score-value {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Switzer", "Inter", system-ui, sans-serif;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
