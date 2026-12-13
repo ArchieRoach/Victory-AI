@@ -91,9 +91,9 @@ export const BottomNav = () => {
             >
               <div className="flex items-center justify-center w-10 h-7">
                 <Icon className="w-5 h-5" strokeWidth={isActive ? 2.5 : 2} fill={isActive ? "currentColor" : "none"} fillOpacity={isActive ? 0.25 : 0}
-                  style={isActive ? { filter: "drop-shadow(0 0 6px rgb(var(--victory-lime) / 0.6))" } : undefined} />
+                  />
               </div>
-              <span className={`text-[10px] leading-none ${isActive ? "font-bold" : "font-medium"}`}>
+              <span className={`bold-reserve text-[10px] leading-none ${isActive ? "font-bold" : "font-medium"}`} data-text={item.label}>
                 {item.label}
               </span>
             </NavLink>

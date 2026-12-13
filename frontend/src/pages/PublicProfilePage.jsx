@@ -450,7 +450,7 @@ export function ScheduleTab({ userId, isOwn, onScheduleChange, weightUnit = "kg"
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <p className="text-victory-text font-bold text-sm leading-tight truncate">{item.title}</p>
+                  <p className="text-victory-text font-bold text-sm leading-tight line-clamp-2 break-words" title={item.title}>{item.title}</p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
                     {item.category && (
                       <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md ${

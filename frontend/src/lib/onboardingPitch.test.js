@@ -4,7 +4,7 @@ import { verbalCue, withCue, VERBAL_CUES } from "./verbalCues";
 test("label reflects their own goal and what held them back, as a question", () => {
   const l = labelLines({ primary_goal: "Get fitter", biggest_frustration: "footwork" });
   expect(l.reflect).toBe("So it sounds like you want to get fitter, and footwork that gets sloppy has been getting in the way. Does that sound about right?");
-  expect(l.notYourFault).toMatch(/^That's not on you/);
+  expect(l.notYourFault).toMatch(/^That’s not on you/);
 });
 
 test("old or missing goals still read naturally", () => {

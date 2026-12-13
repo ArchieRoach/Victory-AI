@@ -177,7 +177,7 @@ export function StreamCard({ stream }) {
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className="text-victory-text font-semibold text-sm truncate leading-tight">{stream.title}</p>
+          <p className="text-victory-text font-semibold text-sm line-clamp-2 break-words leading-tight" title={stream.title}>{stream.title}</p>
           <p className="text-victory-muted text-xs truncate mt-0.5">{name}</p>
         </div>
 

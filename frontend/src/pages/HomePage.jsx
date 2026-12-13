@@ -132,7 +132,7 @@ function LiveStreamFeedCard({ stream }) {
           </div>
         )}
         <div className="flex-1 min-w-0">
-          <p className="text-victory-text font-semibold text-sm truncate">{stream.title || tx("ui.homePage.liveBoxingSession", "Live boxing session")}</p>
+          <p className="text-victory-text font-semibold text-sm line-clamp-2 break-words">{stream.title || tx("ui.homePage.liveBoxingSession", "Live boxing session")}</p>
           <p className="text-victory-muted text-xs truncate">{name}</p>
         </div>
         <span className={`flex-shrink-0 text-xs font-bold px-2.5 py-1 rounded ${

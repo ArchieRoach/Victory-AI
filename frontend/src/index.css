@@ -547,3 +547,22 @@ details[open]::details-content { block-size: auto; }
   [aria-invalid="true"], .step-in-forward, .step-in-back { animation: none; }
   details::details-content { transition: none; }
 }
+
+/* Niche typography hacks (DESIGN.md §2): */
+/* Underline offset: links underline below the letters' tails, not through them. */
+a, .underline { text-underline-offset: 0.2em; text-decoration-thickness: from-font; }
+/* Superscript spacing: ¹ ² and footnote marks don't push the line apart. */
+sup, sub { line-height: 0; }
+/* Text-box trim: button and pill labels sit in the true optical middle (cap height to baseline).
+   Browsers without it just ignore it. */
+.victory-btn-primary, .victory-btn-secondary, .victory-btn-ghost, .filter-pill { text-box: trim-both cap alphabetic; }
+/* Auto hyphenation: long words (German, Polish, Russian) break cleanly in narrow cards instead
+   of overflowing. Body text only, never headings or buttons. */
+p, li { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+/* Fluid type: page titles grow a little on bigger screens instead of jumping at breakpoints. */
+h1.text-2xl { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem); }
+h1.text-xl { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem); }
+/* Reserved bold width: a label that turns bold when selected keeps the width of its bold self all
+   the time, so nothing next to it shifts. Use with data-text="<same label>". */
+.bold-reserve { display: inline-flex; flex-direction: column; align-items: center; }
+.bold-reserve::after { content: attr(data-text); font-weight: 700; height: 0; visibility: hidden; overflow: hidden; user-select: none; pointer-events: none; }
