@@ -4,6 +4,7 @@ Full-stack boxing-training + live-streaming app. See `HANDOFF.md` for current br
 
 > **UI rule**: Read `DESIGN.md` before writing any frontend code. All colors, typography, components, and patterns are defined there. Never use generic Tailwind colors or write UI without following the Victory AI design system.
 > **Colour rule**: light and dark palettes live only in `frontend/src/theme/theme.js`; `useColorScheme()` follows the phone setting live. Never add per-screen light/dark code or hex colours.
+> **Design laws rule** (DESIGN.md §15): check each screen against the 20 laws. Above all: one lime primary per screen (Von Restorff), end on the peak, and chunk it.
 > **Shape & glass rule** (DESIGN.md §13): corners are concentric (inner = outer − padding, automatic inside cards/glass); glass is `GlassView` from `"expo-glass-effect"` (web build of Expo's API); first-run help is a `CoachMark`, one at a time.
 > **Language rule**: every screen word goes through `tx("ui.<screen>.<key>", "English")` (or `t()`), then `node frontend/scripts/i18n-sync.js` and translate the lines it lists into all 10 languages. Guarded by `frontend/src/i18n/locales.test.js`.
 > **Words rule**: friend groups are always a **squad** ("your squad", "squad mission"), never "crew". Code names like `crew_feed` stay as they are.

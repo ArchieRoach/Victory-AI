@@ -17,7 +17,7 @@ import { useAuth } from "@/App";
 const canRender = () => typeof window !== "undefined" && !!window.MediaRecorder
   && typeof HTMLCanvasElement !== "undefined" && !!HTMLCanvasElement.prototype.captureStream;
 
-export function ShareRound({ sessionId, score }) {
+export function ShareRound({ sessionId, score, primary = true }) {
   const { user } = useAuth();
   const stance = user?.stance;
   const clip = bestRoundClip(sessionId);
@@ -72,7 +72,7 @@ export function ShareRound({ sessionId, score }) {
 
   return (
     <>
-      <button type="button" onClick={start} className="victory-btn-primary w-full flex items-center justify-center gap-2" data-testid="share-round">
+      <button type="button" onClick={start} className={`${primary ? "victory-btn-primary" : "victory-btn-secondary"} w-full flex items-center justify-center gap-2`} data-testid="share-round">
         <Share2 className="w-5 h-5" /> {tx("ui.shareRound.button", "Share your round")}
       </button>
       {open && (

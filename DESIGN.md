@@ -545,3 +545,31 @@ Things that make a screen look machine-made. Don't use them:
   means not fake (real money, a real photo of the item).
 - Dots as decoration between words in titles. A `·` may separate facts in a small meta line.
 - Made-up stats, cream backgrounds, display serifs, blurry glows, dithering: never.
+
+
+## 15. Design laws (check every screen against these)
+
+How each law shows up in Victory AI, so new screens keep it. Honesty and the under-18 privacy defaults always win.
+
+| Law | In this app |
+|---|---|
+| Aesthetic-usability | Good-looking feels easier: one design system, no slop (§14) |
+| Proximity | Things that belong together sit together; space separates groups, not lines |
+| Von Restorff | **One** lime primary button per screen. Everything else is secondary or ghost. After a big win it's Share; otherwise the next session |
+| Zeigarnik | Open loops stay visible: "0 of 3 done" dots, the week card |
+| Tesler's law | The app holds the complexity: drafts survive a lock screen, last round setup is remembered |
+| Prägnanz | Simple shapes: rings, bars and dots, never busy charts |
+| Serial position | What matters most goes first or last: Team first and Profile last in the nav; the win first and the peak last on results |
+| Progressive disclosure | Features unlock one at a time after real sessions (`FEATURE_UNLOCKS`) |
+| Common region | A card groups one idea; no boxes inside boxes |
+| Goal gradient | Bars start with real credit (sign-up) and fill from where you were |
+| Similarity | Same job, same look: every primary, secondary and ghost button comes from the shared classes |
+| Recognition over recall | Show choices, don't ask people to remember: chips for days, faces to pick, combos called out live |
+| Pareto | Training is the 20% that matters: it stays one tap away (Fight tab, Train again) |
+| Occam's razor | Remove before adding: no step, word or icon without a job |
+| Parkinson's law | Short time boxes: 4 onboarding questions, 3-minute rounds, a 0.9s hold to commit |
+| Uniform connectedness | Linked things look linked: a label and its field, the dots and the week they count |
+| Paradox of the active user | People skip instructions, so help is inline: one CoachMark at a time, a why-line under each question |
+| Cognitive load | Chunk it: 3 rings instead of 16 rows, up to 3 fixes, "See who's live" instead of a list of options |
+| Default effect | Good defaults: 3 days, matched coach, annual when behaviour says so |
+| Peak-end rule | End on the best real moment: the results peak, then one next step |
