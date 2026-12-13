@@ -10,6 +10,11 @@ export const SPRING = {
   default: { damping: 1, response: 0.35 },
   sheet: { damping: 0.8, response: 0.3 },
   move: { damping: 1, response: 0.4 },
+  // Results count-ups and ring draws: unhurried, no bounce, so the number lands and stays.
+  reveal: { damping: 1, response: 0.9 },
+  // A stamp landing on a real win: lands big and overshoots once (the only bounce not
+  // earned by a flick, kept for moments that deserve weight).
+  stamp: { damping: 0.55, response: 0.35 },
 };
 
 const STEP = 1 / 240; // seconds per integration step: stable for any frame rate

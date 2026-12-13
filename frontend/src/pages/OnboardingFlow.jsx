@@ -16,6 +16,8 @@ import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
 import { haptic } from "@/lib/haptics";
+import { useReveal } from "@/lib/useReveal";
+import { SPRING } from "@/lib/motion";
 import { CoachPicker } from "@/components/CoachPicker";
 import { suggestedFightCoach } from "@/lib/coachMatch";
 
@@ -607,6 +609,8 @@ const CommitHold = ({ days, partnerName, onDone }) => {
   const [done, setDone] = useState(false);
   const frame = useRef(null);
   const start = useRef(0);
+  // Shape morph: the filled bar becomes a tick that lands with one overshoot.
+  const tickScale = useReveal({ start: done, config: SPRING.stamp });
   const stop = () => {
     cancelAnimationFrame(frame.current);
     if (!done) setProgress(0);
@@ -637,7 +641,9 @@ const CommitHold = ({ days, partnerName, onDone }) => {
       className="relative w-full overflow-hidden rounded-xl min-h-[56px] bg-victory-card-highlight select-none touch-none">
       <span className="absolute inset-y-0 left-0 bg-victory-lime" style={{ width: `${progress * 100}%` }} />
       <span className={`relative font-heading font-bold ${progress > 0.5 ? "text-victory-bg" : "text-victory-text"}`}>
-        {done ? tx("ui.onboardingFlow.commitDone", "Committed")
+        {done ? <span className="inline-flex items-center gap-2">
+            <Check className="w-5 h-5" style={{ transform: `scale(${tickScale})` }} aria-hidden="true" />
+            {tx("ui.onboardingFlow.commitDone", "Committed")}</span>
           : progress > 0 ? tx("ui.onboardingFlow.commitHolding", "Keep holding…")
           : tx("ui.onboardingFlow.commitHold", "Hold to commit")}
       </span>
