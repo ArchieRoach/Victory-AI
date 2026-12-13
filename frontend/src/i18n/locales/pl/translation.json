@@ -2760,7 +2760,8 @@
       "workingOn": "· praca nad",
       "nudgeMe": "Przypomnij mi",
       "whenToNudgeYou": "Kiedy ci przypomnieć",
-      "never": "Nigdy"
+      "never": "Nigdy",
+      "newWeek": "Nowy tydzień, czysta karta"
     },
     "newcomerCards": {
       "thanksTheyLlKnow": "Dzięki. Będą wiedzieć, że pomogło.",
@@ -2847,7 +2848,8 @@
       "appleCharges": "Płatność pobiera się z Twojego Apple ID i odnawia, chyba że anulujesz co najmniej 24 godziny przed końcem okresu.",
       "subscribe": "Subskrybuj",
       "planReadyDays": "{{name}} ma gotowy Twój {{days}}-dniowy plan, by {{goal}}",
-      "planReady": "{{name}} ma gotowy Twój plan, by {{goal}}"
+      "planReady": "{{name}} ma gotowy Twój plan, by {{goal}}",
+      "saveVsMonthly": "Oszczędzasz {{pct}}%"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Nie udało się wczytać rankingów. Sprawdź połączenie.",
@@ -3614,7 +3616,8 @@
         "punchesLine": "Każdy się liczy. Do następnej rundy.",
         "done": "Trening zrobiony",
         "doneLine": "Przyjście to już wygrana. Do następnej rundy.",
-        "pbLine": "{{name}}: {{value}} (wcześniej {{prev}})"
+        "pbLine": "{{name}}: {{value}} (wcześniej {{prev}})",
+        "identity": "Jesteś: {{name}}"
       },
       "todaysWin": "Dzisiejszy sukces",
       "fixNextFor": "Popraw teraz · {{goal}}",
@@ -3655,7 +3658,8 @@
       "retryFailed": "Nie udało się ponownie uruchomić oceny. Spróbuj za minutę.",
       "compareLine": "Obejrzyj tę rundę obok rundy zawodowca.",
       "saveFailed": "Nie udało się jeszcze zapisać treningu: sygnał zniknął.",
-      "savingInline": "Zapisuję trening…"
+      "savingInline": "Zapisuję trening…",
+      "identityAgain": "Znów {{name}}: już {{count}} razy"
     },
     "team": {
       "scRole": "Trener przygotowania",

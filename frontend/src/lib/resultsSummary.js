@@ -122,6 +122,8 @@ export function peakMoment({ rewards = {}, newBelts = [], scoreDiff = null, stre
   const unlocked = rewards?.unlocked_features?.[0];
   if (unlocked) return { kind: "unlock", title: tx("ui.results.peak.unlock", "Unlocked: {{name}}", { name: unlocked.name }), line: unlocked.line || "" };
   if (newBelts?.length) return { kind: "belt", title: tx("ui.results.peak.belt", "New belt earned!"), line: tx("ui.results.peak.beltLine", "It's on your profile now.") };
+  // Identity-based habits: a new trait, earned from this session's evidence, is a real peak.
+  if (rewards?.identity?.count === 1) return { kind: "identity", title: tx("ui.results.peak.identity", "You're {{name}}", { name: rewards.identity.name }), line: rewards.identity.statement || rewards.identity.evidence || "" };
   if (rewards?.status?.leveled_up) return { kind: "level", title: tx("ui.results.peak.level", "Level {{level}}!", { level: rewards.status.level }), line: tx("ui.results.peak.levelLine", "Your status went up, and it never goes down.") };
   // Records are for training effort only (most rounds, longest session), never technique scores.
   const best = (rewards?.training_bests || [])[0];

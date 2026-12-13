@@ -29,6 +29,16 @@ const StepDots = ({ step }) => (
 );
 
 
+
+// Price anchoring, real numbers only: the yearly price next to twelve months of monthly,
+// from the store's own prices. Shown only when there's an actual saving.
+const saving = (plans) => {
+  const y = plans.find((p) => p.plan === "annual"), m = plans.find((p) => p.plan === "monthly");
+  if (!y?.price || !m?.price) return 0;
+  const pct = Math.round((1 - y.price / (m.price * 12)) * 100);
+  return pct >= 5 ? pct : 0;
+};
+
 function StorePlanList({ plans, selected, onSelect }) {
   if (!plans) {
     return <div className="space-y-3 mb-5">{[0, 1].map((i) => <div key={i} className="h-20 rounded-2xl skeleton-shimmer" />)}</div>;
@@ -46,7 +56,7 @@ function StorePlanList({ plans, selected, onSelect }) {
             className={`w-full p-4 rounded-2xl border text-left relative transition-colors ${on ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"}`}>
             {i === 0 && p.plan === "annual" && plans.length > 1 && (
               <span className="absolute -top-2 right-4 bg-victory-lime text-victory-bg text-xs font-semibold px-2 py-0.5 rounded-md">
-                {tx("ui.paywallPage.bestValue", "Best value")}
+                {saving(plans) ? tx("ui.paywallPage.saveVsMonthly", "Save {{pct}}%", { pct: saving(plans) }) : tx("ui.paywallPage.bestValue", "Best value")}
               </span>
             )}
             <div className="flex items-center justify-between gap-3">

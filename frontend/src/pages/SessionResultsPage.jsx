@@ -8,6 +8,8 @@ import { Confetti } from "@/components/Confetti";
 import { BeltCelebration } from "@/components/BeltCelebration";
 import { ArrowUp, ArrowDown, Share2, Home, Target, Swords, Shield, Footprints, Check, Trophy, Columns2, ChevronRight } from "lucide-react";
 import { LevelBar } from "@/components/LevelBar";
+import { CornerSurprise } from "@/components/progress/CornerSurprise";
+import { BookNextRound } from "@/components/BookNextRound";
 import { fixNext, todaysWin, peakMoment } from "@/lib/resultsSummary";
 import { normaliseGoal, goalLabel } from "@/lib/goals";
 import { ScoreComing } from "@/components/ScoreComing";
@@ -27,7 +29,7 @@ import { haptic } from "@/lib/haptics";
 // Design: rings draw and numbers count up to the real score (springs, no bounce); real wins
 //   (boss, unlock, belt, level, PB, callout) stamp in with one overshoot, a short shake and a
 //   haptic on the same frame. Reduced motion shows the final state at once.
-const BIG_WINS = new Set(["boss", "unlock", "belt", "level", "pb", "callout"]);
+const BIG_WINS = new Set(["boss", "unlock", "identity", "belt", "level", "pb", "callout"]);
 
 function ScoreRing({ score }) {
   const p = Math.min(1, useReveal({ delay: 150 }));
@@ -600,6 +602,9 @@ export default function SessionResultsPage() {
           </button>
         )}
 
+        {/* Variable reward: an earned surprise box, opened by a tap (odds one tap away). */}
+        <CornerSurprise surprise={session.rewards?.surprise} />
+
         {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar. */}
         <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 ${
           peak.kind === "done" ? "" : "border-victory-border bg-victory-card-highlight"}`} data-testid="peak-moment">
@@ -608,6 +613,12 @@ export default function SessionResultsPage() {
             <p className="font-heading font-extrabold text-2xl text-victory-text">{peak.title}</p>
           </PeakStamp>
           {peak.line && <p className="text-victory-muted text-sm">{peak.line}</p>}
+          {/* Identity-based habits: every session that shows a trait again says so, with the real count. */}
+          {session.rewards?.identity && peak.kind !== "identity" && (
+            <p className="text-victory-text text-sm pt-1" data-testid="identity-line">
+              {tx("ui.results.identityAgain", "{{name}} again: {{count}} times now", { name: session.rewards.identity.name, count: session.rewards.identity.count })}
+            </p>
+          )}
           {level && <LevelBar level={level} />}
           {/* Share straight after the win (the invite rule): the round's own clip, ready for Reels. */}
           <div className="pt-3"><ShareRound sessionId={session.session_id} score={isScored ? session.overall_score : null} /></div>
@@ -617,6 +628,10 @@ export default function SessionResultsPage() {
             </button>
           )}
         </section>
+
+        {/* Loading the trigger: at the high point, pick when the next round is. The push comes
+            at the time they chose, about the thing they chose to work on. */}
+        <BookNextRound focusOptions={fixes.map((f) => f.skill).filter(Boolean)} />
 
         <div className="grid grid-cols-2 gap-3">
           <button

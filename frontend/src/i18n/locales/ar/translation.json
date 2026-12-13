@@ -2760,7 +2760,8 @@
       "workingOn": "· العمل على",
       "nudgeMe": "ذكّرني",
       "whenToNudgeYou": "متى نذكّرك",
-      "never": "أبدًا"
+      "never": "أبدًا",
+      "newWeek": "أسبوع جديد، صفحة بيضاء"
     },
     "newcomerCards": {
       "thanksTheyLlKnow": "شكرًا. سيعرفون أنها ساعدت.",
@@ -2847,7 +2848,8 @@
       "appleCharges": "يُخصم الدفع من حساب Apple ID الخاص بك ويتجدد ما لم تُلغِه قبل 24 ساعة على الأقل من نهاية الفترة.",
       "subscribe": "اشترك",
       "planReadyDays": "{{name}} جهّز خطتك لـ {{days}} أيام من أجل {{goal}}",
-      "planReady": "{{name}} جهّز خطتك من أجل {{goal}}"
+      "planReady": "{{name}} جهّز خطتك من أجل {{goal}}",
+      "saveVsMonthly": "وفّر {{pct}}%"
     },
     "rankBoard": {
       "couldNotLoadRanks": "تعذّر تحميل التصنيفات. تحقق من اتصالك.",
@@ -3614,7 +3616,8 @@
         "punchesLine": "كل واحدة تُحسب. نراك في الجولة القادمة.",
         "done": "انتهت الحصة",
         "doneLine": "الحضور هو الفوز. نراك في الجولة القادمة.",
-        "pbLine": "{{name}}: {{value}} (كان {{prev}})"
+        "pbLine": "{{name}}: {{value}} (كان {{prev}})",
+        "identity": "أنت {{name}}"
       },
       "todaysWin": "إنجاز اليوم",
       "fixNextFor": "حسّن تاليًا · {{goal}}",
@@ -3655,7 +3658,8 @@
       "retryFailed": "تعذّر بدء التقييم من جديد. حاول بعد دقيقة.",
       "compareLine": "شاهد هذه الجولة بجانب جولة محترف.",
       "saveFailed": "تعذّر حفظ حصتك بعد: انقطعت الإشارة.",
-      "savingInline": "جارٍ حفظ حصتك…"
+      "savingInline": "جارٍ حفظ حصتك…",
+      "identityAgain": "{{name}} مرة أخرى: {{count}} مرات حتى الآن"
     },
     "team": {
       "scRole": "مدرب اللياقة",

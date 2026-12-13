@@ -2760,7 +2760,8 @@
       "workingOn": "· 取り組み中：",
       "nudgeMe": "リマインドして",
       "whenToNudgeYou": "リマインドのタイミング",
-      "never": "しない"
+      "never": "しない",
+      "newWeek": "新しい週、まっさらなスタート"
     },
     "newcomerCards": {
       "thanksTheyLlKnow": "ありがとう。役に立ったと伝わります。",
@@ -2847,7 +2848,8 @@
       "appleCharges": "お支払いはApple IDに請求され、期間終了の24時間前までに解約しない限り自動更新されます。",
       "subscribe": "登録する",
       "planReadyDays": "{{name}}が{{goal}}ための週{{days}}日プランを用意しました",
-      "planReady": "{{name}}が{{goal}}ためのプランを用意しました"
+      "planReady": "{{name}}が{{goal}}ためのプランを用意しました",
+      "saveVsMonthly": "{{pct}}%お得"
     },
     "rankBoard": {
       "couldNotLoadRanks": "ランキングを読み込めませんでした。接続を確認してください。",
@@ -3614,7 +3616,8 @@
         "punchesLine": "全部カウント。また次のラウンドで。",
         "done": "セッション完了",
         "doneLine": "来ただけで勝ち。また次のラウンドで。",
-        "pbLine": "{{name}}：{{value}}（前回 {{prev}}）"
+        "pbLine": "{{name}}：{{value}}（前回 {{prev}}）",
+        "identity": "あなたは{{name}}"
       },
       "todaysWin": "今日の成果",
       "fixNextFor": "次に直すこと · {{goal}}",
@@ -3655,7 +3658,8 @@
       "retryFailed": "再採点を開始できませんでした。1分後に試してください。",
       "compareLine": "このラウンドをプロと並べて見る。",
       "saveFailed": "まだセッションを保存できません（電波が途切れました）。",
-      "savingInline": "セッションを保存中…"
+      "savingInline": "セッションを保存中…",
+      "identityAgain": "また{{name}}：これで{{count}}回目"
     },
     "team": {
       "scRole": "S&Cコーチ",

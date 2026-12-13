@@ -2760,7 +2760,8 @@
       "workingOn": "· 正在练",
       "nudgeMe": "提醒我",
       "whenToNudgeYou": "何时提醒你",
-      "never": "从不"
+      "never": "从不",
+      "newWeek": "新的一周，从头开始"
     },
     "newcomerCards": {
       "thanksTheyLlKnow": "谢谢。他们会知道这帮到了你。",
@@ -2847,7 +2848,8 @@
       "appleCharges": "费用将从你的 Apple ID 扣除，除非在当期结束前至少24小时取消，否则会自动续订。",
       "subscribe": "订阅",
       "planReadyDays": "{{name}}已为你准备好{{days}}天计划，助你{{goal}}",
-      "planReady": "{{name}}已为你准备好计划，助你{{goal}}"
+      "planReady": "{{name}}已为你准备好计划，助你{{goal}}",
+      "saveVsMonthly": "省 {{pct}}%"
     },
     "rankBoard": {
       "couldNotLoadRanks": "无法加载排名。请检查网络。",
@@ -3614,7 +3616,8 @@
         "punchesLine": "每一拳都算数。下回合见。",
         "done": "训练完成",
         "doneLine": "来了就是胜利。下回合见。",
-        "pbLine": "{{name}}：{{value}}（之前 {{prev}}）"
+        "pbLine": "{{name}}：{{value}}（之前 {{prev}}）",
+        "identity": "你是{{name}}"
       },
       "todaysWin": "今天的收获",
       "fixNextFor": "接下来改进 · {{goal}}",
@@ -3655,7 +3658,8 @@
       "retryFailed": "无法重新开始评分，请一分钟后再试。",
       "compareLine": "把这一回合和职业选手的放在一起看。",
       "saveFailed": "训练还没能保存：信号断了。",
-      "savingInline": "正在保存训练…"
+      "savingInline": "正在保存训练…",
+      "identityAgain": "又是{{name}}：已经{{count}}次了"
     },
     "team": {
       "scRole": "体能教练",
