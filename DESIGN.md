@@ -69,6 +69,16 @@ fontFamily: {
 
 ---
 
+### Typography details
+- English copy uses curly quotes and apostrophes (’ “ ”), never straight ' ".
+- Labels that turn bold when selected use `.bold-reserve` + `data-text`, so nothing shifts.
+- Card titles that can run long use `line-clamp-2`, not one-line `truncate`.
+- Buttons and pills trim their text box (`text-box: trim-both cap alphabetic`) so labels sit
+  optically centred.
+- Body text hyphenates automatically (`<html lang>` follows the chosen language); headings don't.
+- Page titles (`h1.text-2xl`, `h1.text-xl`) are fluid with `clamp()`.
+- Links use `text-underline-offset: 0.2em`; `sup`/`sub` don't change line height.
+
 ## 3. Spacing & Layout
 
 - **Max content width**: `max-w-lg mx-auto` — Victory AI is a mobile-first app.

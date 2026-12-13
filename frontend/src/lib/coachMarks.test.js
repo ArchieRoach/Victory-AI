@@ -27,9 +27,9 @@ test("the shared queue hands tips out one by one and remembers what was seen", (
 
 test("tips speak to the fighter by name, with their partner and focus", () => {
   const ctx = tipContext({ name: "Archie Roach", training_partner: { name: "Dee", focus_areas: ["Footwork"] } });
-  expect(tipText("home_one_round", ctx)).toBe("Archie, start here. One 3-minute round with Dee. That's your whole first session.");
+  expect(tipText("home_one_round", ctx)).toBe("Archie, start here. One 3-minute round with Dee. That’s your whole first session.");
   expect(tipText("train_video", ctx)).toMatch(/your footwork from what it actually sees/);
-  expect(tipText("home_one_round", tipContext(null))).toBe("Start here. One 3-minute round with your partner. That's your whole first session.");
+  expect(tipText("home_one_round", tipContext(null))).toBe("Start here. One 3-minute round with your partner. That’s your whole first session.");
   expect(tipText("unknown_id", ctx, "fallback")).toBe("fallback");
 });
 
