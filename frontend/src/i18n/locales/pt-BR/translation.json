@@ -2760,7 +2760,8 @@
       "workingOn": "· trabalhando em",
       "nudgeMe": "Me lembre",
       "whenToNudgeYou": "Quando te lembrar",
-      "never": "Nunca"
+      "never": "Nunca",
+      "newWeek": "Semana nova, página em branco"
     },
     "newcomerCards": {
       "thanksTheyLlKnow": "Obrigado. Eles vão saber que ajudou.",
@@ -2847,7 +2848,8 @@
       "appleCharges": "O pagamento é cobrado no seu ID Apple e renova, a menos que seja cancelado pelo menos 24 horas antes do fim do período.",
       "subscribe": "Assinar",
       "planReadyDays": "{{name}} preparou seu plano de {{days}} dias para {{goal}}",
-      "planReady": "{{name}} preparou seu plano para {{goal}}"
+      "planReady": "{{name}} preparou seu plano para {{goal}}",
+      "saveVsMonthly": "Economize {{pct}}%"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Não foi possível carregar o ranking. Verifique sua conexão.",
@@ -3614,7 +3616,8 @@
         "punchesLine": "Cada um conta. Até o próximo round.",
         "done": "Sessão feita",
         "doneLine": "Aparecer já é vencer. Até o próximo round.",
-        "pbLine": "{{name}}: {{value}} (antes {{prev}})"
+        "pbLine": "{{name}}: {{value}} (antes {{prev}})",
+        "identity": "Você é {{name}}"
       },
       "todaysWin": "Vitória de hoje",
       "fixNextFor": "Melhorar agora · {{goal}}",
@@ -3655,7 +3658,8 @@
       "retryFailed": "Não deu para avaliar de novo. Tente em um minuto.",
       "compareLine": "Veja este round ao lado do de um profissional.",
       "saveFailed": "Ainda não deu para salvar sua sessão: o sinal caiu.",
-      "savingInline": "Salvando sua sessão…"
+      "savingInline": "Salvando sua sessão…",
+      "identityAgain": "{{name}} de novo: {{count}} vezes agora"
     },
     "team": {
       "scRole": "Preparador físico",

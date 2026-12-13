@@ -85,10 +85,13 @@ export function WeekPlanCard() {
     );
   }
 
+  // Fresh start effect: the start of a week is a natural line to draw under last week, so early
+  // in the week with nothing logged yet the card says it's a clean slate instead of "0/3".
+  const freshStart = !w.complete && w.done === 0 && [1, 2].includes(new Date().getDay());
   return (
     <section className={`victory-card p-4 space-y-2 ${w.complete ? "border-victory-border bg-victory-card-highlight" : ""}`} data-testid="week-plan">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><CalendarCheck className="w-3 h-3" /> {tx("ui.weekPlanCard.yourWeek", "Your week")}</p>
+        <p className="section-label flex items-center gap-1.5"><CalendarCheck className="w-3 h-3" /> {freshStart ? tx("ui.weekPlanCard.newWeek", "New week, clean slate") : tx("ui.weekPlanCard.yourWeek", "Your week")}</p>
         <button className="text-[11px] text-victory-muted min-h-[44px] px-2 -mr-2" onClick={() => setEditing(true)}>{tx("ui.weekPlanCard.change", "Change")}</button>
       </div>
       <div className="flex gap-1.5" aria-label={`${w.done} of ${w.target} sessions`}>

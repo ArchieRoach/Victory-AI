@@ -2760,7 +2760,8 @@
       "workingOn": "· Fokus auf",
       "nudgeMe": "Erinnere mich",
       "whenToNudgeYou": "Wann wir dich erinnern",
-      "never": "Nie"
+      "never": "Nie",
+      "newWeek": "Neue Woche, neuer Anfang"
     },
     "newcomerCards": {
       "thanksTheyLlKnow": "Danke. Sie werden wissen, dass es geholfen hat.",
@@ -2847,7 +2848,8 @@
       "appleCharges": "Die Zahlung erfolgt über deine Apple-ID und verlängert sich, wenn du nicht mindestens 24 Stunden vor Ablauf kündigst.",
       "subscribe": "Abonnieren",
       "planReadyDays": "{{name}} hat deinen {{days}}-Tage-Plan, um {{goal}}",
-      "planReady": "{{name}} hat deinen Plan, um {{goal}}"
+      "planReady": "{{name}} hat deinen Plan, um {{goal}}",
+      "saveVsMonthly": "Spare {{pct}} %"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Ranglisten konnten nicht geladen werden. Prüfe deine Verbindung.",
@@ -3614,7 +3616,8 @@
         "punchesLine": "Jeder zählt. Bis zur nächsten Runde.",
         "done": "Session geschafft",
         "doneLine": "Dabei sein ist der Sieg. Bis zur nächsten Runde.",
-        "pbLine": "{{name}}: {{value}} (vorher {{prev}})"
+        "pbLine": "{{name}}: {{value}} (vorher {{prev}})",
+        "identity": "Du bist {{name}}"
       },
       "todaysWin": "Heutiger Erfolg",
       "fixNextFor": "Als Nächstes verbessern · {{goal}}",
@@ -3655,7 +3658,8 @@
       "retryFailed": "Bewertung konnte nicht neu gestartet werden. Versuch es gleich nochmal.",
       "compareLine": "Sieh dir diese Runde neben der eines Profis an.",
       "saveFailed": "Deine Session konnte noch nicht gespeichert werden: das Signal ist abgebrochen.",
-      "savingInline": "Deine Session wird gespeichert…"
+      "savingInline": "Deine Session wird gespeichert…",
+      "identityAgain": "Wieder {{name}}: jetzt {{count}}-mal"
     },
     "team": {
       "scRole": "Athletiktrainer",

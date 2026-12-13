@@ -1330,7 +1330,8 @@
       "workingOn": "· working on",
       "nudgeMe": "Nudge me",
       "whenToNudgeYou": "When to nudge you",
-      "never": "Never"
+      "never": "Never",
+      "newWeek": "New week, clean slate"
     },
     "welcomeBack": {
       "welcomeBack": "Welcome back",
@@ -2428,7 +2429,8 @@
       "appleCharges": "Payment is charged to your Apple ID and renews unless cancelled at least 24 hours before the period ends.",
       "subscribe": "Subscribe",
       "planReadyDays": "{{name}} has your {{days}}-day plan to {{goal}} ready",
-      "planReady": "{{name}} has your plan to {{goal}} ready"
+      "planReady": "{{name}} has your plan to {{goal}} ready",
+      "saveVsMonthly": "Save {{pct}}%"
     },
     "proApplyPage": {
       "sentWeLlCheck": "Sent! We'll check it and let you know.",
@@ -3630,7 +3632,8 @@
         "punchesLine": "Every one counts. See you next round.",
         "done": "Session done",
         "doneLine": "Showing up is the win. See you next round.",
-        "pbLine": "{{name}}: {{value}} (was {{prev}})"
+        "pbLine": "{{name}}: {{value}} (was {{prev}})",
+        "identity": "You're {{name}}"
       },
       "todaysWin": "Today's win",
       "fixNextFor": "Fix next · {{goal}}",
@@ -3671,7 +3674,8 @@
       "retryFailed": "Couldn't start scoring again. Try in a minute.",
       "compareLine": "Watch this round next to a pro's.",
       "saveFailed": "Couldn't save your session yet: the signal dropped.",
-      "savingInline": "Saving your session…"
+      "savingInline": "Saving your session…",
+      "identityAgain": "{{name}} again: {{count}} times now"
     },
     "team": {
       "scRole": "S&C Coach",

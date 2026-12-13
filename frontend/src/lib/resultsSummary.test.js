@@ -53,3 +53,10 @@ test("the page ends on the biggest real moment, and never invents one", () => {
   expect(peakMoment({ streak: 3 }).kind).toBe("streak");
   expect(peakMoment({}).kind).toBe("done");
 });
+
+test("a newly earned trait is the peak, never an invented one", () => {
+  const identity = { name: "Iron Guard", count: 1, statement: "Your guard stayed up all round." };
+  expect(peakMoment({ rewards: { identity } }).kind).toBe("identity");
+  expect(peakMoment({ rewards: { identity: { ...identity, count: 3 } } }).kind).toBe("done");
+  expect(peakMoment({ rewards: { identity, boss: { beaten: true } } }).kind).toBe("boss");
+});

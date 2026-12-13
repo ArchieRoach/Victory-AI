@@ -2760,7 +2760,8 @@
       "workingOn": "· travail sur",
       "nudgeMe": "Rappelle-moi",
       "whenToNudgeYou": "Quand te rappeler",
-      "never": "Jamais"
+      "never": "Jamais",
+      "newWeek": "Nouvelle semaine, page blanche"
     },
     "newcomerCards": {
       "thanksTheyLlKnow": "Merci. Ils sauront que ça a aidé.",
@@ -2847,7 +2848,8 @@
       "appleCharges": "Le paiement est débité sur ton identifiant Apple et se renouvelle sauf annulation au moins 24 heures avant la fin de la période.",
       "subscribe": "S'abonner",
       "planReadyDays": "{{name}} a prêt ton plan de {{days}} jours pour {{goal}}",
-      "planReady": "{{name}} a prêt ton plan pour {{goal}}"
+      "planReady": "{{name}} a prêt ton plan pour {{goal}}",
+      "saveVsMonthly": "Économise {{pct}} %"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Impossible de charger le classement. Vérifie ta connexion.",
@@ -3614,7 +3616,8 @@
         "punchesLine": "Chacun compte. À la prochaine.",
         "done": "Séance terminée",
         "doneLine": "Être venu, c'est déjà gagner. À la prochaine.",
-        "pbLine": "{{name}} : {{value}} (avant {{prev}})"
+        "pbLine": "{{name}} : {{value}} (avant {{prev}})",
+        "identity": "Tu es {{name}}"
       },
       "todaysWin": "Victoire du jour",
       "fixNextFor": "À travailler · {{goal}}",
@@ -3655,7 +3658,8 @@
       "retryFailed": "Impossible de relancer le score. Réessaie dans une minute.",
       "compareLine": "Regarde ce round à côté de celui d'un pro.",
       "saveFailed": "Ta séance n'a pas encore pu être enregistrée : le signal a coupé.",
-      "savingInline": "Enregistrement de ta séance…"
+      "savingInline": "Enregistrement de ta séance…",
+      "identityAgain": "{{name}} encore : {{count}} fois maintenant"
     },
     "team": {
       "scRole": "Préparateur physique",
