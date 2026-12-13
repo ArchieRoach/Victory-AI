@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { whyWeAsk } from "@/lib/onboardingWhy";
 import { previousStep, cleanFighterName } from "@/lib/onboardingBack";
@@ -15,6 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
 import { tx } from "@/i18n/tx";
+import { haptic } from "@/lib/haptics";
 import { CoachPicker } from "@/components/CoachPicker";
 import { suggestedFightCoach } from "@/lib/coachMatch";
 
@@ -516,8 +517,104 @@ const PROMOTER_NAMES = ["Don", "Lou", "Vee", "Sal"];
 
 // S: sell the destination, not the plane ride. Their plan, in their words, made only of things
 // the app really does. The paywall then reads as "how to unlock this", not a toll booth.
-const YourPlanScreen = ({ partnerName, answers, onNext }) => {
+// Goal: start the trial from a decision the fighter has already made, not a cold price.
+// Psychology: commitment and consistency: a small, public-to-yourself "yes" (how many days, held
+//   down to confirm) makes the next step feel like keeping your word. A side-by-side of what
+//   you'd get makes the value concrete in seconds.
+// Design: an honest with-vs-without (features and facts only, never promised results), then pick
+//   2, 3 or 4 days and press and hold to commit. The choice becomes this week's real plan
+//   (PUT /week-plan), so it means something after onboarding too.
+const COMPARE_ROWS = [
+  { key: "checked", get label() { return tx("ui.onboardingFlow.cmpChecked", "Techniques checked each round"); },
+    get alone() { return "0"; }, get team() { return "16"; } },
+  { key: "combos", get label() { return tx("ui.onboardingFlow.cmpCombos", "Combos"); },
+    get alone() { return tx("ui.onboardingFlow.cmpCombosAlone", "You think them up"); },
+    get team() { return tx("ui.onboardingFlow.cmpCombosTeam", "Called out live"); } },
+  { key: "weak", get label() { return tx("ui.onboardingFlow.cmpWeak", "Weak spots"); },
+    get alone() { return tx("ui.onboardingFlow.cmpWeakAlone", "Guesswork"); },
+    get team() { return tx("ui.onboardingFlow.cmpWeakTeam", "Shown after every round"); } },
+  { key: "next", get label() { return tx("ui.onboardingFlow.cmpNext", "Next session"); },
+    get alone() { return tx("ui.onboardingFlow.cmpNextAlone", "Make it up"); },
+    get team() { return tx("ui.onboardingFlow.cmpNextTeam", "Built around your goal"); } },
+];
+
+const WithWithout = ({ partnerName }) => (
+  <section className="victory-card p-4 space-y-3" data-testid="with-without">
+    <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 gap-y-2 items-center text-sm">
+      <span />
+      <span className="text-victory-muted text-xs text-right">{tx("ui.onboardingFlow.cmpAlone", "On your own")}</span>
+      <span className="text-victory-lime text-xs font-semibold text-right">{tx("ui.onboardingFlow.cmpTeam", "With {{name}}", { name: partnerName })}</span>
+      {COMPARE_ROWS.map((r) => (
+        <div key={r.key} className="contents">
+          <span className="text-victory-muted">{r.label}</span>
+          <span className="text-victory-muted text-right">{r.alone}</span>
+          <span className="text-victory-text font-semibold text-right">{r.team}</span>
+        </div>
+      ))}
+    </div>
+    {/* The "chart": a fact, not a forecast: how much of each round gets looked at. */}
+    <div className="space-y-1.5" aria-hidden="true">
+      <div className="h-2 rounded-full bg-victory-card-highlight" />
+      <div className="h-2 rounded-full bg-victory-lime" />
+    </div>
+  </section>
+);
+
+const HOLD_MS = 900;
+
+const CommitHold = ({ days, partnerName, onDone }) => {
+  const [progress, setProgress] = useState(0);
+  const [done, setDone] = useState(false);
+  const frame = useRef(null);
+  const start = useRef(0);
+  const stop = () => {
+    cancelAnimationFrame(frame.current);
+    if (!done) setProgress(0);
+  };
+  const tick = (now) => {
+    const p = Math.min(1, (now - start.current) / HOLD_MS);
+    setProgress(p);
+    if (p >= 1) {
+      setDone(true);
+      haptic("success");
+      onDone();
+      return;
+    }
+    frame.current = requestAnimationFrame(tick);
+  };
+  const begin = (e) => {
+    if (done) return;
+    e.preventDefault();
+    start.current = performance.now();
+    frame.current = requestAnimationFrame(tick);
+  };
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  return (
+    <button type="button" data-testid="commit-hold"
+      onPointerDown={begin} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
+      onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !done) { e.preventDefault(); setDone(true); setProgress(1); haptic("success"); onDone(); } }}
+      aria-label={tx("ui.onboardingFlow.commitAria", "Commit to training {{days}} days this week", { days })}
+      className="relative w-full overflow-hidden rounded-xl min-h-[56px] bg-victory-card-highlight select-none touch-none">
+      <span className="absolute inset-y-0 left-0 bg-victory-lime" style={{ width: `${progress * 100}%` }} />
+      <span className={`relative font-heading font-bold ${progress > 0.5 ? "text-victory-bg" : "text-victory-text"}`}>
+        {done ? tx("ui.onboardingFlow.commitDone", "Committed")
+          : progress > 0 ? tx("ui.onboardingFlow.commitHolding", "Keep holding…")
+          : tx("ui.onboardingFlow.commitHold", "Hold to commit")}
+      </span>
+      <span className="sr-only">{tx("ui.onboardingFlow.commitLine", "I'll train {{days}} days this week with {{name}}", { days, name: partnerName })}</span>
+    </button>
+  );
+};
+
+export const YourPlanScreen = ({ partnerName, answers, onNext }) => {
+  const name = partnerName || "your partner";
   const plan = planLines(answers, partnerName || "Your partner");
+  const [days, setDays] = useState(3);
+  const commit = () => {
+    try { sessionStorage.setItem("victory_committed_days", String(days)); } catch {}
+    axios.put(`${API}/week-plan`, { target: days }).catch(() => {});
+    setTimeout(onNext, 450);
+  };
   return (
     <div className="animate-fade-in space-y-5" data-testid="your-plan">
       <div>
@@ -532,12 +629,21 @@ const YourPlanScreen = ({ partnerName, answers, onNext }) => {
           </li>
         ))}
       </ol>
-      <p className="text-victory-muted text-sm">
-        {withCue(`So, ${partnerName || "your partner"} is ready when you are. Want to see how to get all of it?`, `plan:${partnerName}`)}
-      </p>
-      <button onClick={onNext} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="see-plan-options">
-        {tx("ui.onboardingFlow.showMe", "Show me")} <ChevronRight className="w-5 h-5" />
-      </button>
+      <WithWithout partnerName={name} />
+      <section className="space-y-3" data-testid="commitment">
+        <p className="text-victory-text font-heading font-bold">{tx("ui.onboardingFlow.commitQuestion", "How many days will you train this week?")}</p>
+        <div className="flex gap-2" role="radiogroup">
+          {[2, 3, 4].map((n) => (
+            <button key={n} type="button" role="radio" aria-checked={days === n} onClick={() => setDays(n)}
+              className={`flex-1 min-h-[48px] rounded-xl font-heading font-bold ${days === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-text"}`}>
+              {tx("ui.onboardingFlow.commitDays", "{{n}} days", { n })}
+            </button>
+          ))}
+        </div>
+        <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.commitLine", "I'll train {{days}} days this week with {{name}}", { days, name })}</p>
+        <CommitHold days={days} partnerName={name} onDone={commit} />
+        <p className="text-victory-muted text-xs">{tx("ui.onboardingFlow.commitChange", "You can change it any time on the Team tab.")}</p>
+      </section>
     </div>
   );
 };

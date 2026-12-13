@@ -1102,7 +1102,27 @@
       "scLine": "Te pone más en forma, más rápido y más fuerte.",
       "promoterLine": "Te ayuda a hacerte un nombre.",
       "meetThem": "Vamos",
-      "matchedCoach": "Elegido para tu estilo {{style}}. Toca otra cara para cambiarlo."
+      "matchedCoach": "Elegido para tu estilo {{style}}. Toca otra cara para cambiarlo.",
+      "cmpChecked": "Técnicas revisadas por asalto",
+      "cmpCombos": "Combos",
+      "cmpCombosAlone": "Te los inventas tú",
+      "cmpCombosTeam": "Cantados en directo",
+      "cmpWeak": "Puntos débiles",
+      "cmpWeakAlone": "Adivinar",
+      "cmpWeakTeam": "Mostrados tras cada asalto",
+      "cmpNext": "Próxima sesión",
+      "cmpNextAlone": "Improvisarla",
+      "cmpNextTeam": "Hecha para tu objetivo",
+      "cmpAlone": "Por tu cuenta",
+      "cmpTeam": "Con {{name}}",
+      "commitAria": "Comprometerme a entrenar {{days}} días esta semana",
+      "commitDone": "Comprometido",
+      "commitHolding": "Sigue manteniendo…",
+      "commitHold": "Mantén para comprometerte",
+      "commitLine": "Entrenaré {{days}} días esta semana con {{name}}",
+      "commitQuestion": "¿Cuántos días entrenarás esta semana?",
+      "commitDays": "{{n}} días",
+      "commitChange": "Puedes cambiarlo cuando quieras en la pestaña Equipo."
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",
@@ -1719,7 +1739,11 @@
       "keepMyFounderPrice": "Mantener mi precio de fundador",
       "keepMySubscription": "Mantener mi suscripción",
       "cancelling": "Cancelando…",
-      "cancelAnyway": "Cancelar de todos modos"
+      "cancelAnyway": "Cancelar de todos modos",
+      "stayOfferTaken": "Hecho. Mitad de precio los próximos 3 meses.",
+      "stayOfferTitle": "Antes de irte: mitad de precio durante 3 meses",
+      "stayOfferLine": "Paga {{price}} al mes los próximos 3 meses y luego {{regular}} otra vez. El mismo Pro, nada más cambia. Puedes cancelar cuando quieras.",
+      "stayOfferAccept": "Quedarme a mitad de precio"
     },
     "helpChat": {
       "couldnTSendThat": "No se pudo enviar. Inténtalo de nuevo.",
@@ -2814,7 +2838,9 @@
       "welcomePro": "Ya eres Pro. ¡Vamos!",
       "renewsUntilCancelled": "Tu plan se renueva automáticamente. Cancela cuando quieras en Ajustes.",
       "appleCharges": "El pago se carga a tu ID de Apple y se renueva salvo que canceles al menos 24 horas antes de que termine el periodo.",
-      "subscribe": "Suscribirse"
+      "subscribe": "Suscribirse",
+      "planReadyDays": "{{name}} tiene listo tu plan de {{days}} días para {{goal}}",
+      "planReady": "{{name}} tiene listo tu plan para {{goal}}"
     },
     "rankBoard": {
       "couldNotLoadRanks": "No se pudo cargar la clasificación. Revisa tu conexión.",

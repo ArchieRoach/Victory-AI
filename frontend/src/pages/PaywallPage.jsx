@@ -92,6 +92,8 @@ export default function PaywallPage() {
       .catch(() => setMine(null));
   }, []);
   const [offer, setOffer] = useState(null);
+  // The days they just committed to in onboarding ("they've already said yes"), repeated back.
+  const [committedDays] = useState(() => { try { return Number(sessionStorage.getItem("victory_committed_days")) || null; } catch { return null; } });
 
   // Founders see the price checkout will actually charge them, and that it's theirs for life
   // (ownership is felt before purchase, not only after).
@@ -257,7 +259,9 @@ export default function PaywallPage() {
                 reads as the next step towards their goal, not a toll booth. */}
             <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-victory-text mt-1">
               {user?.primary_goal && user?.training_partner?.name
-                ? `${user.training_partner.name} has your plan to ${goalPhrase(user.primary_goal)} ready`
+                ? (committedDays
+                  ? tx("ui.paywallPage.planReadyDays", "{{name}} has your {{days}}-day plan to {{goal}} ready", { name: user.training_partner.name, days: committedDays, goal: goalPhrase(user.primary_goal) })
+                  : tx("ui.paywallPage.planReady", "{{name}} has your plan to {{goal}} ready", { name: user.training_partner.name, goal: goalPhrase(user.primary_goal) }))
                 : t("paywall.valueHeadline")}
             </h1>
             <div className="mt-3 mb-6">

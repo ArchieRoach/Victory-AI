@@ -1102,7 +1102,27 @@
       "scLine": "もっと体力をつけ、速く、強くする。",
       "promoterLine": "きみの名前を広めるのを手伝う。",
       "meetThem": "はじめよう",
-      "matchedCoach": "{{style}}スタイルに合わせて選びました。別の顔をタップすると変更できます。"
+      "matchedCoach": "{{style}}スタイルに合わせて選びました。別の顔をタップすると変更できます。",
+      "cmpChecked": "1ラウンドでチェックする技術",
+      "cmpCombos": "コンビネーション",
+      "cmpCombosAlone": "自分で考える",
+      "cmpCombosTeam": "ライブで指示",
+      "cmpWeak": "弱点",
+      "cmpWeakAlone": "当てずっぽう",
+      "cmpWeakTeam": "毎ラウンド後に表示",
+      "cmpNext": "次の練習",
+      "cmpNextAlone": "その場で決める",
+      "cmpNextTeam": "目標に合わせて作成",
+      "cmpAlone": "ひとりで",
+      "cmpTeam": "{{name}}と",
+      "commitAria": "今週{{days}}日練習すると決める",
+      "commitDone": "決めました",
+      "commitHolding": "そのまま長押し…",
+      "commitHold": "長押しで決める",
+      "commitLine": "今週は{{name}}と{{days}}日練習します",
+      "commitQuestion": "今週は何日練習しますか？",
+      "commitDays": "{{n}}日",
+      "commitChange": "チームタブでいつでも変更できます。"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",
@@ -1719,7 +1739,11 @@
       "keepMyFounderPrice": "創設者価格をキープ",
       "keepMySubscription": "サブスクリプションをキープ",
       "cancelling": "解約中…",
-      "cancelAnyway": "それでも解約"
+      "cancelAnyway": "それでも解約",
+      "stayOfferTaken": "完了。次の3か月は半額です。",
+      "stayOfferTitle": "やめる前に：3か月間半額",
+      "stayOfferLine": "次の3か月は月{{price}}、その後は{{regular}}に戻ります。Proの内容は同じで、ほかは何も変わりません。いつでも解約できます。",
+      "stayOfferAccept": "半額で続ける"
     },
     "helpChat": {
       "couldnTSendThat": "送信できませんでした。もう一度お試しください。",
@@ -2814,7 +2838,9 @@
       "welcomePro": "Proになりました。始めよう！",
       "renewsUntilCancelled": "プランは自動更新されます。設定からいつでも解約できます。",
       "appleCharges": "お支払いはApple IDに請求され、期間終了の24時間前までに解約しない限り自動更新されます。",
-      "subscribe": "登録する"
+      "subscribe": "登録する",
+      "planReadyDays": "{{name}}が{{goal}}ための週{{days}}日プランを用意しました",
+      "planReady": "{{name}}が{{goal}}ためのプランを用意しました"
     },
     "rankBoard": {
       "couldNotLoadRanks": "ランキングを読み込めませんでした。接続を確認してください。",
