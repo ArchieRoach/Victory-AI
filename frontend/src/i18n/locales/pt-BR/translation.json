@@ -2638,7 +2638,9 @@
       "creatorShortOn": "Vídeo pronto para postar",
       "creatorShortOff": "Todos os dados na tela",
       "liveCoachShortCalls": "Os combos se adaptam a você, no seu celular",
-      "last10Short": "Últimos 10, com tudo!"
+      "last10Short": "Últimos 10, com tudo!",
+      "countInSkip": "Prepare-se. Toque para começar agora",
+      "countInHint": "Mãos para cima. Toque para começar agora"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link copiado: envie para um responsável",

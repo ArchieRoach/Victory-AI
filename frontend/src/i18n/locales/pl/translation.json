@@ -2638,7 +2638,9 @@
       "creatorShortOn": "Wideo gotowe do publikacji",
       "creatorShortOff": "Wszystkie dane na ekranie",
       "liveCoachShortCalls": "Kombinacje dopasowują się do ciebie, na telefonie",
-      "last10Short": "Ostatnie 10, daj z siebie wszystko!"
+      "last10Short": "Ostatnie 10, daj z siebie wszystko!",
+      "countInSkip": "Przygotuj się. Stuknij, by zacząć teraz",
+      "countInHint": "Ręce w górę. Stuknij, by zacząć teraz"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",

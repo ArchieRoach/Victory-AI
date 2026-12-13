@@ -113,7 +113,21 @@ function whistle(at) {
   [osc, lfo].forEach((o) => { o.start(at); o.stop(at + 0.5); });
 }
 
+// The count-in before a round: one short, soft beep per second.
+function tick(at) {
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.frequency.value = 880;
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(0.2, at + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+  osc.connect(g).connect(out());
+  osc.start(at);
+  osc.stop(at + 0.15);
+}
+
 const PLAYERS = {
+  tick: (t) => tick(t),
   start: (t) => bell("start", t, ring),
   end: (t) => bell("end", t, (at) => [0, 0.45, 0.9].forEach((d) => ring(at + d))),
   done: (t) => bell("end", t, (at) => [0, 0.45, 0.9].forEach((d) => ring(at + d))),

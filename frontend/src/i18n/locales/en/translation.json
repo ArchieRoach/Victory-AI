@@ -3002,7 +3002,9 @@
       "creatorShortOn": "Video ready to post",
       "creatorShortOff": "Every stat on screen",
       "liveCoachShortCalls": "Combo calls adapt to you, on your phone",
-      "last10Short": "Last 10 — finish strong!"
+      "last10Short": "Last 10 — finish strong!",
+      "countInSkip": "Get ready. Tap to start now",
+      "countInHint": "Hands up. Tap to start now"
     },
     "trendingClipsPage": {
       "viral": "VIRAL",

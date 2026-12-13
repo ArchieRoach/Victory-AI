@@ -589,3 +589,15 @@ How each law shows up in Victory AI, so new screens keep it. Honesty and the und
 | Cognitive load | Chunk it: 3 rings instead of 16 rows, up to 3 fixes, "See who's live" instead of a list of options |
 | Default effect | Good defaults: 3 days, matched coach, annual when behaviour says so |
 | Peak-end rule | End on the best real moment: the results peak, then one next step |
+
+**Animation and UX principles (the 20 from Disney + UX laws), as they apply here:**
+- Anticipation: a 3-2-1 count-in before every round; hold-to-commit fills before it fires.
+- Squash & stretch, follow-through, exaggerated feedback: count-in digits squash as they land, the
+  win stamp overshoots and shakes, wrong fields shake. Real moments only.
+- Staging: one lime button per screen. Snappy timing: 150–300ms. Slow in/out: ease-out and springs.
+- Fitts's law and bigger hit areas: 48px targets, main buttons full width near the thumb.
+- Doherty threshold (under 400ms): every tap answers at once (press scale, busy buttons); slow work
+  shows real progress.
+- Postel's law: accept input however it comes (invite codes with spaces, dashes or the full link).
+- Jakob's law: familiar patterns (bottom tabs, sheets, swipe back). Frequency of use: the most-used
+  action is closest (Train again, remembered round setup).

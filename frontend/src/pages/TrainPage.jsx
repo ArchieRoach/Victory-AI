@@ -234,6 +234,9 @@ export default function TrainPage() {
   const [earbudsTip,    setEarbudsTip]    = useState(() => !earbudsTipHidden());
   // Before the clock starts: check shoulders and hands are in the picture (FramingCheck).
   const [framingStep,   setFramingStep]   = useState(false);
+  // Anticipation: a 3-2-1 count-in before the bell, so the fighter can get their hands up after
+  // tapping Start (the wind-up before the punch). Tap anywhere to skip it.
+  const [countIn,       setCountIn]       = useState(null);
   // What the share clip needs from each round: when each combo was called and each punch landed,
   // timed from the start of that round's recording.
   const recStartRef = useRef(0);
@@ -786,8 +789,22 @@ export default function TrainPage() {
       setFramingStep(true);
       return;
     }
-    beginRound();
+    startCountIn();
   };
+
+  const startCountIn = () => {
+    setFramingStep(false);
+    setIsPaused(true);
+    setCountIn(3);
+  };
+
+  useEffect(() => {
+    if (countIn == null) return undefined;
+    if (countIn === 0) { setCountIn(null); beginRound(); return undefined; }
+    playBell("tick");
+    const t = setTimeout(() => setCountIn((n) => (n == null ? n : n - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [countIn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const speakFramingCue = (text) => say(text, { interrupt: true });
 
@@ -972,7 +989,15 @@ export default function TrainPage() {
         <FramingCheck videoRef={videoPreviewRef} stream={cameraStreamRef.current} framing={coach.status === "ready" ? coach.framing : "searching"} coachStatus={coach.status}
           mirror={mirrored} portrait={shape !== "landscape"}
           facing={facing} onFlip={flipCamera} speak={voiceEnabled ? speakFramingCue : null}
-          onStart={beginRound} onCancel={() => { setFramingStep(false); resetTimer(); }} />
+          onStart={startCountIn} onCancel={() => { setFramingStep(false); resetTimer(); }} />
+      )}
+      {countIn != null && countIn > 0 && (
+        <button type="button" onClick={() => setCountIn(0)} data-testid="count-in"
+          aria-label={tx("ui.trainPage.countInSkip", "Get ready. Tap to start now")}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-victory-bg/90 backdrop-blur-sm">
+          <span key={countIn} className="count-in-digit font-mono font-bold text-victory-lime leading-none" style={{ fontSize: "min(40vw, 12rem)" }}>{countIn}</span>
+          <span className="text-victory-muted text-sm mt-6">{tx("ui.trainPage.countInHint", "Hands up. Tap to start now")}</span>
+        </button>
       )}
 
       {isConfiguring ? (

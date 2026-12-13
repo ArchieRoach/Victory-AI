@@ -2638,7 +2638,9 @@
       "creatorShortOn": "فيديو جاهز للنشر",
       "creatorShortOff": "كل الأرقام على الشاشة",
       "liveCoachShortCalls": "نداءات التركيبات تتكيف معك على هاتفك",
-      "last10Short": "آخر 10 ثوانٍ، أعطِ كل ما لديك!"
+      "last10Short": "آخر 10 ثوانٍ، أعطِ كل ما لديك!",
+      "countInSkip": "استعد. اضغط للبدء الآن",
+      "countInHint": "ارفع يديك. اضغط للبدء الآن"
     },
     "merchSheet": {
       "linkCopiedSendIt": "تم نسخ الرابط: أرسله لأحد والديك",
