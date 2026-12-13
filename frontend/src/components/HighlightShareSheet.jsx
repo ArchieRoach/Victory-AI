@@ -198,7 +198,7 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
               <div className="absolute inset-0">
                 <div className="skeleton-shimmer absolute inset-0" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 gap-2">
-                  <Scissors className="w-7 h-7 text-victory-lime animate-bounce-slow" />
+                  <Scissors className="w-7 h-7 text-victory-lime" />
                   <p className="text-victory-text text-sm font-heading font-bold">
                     {status === "clipping" ? tx("ui.highlightShareSheet.capturingTheMoment", "Capturing the moment…") : tx("ui.highlightShareSheet.addingYourWatermark", "Adding your watermark…")}
                   </p>

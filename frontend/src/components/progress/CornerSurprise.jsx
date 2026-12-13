@@ -8,6 +8,8 @@ import { tx } from "@/i18n/tx";
 // (Core Drive 7). Earned only, never bought; the odds are one tap away.
 export function CornerSurprise({ surprise }) {
   const [open, setOpen] = useState(false);
+  const [origin, setOrigin] = useState("50% 50%");
+  // Mask reveal: the prize opens as a circle from the spot you tapped (enter from the trigger).
   const [odds, setOdds] = useState(null);
   if (!surprise) return null;
 
@@ -25,12 +27,16 @@ export function CornerSurprise({ surprise }) {
         </button>
       </div>
       {!open ? (
-        <button onClick={() => setOpen(true)} className="w-full victory-card-highlight rounded-xl p-6 flex flex-col items-center gap-2 active:scale-[0.98] transition-transform">
-          <Gift className="w-10 h-10 text-victory-orange animate-bounce" />
+        <button onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            if (e.clientX) setOrigin(`${e.clientX - r.left}px ${e.clientY - r.top}px`);
+            setOpen(true);
+          }} className="w-full victory-card-highlight rounded-xl p-6 flex flex-col items-center gap-2 active:scale-[0.98] transition-transform">
+          <Gift className="w-10 h-10 text-victory-orange" />
           <span className="text-victory-text font-heading font-bold">{tx("ui.cornerSurprise.yourCornerLeftYou", "Your corner left you something. Tap to open.")}</span>
         </button>
       ) : (
-        <div className="rounded-xl bg-victory-card-highlight p-4 space-y-1 animate-fade-in">
+        <div className="rounded-xl bg-victory-card-highlight p-4 space-y-1 mask-reveal" style={{ "--reveal-at": origin }}>
           <p className="text-victory-text font-heading font-extrabold flex items-center gap-1.5"><Zap className="w-4 h-4 text-victory-orange" /> {surprise.title}</p>
           <p className="text-victory-text text-sm">{surprise.body}</p>
           {surprise.search && (

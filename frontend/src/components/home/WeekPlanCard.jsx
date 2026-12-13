@@ -29,6 +29,8 @@ export function WeekPlanCard() {
   const [w, setW] = useState(null);
   const [rem, setRem] = useState(null);
   const [editing, setEditing] = useState(false);
+  // Pulse to confirm success: the saved week card gives one soft pulse when it comes back.
+  const [justSaved, setJustSaved] = useState(false);
   const [target, setTarget] = useState(3);
   const [focus, setFocus] = useState(null);
 
@@ -45,6 +47,7 @@ export function WeekPlanCard() {
       const { data } = await axios.put(`${API}/week-plan`, { target, focus });
       setW({ ...w, ...data });
       setEditing(false);
+      setJustSaved(true);
       toast.success(`Your week: ${data.target} sessions${data.focus ? `, working on ${data.focus.toLowerCase()}` : ""}.`);
     } catch (e) {
       toast.error(e?.response?.data?.detail || tx("ui.weekPlanCard.couldnTSaveThat", "Couldn't save that"));
@@ -89,7 +92,8 @@ export function WeekPlanCard() {
   // in the week with nothing logged yet the card says it's a clean slate instead of "0/3".
   const freshStart = !w.complete && w.done === 0 && [1, 2].includes(new Date().getDay());
   return (
-    <section className={`victory-card p-4 space-y-2 ${w.complete ? "border-victory-border bg-victory-card-highlight" : ""}`} data-testid="week-plan">
+    <section className={`victory-card p-4 space-y-2 ${w.complete ? "border-victory-border bg-victory-card-highlight" : ""} ${justSaved ? "pulse-once" : ""}`}
+      onAnimationEnd={() => setJustSaved(false)} data-testid="week-plan">
       <div className="flex items-center justify-between">
         <p className="section-label flex items-center gap-1.5"><CalendarCheck className="w-3 h-3" /> {freshStart ? tx("ui.weekPlanCard.newWeek", "New week, clean slate") : tx("ui.weekPlanCard.yourWeek", "Your week")}</p>
         <button className="text-[11px] text-victory-muted min-h-[44px] px-2 -mr-2" onClick={() => setEditing(true)}>{tx("ui.weekPlanCard.change", "Change")}</button>

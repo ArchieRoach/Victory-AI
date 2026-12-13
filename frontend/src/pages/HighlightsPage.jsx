@@ -72,7 +72,7 @@ function HighlightCard({ hl, isBest, onOpen, onDelete }) {
 
       {pending && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-3 text-center">
-          <Scissors className="w-6 h-6 text-victory-lime animate-bounce-slow" />
+          <Scissors className="w-6 h-6 text-victory-lime" />
           <p className="text-victory-text text-xs font-heading font-bold">{tx("ui.highlightsPage.rendering", "Rendering…")}</p>
         </div>
       )}

@@ -323,6 +323,11 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
 - Step-by-step flows slide in from the direction you're going (`.step-in-forward` / `.step-in-back`).
 - `<details>` opens and closes smoothly (`interpolate-size`); no JS height measuring.
 - Light/dark switches are instant: transitions are off for one frame while the theme flips.
+- Short lists settle row by row, 30ms apart (`.stagger-rows`): options, plan steps, fixes.
+- Toggle knobs stretch about 12% towards where they're going while pressed (`.toggle-knob`).
+- Reveals use a mask from the tap point (`.mask-reveal` + `--reveal-at`), so content enters from its trigger.
+- Success gets one soft pulse (`.pulse-once`), never a loop. No bounce on everyday UI: endless bounces
+  are only for real celebrations.
 
 ### Forms and sharing
 - Buttons that save, send or buy are `BusyButton`: they lock until the server answers (no double

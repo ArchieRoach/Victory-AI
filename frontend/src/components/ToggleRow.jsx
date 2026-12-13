@@ -18,7 +18,7 @@ export function ToggleRow({ on, onToggle, iconOn: IconOn, iconOff: IconOff, titl
         </span>
       </span>
       <span className={`relative w-12 h-7 rounded-full flex-shrink-0 transition-colors ${on ? "bg-victory-lime" : "bg-victory-border"}`} aria-hidden="true">
-        <span className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform ${on ? "translate-x-5" : "translate-x-0"}`} />
+        <span className={`toggle-knob absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow ${on ? "translate-x-5 origin-right" : "translate-x-0 origin-left"}`} />
       </span>
     </button>
   );

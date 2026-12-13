@@ -231,7 +231,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
           </button>
         </form>
       ) : (
-      <div className="space-y-3">
+      <div className="space-y-3 stagger-rows">
         {q.options.map((option) => (
           <button
             key={option.value}
@@ -402,7 +402,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
         <WhyLine text={whyWeAsk(step.id, answers)} />
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 stagger-rows">
         {step.options.map((option) => {
           const isSelected = step.multiSelect
             ? (selectedValues || []).includes(option.value)
@@ -669,7 +669,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
           </p>
         )}
       </div>
-      <ol className="space-y-3">
+      <ol className="space-y-3 stagger-rows">
         {plan.steps.map((step) => (
           <li key={step.when} className="victory-card p-4">
             <p className="text-victory-lime text-xs font-heading font-bold">{step.when}</p>
