@@ -572,3 +572,26 @@ h1.text-xl { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem); }
 @keyframes count-in-pop { 0% { transform: scale(1.35, 0.75); opacity: 0; } 45% { transform: scale(0.92, 1.08); opacity: 1; } 100% { transform: none; } }
 .count-in-digit { display: inline-block; animation: count-in-pop 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 @media (prefers-reduced-motion: reduce) { .count-in-digit { animation: none; } }
+
+/* Beautiful-animation rules (DESIGN.md §7): */
+/* Stretch moving knobs: a toggle knob stretches about 12% while pressed, towards where it's going. */
+.toggle-knob { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), scale 150ms ease-out; }
+:active > * > .toggle-knob, :active > .toggle-knob, button:active .toggle-knob { scale: 1.12 1; }
+/* Stagger list rows by 30ms: a short list settles row by row instead of all at once (first 8). */
+@keyframes row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.stagger-rows > * { animation: row-in 220ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.stagger-rows > :nth-child(2) { animation-delay: 30ms; } .stagger-rows > :nth-child(3) { animation-delay: 60ms; }
+.stagger-rows > :nth-child(4) { animation-delay: 90ms; } .stagger-rows > :nth-child(5) { animation-delay: 120ms; }
+.stagger-rows > :nth-child(6) { animation-delay: 150ms; } .stagger-rows > :nth-child(7) { animation-delay: 180ms; }
+.stagger-rows > :nth-child(n+8) { animation-delay: 210ms; }
+/* Masks for reveals: content opens as a growing circle from the spot that was tapped. */
+@keyframes mask-reveal { from { clip-path: circle(0% at var(--reveal-at, 50% 50%)); } to { clip-path: circle(150% at var(--reveal-at, 50% 50%)); } }
+.mask-reveal { animation: mask-reveal 380ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+/* Pulse to confirm success: one soft pulse, never a loop. */
+@keyframes pulse-once { 0% { transform: none; } 40% { transform: scale(1.02); } 100% { transform: none; } }
+.pulse-once { animation: pulse-once 260ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .toggle-knob { transition: none; }
+  :active > * > .toggle-knob, :active > .toggle-knob, button:active .toggle-knob { scale: none; }
+  .stagger-rows > *, .mask-reveal, .pulse-once { animation: none; }
+}

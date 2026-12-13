@@ -564,7 +564,7 @@ export default function SessionResultsPage() {
           {fixes.length > 0 && (
             <div className="pt-4">
               <p className="section-label mb-2">{goal ? tx("ui.results.fixNextFor", "Fix next · {{goal}}", { goal: goalLabel(goal) }) : tx("ui.results.fixNext", "Fix next")}</p>
-              <ol className="space-y-2" data-testid="fix-next">
+              <ol className="space-y-2 stagger-rows" data-testid="fix-next">
                 {fixes.map((f, i) => (
                   <li key={f.text} className="flex items-start gap-3">
                     <span className="w-6 h-6 rounded-full bg-victory-card-highlight text-victory-orange text-xs font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
