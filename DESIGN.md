@@ -47,11 +47,16 @@ The hex values in the table below are the dark palette; the light palette lives 
 ```js
 // tailwind.config.js
 fontFamily: {
-  heading: ["Space Grotesk", "sans-serif"],  // font-heading
-  body:    ["Inter", "sans-serif"],           // font-body (default)
-  mono:    ["Inter", "sans-serif"],           // font-mono: tabular digits only, no code typeface
+  heading: ["Switzer", "Inter", "system-ui", "sans-serif"],     // font-heading
+  body:    ["Switzer", "Inter", "system-ui", "sans-serif"],     // font-body (default)
+  mono:    ["IBM Plex Mono", "Switzer", "ui-monospace", "monospace"], // font-mono: numbers only
 }
 ```
+
+**Why these:** Switzer (Fontshare, free for commercial use, self-hosted in `public/fonts/switzer`)
+gives a clean Swiss look that doesn't read as the default AI pairing (Space Grotesk + Inter).
+IBM Plex Mono (OFL) makes scores, timers and counts look like a fight scoreboard. Inter stays only
+as the fallback for Cyrillic, which Switzer doesn't cover; the browser fetches it only for Russian.
 
 ### Rules
 
@@ -60,12 +65,12 @@ fontFamily: {
 | Page titles, section headers | `font-heading font-extrabold` (natural letter spacing, no full stop at the end) |
 | Buttons, tab labels, filter pills | `font-heading font-bold` or `font-heading font-semibold` |
 | Body text, descriptions | `font-body` (default — no class needed) |
-| Scores, stats, numeric data, timers | `font-mono font-bold` (even-width digits; no typewriter look) |
+| Scores, stats, numeric data, timers | `font-mono font-bold` (IBM Plex Mono). Only on the number itself, never on words next to it |
 | Small headings above sections | `.section-label` (muted, sm, semibold, sentence case: never ALL CAPS) |
 
 - All `h1`–`h6` automatically get `font-heading font-extrabold` via base styles. Never squeeze letters (`tracking-tight`, negative letter-spacing) and never add `uppercase` or wide tracking.
-- Never use `font-sans` — it bypasses the Inter stack.
-- The `.timer-display` class handles the session timer: `Space Grotesk 800 clamp(6rem,20vw,12rem)`.
+- Never use `font-sans`: it bypasses the Switzer stack.
+- The `.timer-display` class handles the session timer: `Switzer 800 clamp(6rem,20vw,12rem)`.
 
 ---
 
@@ -546,7 +551,7 @@ The tools live in `src/lib/motion.js`, `src/lib/haptics.js` and `src/components/
 ## 14. Not the generated look
 Things that make a screen look machine-made. Don't use them:
 - ALL CAPS labels, wide letter spacing, lime "eyebrow" labels above headings, and squeezed (negative) letter spacing.
-- A typewriter/code font for ordinary text. Digits use `font-mono`, which is Inter with even-width numbers.
+- A typewriter/code font for ordinary text. Digits use `font-mono` (IBM Plex Mono), on the number only.
 - A border round every box, boxes inside boxes, and divider lines between every row. Cards are set apart by fill and space.
 - See-through colour tints and decorative gradients (overlays on photos or video are fine).
 - Little pill-shaped tags for decoration. Use `rounded-md` for small tags, and pills only for things you tap.

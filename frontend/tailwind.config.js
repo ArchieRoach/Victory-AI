@@ -70,9 +70,9 @@ module.exports = {
         }
       },
       fontFamily: {
-        heading: ["Space Grotesk", "sans-serif"],
-        body: ["Inter", "sans-serif"],
-        mono: ["Inter", "sans-serif"],
+        heading: ["Switzer", "Inter", "system-ui", "sans-serif"],
+        body: ["Switzer", "Inter", "system-ui", "sans-serif"],
+        mono: ["IBM Plex Mono", "Switzer", "ui-monospace", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

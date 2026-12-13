@@ -31,34 +31,34 @@ async function drawStreakCard(c) {
   ctx.fillText("🔥", W / 2, 600);
 
   ctx.fillStyle = dark.text;
-  ctx.font = "800 360px 'Space Grotesk', sans-serif";
+  ctx.font = "800 360px Switzer, sans-serif";
   ctx.fillText(c.number, W / 2, 1000, W - 120);
   ctx.fillStyle = dark.lime;
-  ctx.font = "800 84px 'Space Grotesk', sans-serif";
+  ctx.font = "800 84px Switzer, sans-serif";
   ctx.fillText(c.label, W / 2, 1110, W - 120);
 
   ctx.fillStyle = dark.text;
-  ctx.font = "500 44px 'Inter', sans-serif";
+  ctx.font = "500 44px Switzer, Inter, sans-serif";
   ctx.fillText(c.line, W / 2, 1220, W - 140);
   if (c.best) {
     ctx.fillStyle = dark.muted;
-    ctx.font = "600 36px 'Space Grotesk', Inter, sans-serif";
+    ctx.font = "600 36px Switzer, Inter, sans-serif";
     ctx.fillText(c.best, W / 2, 1290, W - 140);
   }
 
   ctx.fillStyle = dark.text;
-  ctx.font = "800 64px 'Space Grotesk', sans-serif";
+  ctx.font = "800 64px Switzer, sans-serif";
   ctx.fillText(c.name, W / 2, 1560, W - 120);
   if (c.squad) {
     ctx.fillStyle = dark.teal;
-    ctx.font = "700 36px 'Space Grotesk', sans-serif";
+    ctx.font = "700 36px Switzer, sans-serif";
     ctx.fillText(c.squad, W / 2, 1620, W - 120);
   }
   ctx.fillStyle = dark.text;
-  ctx.font = "800 44px 'Space Grotesk', sans-serif";
+  ctx.font = "800 44px Switzer, sans-serif";
   ctx.fillText("VICTORY AI", W / 2, 1780);
   ctx.fillStyle = dark.muted;
-  ctx.font = "400 28px 'Inter', sans-serif";
+  ctx.font = "400 28px Switzer, Inter, sans-serif";
   ctx.fillText(new Date().toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }), W / 2, 1830);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));

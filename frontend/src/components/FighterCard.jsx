@@ -45,20 +45,20 @@ async function drawCard(c) {
 
   ctx.textAlign = "center";
   ctx.fillStyle = LIME;
-  ctx.font = "800 64px 'Space Grotesk', sans-serif";
+  ctx.font = "800 64px Switzer, sans-serif";
   ctx.fillText(c.headline, W / 2, 180, W - 120);
   if (c.rank) {
     ctx.fillStyle = TEAL;
-    ctx.font = "700 36px 'Space Grotesk', sans-serif";
+    ctx.font = "700 36px Switzer, sans-serif";
     ctx.fillText(c.rank, W / 2, 245, W - 120);
   }
 
   ctx.fillStyle = TEXT;
-  ctx.font = "800 104px 'Space Grotesk', sans-serif";
+  ctx.font = "800 104px Switzer, sans-serif";
   ctx.fillText(c.name, W / 2, 1210, W - 100);
   if (c.tags.length) {
     ctx.fillStyle = MUTED;
-    ctx.font = "600 34px 'Space Grotesk', Inter, sans-serif";
+    ctx.font = "600 34px Switzer, Inter, sans-serif";
     ctx.fillText(c.tags.join("  ·  "), W / 2, 1270, W - 120);
   }
 
@@ -75,24 +75,24 @@ async function drawCard(c) {
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = LIME;
-      ctx.font = "700 96px 'Space Grotesk', Inter, sans-serif";
+      ctx.font = "700 96px Switzer, Inter, sans-serif";
       ctx.fillText(s.value, x + boxW / 2, top + 130, boxW - 20);
       ctx.fillStyle = MUTED;
-      ctx.font = "700 28px 'Space Grotesk', sans-serif";
+      ctx.font = "700 28px Switzer, sans-serif";
       ctx.fillText(s.label, x + boxW / 2, top + 190, boxW - 20);
     });
   }
 
   if (c.footnote) {
     ctx.fillStyle = MUTED;
-    ctx.font = "400 26px 'Inter', sans-serif";
+    ctx.font = "400 26px Switzer, Inter, sans-serif";
     ctx.fillText(c.footnote, W / 2, 1640, W - 120);
   }
   ctx.fillStyle = TEXT;
-  ctx.font = "800 44px 'Space Grotesk', sans-serif";
+  ctx.font = "800 44px Switzer, sans-serif";
   ctx.fillText("VICTORY AI", W / 2, 1780);
   ctx.fillStyle = MUTED;
-  ctx.font = "400 28px 'Inter', sans-serif";
+  ctx.font = "400 28px Switzer, Inter, sans-serif";
   ctx.fillText(new Date().toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }), W / 2, 1830);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));

@@ -88,7 +88,7 @@ export function QuestList() {
               {q.nominations.map((n) => (
                 <div key={n.by} className="flex items-center gap-2">
                   <div className="flex-1 min-w-0">
-                    <p className="font-mono font-bold text-victory-text text-sm">{n.label}{q.signature === n.label ? " ★" : ""}</p>
+                    <p className="font-heading font-bold text-victory-text text-sm">{n.label}{q.signature === n.label ? " ★" : ""}</p>
                     <p className="text-[10px] text-victory-muted truncate">{n.name ? `${n.name} · ` : ""}{tx("ui.questCard.by", "by")} {n.by_name} · {n.votes} {tx("ui.questCard.vote", "vote")}{n.votes === 1 ? "" : "s"}</p>
                   </div>
                   <button className={`filter-pill ${q.my_signature_vote === n.by ? "filter-pill-active" : "filter-pill-inactive"}`}

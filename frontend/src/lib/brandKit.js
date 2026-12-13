@@ -47,7 +47,7 @@ export const FONTS = ["modern", "tech", "classic"];
 export const PALETTES = Object.keys(brandPalettes);
 export const TEMPLATES = ["main_event", "neon", "classic"];
 
-const FAMILY = { modern: "'Space Grotesk', Inter, sans-serif", tech: "'JetBrains Mono', monospace", classic: "Georgia, 'Times New Roman', serif" };
+const FAMILY = { modern: "Switzer, Inter, sans-serif", tech: "'IBM Plex Mono', monospace", classic: "Georgia, 'Times New Roman', serif" };
 const WEIGHT = { modern: 800, tech: 600, classic: 700 };
 const font = (key, px, weight) => `${weight || WEIGHT[key] || 700} ${Math.round(px)}px ${FAMILY[key] || FAMILY.modern}`;
 
