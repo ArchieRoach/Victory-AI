@@ -27,7 +27,7 @@ export function LevelCard({ p }) {
       <div>
         <div className="h-2 rounded-full bg-victory-card-highlight overflow-hidden" role="progressbar"
           aria-valuenow={p.pct} aria-valuemin={0} aria-valuemax={100} aria-label={tx("ui.levelCard.progressToNextLevel", "Progress to next level")}>
-          <div className="h-full bg-victory-lime rounded-full transition-all" style={{ width: `${p.pct}%` }} />
+          <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": p.pct }} />
         </div>
         <p className="text-[11px] text-victory-muted mt-1"><span className="font-mono text-victory-text">{p.to_next_level}</span> {tx("ui.levelCard.toLevel", "to level")} {p.level + 1}</p>
       </div>

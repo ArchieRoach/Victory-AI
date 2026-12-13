@@ -58,7 +58,7 @@ export default function StyleQuizPage() {
         {!done && (
           <>
             <div className="h-1.5 rounded-full bg-victory-card-highlight overflow-hidden" aria-hidden="true">
-              <div className="h-full bg-victory-lime rounded-full transition-all" style={{ width: `${(100 * answers.length) / QUESTIONS.length}%` }} />
+              <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": (100 * answers.length) / QUESTIONS.length }} />
             </div>
             <p className="text-victory-text font-heading font-extrabold text-2xl pt-2">{q.q}</p>
             <div className="space-y-2">

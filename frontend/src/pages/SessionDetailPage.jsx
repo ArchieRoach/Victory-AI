@@ -183,8 +183,8 @@ export default function SessionDetailPage() {
                     <span className="text-victory-text text-sm flex-1 min-w-0 truncate">{dim.dimension_name}</span>
                     <div className="w-20 h-1.5 rounded-full bg-victory-border flex-shrink-0 overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${barColor} transition-all`}
-                        style={{ width: `${pct}%` }}
+                        className={`bar-fill h-full rounded-full ${barColor}`}
+                        style={{ "--pct": pct }}
                       />
                     </div>
                     <span className="font-mono text-lg font-semibold text-victory-lime w-8 text-right flex-shrink-0">

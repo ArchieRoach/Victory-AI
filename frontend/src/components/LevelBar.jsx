@@ -23,7 +23,7 @@ export function LevelBar({ level }) {
         )}
       </div>
       <div className="h-2 rounded-full bg-victory-border overflow-hidden">
-        <div className="h-full bg-victory-lime rounded-full" style={{ width: `${pct}%` }} />
+        <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": pct }} />
       </div>
       <p className="text-victory-muted text-xs">
         {tx("ui.results.level.toNext", "{{n}} points to level {{next}}", { n: level.to_next, next: level.level + 1 })}

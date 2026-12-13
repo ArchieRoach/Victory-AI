@@ -302,6 +302,12 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
   after a tap on a phone.
 - Tap areas are at least 48px (`touch-target`), even when the icon is small.
 - Animated transforms set `will-change: transform` while moving, so text doesn't shake.
+- Progress fills use `.bar-fill` with `style={{ "--pct": n }}` inside an `overflow-hidden` track: they
+  slide with `transform`, never by animating `width`/`left` (`.bar-fill-linear` for countdowns).
+- A field that turns `aria-invalid` shakes once (CSS does it), so errors catch the eye.
+- Step-by-step flows slide in from the direction you're going (`.step-in-forward` / `.step-in-back`).
+- `<details>` opens and closes smoothly (`interpolate-size`); no JS height measuring.
+- Light/dark switches are instant: transitions are off for one frame while the theme flips.
 
 ### Forms and sharing
 - Buttons that save, send or buy are `BusyButton`: they lock until the server answers (no double

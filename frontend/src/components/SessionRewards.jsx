@@ -152,7 +152,7 @@ function SeasonProgress({ season: initial }) {
         </p>
       </div>
       <div className="h-2 rounded-full bg-victory-border overflow-hidden" aria-hidden="true">
-        <div className="h-full rounded-full bg-victory-lime" style={{ width: `${pct}%` }} />
+        <div className="bar-fill h-full rounded-full bg-victory-lime" style={{ "--pct": pct }} />
       </div>
       <p className="text-victory-muted text-xs">
         {season.earned ? <><span className="font-mono text-victory-lime">+{season.earned}</span> {tx("ui.sessionRewards.thisSession", "this session ·")} </> : null}

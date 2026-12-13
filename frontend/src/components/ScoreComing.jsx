@@ -50,8 +50,8 @@ export function ScoreComing({ sessionId, state = "pending", reason, onRetry, ret
           : tx("ui.results.watching", "Your coach is watching your round…")}
       </p>
       <div className="h-1.5 rounded-full bg-victory-border overflow-hidden">
-        <div className={`h-full bg-victory-lime rounded-full transition-[width] duration-300 ${sending ? "" : "animate-pulse"}`}
-          style={{ width: `${percent}%` }} />
+        <div className={`bar-fill h-full bg-victory-lime rounded-full ${sending ? "" : "animate-pulse"}`}
+          style={{ "--pct": percent }} />
       </div>
       <p className="text-victory-muted text-xs">{tx("ui.results.scoreDropsIn", "Your score drops in here by itself.")}</p>
     </section>

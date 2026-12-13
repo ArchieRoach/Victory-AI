@@ -126,8 +126,8 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
               </div>
               <div className="h-1.5 rounded-full bg-victory-border overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-victory-lime transition-[width] duration-300"
-                  style={{ width: `${Math.round(meter.ratio * 100)}%` }}
+                  className="bar-fill h-full rounded-full bg-victory-lime"
+                  style={{ "--pct": Math.round(meter.ratio * 100) }}
                 />
               </div>
               <p className="text-victory-text text-[11px] mt-1 leading-tight">{meterLabel}</p>

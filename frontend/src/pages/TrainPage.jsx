@@ -1393,10 +1393,10 @@ export default function TrainPage() {
         <div className="flex-1 flex flex-col">
 
           {/* Phase progress bar — full width, shrinks as time runs down */}
-          <div className="h-1 w-full bg-victory-border">
+          <div className="h-1 w-full bg-victory-border overflow-hidden">
             <div
-              className={`h-full rounded-r-full transition-[width] duration-1000 ease-linear ${isResting ? "bg-victory-teal" : "bg-victory-lime"}`}
-              style={{ width: `${(timeLeft / (isResting ? restDuration : roundDuration)) * 100}%` }}
+              className={`bar-fill bar-fill-linear h-full rounded-r-full ${isResting ? "bg-victory-teal" : "bg-victory-lime"}`}
+              style={{ "--pct": (timeLeft / (isResting ? restDuration : roundDuration)) * 100 }}
             />
           </div>
 

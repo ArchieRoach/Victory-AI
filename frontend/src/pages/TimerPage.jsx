@@ -434,7 +434,7 @@ function Runner({ run, onExit }) {
 
       <div className="relative px-6 pb-8 safe-bottom">
         <div className={`h-1.5 rounded-full overflow-hidden mb-6 ${filming ? "bg-white/15" : "bg-victory-card-highlight"}`} aria-hidden="true">
-          <div className="h-full bg-victory-lime" style={{ width: `${(elapsed / total) * 100}%` }} />
+          <div className="bar-fill h-full bg-victory-lime" style={{ "--pct": (elapsed / total) * 100 }} />
         </div>
         <div className="flex items-center justify-center gap-5">
           <button className={`w-14 h-14 rounded-full border flex items-center justify-center ${ghost}`} aria-label={tx("ui.timerPage.stopWorkout", "Stop workout")}

@@ -162,7 +162,7 @@ export default function CompetitionDetailPage() {
                   <div key={dim} className="flex items-center gap-2">
                     <span className="text-victory-muted text-xs w-28 truncate">{dim}</span>
                     <div className="flex-1 h-1.5 bg-victory-border rounded-full overflow-hidden">
-                      <div className="h-full bg-victory-lime rounded-full" style={{ width: `${(score / 10) * 100}%` }} />
+                      <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": (score / 10) * 100 }} />
                     </div>
                     <span className="font-mono text-xs text-victory-text w-6 text-right">{score}</span>
                   </div>
