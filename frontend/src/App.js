@@ -151,7 +151,26 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [mongoLoading, setMongoLoading] = useState(true);
   const [mobileToken, setMobileTokenState] = useState(null);
+  // In the iOS app the page used to start before the app's sign-in token arrived: for that moment
+  // it looked signed out, jumped to the web /login page and stayed there even after the token
+  // came. Now the page asks the app for the token straight away and waits for the answer.
+  const native = isNativeShell();
+  const [nativeAsked, setNativeAsked] = useState(!native);
   const getTokenRef = useRef(getToken);
+
+  useEffect(() => {
+    if (!native) return undefined;
+    let gone = false;
+    (async () => {
+      for (let i = 0; i < 8 && !gone; i += 1) {
+        const token = await freshNativeToken();
+        if (token) { if (!gone) setMobileTokenState(token); break; }
+        await new Promise((r) => setTimeout(r, 400));
+      }
+      if (!gone) setNativeAsked(true);
+    })();
+    return () => { gone = true; };
+  }, [native]);
 
   useEffect(() => {
     getTokenRef.current = getToken;
@@ -197,6 +216,7 @@ const AuthProvider = ({ children }) => {
   }, [mobileToken]);
 
   const checkAuth = useCallback(async () => {
+    if (!mobileToken && native && !nativeAsked) return;
     if (!mobileToken && !isLoaded) return;
     if (!mobileToken && !isSignedIn) {
       setUser(null);
@@ -222,7 +242,7 @@ const AuthProvider = ({ children }) => {
     } finally {
       setMongoLoading(false);
     }
-  }, [isSignedIn, isLoaded, getToken, mobileToken, signOut]);
+  }, [isSignedIn, isLoaded, getToken, mobileToken, signOut, native, nativeAsked]);
 
   useEffect(() => {
     checkAuth();
@@ -256,7 +276,10 @@ const AuthProvider = ({ children }) => {
     <AuthContext.Provider value={{
       user,
       setUser,
-      loading: !mobileToken && (!isLoaded || mongoLoading),
+      // With the app's token, wait for our server's answer before deciding (before, "loading"
+      // was always false here, so pages bounced to /login while /auth/me was still on its way).
+      // Token top-ups every 20s re-check quietly: only the first answer shows the loader.
+      loading: mobileToken ? (mongoLoading && !user) : native ? !nativeAsked || mongoLoading : (!isLoaded || mongoLoading),
       isAuthenticated: (mobileToken || (isLoaded && isSignedIn)) && !!user,
       login: () => {},
       logout,

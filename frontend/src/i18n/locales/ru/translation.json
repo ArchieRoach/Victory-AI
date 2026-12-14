@@ -2983,7 +2983,10 @@
       "signUpToJoin": "Зарегистрируйся, чтобы вступить"
     },
     "loginPage": {
-      "victoryAi": "Victory AI"
+      "victoryAi": "Victory AI",
+      "nativeTitle": "Не удалось завершить вход",
+      "nativeLine": "Проверь подключение и попробуй ещё раз. Если повторяется, полностью закрой приложение и открой снова.",
+      "nativeRetry": "Попробовать ещё раз"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

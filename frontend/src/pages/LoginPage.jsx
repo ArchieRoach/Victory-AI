@@ -2,7 +2,11 @@ import { SignIn } from "@clerk/clerk-react";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { usePalette } from "@/hooks/useColorScheme";
-import { SIGNIN_ERROR_KEY } from "@/App";
+import { SIGNIN_ERROR_KEY, useAuth } from "@/App";
+import { Navigate } from "react-router-dom";
+import { isNativeShell } from "@/lib/nativeShell";
+import { freshNativeToken } from "@/lib/mobileToken";
+import { CornerLoader } from "@/components/CornerLoader";
 import { tx } from "@/i18n/tx";
 
 function takeSignInError() {
@@ -19,6 +23,28 @@ export default function LoginPage() {
   const { t } = useTranslation();
   const p = usePalette();
   const [errorCode] = useState(takeSignInError);
+  const { isAuthenticated, loading, user } = useAuth();
+  const [retrying, setRetrying] = useState(false);
+  // Signed in already (web or the iOS app's token): this page has nothing to do.
+  if (isAuthenticated) return <Navigate to={user?.onboarding_completed ? "/home" : "/onboarding"} replace />;
+  // The iOS app signs people in on its own screen, so the web sign-in form never belongs here.
+  // If the app's token was refused, say so and let them try again instead of a dead form.
+  if (isNativeShell()) {
+    if (loading || retrying) return <CornerLoader />;
+    const retry = async () => {
+      setRetrying(true);
+      const token = await freshNativeToken();
+      if (token) window.__setMobileAuthToken?.(token);
+      setTimeout(() => setRetrying(false), 1500);
+    };
+    return (
+      <div className="min-h-screen bg-victory-bg flex flex-col items-center justify-center p-6 text-center" data-testid="native-signin-problem">
+        <h1 className="text-2xl font-heading font-extrabold text-victory-text">{tx("ui.loginPage.nativeTitle", "We couldn’t finish signing you in")}</h1>
+        <p className="text-victory-muted mt-2 max-w-sm">{tx("ui.loginPage.nativeLine", "Check your connection and try again. If it keeps happening, close the app fully and open it again.")}</p>
+        <button type="button" onClick={retry} className="victory-btn-primary w-auto px-8 mt-6">{tx("ui.loginPage.nativeRetry", "Try again")}</button>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-victory-bg flex flex-col items-center justify-center p-6">
       <div className="w-full max-w-md">

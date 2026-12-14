@@ -2983,7 +2983,10 @@
       "signUpToJoin": "登録して参加"
     },
     "loginPage": {
-      "victoryAi": "Victory AI"
+      "victoryAi": "Victory AI",
+      "nativeTitle": "サインインを完了できませんでした",
+      "nativeLine": "接続を確認して、もう一度お試しください。続く場合はアプリを完全に閉じてから開き直してください。",
+      "nativeRetry": "もう一度試す"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

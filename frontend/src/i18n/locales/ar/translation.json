@@ -2983,7 +2983,10 @@
       "signUpToJoin": "سجّل للانضمام"
     },
     "loginPage": {
-      "victoryAi": "Victory AI"
+      "victoryAi": "Victory AI",
+      "nativeTitle": "لم نتمكن من إكمال تسجيل دخولك",
+      "nativeLine": "تحقق من اتصالك وحاول مرة أخرى. إذا تكرر ذلك، أغلق التطبيق تمامًا ثم افتحه من جديد.",
+      "nativeRetry": "حاول مرة أخرى"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",
