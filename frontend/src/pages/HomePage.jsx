@@ -27,6 +27,8 @@ import { useUnlocks, isUnlocked } from "@/lib/unlocks";
 import { CoachMark } from "@/components/CoachMark";
 import { STYLE_STORAGE_KEY, withArticle } from "@/lib/fighterStyle";
 import { tx } from "@/i18n/tx";
+import { RollingNumber } from "@/components/RollingNumber";
+import { LikeHeart } from "@/components/LikeHeart";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function timeAgo(str) {
@@ -243,8 +245,8 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
       <div className="flex items-center gap-5 px-4 py-3">
         <button onClick={() => onLike(post.post_id)}
           className={`flex items-center gap-1.5 touch-target transition-colors ${post.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}>
-          <Heart className={`w-5 h-5 ${post.liked_by_me ? "fill-current" : ""}`} />
-          <span className="text-sm">{post.like_count || 0}</span>
+          <LikeHeart liked={post.liked_by_me} />
+          <RollingNumber value={post.like_count || 0} className="text-sm" />
         </button>
         <button onClick={toggleComments}
           className="flex items-center gap-1.5 touch-target text-victory-muted hover:text-victory-text transition-colors">

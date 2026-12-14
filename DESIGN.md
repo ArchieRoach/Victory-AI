@@ -332,6 +332,9 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
 - Keyboard focus always shows a lime ring (`:focus-visible`); selected text is lime.
 - Button labels stay on one line. Invite codes use `.code-text` (slashed zeros).
 - Pages never scroll sideways (`overflow-x: clip` on html/body). Quotes hang outside the text edge.
+- Ticks draw themselves (`DrawCheck`). New likes pop with a ring (`LikeHeart`); like counts roll.
+- Cards you can show off lean with the finger (`Tilt`). Changing labels fade in (`.text-swap`).
+- `.text-shimmer` only on a line describing work that is really running (loading, scoring, saving).
 - Success gets one soft pulse (`.pulse-once`), never a loop. No bounce on everyday UI: endless bounces
   are only for real celebrations.
 

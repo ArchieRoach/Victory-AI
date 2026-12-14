@@ -7,6 +7,7 @@ import { API, useAuth } from "@/App";
 import { MerchSheet } from "@/components/pro/MerchSheet";
 import { gbp } from "@/lib/proShop";
 import { tx } from "@/i18n/tx";
+import { Tilt } from "@/components/Tilt";
 
 // The Fighter Card: the alias is the headline, because that's the fighter's brand.
 export default function ProCardPage() {
@@ -47,7 +48,7 @@ export default function ProCardPage() {
         {isMe && <button className="text-victory-lime text-sm font-semibold min-h-[44px]" onClick={() => navigate("/pro/dashboard")}>{tx("ui.proCardPage.manage", "Manage")}</button>}
       </header>
       <main className="px-4 space-y-5">
-        <section className="text-center space-y-2">
+        <Tilt className="text-center space-y-2">
           {f.picture && <img src={f.picture} alt="" className="w-24 h-24 rounded-full object-cover mx-auto border-2 border-victory-lime" />}
           <h1 className="font-heading font-extrabold text-victory-lime text-3xl leading-none">{f.alias}</h1>
           <p className="text-victory-text font-semibold flex items-center justify-center gap-1.5">{f.ring_name} {f.verified && <BadgeCheck className="w-4 h-4 text-victory-teal" aria-label={tx("ui.proCardPage.verifiedPro", "Verified pro")} />}</p>
@@ -62,7 +63,7 @@ export default function ProCardPage() {
             {f.instagram && <a href={`https://instagram.com/${f.instagram}`} target="_blank" rel="noreferrer" className="text-victory-muted flex items-center gap-1 min-h-[44px]"><Instagram className="w-4 h-4" /> @{f.instagram}</a>}
             {f.boxrec_url && <a href={f.boxrec_url} target="_blank" rel="noreferrer" className="text-victory-muted min-h-[44px] flex items-center">{tx("ui.proCardPage.boxrec", "BoxRec")}</a>}
           </div>
-        </section>
+        </Tilt>
 
         {f.alias_partner && !isMe && (
           <section className="victory-card p-4 flex items-center gap-3 border-victory-border" data-testid="train-with">

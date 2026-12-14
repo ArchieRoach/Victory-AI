@@ -22,6 +22,7 @@ import { tx } from "@/i18n/tx";
 import { useReveal, useSeen, shakeAt } from "@/lib/useReveal";
 import { SPRING } from "@/lib/motion";
 import { haptic } from "@/lib/haptics";
+import { DrawCheck } from "@/components/DrawCheck";
 
 // Goal: the end of a session feels like a result, not a report (peak-end rule).
 // Psychology: count-up and line draw give a number weight: you watch it being reached, so it
@@ -473,7 +474,7 @@ export default function SessionResultsPage() {
           {/* The win is real the moment the round ends, so it shows while the save finishes. */}
           <section className="victory-card p-4 flex items-start gap-3" data-testid="saving-win">
             <span className="w-7 h-7 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
-              <Check className="w-4 h-4 text-victory-bg" />
+              <DrawCheck className="w-4 h-4 text-victory-bg" />
             </span>
             <div className="min-w-0">
               <p className="section-label">{tx("ui.results.todaysWin", "Today's win")}</p>
@@ -554,7 +555,7 @@ export default function SessionResultsPage() {
         <section className="victory-card p-4 space-y-4" data-testid="results-summary">
           <div className="flex items-start gap-3" data-testid="todays-win">
             <span className="w-7 h-7 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
-              <Check className="w-4 h-4 text-victory-bg" />
+              <DrawCheck className="w-4 h-4 text-victory-bg" />
             </span>
             <div className="min-w-0">
               <p className="section-label">{tx("ui.results.todaysWin", "Today's win")}</p>

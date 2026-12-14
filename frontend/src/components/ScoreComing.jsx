@@ -45,9 +45,9 @@ export function ScoreComing({ sessionId, state = "pending", reason, onRetry, ret
   return (
     <section className="victory-card p-4 space-y-2" data-testid="score-coming" aria-live="polite">
       <p className="text-victory-text font-heading font-bold text-sm">
-        {sending
+        <span className="text-shimmer">{sending
           ? tx("ui.results.sending", "Sending your round… {{percent}}%", { percent: mine.percent || 0 })
-          : tx("ui.results.watching", "Your coach is watching your round…")}
+          : tx("ui.results.watching", "Your coach is watching your round…")}</span>
       </p>
       <div className="h-1.5 rounded-full bg-victory-border overflow-hidden">
         <div className={`bar-fill h-full bg-victory-lime rounded-full ${sending ? "" : "animate-pulse"}`}
