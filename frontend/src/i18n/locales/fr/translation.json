@@ -2986,7 +2986,9 @@
       "victoryAi": "Victory AI",
       "nativeTitle": "Nous n’avons pas pu finir de te connecter",
       "nativeLine": "Vérifie ta connexion et réessaie. Si ça continue, ferme complètement l’appli et rouvre-la.",
-      "nativeRetry": "Réessayer"
+      "nativeRetry": "Réessayer",
+      "nativeSignOut": "Se déconnecter",
+      "nativeCode": "Code : {{code}}"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

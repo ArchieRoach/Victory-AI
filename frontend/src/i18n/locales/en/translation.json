@@ -2313,7 +2313,9 @@
       "victoryAi": "Victory AI",
       "nativeTitle": "We couldn’t finish signing you in",
       "nativeLine": "Check your connection and try again. If it keeps happening, close the app fully and open it again.",
-      "nativeRetry": "Try again"
+      "nativeRetry": "Try again",
+      "nativeSignOut": "Sign out",
+      "nativeCode": "Code: {{code}}"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 /// Root view (see VictoryAIApp). Owns the AppRouter and renders the correct screen
 /// based on current auth/subscription state.
@@ -46,6 +47,9 @@ struct AppRootView: View {
             } else {
                 router.appState = .signIn
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AuthBridge.signOutRequested)) { _ in
+            Task { await router.signOut() }
         }
         // Animated transitions between states
         .animation(.easeInOut(duration: 0.25), value: router.appState)
