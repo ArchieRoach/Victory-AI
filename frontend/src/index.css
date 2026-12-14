@@ -620,3 +620,31 @@ html, body { overflow-x: clip; }
 .code-text { font-variant-numeric: slashed-zero tabular-nums; }
 /* Hang the quote marks: an opening quote sits outside the text edge so the words line up. */
 p, blockquote, figcaption { hanging-punctuation: first allow-end; }
+
+/* High-craft transitions (DESIGN.md §7): */
+/* Checkbox check: the tick draws itself. */
+@keyframes check-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.check-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: check-draw 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+/* Like button: pop and a ring burst on a new like. */
+@keyframes like-pop { 0% { transform: scale(0.6); } 55% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.like-pop { animation: like-pop 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes like-ring { from { box-shadow: 0 0 0 0 rgb(var(--victory-danger) / 0.45); } to { box-shadow: 0 0 0 12px rgb(var(--victory-danger) / 0); } }
+.like-ring { animation: like-ring 420ms ease-out both; pointer-events: none; }
+/* 3D tilt: leans with the finger, springs back flat on release. */
+.tilt { transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1); touch-action: pan-y; }
+.tilt[data-tilting] { transition: transform 80ms linear; }
+/* Text state swaps: a label that changes (Making… → done) fades in with a touch of blur. */
+@keyframes text-swap { from { opacity: 0; filter: blur(3px); transform: translateY(3px); } to { opacity: 1; filter: none; transform: none; } }
+.text-swap { display: inline-block; animation: text-swap 200ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+/* Shimmer text: only on lines that describe real work in progress. */
+@keyframes text-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.text-shimmer {
+  background-image: linear-gradient(90deg, rgb(var(--victory-muted)) 40%, rgb(var(--victory-text)) 50%, rgb(var(--victory-muted)) 60%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: text-shimmer 1.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .check-draw, .like-pop, .like-ring, .text-swap { animation: none; }
+  .tilt { transform: none; transition: none; }
+  .text-shimmer { animation: none; color: rgb(var(--victory-muted)); background: none; }
+}

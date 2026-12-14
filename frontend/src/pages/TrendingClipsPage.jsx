@@ -7,8 +7,10 @@ import { BottomNav } from "@/components/BottomNav";
 import { ShareSheet } from "@/components/ShareSheet";
 import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { toast } from "sonner";
-import { Flame, Heart, Share2, MessageCircle, Play, ArrowLeft } from "lucide-react";
+import { Flame, Share2, MessageCircle, Play, ArrowLeft } from "lucide-react";
 import { tx } from "@/i18n/tx";
+import { RollingNumber } from "@/components/RollingNumber";
+import { LikeHeart } from "@/components/LikeHeart";
 
 function timeAgo(str) {
   try { return formatDistanceToNow(new Date(str), { addSuffix: true }); }
@@ -126,8 +128,8 @@ function ClipCard({ clip, onLike, onShare }) {
           onClick={() => onLike(clip.post_id)}
           className={`flex items-center gap-1.5 touch-target transition-colors ${clip.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}
         >
-          <Heart className={`w-5 h-5 ${clip.liked_by_me ? "fill-current" : ""}`} />
-          <span className="text-sm">{clip.like_count || 0}</span>
+          <LikeHeart liked={clip.liked_by_me} />
+          <RollingNumber value={clip.like_count || 0} className="text-sm" />
         </button>
         <div className="flex items-center gap-1.5 text-victory-muted">
           <MessageCircle className="w-5 h-5" />

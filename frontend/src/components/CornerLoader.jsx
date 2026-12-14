@@ -26,7 +26,7 @@ export function CornerLoader({ delay = 350 }) {
                 style={{ left: "46.2%", top: "5%", width: "8.8%", height: "13%" }} />
             </div>
           </div>
-          <p className="text-victory-muted text-sm text-center mt-4">{tx("ui.cornerLoader.line", "Getting your corner ready…")}</p>
+          <p className="text-shimmer text-sm text-center mt-4">{tx("ui.cornerLoader.line", "Getting your corner ready…")}</p>
         </div>
       )}
     </div>

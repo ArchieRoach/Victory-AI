@@ -134,7 +134,7 @@ export function FighterCardButton({ rewards, overall, liveStats }) {
 
   return (
     <button onClick={make} disabled={busy} className="victory-btn-secondary w-full flex items-center justify-center gap-2 min-h-[48px] disabled:opacity-50" data-testid="fighter-card-btn">
-      <IdCard className="w-4 h-4" /> {busy ? tx("ui.fighterCard.makingYourCard", "Making your card…") : tx("ui.fighterCard.shareYourFighterCard", "Share your fighter card")}
+      <IdCard className="w-4 h-4" /> <span key={busy ? "busy" : "idle"} className={`text-swap ${busy ? "text-shimmer" : ""}`}>{busy ? tx("ui.fighterCard.makingYourCard", "Making your card…") : tx("ui.fighterCard.shareYourFighterCard", "Share your fighter card")}</span>
     </button>
   );
 }

@@ -10,7 +10,7 @@ const GOAL_ICONS = [Activity, TrendingUp, Shield, Zap, Swords, Trophy, Smile];
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { toast } from "sonner";
-import { ChevronLeft, Check, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile } from "lucide-react";
+import { ChevronLeft, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
@@ -20,6 +20,7 @@ import { useReveal } from "@/lib/useReveal";
 import { SPRING } from "@/lib/motion";
 import { CoachPicker } from "@/components/CoachPicker";
 import { suggestedFightCoach } from "@/lib/coachMatch";
+import { DrawCheck } from "@/components/DrawCheck";
 
 
 // One icon set across the app (no emoji as icons): a lime line icon on the lighter surface.
@@ -427,7 +428,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
                     <p className="text-victory-muted text-sm mt-1">{option.description}</p>
                   )}
                 </div>
-                {isSelected && <Check className="w-5 h-5 text-victory-lime" />}
+                {isSelected && <DrawCheck className="w-5 h-5 text-victory-lime" />}
               </div>
             </button>
           );
@@ -540,9 +541,9 @@ const SavingSteps = ({ done, name }) => (
   <ol className="victory-card p-4 space-y-2 text-sm" data-testid="saving-steps" aria-live="polite">
     {SAVE_STEPS.map((step, i) => (
       <li key={step.key} className={`flex items-center gap-2 ${i < done ? "text-victory-text" : "text-victory-muted"}`}>
-        {i < done ? <Check className="w-4 h-4 text-victory-lime shrink-0" />
+        {i < done ? <DrawCheck className="w-4 h-4 text-victory-lime shrink-0" />
           : <span className={`w-4 h-4 shrink-0 rounded-full border-2 ${i === done ? "border-victory-lime border-t-transparent animate-spin" : "border-victory-border"}`} />}
-        {step.label(name)}
+        <span className={i === done ? "text-shimmer" : ""}>{step.label(name)}</span>
       </li>
     ))}
   </ol>
@@ -637,11 +638,11 @@ const CommitHold = ({ days, partnerName, onDone }) => {
       className="relative w-full overflow-hidden rounded-xl min-h-[56px] bg-victory-card-highlight select-none touch-none">
       <span className="bar-fill absolute inset-y-0 left-0 bg-victory-lime" style={{ "--pct": progress * 100 }} />
       <span className={`relative font-heading font-bold ${progress > 0.5 ? "text-victory-bg" : "text-victory-text"}`}>
-        {done ? <span className="inline-flex items-center gap-2">
-            <Check className="w-5 h-5" style={{ transform: `scale(${0.5 + 0.5 * tickScale})`, opacity: Math.min(1, tickScale * 2) }} aria-hidden="true" />
+        {done ? <span key="done" className="text-swap inline-flex items-center gap-2">
+            <span style={{ transform: `scale(${0.5 + 0.5 * tickScale})`, opacity: Math.min(1, tickScale * 2) }} className="inline-flex"><DrawCheck className="w-5 h-5" /></span>
             {tx("ui.onboardingFlow.commitDone", "Committed")}</span>
-          : progress > 0 ? tx("ui.onboardingFlow.commitHolding", "Keep holding…")
-          : tx("ui.onboardingFlow.commitHold", "Hold to commit")}
+          : progress > 0 ? <span key="holding" className="text-swap">{tx("ui.onboardingFlow.commitHolding", "Keep holding…")}</span>
+          : <span key="hold" className="text-swap">{tx("ui.onboardingFlow.commitHold", "Hold to commit")}</span>}
       </span>
       <span className="sr-only">{tx("ui.onboardingFlow.commitLine", "I'll train {{days}} days this week with {{name}}", { days, name: partnerName })}</span>
     </button>
