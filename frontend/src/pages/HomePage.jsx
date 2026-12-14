@@ -77,7 +77,7 @@ function LiveStreamFeedCard({ stream }) {
             onError={(e) => { e.target.style.display = "none"; }}
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+        <div className="absolute inset-0 scrim-black-90" />
 
         {/* Centre avatar */}
         <div className="absolute inset-0 flex items-center justify-center">

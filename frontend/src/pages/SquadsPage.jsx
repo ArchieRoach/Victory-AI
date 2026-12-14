@@ -83,7 +83,7 @@ function JoinSquadModal({ onClose, onJoined }) {
           value={code}
           onChange={(e) => setCode(cleanInviteCode(e.target.value))}
           onKeyDown={enterTo(submit, loading || !code.trim())} enterKeyHint="go"
-          className="victory-input font-mono text-center text-xl"
+          className="victory-input font-mono code-text text-center text-xl"
           placeholder={tx("ui.squadsPage.xxxxxxxx", "XXXXXXXX")}
         />
         <button onClick={submit} disabled={loading || !code.trim()} className="victory-btn-primary w-full">
@@ -189,7 +189,7 @@ export default function SquadsPage() {
                     className="relative flex-shrink-0 w-28 aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card active:scale-[0.98] transition-transform text-left"
                   >
                     {h.thumbnail_url && <img src={h.thumbnail_url} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-victory-bg via-transparent to-transparent" />
+                    <div className="absolute inset-0 scrim-bg" />
                     <div className="absolute bottom-0 left-0 right-0 p-2">
                       <p className="text-victory-text text-xs font-semibold truncate">{h.streamer_name || tx("ui.squadsPage.squadMate", "Squad mate")}</p>
                       {mine ? (

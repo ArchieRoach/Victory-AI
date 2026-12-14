@@ -17,7 +17,7 @@ export function LiveCoachOverlay({ status, stats, airpods, minimal = false }) {
   }
   if (minimal) return null;
   return (
-    <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent flex items-end justify-end gap-2" data-testid="live-coach-overlay">
+    <div className="absolute bottom-0 left-0 right-0 p-2 scrim-black-80 flex items-end justify-end gap-2" data-testid="live-coach-overlay">
       <div className="text-right text-[10px] text-white/80 leading-tight">
         <p>{tx("ui.liveCoachPanel.guard", "Guard")} <span className="font-mono text-white">{stats?.guardPct ?? "–"}{stats?.guardPct != null ? "%" : ""}</span></p>
         <p className="flex items-center justify-end gap-0.5">
