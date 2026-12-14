@@ -2310,7 +2310,10 @@
       "live3": "🔴 Live"
     },
     "loginPage": {
-      "victoryAi": "Victory AI"
+      "victoryAi": "Victory AI",
+      "nativeTitle": "We couldn’t finish signing you in",
+      "nativeLine": "Check your connection and try again. If it keeps happening, close the app fully and open it again.",
+      "nativeRetry": "Try again"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

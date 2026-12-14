@@ -2983,7 +2983,10 @@
       "signUpToJoin": "Cadastre-se para entrar"
     },
     "loginPage": {
-      "victoryAi": "Victory AI"
+      "victoryAi": "Victory AI",
+      "nativeTitle": "Não conseguimos terminar seu login",
+      "nativeLine": "Verifique sua conexão e tente de novo. Se continuar, feche o app por completo e abra de novo.",
+      "nativeRetry": "Tentar de novo"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

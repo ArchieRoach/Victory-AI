@@ -2983,7 +2983,10 @@
       "signUpToJoin": "注册后加入"
     },
     "loginPage": {
-      "victoryAi": "Victory AI"
+      "victoryAi": "Victory AI",
+      "nativeTitle": "无法完成登录",
+      "nativeLine": "请检查网络后重试。如果一直这样，请彻底关闭应用后重新打开。",
+      "nativeRetry": "重试"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",
