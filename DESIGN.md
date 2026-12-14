@@ -326,6 +326,12 @@ Use the project's defined keyframes — never write custom keyframe CSS for comm
 - Short lists settle row by row, 30ms apart (`.stagger-rows`): options, plan steps, fixes.
 - Toggle knobs stretch about 12% towards where they're going while pressed (`.toggle-knob`).
 - Reveals use a mask from the tap point (`.mask-reveal` + `--reveal-at`), so content enters from its trigger.
+- Photo scrims use eased gradients (`.scrim-black-80`, `.scrim-black-90`, `.scrim-bg`), not straight
+  `from-black to-transparent` lines.
+- Full-screen pages use `min-h-screen`, which now means the visible screen (`100svh`) on phones.
+- Keyboard focus always shows a lime ring (`:focus-visible`); selected text is lime.
+- Button labels stay on one line. Invite codes use `.code-text` (slashed zeros).
+- Pages never scroll sideways (`overflow-x: clip` on html/body). Quotes hang outside the text edge.
 - Success gets one soft pulse (`.pulse-once`), never a loop. No bounce on everyday UI: endless bounces
   are only for real celebrations.
 

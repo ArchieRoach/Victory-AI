@@ -595,3 +595,28 @@ h1.text-xl { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem); }
   :active > * > .toggle-knob, :active > .toggle-knob, button:active .toggle-knob { scale: none; }
   .stagger-rows > *, .mask-reveal, .pulse-once { animation: none; }
 }
+
+/* Design polish (DESIGN.md §7): */
+/* Eased gradients: photo scrims fade along a smooth curve instead of a straight line, so there's
+   no visible band where the dark stops. */
+.scrim-black-80 { background-image: linear-gradient(to top, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.778) 10%, rgb(0 0 0 / 0.717) 20%, rgb(0 0 0 / 0.627) 30%, rgb(0 0 0 / 0.518) 40%, rgb(0 0 0 / 0.4) 50%, rgb(0 0 0 / 0.282) 60%, rgb(0 0 0 / 0.173) 70%, rgb(0 0 0 / 0.083) 80%, rgb(0 0 0 / 0.022) 90%, rgb(0 0 0 / 0.0) 100%); }
+.scrim-black-90 { background-image: linear-gradient(to top, rgb(0 0 0 / 0.9) 0%, rgb(0 0 0 / 0.875) 10%, rgb(0 0 0 / 0.806) 20%, rgb(0 0 0 / 0.706) 30%, rgb(0 0 0 / 0.583) 40%, rgb(0 0 0 / 0.45) 50%, rgb(0 0 0 / 0.317) 60%, rgb(0 0 0 / 0.194) 70%, rgb(0 0 0 / 0.094) 80%, rgb(0 0 0 / 0.025) 90%, rgb(0 0 0 / 0.0) 100%); }
+.scrim-bg { background-image: linear-gradient(to top, rgb(var(--victory-bg) / 1.0) 0%, rgb(var(--victory-bg) / 0.972) 10%, rgb(var(--victory-bg) / 0.896) 20%, rgb(var(--victory-bg) / 0.784) 30%, rgb(var(--victory-bg) / 0.648) 40%, rgb(var(--victory-bg) / 0.5) 50%, rgb(var(--victory-bg) / 0.352) 60%, rgb(var(--victory-bg) / 0.216) 70%, rgb(var(--victory-bg) / 0.104) 80%, rgb(var(--victory-bg) / 0.028) 90%, rgb(var(--victory-bg) / 0.0) 100%); }
+/* Highlights stick out: selected text uses the brand colour, not the system blue. */
+::selection { background: rgb(var(--victory-lime)); color: rgb(var(--victory-bg)); }
+/* Keep the focus ring: keyboard and switch users always see where they are. (Taps don't show it.) */
+:where(a, button, [role="button"], [role="radio"], [tabindex], summary, select):focus-visible {
+  outline: 2px solid rgb(var(--victory-lime)) !important; outline-offset: 2px;
+}
+/* Nothing scrolls sideways: a too-wide element is clipped instead of letting the page wobble. */
+html, body { overflow-x: clip; }
+/* Full screens in svh: 100vh on phones is taller than what you can see (it ignores the browser
+   bars), so bottoms got cut off. Small-viewport height fits the visible screen. */
+.min-h-screen { min-height: 100vh; min-height: 100svh; }
+.h-screen { height: 100vh; height: 100svh; }
+/* Buttons on one line: a label never breaks onto two lines. */
+.victory-btn-primary, .victory-btn-secondary, .victory-btn-ghost { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Slashed zeros in codes: 0 and O can't be mixed up in invite codes. */
+.code-text { font-variant-numeric: slashed-zero tabular-nums; }
+/* Hang the quote marks: an opening quote sits outside the text edge so the words line up. */
+p, blockquote, figcaption { hanging-punctuation: first allow-end; }

@@ -143,7 +143,7 @@ function JoinByCodeModal({ onClose, onJoined }) {
           value={code}
           onChange={(e) => setCode(cleanInviteCode(e.target.value))}
           onKeyDown={enterTo(submit, loading || !code.trim())} enterKeyHint="go"
-          className="victory-input font-mono text-center text-xl"
+          className="victory-input font-mono code-text text-center text-xl"
           placeholder={tx("ui.gymsPage.xxxxxxxx", "XXXXXXXX")}
         />
         <button onClick={submit} disabled={loading || !code.trim()} className="victory-btn-primary w-full">

@@ -61,7 +61,7 @@ export function FightFilm({ userId, isOwn }) {
               aria-label={`Play ${hl.stream_title || "round"}`}
             >
               {hl.thumbnail_url && <img src={hl.thumbnail_url} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />}
-              <div className="absolute inset-0 bg-gradient-to-t from-victory-bg via-transparent to-transparent" />
+              <div className="absolute inset-0 scrim-bg" />
               <div className="absolute bottom-0 left-0 right-0 p-2">
                 {hl.round_score != null ? (
                   <p className="font-mono font-bold text-victory-lime leading-none">{Number(hl.round_score).toFixed(1)}</p>
