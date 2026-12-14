@@ -2986,7 +2986,9 @@
       "victoryAi": "Victory AI",
       "nativeTitle": "Nie udało się dokończyć logowania",
       "nativeLine": "Sprawdź połączenie i spróbuj ponownie. Jeśli to się powtarza, zamknij całkiem aplikację i otwórz ją znowu.",
-      "nativeRetry": "Spróbuj ponownie"
+      "nativeRetry": "Spróbuj ponownie",
+      "nativeSignOut": "Wyloguj się",
+      "nativeCode": "Kod: {{code}}"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

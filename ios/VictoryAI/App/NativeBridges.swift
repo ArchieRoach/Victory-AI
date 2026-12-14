@@ -199,7 +199,16 @@ final class AudioRouteBridge: OriginCheckedBridge {
 final class AuthBridge: OriginCheckedBridge {
     static let name = "victoryAuth"
 
+    static let signOutRequested = Notification.Name("victorySignOutRequested")
+
     override func handle(action: String, body: [String: Any], webView: WKWebView?, reply: @escaping (Any?, String?) -> Void) {
+        // Signing out on the web page has to end the app's own Clerk session too, or the app
+        // reopens signed in and the person can never get back to sign-in or sign-up.
+        if action == "signOut" {
+            Task { @MainActor in NotificationCenter.default.post(name: Self.signOutRequested, object: nil) }
+            reply(["ok": true], nil)
+            return
+        }
         guard action == "token" else {
             reply(nil, nil)
             return

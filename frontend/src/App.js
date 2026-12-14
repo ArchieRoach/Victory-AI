@@ -107,7 +107,7 @@ import { takePendingInvite } from "@/lib/pendingInvite";
 import { takePendingReferral } from "@/lib/pendingReferral";
 import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
-import { needsFresh, freshNativeToken } from "@/lib/mobileToken";
+import { needsFresh, freshNativeToken, nativeSignOut } from "@/lib/mobileToken";
 import { CornerLoader } from "@/components/CornerLoader";
 const TokensPage = lazyPage(() => import("@/pages/TokensPage"));
 const DiscoverPage = lazyPage(() => import("@/pages/DiscoverPage"));
@@ -156,6 +156,9 @@ const AuthProvider = ({ children }) => {
   // came. Now the page asks the app for the token straight away and waits for the answer.
   const native = isNativeShell();
   const [nativeAsked, setNativeAsked] = useState(!native);
+  // Why the last sign-in check failed ("no_token", "network" or the HTTP status), shown on the
+  // iOS app's "couldn't finish signing you in" screen so a problem can be pinned down.
+  const [authError, setAuthError] = useState(null);
   const getTokenRef = useRef(getToken);
 
   useEffect(() => {
@@ -217,6 +220,14 @@ const AuthProvider = ({ children }) => {
 
   const checkAuth = useCallback(async () => {
     if (!mobileToken && native && !nativeAsked) return;
+    // Inside the iOS app the web Clerk session is never used: no app token means not signed in,
+    // without waiting on web Clerk (which may never finish loading in the app).
+    if (!mobileToken && native) {
+      setAuthError("no_token");
+      setUser(null);
+      setMongoLoading(false);
+      return;
+    }
     if (!mobileToken && !isLoaded) return;
     if (!mobileToken && !isSignedIn) {
       setUser(null);
@@ -230,8 +241,10 @@ const AuthProvider = ({ children }) => {
         headers: { Authorization: `Bearer ${token}` },
       });
       setUser(res.data);
+      setAuthError(null);
     } catch (e) {
       setUser(null);
+      setAuthError(e?.response?.status ? String(e.response.status) : "network");
       // Clerk says "signed in" but our server refused: without signing out, /login would send
       // them straight back to /home and round again, forever.
       const status = e?.response?.status;
@@ -262,15 +275,17 @@ const AuthProvider = ({ children }) => {
   }, [isSignedIn, getToken, mobileToken]);
 
   const logout = useCallback(async () => {
-    if (mobileToken) {
-      // No web Clerk session to sign out of — just clear local state.
+    if (mobileToken || native) {
+      // In the iOS app the real session is the app's own: end that too, or the app reopens
+      // signed in and there's no way back to sign-in or sign-up.
+      await nativeSignOut();
       setMobileTokenState(null);
       setUser(null);
       return;
     }
     await signOut();
     setUser(null);
-  }, [signOut, mobileToken]);
+  }, [signOut, mobileToken, native]);
 
   return (
     <AuthContext.Provider value={{
@@ -285,6 +300,7 @@ const AuthProvider = ({ children }) => {
       logout,
       checkAuth,
       refreshUser,
+      authError,
     }}>
       {children}
     </AuthContext.Provider>

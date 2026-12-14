@@ -2986,7 +2986,9 @@
       "victoryAi": "Victory AI",
       "nativeTitle": "Не удалось завершить вход",
       "nativeLine": "Проверь подключение и попробуй ещё раз. Если повторяется, полностью закрой приложение и открой снова.",
-      "nativeRetry": "Попробовать ещё раз"
+      "nativeRetry": "Попробовать ещё раз",
+      "nativeSignOut": "Выйти",
+      "nativeCode": "Код: {{code}}"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

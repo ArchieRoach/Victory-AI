@@ -2986,7 +2986,9 @@
       "victoryAi": "Victory AI",
       "nativeTitle": "No pudimos terminar de iniciar tu sesión",
       "nativeLine": "Revisa tu conexión e inténtalo de nuevo. Si sigue pasando, cierra la app del todo y vuelve a abrirla.",
-      "nativeRetry": "Intentar de nuevo"
+      "nativeRetry": "Intentar de nuevo",
+      "nativeSignOut": "Cerrar sesión",
+      "nativeCode": "Código: {{code}}"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

@@ -28,3 +28,16 @@ export async function freshNativeToken() {
     return null;
   }
 }
+
+// Ends the iOS app's own Clerk session (the app then shows its sign-in screen). Resolves true
+// when the app handled it; older builds that don't know the action resolve false.
+export async function nativeSignOut() {
+  try {
+    const handler = typeof window !== "undefined" && window.webkit?.messageHandlers?.victoryAuth;
+    if (!handler) return false;
+    const reply = await handler.postMessage({ action: "signOut" });
+    return !!reply?.ok;
+  } catch {
+    return false;
+  }
+}
