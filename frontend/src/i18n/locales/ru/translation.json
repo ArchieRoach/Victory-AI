@@ -2988,7 +2988,8 @@
       "nativeLine": "Проверь подключение и попробуй ещё раз. Если повторяется, полностью закрой приложение и открой снова.",
       "nativeRetry": "Попробовать ещё раз",
       "nativeSignOut": "Выйти",
-      "nativeCode": "Код: {{code}}"
+      "nativeCode": "Код: {{code}}",
+      "nativeUpdate": "Эта версия приложения не может выйти отсюда. Обнови её в TestFlight и открой снова."
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

@@ -9,6 +9,13 @@ enum AppConfig {
                                       fallback: "https://victory-ai-backend-production.up.railway.app")
     static let webApp: URL = url(forKey: "WEB_APP_URL", fallback: "https://app.victoryai.co.uk")
 
+    /// Our own web pages: the configured address, or any victoryai.co.uk address (an old address
+    /// that redirects here must not lock the page out of the app's bridges).
+    static func isOurs(host: String?) -> Bool {
+        guard let host = host?.lowercased(), !host.isEmpty else { return false }
+        return host == webApp.host?.lowercased() || host == "victoryai.co.uk" || host.hasSuffix(".victoryai.co.uk")
+    }
+
     static func backend(_ path: String) -> URL {
         URL(string: backendBase.absoluteString + path) ?? backendBase
     }

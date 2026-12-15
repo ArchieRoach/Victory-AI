@@ -2988,7 +2988,8 @@
       "nativeLine": "Vérifie ta connexion et réessaie. Si ça continue, ferme complètement l’appli et rouvre-la.",
       "nativeRetry": "Réessayer",
       "nativeSignOut": "Se déconnecter",
-      "nativeCode": "Code : {{code}}"
+      "nativeCode": "Code : {{code}}",
+      "nativeUpdate": "Cette version de l’appli ne peut pas se déconnecter ici. Mets-la à jour dans TestFlight, puis rouvre-la."
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

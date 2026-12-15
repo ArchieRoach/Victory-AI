@@ -151,7 +151,7 @@ struct WebAppContainer: UIViewRepresentable {
                 return decisionHandler(.cancel)
             }
             let host = url.host ?? ""
-            let ours = host == WebAppContainer.webAppURL.host || host.contains("clerk")
+            let ours = AppConfig.isOurs(host: host) || host.contains("clerk")
             if isMainFrame, ["http", "https"].contains(url.scheme ?? ""), !ours {
                 openOutside(url, from: webView)
                 return decisionHandler(.cancel)

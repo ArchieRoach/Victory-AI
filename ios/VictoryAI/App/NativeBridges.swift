@@ -22,7 +22,7 @@ class OriginCheckedBridge: NSObject, WKScriptMessageHandlerWithReply {
         replyHandler: @escaping (Any?, String?) -> Void
     ) {
         guard message.frameInfo.isMainFrame,
-              message.frameInfo.securityOrigin.host == allowedHost,
+              message.frameInfo.securityOrigin.host == allowedHost || AppConfig.isOurs(host: message.frameInfo.securityOrigin.host),
               let body = message.body as? [String: Any],
               let action = body["action"] as? String else {
             replyHandler(nil, "rejected")
@@ -217,7 +217,12 @@ final class AuthBridge: OriginCheckedBridge {
             if let token = await ClerkSession.token() {
                 reply(["token": token], nil)
             } else {
-                reply(["token": NSNull()], nil)
+                // No session left at all: show the app's own sign-in screen rather than leaving
+                // the page stuck. (Signed in but no token right now = a network blip; just retry.)
+                if !ClerkSession.isSignedIn {
+                    NotificationCenter.default.post(name: Self.signOutRequested, object: nil)
+                }
+                reply(["token": NSNull(), "signedIn": ClerkSession.isSignedIn], nil)
             }
         }
     }

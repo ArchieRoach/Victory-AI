@@ -2315,7 +2315,8 @@
       "nativeLine": "Check your connection and try again. If it keeps happening, close the app fully and open it again.",
       "nativeRetry": "Try again",
       "nativeSignOut": "Sign out",
-      "nativeCode": "Code: {{code}}"
+      "nativeCode": "Code: {{code}}",
+      "nativeUpdate": "This version of the app can’t sign out from here. Update it in TestFlight, then open it again."
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",
