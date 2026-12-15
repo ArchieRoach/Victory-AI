@@ -14,3 +14,21 @@ export function takePendingInvite() {
     return null;
   }
 }
+
+// A /w "Copy my workout" link opened while signed out: the round opens once sign-up and
+// onboarding are done, so the first thing a new fighter does is the workout they came for.
+const COPY_KEY = "victory_pending_copy";
+
+export function savePendingCopy(workoutId) {
+  try { localStorage.setItem(COPY_KEY, workoutId); } catch {}
+}
+
+export function takePendingCopy() {
+  try {
+    const id = localStorage.getItem(COPY_KEY);
+    localStorage.removeItem(COPY_KEY);
+    return id && /^wk_[a-f0-9]{1,16}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}

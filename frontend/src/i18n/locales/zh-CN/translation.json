@@ -2640,7 +2640,10 @@
       "liveCoachShortCalls": "组合口令会根据你调整，在手机上完成",
       "last10Short": "最后10秒，全力以赴！",
       "countInSkip": "准备好。点击立即开始",
-      "countInHint": "举起双手。点击立即开始"
+      "countInHint": "举起双手。点击立即开始",
+      "copyMissing": "这个训练链接已失效。",
+      "copyingTitle": "正在复刻 {{name}} 的训练",
+      "copyingLine": "{{rounds}} 回合，每回合 {{minutes}} 分钟。同样的 {{count}} 个组合拳，在同样的时刻喊出。"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",
@@ -3724,6 +3727,25 @@
     "cornerLoader": {
       "label": "加载中",
       "line": "正在准备你的角落…"
+    },
+    "copyShare": {
+      "linkCopied": "链接已复制",
+      "copiedText": "我复刻了 {{name}} 的训练。你能跟上吗？",
+      "copied": "分享：我复刻了 {{name}}",
+      "failed": "无法生成链接，请重试。",
+      "proText": "复刻我的训练：就是我刚打的这些组合拳。",
+      "shareLink": "分享链接",
+      "pro": "分享为我的训练"
+    },
+    "copyWorkout": {
+      "gone": "这个训练已不存在",
+      "verified": "认证职业拳手",
+      "rounds": "回合",
+      "minEach": "分钟/回合",
+      "combos": "组合拳",
+      "line": "{{name}} 打出的同样组合拳，在同样的时刻喊出。你能跟上吗？",
+      "button": "复刻我的训练",
+      "copies": "已被复刻 {{count}} 次"
     }
   },
   "feedback": {

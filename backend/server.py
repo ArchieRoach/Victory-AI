@@ -1821,8 +1821,24 @@ class CallSummary(BaseModel):
     peak: int = Field(0, ge=0, le=10)
 
 
+COMBO_RE = re.compile(r"^[A-Za-z0-9 ]{1,12}(-[A-Za-z0-9 ]{1,12}){0,11}$")
+
+
+class ScriptCall(BaseModel):
+    r: int = Field(..., ge=1, le=12)
+    t: int = Field(..., ge=0, le=600_000)
+    c: str = Field(..., max_length=80)
+
+
 class CompleteIn(BaseModel):
     calls: Optional[CallSummary] = None
+    # The exact combos called and when ("Copy my workout" replays them): round, ms into the round, combo.
+    script: Optional[List[ScriptCall]] = Field(None, max_length=1200)
+
+
+def clean_script(script, total_rounds: int) -> list:
+    out = [{"r": s.r, "t": s.t, "c": s.c} for s in (script or []) if s.r <= total_rounds and COMBO_RE.match(s.c)]
+    return sorted(out, key=lambda s: (s["r"], s["t"]))
 
 
 @api_router.post("/training/{session_id}/complete")
@@ -1870,6 +1886,10 @@ async def complete_training_session(session_id: str, data: Optional[CompleteIn] 
     }
     if data and data.calls and data.calls.checked <= data.calls.calls and data.calls.landed <= data.calls.checked:
         session_record["calls"] = data.calls.model_dump()  # the flow metric: how often calls landed
+    if data and data.script:
+        script = clean_script(data.script, session["total_rounds"])
+        if script:
+            session_record["script"] = script
     if session.get("boss"):
         live = (session.get("live_rounds") or [None])[0]
         session_record["boss"] = {**session["boss"], **gx.boss_result(session["boss"]["target"], live),
@@ -6448,6 +6468,58 @@ async def get_pro(user_id: str):
     items.sort(key=lambda i: px.market_sort_key(i, now))
     clips = {k: v.get("url") for k, v in ((u.get("pro") or {}).get("clips") or {}).items() if v.get("approved")}
     return {"fighter": _pro_public(u), "merch": [_merch_out(i) for i in items], "clips": clips}
+
+
+# Goal: one pro's real round becomes something fans can do (show off by association, and reach).
+# Psychology: people copy those they admire (modelling); a named, doable challenge spreads further
+#   than a highlight you can only watch.
+# Design: a verified pro turns a finished round into a public link; anyone can open it and the
+#   app calls the same combos at the same moments. Only verified pros, only their own sessions.
+class WorkoutShareIn(BaseModel):
+    session_id: str = Field(..., max_length=60)
+    style: str = Field("bag", pattern="^(shadow|bag)$")
+
+
+@api_router.post("/workouts")
+async def share_workout(data: WorkoutShareIn, user: dict = Depends(get_current_user)):
+    await _verified_pro(user)
+    if _rate_limited(f"workout_share:{user['user_id']}", 10, 3600):
+        raise HTTPException(429, "Too many requests — slow down")
+    s = await db.sessions.find_one({"session_id": data.session_id, "user_id": user["user_id"]}, {"_id": 0})
+    if not s or not s.get("script"):
+        raise HTTPException(404, "That round has no combo calls to share")
+    existing = await db.workouts.find_one({"session_id": data.session_id}, {"_id": 0, "workout_id": 1})
+    if existing:
+        return {"workout_id": existing["workout_id"]}
+    cfg = s.get("training_config") or {}
+    workout = {
+        "workout_id": f"wk_{uuid.uuid4().hex[:12]}", "pro_user_id": user["user_id"], "session_id": data.session_id,
+        "rounds": max(c["r"] for c in s["script"]), "round_duration": cfg.get("round_duration") or 180,
+        "rest_duration": cfg.get("rest_duration") or 60, "style": data.style, "script": s["script"],
+        "copies": 0, "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.workouts.insert_one({**workout})
+    return {"workout_id": workout["workout_id"]}
+
+
+@api_router.get("/workouts/{workout_id}")
+async def get_workout(workout_id: str, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    if _rate_limited(f"workout_view:{client_ip}", 60, 60):
+        raise HTTPException(429, "Too many requests — slow down")
+    w = await db.workouts.find_one({"workout_id": workout_id[:20]}, {"_id": 0, "session_id": 0})
+    pro = w and await db.users.find_one({"user_id": w["pro_user_id"], "pro.status": "verified"}, {"_id": 0, "password": 0})
+    if not w or not pro:
+        raise HTTPException(404, "Workout not found")
+    return {**w, "fighter": _pro_public(pro), "combos": len(w["script"])}
+
+
+@api_router.post("/workouts/{workout_id}/copied")
+async def workout_copied(workout_id: str, user: dict = Depends(get_current_user)):
+    if _rate_limited(f"workout_copied:{user['user_id']}", 10, 3600):
+        return {"ok": True}
+    await db.workouts.update_one({"workout_id": workout_id[:20]}, {"$inc": {"copies": 1}})
+    return {"ok": True}
 
 
 class ProProfileEdit(BaseModel):
