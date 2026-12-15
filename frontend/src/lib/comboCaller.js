@@ -22,17 +22,17 @@ export const CALL_LEVELS = [
   //   A slip, roll or weave loads one side, so the next punch can come from either hand; a pull
   //   back loads the cross.
   // - Never finishing on a jab: end on power or get out with a move.
-  { name: "Warm-up", gapMs: 5000,
+  { name: "Warm-up", gapMs: 3600,
     combos: ["1-2-slip", "1-2-back", "1-1-2-roll", "in-1-2-back", "1-2-angle"] },
-  { name: "Basics", gapMs: 4500,
+  { name: "Basics", gapMs: 3200,
     combos: ["1-2-3-pivot", "1-2-3-roll", "1b-2-slip", "in-1-1-2-angle", "1-2-pull-2", "1-2-3b-3-back"] },
-  { name: "Sharp", gapMs: 4000,
+  { name: "Sharp", gapMs: 2800,
     combos: ["1-2-slip-3-2", "1-2-3-roll-2", "in-1b-2-3-pivot", "1-1-2-3b-3-back", "1-2-pull-2-3", "1-2-3-bob-3"] },
-  { name: "Fast hands", gapMs: 3500,
+  { name: "Fast hands", gapMs: 2500,
     combos: ["1-2-3-2-slip-3", "1-2-3b-3-2-roll", "in-1-2-5-2-angle", "1-1-2-3-pivot-2", "1b-2-3-bob-3-2", "1-2-pull-2-3-back"] },
-  { name: "Pro pace", gapMs: 3200,
+  { name: "Pro pace", gapMs: 2200,
     combos: ["in-1-1-2-3b-3-pivot", "1-2-3-roll-2-3-back", "1b-2-3-2-bob-2-3", "1-2-5-2-slip-3-angle", "1-2-pull-2-3b-3-roll", "1-2-slip-2-3-2-roll"] },
-  { name: "Ring general", gapMs: 3000,
+  { name: "Ring general", gapMs: 2000,
     combos: ["in-1-2-3-roll-2-3b-3-pivot", "1-1-2-slip-3-2-bob-3-back", "1-2-5-2-3-pivot-2-angle", "1b-2-3-2-roll-2-3b-3", "in-1-2-pull-2-3-2-slip-3", "1-2-3b-3-bob-3-2-angle"] },
 ];
 
@@ -65,7 +65,7 @@ export const LEVEL_KEY = "victory_caller_level";
 export const punchCount = (combo) => Math.max(1, combo.split("-").filter((m) => /^[1-6]b?$/.test(m)).length);
 // Your weekly combo (from the combo builder) is called every third time.
 export const WEEKLY_EVERY = 3;
-export const landWindowMs = (n) => 1200 + n * 450;
+export const landWindowMs = (n) => 1000 + n * 350;
 
 export function nextLevel(level, results, floor = 0) {
   if (results.length < RESULTS_WINDOW) return level;
@@ -104,15 +104,15 @@ export function createComboCaller({ level = 0, floor = 0, gapScale = 1, pick = M
     // Call every few hundred ms while the round runs; returns a new call when it's time.
     tick(now, { adaptive = false } = {}) {
       if (pending && now > pending.deadline) settle(adaptive);
-      if (nextAt == null) nextAt = now + 1500;
+      if (nextAt == null) nextAt = now + 1000;
       if (pending || now < nextAt) return null;
       const options = CALL_LEVELS[lvl].combos.filter((c) => c !== last);
       const useWeekly = weekly && weekly !== last && (stats.calls + 1) % WEEKLY_EVERY === 0;
       const combo = useWeekly ? weekly : options[Math.floor(pick() * options.length) % options.length];
       const n = punchCount(combo);
       pending = { combo, n, punches: 0, deadline: now + landWindowMs(n) };
-      // Longer combos get longer before the next call: half a second per extra punch or move.
-      nextAt = now + (CALL_LEVELS[lvl].gapMs + 500 * (combo.split("-").length - 1)) * gapScale;
+      // Longer combos get a little longer before the next call: a third of a second per extra punch or move.
+      nextAt = now + (CALL_LEVELS[lvl].gapMs + 350 * (combo.split("-").length - 1)) * gapScale;
       last = combo;
       stats.calls += 1;
       return { combo, level: lvl, levelName: useWeekly ? "Your weekly combo" : CALL_LEVELS[lvl].name };
@@ -226,7 +226,7 @@ export function comboTokens(combo, stance) {
 
 // How fast calls come. The default leaves room to throw, breathe and reset your guard;
 // fast is the old pace for people who want it.
-export const CALL_PACES = { slow: 1.6, normal: 1.25, fast: 1 };
+export const CALL_PACES = { slow: 1.35, normal: 1, fast: 0.75 };
 export const PACE_KEY = "victory_call_pace";
 
 export function callPace() {
