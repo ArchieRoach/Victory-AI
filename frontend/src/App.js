@@ -92,6 +92,7 @@ const HighlightsPage = lazyPage(() => import("@/pages/HighlightsPage"));
 const RateRoundPage = lazyPage(() => import("@/pages/RateRoundPage"));
 const CalloutsPage = lazyPage(() => import("@/pages/CalloutsPage"));
 const JoinSquadPage = lazyPage(() => import("@/pages/JoinSquadPage"));
+const CopyWorkoutPage = lazyPage(() => import("@/pages/CopyWorkoutPage"));
 const InvitePage = lazyPage(() => import("@/pages/InvitePage"));
 const FightHubPage = lazyPage(() => import("@/pages/FightHubPage"));
 const SCHubPage = lazyPage(() => import("@/pages/SCHubPage"));
@@ -103,7 +104,7 @@ const TicketsPage = lazyPage(() => import("@/pages/TicketsPage"));
 const AdminWaitlistPage = lazyPage(() => import("@/pages/AdminWaitlistPage"));
 const ReferralLandingPage = lazyPage(() => import("@/pages/ReferralLandingPage"));
 const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
-import { takePendingInvite } from "@/lib/pendingInvite";
+import { takePendingInvite, takePendingCopy } from "@/lib/pendingInvite";
 import { takePendingReferral } from "@/lib/pendingReferral";
 import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
@@ -409,6 +410,18 @@ const PendingInvite = () => {
   return null;
 };
 
+// Finishes a /w "Copy my workout" link opened while signed out, once onboarding is done.
+const PendingCopy = () => {
+  const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!isAuthenticated || !user?.onboarding_completed) return;
+    const workoutId = takePendingCopy();
+    if (workoutId) navigate(`/train?copy=${workoutId}`);
+  }, [isAuthenticated, user?.onboarding_completed, navigate]);
+  return null;
+};
+
 // Keeps the iPhone home screen widget up to date: on opening the app, coming back to it, and
 // on the pages where this week's numbers change (home, results).
 const WidgetSync = () => {
@@ -497,6 +510,7 @@ const AppRouter = () => {
       <TrialExpirationBanner />
       <PushPrompt />
       <PendingInvite />
+      <PendingCopy />
       <PendingReferral />
       <WidgetSync />
       <Suspense fallback={<PageLoader />}>
@@ -570,6 +584,7 @@ const AppRouter = () => {
         <Route path="/rate/:highlightId" element={<ProtectedRoute><RateRoundPage /></ProtectedRoute>} />
         <Route path="/callouts" element={<ProtectedRoute><CalloutsPage /></ProtectedRoute>} />
         <Route path="/join/:inviteId" element={<JoinSquadPage />} />
+        <Route path="/w/:workoutId" element={<CopyWorkoutPage />} />
         <Route path="/r/:code" element={<ReferralLandingPage />} />
         <Route path="/tickets/:userId" element={<TicketsPage />} />
         <Route path="/invite" element={<ProtectedRoute><InvitePage /></ProtectedRoute>} />

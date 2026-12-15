@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { ShareRound } from "@/components/ShareRound";
+import { CopyWorkoutShare } from "@/components/CopyWorkoutShare";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 import axios from "axios";
 import { API, useAuth } from "@/App";
@@ -213,7 +214,7 @@ export default function SessionResultsPage() {
 
   const retrySave = () => {
     setSaveFailed(false);
-    saveSession(API, routeSessionId, location.state?.calls ? { calls: location.state.calls } : {})
+    saveSession(API, routeSessionId, location.state?.body || (location.state?.calls ? { calls: location.state.calls } : {}))
       .then((data) => setSession(data))
       .catch(() => setSaveFailed(true));
   };
@@ -627,6 +628,7 @@ export default function SessionResultsPage() {
           {level && <LevelBar level={level} />}
           {/* Share straight after the win (the invite rule): the round's own clip, ready for Reels. */}
           <div className="pt-3"><ShareRound sessionId={session.session_id} score={isScored ? session.overall_score : null} primary={BIG_WINS.has(peak.kind)} /></div>
+          <CopyWorkoutShare session={session} style={location.state?.style} copied={location.state?.copied} />
           {isScored && (
             <button onClick={handleShare} className="victory-btn-secondary w-full mt-3 flex items-center justify-center gap-2" data-testid="share-btn">
               <Share2 className="w-5 h-5" /> {t("results.shareBtn")}

@@ -2640,7 +2640,10 @@
       "liveCoachShortCalls": "Kombo-Ansagen passen sich dir an, auf deinem Handy",
       "last10Short": "Letzte 10 – gib alles!",
       "countInSkip": "Mach dich bereit. Tippen, um jetzt zu starten",
-      "countInHint": "Hände hoch. Tippen, um jetzt zu starten"
+      "countInHint": "Hände hoch. Tippen, um jetzt zu starten",
+      "copyMissing": "Dieser Workout-Link funktioniert nicht mehr.",
+      "copyingTitle": "Du machst das Workout von {{name}}",
+      "copyingLine": "{{rounds}} Runden à {{minutes}} Min. Dieselben {{count}} Kombos, im selben Moment angesagt."
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link kopiert: schick ihn einem Elternteil",
@@ -3724,6 +3727,25 @@
     "cornerLoader": {
       "label": "Lädt",
       "line": "Deine Ecke wird vorbereitet…"
+    },
+    "copyShare": {
+      "linkCopied": "Link kopiert",
+      "copiedText": "Ich habe das Workout von {{name}} nachgemacht. Hältst du mit?",
+      "copied": "Teilen: Workout von {{name}} geschafft",
+      "failed": "Link konnte nicht erstellt werden. Versuch es nochmal.",
+      "proText": "Mach mein Workout nach: dieselben Kombos, die ich gerade geschlagen habe.",
+      "shareLink": "Link teilen",
+      "pro": "Als mein Workout teilen"
+    },
+    "copyWorkout": {
+      "gone": "Dieses Workout gibt es nicht mehr",
+      "verified": "Verifizierter Profi",
+      "rounds": "Runden",
+      "minEach": "Min. pro Runde",
+      "combos": "Kombos",
+      "line": "Genau die Kombos, die {{name}} geschlagen hat, im selben Moment angesagt. Hältst du mit?",
+      "button": "Mach mein Workout nach",
+      "copies": "{{count}}-mal nachgemacht"
     }
   },
   "feedback": {

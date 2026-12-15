@@ -2640,7 +2640,10 @@
       "liveCoachShortCalls": "Las combinaciones se adaptan a ti, en tu móvil",
       "last10Short": "Últimos 10, ¡a tope!",
       "countInSkip": "Prepárate. Toca para empezar ya",
-      "countInHint": "Manos arriba. Toca para empezar ya"
+      "countInHint": "Manos arriba. Toca para empezar ya",
+      "copyMissing": "Ese enlace de entrenamiento ya no funciona.",
+      "copyingTitle": "Copiando el entrenamiento de {{name}}",
+      "copyingLine": "{{rounds}} asaltos de {{minutes}} min. Los mismos {{count}} combos, cantados en el mismo momento."
     },
     "merchSheet": {
       "linkCopiedSendIt": "Enlace copiado: envíaselo a un padre o madre",
@@ -3724,6 +3727,25 @@
     "cornerLoader": {
       "label": "Cargando",
       "line": "Preparando tu esquina…"
+    },
+    "copyShare": {
+      "linkCopied": "Enlace copiado",
+      "copiedText": "He copiado el entrenamiento de {{name}}. ¿Puedes seguirle el ritmo?",
+      "copied": "Compartir: copié a {{name}}",
+      "failed": "No se pudo crear el enlace. Inténtalo de nuevo.",
+      "proText": "Copia mi entrenamiento: los mismos combos que acabo de lanzar.",
+      "shareLink": "Compartir el enlace",
+      "pro": "Compartir como mi entrenamiento"
+    },
+    "copyWorkout": {
+      "gone": "Este entrenamiento ya no está",
+      "verified": "Profesional verificado",
+      "rounds": "asaltos",
+      "minEach": "min cada uno",
+      "combos": "combos",
+      "line": "Los combos exactos que lanzó {{name}}, cantados en el mismo momento. ¿Puedes seguirle el ritmo?",
+      "button": "Copia mi entrenamiento",
+      "copies": "Copiado {{count}} veces"
     }
   },
   "feedback": {

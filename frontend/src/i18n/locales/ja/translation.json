@@ -2640,7 +2640,10 @@
       "liveCoachShortCalls": "コンビネーションがあなたに合わせて変わります（スマホ上で）",
       "last10Short": "ラスト10秒、出し切れ！",
       "countInSkip": "準備して。タップですぐ開始",
-      "countInHint": "ガードを上げて。タップですぐ開始"
+      "countInHint": "ガードを上げて。タップですぐ開始",
+      "copyMissing": "このワークアウトのリンクはもう使えません。",
+      "copyingTitle": "{{name}}のワークアウトをコピー中",
+      "copyingLine": "{{minutes}}分 × {{rounds}}ラウンド。同じ{{count}}個のコンボを、同じタイミングでコール。"
     },
     "merchSheet": {
       "linkCopiedSendIt": "リンクをコピーしました：保護者に送ってください",
@@ -3724,6 +3727,25 @@
     "cornerLoader": {
       "label": "読み込み中",
       "line": "コーナーを準備中…"
+    },
+    "copyShare": {
+      "linkCopied": "リンクをコピーしました",
+      "copiedText": "{{name}}のワークアウトをコピーしたよ。ついてこれる？",
+      "copied": "シェア：{{name}}をコピーした",
+      "failed": "リンクを作れませんでした。もう一度試してください。",
+      "proText": "僕のワークアウトをコピーしよう：今打ったのと同じコンボ。",
+      "shareLink": "リンクをシェア",
+      "pro": "自分のワークアウトとしてシェア"
+    },
+    "copyWorkout": {
+      "gone": "このワークアウトはもうありません",
+      "verified": "認証済みプロ",
+      "rounds": "ラウンド",
+      "minEach": "分／ラウンド",
+      "combos": "コンボ",
+      "line": "{{name}}が打ったのと同じコンボを、同じタイミングでコール。ついてこれる？",
+      "button": "僕のワークアウトをコピー",
+      "copies": "{{count}}回コピーされました"
     }
   },
   "feedback": {

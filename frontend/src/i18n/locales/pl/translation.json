@@ -2640,7 +2640,10 @@
       "liveCoachShortCalls": "Kombinacje dopasowują się do ciebie, na telefonie",
       "last10Short": "Ostatnie 10, daj z siebie wszystko!",
       "countInSkip": "Przygotuj się. Stuknij, by zacząć teraz",
-      "countInHint": "Ręce w górę. Stuknij, by zacząć teraz"
+      "countInHint": "Ręce w górę. Stuknij, by zacząć teraz",
+      "copyMissing": "Ten link do treningu już nie działa.",
+      "copyingTitle": "Kopiujesz trening: {{name}}",
+      "copyingLine": "{{rounds}} rund po {{minutes}} min. Te same {{count}} kombinacje, wywoływane w tych samych momentach."
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",
@@ -3724,6 +3727,25 @@
     "cornerLoader": {
       "label": "Ładowanie",
       "line": "Szykujemy Twój narożnik…"
+    },
+    "copyShare": {
+      "linkCopied": "Link skopiowany",
+      "copiedText": "Skopiowałem trening: {{name}}. Dasz radę?",
+      "copied": "Udostępnij: skopiowałem {{name}}",
+      "failed": "Nie udało się utworzyć linku. Spróbuj ponownie.",
+      "proText": "Skopiuj mój trening: te same kombinacje, które właśnie zadałem.",
+      "shareLink": "Udostępnij link",
+      "pro": "Udostępnij jako mój trening"
+    },
+    "copyWorkout": {
+      "gone": "Tego treningu już nie ma",
+      "verified": "Zweryfikowany zawodowiec",
+      "rounds": "rundy",
+      "minEach": "min każda",
+      "combos": "kombinacje",
+      "line": "Dokładnie te kombinacje, które zadał {{name}}, wywoływane w tych samych momentach. Dasz radę?",
+      "button": "Skopiuj mój trening",
+      "copies": "Skopiowano {{count}} razy"
     }
   },
   "feedback": {

@@ -3010,7 +3010,10 @@
       "liveCoachShortCalls": "Combo calls adapt to you, on your phone",
       "last10Short": "Last 10 — finish strong!",
       "countInSkip": "Get ready. Tap to start now",
-      "countInHint": "Hands up. Tap to start now"
+      "countInHint": "Hands up. Tap to start now",
+      "copyMissing": "That workout link doesn’t work any more.",
+      "copyingTitle": "Copying {{name}}’s workout",
+      "copyingLine": "{{rounds}} rounds of {{minutes}} min. The same {{count}} combos, called at the same moments."
     },
     "trendingClipsPage": {
       "viral": "VIRAL",
@@ -3740,6 +3743,25 @@
     "cornerLoader": {
       "label": "Loading",
       "line": "Getting your corner ready…"
+    },
+    "copyShare": {
+      "linkCopied": "Link copied",
+      "copiedText": "I copied {{name}}’s workout. Can you keep up?",
+      "copied": "Share: I copied {{name}}",
+      "failed": "Couldn’t make the link. Try again.",
+      "proText": "Copy my workout: the same combos I just threw.",
+      "shareLink": "Share the link",
+      "pro": "Share as my workout"
+    },
+    "copyWorkout": {
+      "gone": "This workout isn’t here any more",
+      "verified": "Verified pro",
+      "rounds": "rounds",
+      "minEach": "min each",
+      "combos": "combos",
+      "line": "The exact combos {{name}} threw, called out at the same moments. Can you keep up?",
+      "button": "Copy my workout",
+      "copies": "Copied {{count}} times"
     }
   },
   "lib": {

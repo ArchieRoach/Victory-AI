@@ -19,7 +19,7 @@ import { CoachMark } from "@/components/CoachMark";
 import { useLiveCoach, preloadLiveCoach, CUES as COACH_CUES } from "@/hooks/useLiveCoach";
 import { LiveCoachOverlay, LiveRoundSummary } from "@/components/LiveCoachPanel";
 import { nativeRound } from "@/lib/nativeBridge";
-import { createComboCaller, sayCombo, saveLevel, startingLevel, levelRange, comboWords, comboSpeech, numberLegend, callsNumbers, setCallsNumbers, callPace, setCallPace, CALL_PACES, CALL_LEVELS } from "@/lib/comboCaller";
+import { createComboCaller, createScriptCaller, sayCombo, saveLevel, startingLevel, levelRange, comboWords, comboSpeech, numberLegend, callsNumbers, setCallsNumbers, callPace, setCallPace, CALL_PACES, CALL_LEVELS } from "@/lib/comboCaller";
 import { unlockTimerSounds, playTimerSound, setSoundLevel } from "@/lib/timerSounds";
 import { unlockSpeech, setVoiceSource, primeVoice, sayNatural, say, hasClip, waitForVoice, onVoiceProblem } from "@/lib/speech";
 import { ToggleRow } from "@/components/ToggleRow";
@@ -136,6 +136,9 @@ export default function TrainPage() {
   useEffect(() => { if (urlStyle) setRoundStyle(urlStyle); }, [urlStyle]);
   // "/train?quick=1" is the Just One Round button; "/train?mode=boss|freestyle" picks a round type.
   const quick = searchParams.get("quick") === "1";
+  // "/train?copy=wk_…": a verified pro's shared workout. Same combos, same moments, same rounds.
+  const copyId = searchParams.get("copy");
+  const [copying, setCopying] = useState(null);
   // New fighters get a simple setup; round types, combo calls and going live arrive as they
   // train (lib/unlocks.js), so the first session is one clear thing to do.
   const unlocks = useUnlocks(API);
@@ -148,6 +151,11 @@ export default function TrainPage() {
   const [callsOn, setCallsOn] = useState(() => (style === "sparring" ? false : readCalls()));
   const [currentCall, setCurrentCall] = useState(null);
   const callerRef = useRef(null);
+  // The round's own clock (pauses and rests don't count) and every call made on it, so a pro's
+  // round can be shared and replayed call for call.
+  const roundClockRef = useRef({ round: 0, ms: 0, last: null });
+  const scriptRef = useRef([]);
+  const currentRoundRef = useRef(1);
   const roundWorkRef = useRef(null);
   const finishedRef = useRef(false);
   // Training with a pro's alias ("The Reaper"): their approved talking clips play at key moments.
@@ -249,6 +257,7 @@ export default function TrainPage() {
   // ── Training state ───────────────────────────────────────────────────────────
   const [sessionId,         setSessionId]         = useState(null);
   const [currentRound,      setCurrentRound]      = useState(1);
+  currentRoundRef.current = currentRound;
   const [timeLeft,          setTimeLeft]           = useState(DEFAULT_ROUND_SECONDS);
   const [isResting,         setIsResting]          = useState(false);
   const [isPaused,          setIsPaused]           = useState(true);
@@ -298,12 +307,19 @@ export default function TrainPage() {
     const caller = callerRef.current;
     if (!caller || isPaused || isResting || isComplete || isConfiguring) {
       caller?.pause();
+      roundClockRef.current.last = null;
       setCurrentCall(null);
       return undefined;
     }
     const id = setInterval(() => {
-      const c = caller.tick(performance.now(), { adaptive: adaptiveCalls });
+      const now = performance.now();
+      const clock = roundClockRef.current;
+      if (clock.round !== currentRoundRef.current) Object.assign(clock, { round: currentRoundRef.current, ms: 0, last: null });
+      if (clock.last != null) clock.ms += now - clock.last;
+      clock.last = now;
+      const c = caller.tick(now, { adaptive: adaptiveCalls, round: clock.round, ms: clock.ms });
       if (c) {
+        if (!caller.scripted && scriptRef.current.length < 1200) scriptRef.current.push({ r: clock.round, t: Math.round(clock.ms), c: c.combo });
         setCurrentCall(c);
         setCallStartedAt(performance.now());
         if (recStartRef.current) callLogRef.current.push({ t: performance.now() - recStartRef.current, combo: c.combo, text: comboSpeech(c.combo, stance) });
@@ -398,11 +414,23 @@ export default function TrainPage() {
   };
 
   const saveConfig = useCallback(() => {
-    if (quick || kind !== "standard") return; // a one-off round type never changes your usual setup
+    if (quick || copyId || kind !== "standard") return; // a one-off round never changes your usual setup
     localStorage.setItem("victory_train_config", JSON.stringify({
       roundDuration, restDuration, totalRounds, sessionMode,
     }));
-  }, [roundDuration, restDuration, totalRounds, sessionMode, quick, kind]);
+  }, [roundDuration, restDuration, totalRounds, sessionMode, quick, copyId, kind]);
+
+  useEffect(() => {
+    if (!copyId) return;
+    axios.get(`${API}/workouts/${encodeURIComponent(copyId)}`).then(({ data }) => {
+      setCopying(data);
+      setKind("standard");
+      setSessionMode("private");
+      setRoundDuration(data.round_duration);
+      setRestDuration(data.rest_duration);
+      setTotalRounds(data.rounds);
+    }).catch(() => toast.error(tx("ui.trainPage.copyMissing", "That workout link doesn’t work any more.")));
+  }, [copyId]);
 
   // Made in the app, not loaded from the web, so they play on a weak gym signal too.
   // One bell starts a round, three end it, and the wooden clapper means 10 seconds left.
@@ -769,7 +797,9 @@ export default function TrainPage() {
       cameraOkRef.current = granted;
       if (!granted && kind === "boss") toast.error(tx("ui.trainPage.bossRoundsNeedThe", "Boss Rounds need the camera to count. This try won't count."));
     }
-    callerRef.current = callsOn && canCall && kind !== "boss"
+    scriptRef.current = [];
+    roundClockRef.current = { round: 0, ms: 0, last: null };
+    callerRef.current = copying ? createScriptCaller(copying.script) : callsOn && canCall && kind !== "boss"
       ? createComboCaller({ level: startingLevel(user?.experience_level), floor: levelRange(user?.experience_level).floor, gapScale: CALL_PACES[pace] * (kind === "freestyle" ? 1.4 : 1), weekly: weeklyCombo?.label || null })
       : null;
     // Start once Live Coach and the coach's natural voice are ready (each waits a few seconds at most).
@@ -900,8 +930,12 @@ export default function TrainPage() {
     stopCamera();
     if (sessionId) {
       // The save runs in the background; the results page opens now and fills in when it lands.
-      saveSession(API, sessionId, calls ? { calls } : {});
-      navigate(`/score/results/${sessionId}`, { state: { saving: true, fromTraining: true, calls, pendingScore: scoring } });
+      const script = !copying && scriptRef.current.length ? scriptRef.current : null;
+      const body = { ...(calls ? { calls } : {}), ...(script ? { script } : {}) };
+      saveSession(API, sessionId, body);
+      if (copying) axios.post(`${API}/workouts/${copying.workout_id}/copied`).catch(() => {});
+      const copied = copying ? { workout_id: copying.workout_id, name: copying.fighter?.ring_name || copying.fighter?.alias, alias: copying.fighter?.alias } : null;
+      navigate(`/score/results/${sessionId}`, { state: { saving: true, fromTraining: true, calls, body, style, copied, pendingScore: scoring } });
       return;
     }
     // No session was saved (offline / failed start or complete) — don't strand the user on a
@@ -1016,16 +1050,26 @@ export default function TrainPage() {
 
           <div className="space-y-6 max-w-md mx-auto w-full">
 
-            {quick && kind === "standard" && (
+            {copying && (
+              <div className="victory-card p-4 flex items-center gap-3" data-testid="copy-workout">
+                {copying.fighter?.picture && <img src={copying.fighter.picture} alt="" className="w-12 h-12 rounded-full object-cover flex-shrink-0" />}
+                <div className="min-w-0">
+                  <p className="text-victory-text font-heading font-bold">{tx("ui.trainPage.copyingTitle", "Copying {{name}}’s workout", { name: copying.fighter?.ring_name || copying.fighter?.alias })}</p>
+                  <p className="text-victory-muted text-xs">{tx("ui.trainPage.copyingLine", "{{rounds}} rounds of {{minutes}} min. The same {{count}} combos, called at the same moments.", { rounds: copying.rounds, minutes: Math.round(copying.round_duration / 6) / 10, count: copying.combos })}</p>
+                </div>
+              </div>
+            )}
+
+            {quick && kind === "standard" && !copying && (
               <div className="victory-card p-4 border-victory-border bg-victory-card-highlight text-center" data-testid="quick-round">
                 <p className="text-victory-text font-heading font-bold">{tx("ui.trainPage.oneRoundThreeMinutes", "One round. Three minutes. That's it.")}</p>
                 <p className="text-victory-muted text-xs mt-1">{tx("ui.trainPage.smallDaysStillCount", "Small days still count for your week and your partner.")}</p>
               </div>
             )}
 
-            <TimerCard />
+            {!copying && <TimerCard />}
 
-            {canPickKind && (
+            {canPickKind && !copying && (
             <CoachMark id="train_round_types" position="bottom" block>
             <div>
               <p className="text-victory-muted text-sm font-semibold mb-3">{tx("ui.trainPage.roundType", "Round type")}</p>
@@ -1050,7 +1094,7 @@ export default function TrainPage() {
             </CoachMark>
             )}
 
-            {weeklyCombo && kind !== "boss" && (
+            {weeklyCombo && kind !== "boss" && !copying && (
               <div className="victory-card p-4 flex items-center gap-3" data-testid="weekly-combo">
                 <Swords className="w-5 h-5 text-victory-lime flex-shrink-0" />
                 <div className="min-w-0">

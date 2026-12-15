@@ -132,6 +132,42 @@ export function createComboCaller({ level = 0, floor = 0, gapScale = 1, pick = M
   };
 }
 
+// "Copy my workout": replays a pro's saved calls ({ r: round, t: ms into the round, c: combo })
+// at the same moments, instead of picking at random. Same shape as createComboCaller.
+export function createScriptCaller(script = []) {
+  const list = (Array.isArray(script) ? script : []).filter((s) => s && typeof s.c === "string").slice().sort((a, b) => a.r - b.r || a.t - b.t);
+  const done = new Set();
+  let pending = null;
+  const stats = { calls: 0, checked: 0, landed: 0, peak: 0 };
+  return {
+    tick(now, { round = 1, ms = 0, adaptive = false } = {}) {
+      if (pending && now > pending.deadline) {
+        if (adaptive) { stats.checked += 1; if (pending.punches >= pending.n) stats.landed += 1; }
+        pending = null;
+      }
+      let i = -1;
+      list.forEach((s, k) => { if (!done.has(k) && s.r === round && s.t <= ms) i = k; });
+      if (i < 0) return null;
+      if (pending && adaptive) { stats.checked += 1; if (pending.punches >= pending.n) stats.landed += 1; }
+      // Anything older that was skipped (a pause, a skipped round) is dropped, not fired in a burst.
+      list.forEach((s, k) => { if (s.r < round || (s.r === round && s.t <= ms)) done.add(k); });
+      const combo = list[i].c;
+      const n = punchCount(combo);
+      pending = { combo, n, punches: 0, deadline: now + landWindowMs(n) };
+      stats.calls += 1;
+      return { combo, level: 0, levelName: null };
+    },
+    punch(now) {
+      if (pending && now <= pending.deadline) pending.punches += 1;
+    },
+    pause() { pending = null; },
+    progress: () => (pending ? { combo: pending.combo, punches: pending.punches } : null),
+    level: () => 0,
+    summary: () => ({ ...stats, level: 0, rate: stats.checked ? Math.round((100 * stats.landed) / stats.checked) : null }),
+    scripted: true,
+  };
+}
+
 // A call replaces any call still being spoken, so the voice never lags behind the screen.
 // Head movement, footwork and angles, called the way a coach says them on the pads.
 const MOVE_WORDS = {

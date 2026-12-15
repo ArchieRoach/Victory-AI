@@ -2640,7 +2640,10 @@
       "liveCoachShortCalls": "Les enchaînements s'adaptent à toi, sur ton téléphone",
       "last10Short": "10 dernières secondes, à fond !",
       "countInSkip": "Prépare-toi. Touche pour commencer tout de suite",
-      "countInHint": "Garde haute. Touche pour commencer tout de suite"
+      "countInHint": "Garde haute. Touche pour commencer tout de suite",
+      "copyMissing": "Ce lien d’entraînement ne marche plus.",
+      "copyingTitle": "Tu copies l’entraînement de {{name}}",
+      "copyingLine": "{{rounds}} rounds de {{minutes}} min. Les mêmes {{count}} combos, annoncés au même moment."
     },
     "merchSheet": {
       "linkCopiedSendIt": "Lien copié : envoie-le à un parent",
@@ -3724,6 +3727,25 @@
     "cornerLoader": {
       "label": "Chargement",
       "line": "On prépare ton coin…"
+    },
+    "copyShare": {
+      "linkCopied": "Lien copié",
+      "copiedText": "J’ai copié l’entraînement de {{name}}. Tu peux suivre ?",
+      "copied": "Partager : j’ai copié {{name}}",
+      "failed": "Impossible de créer le lien. Réessaie.",
+      "proText": "Copie mon entraînement : les mêmes combos que je viens de faire.",
+      "shareLink": "Partager le lien",
+      "pro": "Partager comme mon entraînement"
+    },
+    "copyWorkout": {
+      "gone": "Cet entraînement n’est plus disponible",
+      "verified": "Pro vérifié",
+      "rounds": "rounds",
+      "minEach": "min chacun",
+      "combos": "combos",
+      "line": "Les combos exacts de {{name}}, annoncés au même moment. Tu peux suivre ?",
+      "button": "Copie mon entraînement",
+      "copies": "Copié {{count}} fois"
     }
   },
   "feedback": {

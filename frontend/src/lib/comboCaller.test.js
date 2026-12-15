@@ -191,3 +191,25 @@ test("the on-screen combo knows each punch's hand, body shots and moves", () => 
   expect(t[3].name).toBe("Left hook head");
   expect(t[4].punch).toBe(false);
 });
+
+describe("createScriptCaller (Copy my workout)", () => {
+  const { createScriptCaller } = require("./comboCaller");
+  const script = [{ r: 1, t: 1500, c: "1-2-slip" }, { r: 1, t: 4000, c: "1-1-2-roll" }, { r: 2, t: 1500, c: "in-1b-2-3-pivot" }];
+
+  test("calls each combo at the same moment in the same round, once", () => {
+    const caller = createScriptCaller(script);
+    expect(caller.tick(0, { round: 1, ms: 1000 })).toBe(null);
+    expect(caller.tick(1, { round: 1, ms: 1600 }).combo).toBe("1-2-slip");
+    expect(caller.tick(2, { round: 1, ms: 1900 })).toBe(null);
+    expect(caller.tick(3, { round: 1, ms: 4100 }).combo).toBe("1-1-2-roll");
+    expect(caller.tick(4, { round: 1, ms: 9000 })).toBe(null);
+    expect(caller.tick(5, { round: 2, ms: 1500 }).combo).toBe("in-1b-2-3-pivot");
+    expect(caller.summary().calls).toBe(3);
+  });
+
+  test("a skipped round's calls are dropped, not fired in a burst", () => {
+    const caller = createScriptCaller(script);
+    expect(caller.tick(0, { round: 2, ms: 2000 }).combo).toBe("in-1b-2-3-pivot");
+    expect(caller.tick(1, { round: 2, ms: 3000 })).toBe(null);
+  });
+});

@@ -2640,7 +2640,10 @@
       "liveCoachShortCalls": "Os combos se adaptam a você, no seu celular",
       "last10Short": "Últimos 10, com tudo!",
       "countInSkip": "Prepare-se. Toque para começar agora",
-      "countInHint": "Mãos para cima. Toque para começar agora"
+      "countInHint": "Mãos para cima. Toque para começar agora",
+      "copyMissing": "Esse link de treino não funciona mais.",
+      "copyingTitle": "Copiando o treino de {{name}}",
+      "copyingLine": "{{rounds}} rounds de {{minutes}} min. Os mesmos {{count}} combos, chamados no mesmo momento."
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link copiado: envie para um responsável",
@@ -3724,6 +3727,25 @@
     "cornerLoader": {
       "label": "Carregando",
       "line": "Preparando seu córner…"
+    },
+    "copyShare": {
+      "linkCopied": "Link copiado",
+      "copiedText": "Copiei o treino de {{name}}. Consegue acompanhar?",
+      "copied": "Compartilhar: copiei {{name}}",
+      "failed": "Não deu para criar o link. Tente de novo.",
+      "proText": "Copie meu treino: os mesmos combos que acabei de soltar.",
+      "shareLink": "Compartilhar o link",
+      "pro": "Compartilhar como meu treino"
+    },
+    "copyWorkout": {
+      "gone": "Esse treino não está mais aqui",
+      "verified": "Profissional verificado",
+      "rounds": "rounds",
+      "minEach": "min cada",
+      "combos": "combos",
+      "line": "Os combos exatos que {{name}} soltou, chamados no mesmo momento. Consegue acompanhar?",
+      "button": "Copie meu treino",
+      "copies": "Copiado {{count}} vezes"
     }
   },
   "feedback": {
