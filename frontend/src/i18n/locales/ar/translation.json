@@ -2988,7 +2988,8 @@
       "nativeLine": "تحقق من اتصالك وحاول مرة أخرى. إذا تكرر ذلك، أغلق التطبيق تمامًا ثم افتحه من جديد.",
       "nativeRetry": "حاول مرة أخرى",
       "nativeSignOut": "تسجيل الخروج",
-      "nativeCode": "الرمز: {{code}}"
+      "nativeCode": "الرمز: {{code}}",
+      "nativeUpdate": "لا يمكن لهذا الإصدار من التطبيق تسجيل الخروج من هنا. حدّثه من TestFlight ثم افتحه من جديد."
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

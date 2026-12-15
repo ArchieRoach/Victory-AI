@@ -107,7 +107,7 @@ import { takePendingInvite } from "@/lib/pendingInvite";
 import { takePendingReferral } from "@/lib/pendingReferral";
 import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
-import { needsFresh, freshNativeToken, nativeSignOut } from "@/lib/mobileToken";
+import { needsFresh, freshNativeToken, nativeSignOut, nativeProblem } from "@/lib/mobileToken";
 import { CornerLoader } from "@/components/CornerLoader";
 const TokensPage = lazyPage(() => import("@/pages/TokensPage"));
 const DiscoverPage = lazyPage(() => import("@/pages/DiscoverPage"));
@@ -223,7 +223,7 @@ const AuthProvider = ({ children }) => {
     // Inside the iOS app the web Clerk session is never used: no app token means not signed in,
     // without waiting on web Clerk (which may never finish loading in the app).
     if (!mobileToken && native) {
-      setAuthError("no_token");
+      setAuthError(nativeProblem() || "no_token");
       setUser(null);
       setMongoLoading(false);
       return;

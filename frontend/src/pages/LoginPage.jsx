@@ -25,6 +25,7 @@ export default function LoginPage() {
   const [errorCode] = useState(takeSignInError);
   const { isAuthenticated, loading, user, authError } = useAuth();
   const [retrying, setRetrying] = useState(false);
+  const [signOutFailed, setSignOutFailed] = useState(false);
   // Signed in already (web or the iOS app's token): this page has nothing to do.
   if (isAuthenticated) return <Navigate to={user?.onboarding_completed ? "/home" : "/onboarding"} replace />;
   // The iOS app signs people in on its own screen, so the web sign-in form never belongs here.
@@ -42,9 +43,10 @@ export default function LoginPage() {
         <h1 className="text-2xl font-heading font-extrabold text-victory-text">{tx("ui.loginPage.nativeTitle", "We couldn’t finish signing you in")}</h1>
         <p className="text-victory-muted mt-2 max-w-sm">{tx("ui.loginPage.nativeLine", "Check your connection and try again. If it keeps happening, close the app fully and open it again.")}</p>
         <button type="button" onClick={retry} className="victory-btn-primary w-auto px-8 mt-6">{tx("ui.loginPage.nativeRetry", "Try again")}</button>
-        <button type="button" onClick={() => nativeSignOut()} className="victory-btn-ghost w-auto px-8 mt-3" data-testid="native-signout">
+        <button type="button" onClick={async () => { if (!(await nativeSignOut())) setSignOutFailed(true); }} className="victory-btn-ghost w-auto px-8 mt-3" data-testid="native-signout">
           {tx("ui.loginPage.nativeSignOut", "Sign out")}
         </button>
+        {signOutFailed && <p className="text-victory-muted text-sm mt-3 max-w-sm">{tx("ui.loginPage.nativeUpdate", "This version of the app can’t sign out from here. Update it in TestFlight, then open it again.")}</p>}
         {authError && <p className="text-victory-muted text-xs mt-6 font-mono">{tx("ui.loginPage.nativeCode", "Code: {{code}}", { code: authError })}</p>}
       </div>
     );

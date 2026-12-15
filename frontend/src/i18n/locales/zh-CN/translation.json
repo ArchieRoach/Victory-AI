@@ -2988,7 +2988,8 @@
       "nativeLine": "请检查网络后重试。如果一直这样，请彻底关闭应用后重新打开。",
       "nativeRetry": "重试",
       "nativeSignOut": "退出登录",
-      "nativeCode": "代码：{{code}}"
+      "nativeCode": "代码：{{code}}",
+      "nativeUpdate": "此版本的应用无法在这里退出登录。请在 TestFlight 中更新后重新打开。"
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",

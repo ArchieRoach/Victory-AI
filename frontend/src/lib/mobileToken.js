@@ -17,14 +17,23 @@ export function secondsLeft(token, now = Date.now()) {
 
 export const needsFresh = (token, now = Date.now()) => !token || secondsLeft(token, now) < 15;
 
+// Why the last ask failed, for the iOS "couldn't finish signing you in" screen:
+// "no_bridge" (the page can't reach the app at all), "bridge_refused" (the app refused the page,
+// e.g. a web address it doesn't recognise) or "app_no_token" (the app answered but has no session).
+let lastNativeProblem = null;
+export const nativeProblem = () => lastNativeProblem;
+
 // Asks the app for a fresh token. Older app builds don't answer, which resolves to null.
 export async function freshNativeToken() {
   try {
     const handler = typeof window !== "undefined" && window.webkit?.messageHandlers?.victoryAuth;
-    if (!handler) return null;
+    if (!handler) { lastNativeProblem = "no_bridge"; return null; }
     const reply = await handler.postMessage({ action: "token" });
-    return typeof reply?.token === "string" && reply.token ? reply.token : null;
+    const token = typeof reply?.token === "string" && reply.token ? reply.token : null;
+    lastNativeProblem = token ? null : "app_no_token";
+    return token;
   } catch {
+    lastNativeProblem = "bridge_refused";
     return null;
   }
 }

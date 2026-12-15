@@ -2988,7 +2988,8 @@
       "nativeLine": "Revisa tu conexión e inténtalo de nuevo. Si sigue pasando, cierra la app del todo y vuelve a abrirla.",
       "nativeRetry": "Intentar de nuevo",
       "nativeSignOut": "Cerrar sesión",
-      "nativeCode": "Código: {{code}}"
+      "nativeCode": "Código: {{code}}",
+      "nativeUpdate": "Esta versión de la app no puede cerrar sesión desde aquí. Actualízala en TestFlight y vuelve a abrirla."
     },
     "notFoundPage": {
       "victoryAi": "Victory AI",
