@@ -34,6 +34,18 @@ Victory AI is the partner who's always there: it calls the combos, keeps time an
 
 ## What it does (only say what's real)
 
+### Your team: three AI coaches
+
+When you sign up you meet your team. You pick a face and a name for each coach, and each has its own tab and its own chat that remembers you.
+
+| Coach | What they do |
+|---|---|
+| **Fight Coach** | Trains your boxing, round by round: combo calls, Live Coach and round scores (below). |
+| **S&C Coach** (strength and conditioning) | Live circuits, HIIT and Tabata, with every move called out. Builds a 4-move rotational program for your kit and level (the turn behind every hook and cross). Has a move library showing how to do each move and where it came from. |
+| **Promoter** | Helps you build your name: share clips, your logo and fight posters, going live, fight tickets and (for verified pros) a merch shop. |
+
+### Fight Coach
+
 - **AI training partner:** you pick their name and style, and they coach you out loud through every round.
 - **Combo calls:**
   - in plain words ("Jab, cross, hook") or numbers;
@@ -45,13 +57,57 @@ Victory AI is the partner who's always there: it calls the combos, keeps time an
   - every score shows the moment it saw;
   - anything it didn't see isn't scored.
 - **Copy my workout:** verified pro fighters share a round as a link. Fans replay the exact same combos at the same moments, then post "I copied [pro]'s workout".
+
+### Promoter
+
+- **Share clips:** one tap turns a filmed round into a 9:16 clip for Reels and TikTok, with the calls and score on it.
+- **Brand Studio:**
+  - your Promoter designs your logo and fight posters;
+  - pin them to your profile;
+  - see your logo on a merch mockup and save it as a sharp PNG for any print shop;
+  - posters can carry a QR code for your fight tickets;
+  - venues stay off posters for under-18s.
+- **Fight tickets** (18+):
+  - add your next fight and ticket link;
+  - the link is checked, and fans get a "Get tickets" button on your profile and fight page;
+  - you see how many fans tapped it.
+- **Go live:**
+  - stream your training in the app, publicly or to your squad only;
+  - your squad can be pinged when you go live;
+  - big moments are clipped as highlights;
+  - 18+ can go out on YouTube, TikTok and Instagram at the same time by pasting each platform's stream key once;
+  - fans can send gifts, paid in tokens.
+  - **Check before promoting:** live streaming is being moved to a new video service. Make sure it works before you mention it in public content.
+- **Earnings:** gifts from your lives and your shop sales, in one place.
+
+### Pro fighters
+
+- **Who:** verified pros, aged 18+ and checked by a person.
+- **Fighter Card:** a public card with their alias, record, division and titles.
+- **Fighter Market:** a merch shop.
+  - Sellers list for free and keep 100% of the item price and delivery.
+  - Buyers pay a shown Buyer Protection fee (£0.70 + 5%).
+  - The money is held until the buyer confirms the item arrived, or automatically after 14 days.
+  - Listings need a photo of the real item.
+- **Sell on Instagram and TikTok:** a pro's listings can be sent to Instagram Shopping and TikTok Shop, and Buyer Protection still applies.
+- **Bumps and Spotlight:** paid boosts that put a pro's shop first.
+- **Alias training partner** (optional): fans can train with a pro's alias, with the pro's approved voice clips, only with the pro's consent.
+- **Copy my workout:** see Fight Coach above.
+
+### Together and progress
+
 - **Squads:**
   - small friend groups (always "squad", never "crew");
   - squad missions, a weekly leaderboard and callouts.
 - **Progress:** personal bests, levels, weekly streak (two training days a week), season ranks, the weekly Boss Round, the Golden Gloves.
-- **Share clips:** one tap turns a round into a 9:16 clip with the calls and score on it.
-- **iPhone extras:** Siri ("Start a round in Victory AI"), round timer on the Lock Screen and Dynamic Island, AirPods head tracking for slips and rolls.
-- **Also:** S&C circuits, HIIT and Tabata timers, and going live.
+- **Features unlock one at a time** as you train, so the first session is one simple round.
+
+### iPhone extras
+
+- Siri: "Start a round in Victory AI".
+- Round timer on the Lock Screen and Dynamic Island.
+- AirPods head tracking for slips and rolls.
+- A Home Screen widget with your week.
 
 ## Pricing
 
