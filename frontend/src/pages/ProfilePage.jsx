@@ -199,7 +199,8 @@ export default function ProfilePage() {
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
-      await withMinDuration(logout());
+      // In the iPhone app, the app itself swaps to its sign-in screen: stay on "Logging out" till then.
+      if ((await withMinDuration(logout())) === "native") return;
       navigate("/login", { replace: true });
     } catch {
       toast.error(tx("ui.profilePage.couldnTLogOut", "Couldn't log out — try again"));
@@ -230,7 +231,7 @@ export default function ProfilePage() {
     setDeletingAccount(true);
     try {
       await withMinDuration(axios.delete(`${API}/users/me`, { withCredentials: true }), 900);
-      await logout();
+      if ((await logout()) === "native") return;
       navigate("/login", { replace: true });
     } catch {
       toast.error(t("profile.deleteAccountFailed"));

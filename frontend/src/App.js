@@ -224,6 +224,10 @@ const AuthProvider = ({ children }) => {
     // Inside the iOS app the web Clerk session is never used: no app token means not signed in,
     // without waiting on web Clerk (which may never finish loading in the app).
     if (!mobileToken && native) {
+      // Ask the app once more before giving up: if it's still signed in, this recovers on its
+      // own, and if not, the code says exactly why (no_bridge, bridge_refused, app_no_token).
+      const token = await freshNativeToken();
+      if (token) { setMobileTokenState(token); return; }
       setAuthError(nativeProblem() || "no_token");
       setUser(null);
       setMongoLoading(false);
@@ -279,7 +283,10 @@ const AuthProvider = ({ children }) => {
     if (mobileToken || native) {
       // In the iOS app the real session is the app's own: end that too, or the app reopens
       // signed in and there's no way back to sign-in or sign-up.
-      await nativeSignOut();
+      // Keep the page signed in until the app swaps to its sign-in screen (which replaces this
+      // page). Dropping the token first stranded people on "couldn't finish signing you in"
+      // whenever the app was slow to switch.
+      if (await nativeSignOut()) return "native";
       setMobileTokenState(null);
       setUser(null);
       return;
