@@ -15,6 +15,7 @@ Facts here must stay true: if a feature, price or number changes, change it here
 | Platforms | iPhone app (App Store) and web app |
 | Web | https://app.victoryai.co.uk |
 | Waitlist / marketing site | https://victoryai.co.uk |
+| Instagram | [@victory.ai.boxing](https://www.instagram.com/victory.ai.boxing/) |
 | Made by | Archie Roach, UK |
 
 ## Who it's for
