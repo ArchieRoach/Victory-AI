@@ -325,6 +325,10 @@ const ProtectedRoute = ({ children, requireSubscription = false }) => {
   useEffect(() => {
     if (!loading && !isAuthenticated) {
       navigate("/login", { replace: true });
+    } else if (!loading && isAuthenticated && !user?.onboarding_completed) {
+      // A new account always starts with onboarding (and its paywall), wherever it landed. The
+      // iPhone app opens /home directly, so the /login redirect alone let new people skip it.
+      navigate("/onboarding", { replace: true });
     } else if (!loading && isAuthenticated && requireSubscription) {
       if (!user?.has_subscription) {
         if (!user?.onboarding_completed) {
@@ -340,7 +344,7 @@ const ProtectedRoute = ({ children, requireSubscription = false }) => {
     return <CornerLoader />;
   }
 
-  if (!isAuthenticated || (requireSubscription && !user?.has_subscription)) return null;
+  if (!isAuthenticated || !user?.onboarding_completed || (requireSubscription && !user?.has_subscription)) return null;
   return children;
 };
 

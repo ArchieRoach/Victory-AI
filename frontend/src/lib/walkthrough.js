@@ -20,13 +20,17 @@ export const COVERS_TIPS = ["home_one_round", "home_partner"];
 
 export function walkthroughSteps(user) {
   const ctx = tipContext(user);
+  const named = !!user?.training_partner?.name;
   return [
     { target: "one-round", label: tx("lib.walkthrough.firstLabel", "First"), title: tx("lib.walkthrough.startHere", "Start here."),
       body: tx("lib.walkthrough.startBody", "One 3-minute round with {{partner}}. That's your whole first session.", { partner: ctx.partner }) },
-    { target: "partner-condition", label: tx("lib.walkthrough.thenLabel", "Your partner"), title: tx("lib.walkthrough.meetPartner", "Meet {{partner}}.", { partner: ctx.partner }),
+    // One introduction of the Fight Coach, by name; the next step only points at where they live.
+    { target: "partner-condition", label: tx("lib.walkthrough.coachLabel", "Your Fight Coach"),
+      title: named ? tx("lib.walkthrough.meetCoachName", "Meet {{name}}, your Fight Coach.", { name: user.training_partner.name })
+        : tx("lib.walkthrough.meetCoach", "Meet your Fight Coach."),
       body: tipText("home_partner", ctx) },
-    { target: "nav-fight", label: tx("lib.walkthrough.nextTimeLabel", "Next time"), title: tx("lib.walkthrough.fightTitle", "Your Fight Coach lives here."),
-      body: tx("lib.walkthrough.fightBody", "Shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it.") },
+    { target: "nav-fight", label: tx("lib.walkthrough.nextTimeLabel", "Next time"), title: tx("lib.walkthrough.fightTabTitle", "Train here next time."),
+      body: tx("lib.walkthrough.fightTabBody", "The Fight tab: shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it.") },
     { target: "help-button", label: tx("lib.walkthrough.anytimeLabel", "Any time"), title: tx("lib.walkthrough.helpTitle", "Stuck? Ask here."),
       body: tx("lib.walkthrough.helpBody", "Ask Victory answers questions about the app, and can pass anything else to the team.") },
   ];

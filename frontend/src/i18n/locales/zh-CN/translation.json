@@ -3820,7 +3820,8 @@
       "trainSkip": "跳到下一个回合或休息。",
       "trainEnd": "立即结束训练并保存已完成的回合。",
       "resultsFirstName": "{{name}}，这些数字只和你自己比较。下次训练，你会尝试打破它们。",
-      "resultsFirst": "这些数字只和你自己比较。下次训练，你会尝试打破它们。"
+      "resultsFirst": "这些数字只和你自己比较。下次训练，你会尝试打破它们。",
+      "yourFightCoach": "你的格斗教练"
     },
     "why": {
       "spot": {
@@ -3902,7 +3903,12 @@
       "helpBody": "“问问 Victory”解答关于应用的问题，其他问题可以转给团队。",
       "startBody": "和 {{partner}} 打一个 3 分钟回合。这就是你的第一次训练。",
       "fightTitle": "你的格斗教练在这里。",
-      "fightBody": "空击、沙袋和实战。体能教练和推广经理在旁边各有标签页。"
+      "fightBody": "空击、沙袋和实战。体能教练和推广经理在旁边各有标签页。",
+      "coachLabel": "你的格斗教练",
+      "meetCoachName": "认识一下 {{name}}，你的格斗教练。",
+      "meetCoach": "认识你的格斗教练。",
+      "fightTabTitle": "下次在这里训练。",
+      "fightTabBody": "格斗标签页：空击、沙袋和实战。体能教练和推广经理在旁边各有标签页。"
     }
   }
 }

@@ -618,6 +618,9 @@ async def _link_by_verified_email(clerk_user_id: str, verified: set) -> Optional
     return {**old, "clerk_id": clerk_user_id}
 
 
+BROKEN_NAMES = {"None", "None None"}
+
+
 async def _clerk_profile(clerk_user_id: str) -> Optional[dict]:
     try:
         async with httpx.AsyncClient() as client:
@@ -637,7 +640,9 @@ async def _clerk_profile(clerk_user_id: str) -> Optional[dict]:
     email = emails[0]["email_address"] if emails else ""
     return {
         "email": email,
-        "name": f"{data.get('first_name', '')} {data.get('last_name', '')}".strip() or email,
+        # Clerk sends null names for email-only sign-ups: never turn that into "None", and never
+        # fall back to the email (it would show publicly). The app greets nameless people as "Champ".
+        "name": f"{data.get('first_name') or ''} {data.get('last_name') or ''}".strip(),
         "picture": data.get("image_url", ""),
         "verified": {(e.get("email_address") or "").strip().lower() for e in emails
                      if (e.get("verification") or {}).get("status") == "verified"} - {""},
@@ -671,6 +676,9 @@ async def get_or_create_clerk_user(clerk_user_id: str) -> dict:
     if user:
         if not user.get("email"):
             return await _heal_blank_account(user, clerk_user_id)
+        if user.get("name") in BROKEN_NAMES:
+            user["name"] = ""
+            await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"name": ""}})
         # Self-healing backfill: contact-sync matching needs email_hash, but it didn't
         # exist before that feature shipped — set it the first time an existing user is
         # ever looked up again, instead of a one-off migration script.

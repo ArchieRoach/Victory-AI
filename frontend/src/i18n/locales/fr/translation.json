@@ -3820,7 +3820,8 @@
       "trainSkip": "Passe au round ou au repos suivant.",
       "trainEnd": "Termine la séance maintenant et enregistre les rounds déjà faits.",
       "resultsFirstName": "{{name}}, ces chiffres ne sont comparés qu'avec toi. À la prochaine séance, tu essaieras de les battre.",
-      "resultsFirst": "Ces chiffres ne sont comparés qu'avec toi. À la prochaine séance, tu essaieras de les battre."
+      "resultsFirst": "Ces chiffres ne sont comparés qu'avec toi. À la prochaine séance, tu essaieras de les battre.",
+      "yourFightCoach": "ton Fight Coach"
     },
     "why": {
       "spot": {
@@ -3902,7 +3903,12 @@
       "helpBody": "Demande à Victory répond à tes questions sur l'app et peut transmettre le reste à l'équipe.",
       "startBody": "Un round de 3 minutes avec {{partner}}. C'est toute ta première séance.",
       "fightTitle": "Ton Fight Coach est ici.",
-      "fightBody": "Shadow, sac et sparring. Ton coach S&C et ton promoteur ont leurs onglets à côté."
+      "fightBody": "Shadow, sac et sparring. Ton coach S&C et ton promoteur ont leurs onglets à côté.",
+      "coachLabel": "Ton Fight Coach",
+      "meetCoachName": "Voici {{name}}, ton Fight Coach.",
+      "meetCoach": "Voici ton Fight Coach.",
+      "fightTabTitle": "La prochaine fois, entraîne-toi ici.",
+      "fightTabBody": "L’onglet Fight : shadow, sac et sparring. Ton coach S&C et ton promoteur ont leurs onglets à côté."
     }
   }
 }
