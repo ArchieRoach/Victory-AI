@@ -3820,7 +3820,8 @@
       "trainSkip": "Springt zur nächsten Runde oder Pause.",
       "trainEnd": "Beendet die Einheit jetzt und speichert alle abgeschlossenen Runden.",
       "resultsFirstName": "{{name}}, diese Zahlen werden nur mit dir verglichen. Nächstes Mal versuchst du, sie zu schlagen.",
-      "resultsFirst": "Diese Zahlen werden nur mit dir verglichen. Nächstes Mal versuchst du, sie zu schlagen."
+      "resultsFirst": "Diese Zahlen werden nur mit dir verglichen. Nächstes Mal versuchst du, sie zu schlagen.",
+      "yourFightCoach": "dein Fight-Coach"
     },
     "why": {
       "spot": {
@@ -3902,7 +3903,12 @@
       "helpBody": "Frag Victory beantwortet Fragen zur App und kann alles andere ans Team weitergeben.",
       "startBody": "Eine 3-Minuten-Runde mit {{partner}}. Das ist deine ganze erste Einheit.",
       "fightTitle": "Hier wohnt dein Fight-Coach.",
-      "fightBody": "Schattenboxen, Sandsack und Sparring. S&C-Coach und Promoter haben daneben eigene Tabs."
+      "fightBody": "Schattenboxen, Sandsack und Sparring. S&C-Coach und Promoter haben daneben eigene Tabs.",
+      "coachLabel": "Dein Fight-Coach",
+      "meetCoachName": "Das ist {{name}}, dein Fight-Coach.",
+      "meetCoach": "Lern deinen Fight-Coach kennen.",
+      "fightTabTitle": "Hier trainierst du beim nächsten Mal.",
+      "fightTabBody": "Der Fight-Tab: Schattenboxen, Sandsack und Sparring. S&C-Coach und Promoter haben daneben eigene Tabs."
     }
   }
 }

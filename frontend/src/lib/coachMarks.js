@@ -17,7 +17,7 @@ export function tipContext(user) {
   const partner = user?.training_partner || {};
   return {
     name: first(user?.display_name || user?.name),
-    partner: partner.name || tx("lib.tips.yourPartner", "your partner"),
+    partner: partner.name || tx("lib.tips.yourFightCoach", "your Fight Coach"),
     focus: (partner.focus_areas || [])[0] || null,
   };
 }

@@ -3820,7 +3820,8 @@
       "trainSkip": "Salta al siguiente asalto o descanso.",
       "trainEnd": "Termina la sesión ahora y guarda los asaltos que hayas completado.",
       "resultsFirstName": "{{name}}, estos números solo se comparan contigo. En la próxima sesión intentarás superarlos.",
-      "resultsFirst": "Estos números solo se comparan contigo. En la próxima sesión intentarás superarlos."
+      "resultsFirst": "Estos números solo se comparan contigo. En la próxima sesión intentarás superarlos.",
+      "yourFightCoach": "tu Fight Coach"
     },
     "why": {
       "spot": {
@@ -3902,7 +3903,12 @@
       "helpBody": "Pregunta a Victory resuelve dudas sobre la app y puede pasar lo demás al equipo.",
       "startBody": "Un asalto de 3 minutos con {{partner}}. Esa es toda tu primera sesión.",
       "fightTitle": "Aquí está tu Fight Coach.",
-      "fightBody": "Sombra, saco y sparring. Tu coach de S&C y tu promotor tienen sus pestañas al lado."
+      "fightBody": "Sombra, saco y sparring. Tu coach de S&C y tu promotor tienen sus pestañas al lado.",
+      "coachLabel": "Tu Fight Coach",
+      "meetCoachName": "Te presento a {{name}}, tu Fight Coach.",
+      "meetCoach": "Conoce a tu Fight Coach.",
+      "fightTabTitle": "La próxima vez, entrena aquí.",
+      "fightTabBody": "La pestaña Fight: sombra, saco y sparring. Tu coach de S&C y tu promotor tienen sus pestañas al lado."
     }
   }
 }

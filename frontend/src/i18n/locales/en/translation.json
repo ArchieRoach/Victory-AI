@@ -3878,7 +3878,8 @@
       "trainSkip": "Skips ahead to the next round or rest period.",
       "trainEnd": "Ends the session now and saves whatever rounds you’ve completed.",
       "resultsFirstName": "{{name}}, these numbers are only compared with you. Next session, you’ll try to beat them.",
-      "resultsFirst": "These numbers are only compared with you. Next session, you’ll try to beat them."
+      "resultsFirst": "These numbers are only compared with you. Next session, you’ll try to beat them.",
+      "yourFightCoach": "your Fight Coach"
     },
     "goals": {
       "Get_fitter": "Get fitter",
@@ -3902,7 +3903,12 @@
       "helpBody": "Ask Victory answers questions about the app, and can pass anything else to the team.",
       "startBody": "One 3-minute round with {{partner}}. That’s your whole first session.",
       "fightTitle": "Your Fight Coach lives here.",
-      "fightBody": "Shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it."
+      "fightBody": "Shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it.",
+      "coachLabel": "Your Fight Coach",
+      "meetCoachName": "Meet {{name}}, your Fight Coach.",
+      "meetCoach": "Meet your Fight Coach.",
+      "fightTabTitle": "Train here next time.",
+      "fightTabBody": "The Fight tab: shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it."
     }
   }
 }

@@ -3820,7 +3820,8 @@
       "trainSkip": "Przechodzi do następnej rundy lub przerwy.",
       "trainEnd": "Kończy sesję teraz i zapisuje ukończone rundy.",
       "resultsFirstName": "{{name}}, te liczby porównujemy tylko z tobą. Na następnej sesji spróbujesz je pobić.",
-      "resultsFirst": "Te liczby porównujemy tylko z tobą. Na następnej sesji spróbujesz je pobić."
+      "resultsFirst": "Te liczby porównujemy tylko z tobą. Na następnej sesji spróbujesz je pobić.",
+      "yourFightCoach": "twój Fight Coach"
     },
     "why": {
       "spot": {
@@ -3902,7 +3903,12 @@
       "helpBody": "Zapytaj Victory odpowiada na pytania o aplikację i może przekazać resztę zespołowi.",
       "startBody": "Jedna 3-minutowa runda z {{partner}}. To cała twoja pierwsza sesja.",
       "fightTitle": "Tu jest twój Fight Coach.",
-      "fightBody": "Walka z cieniem, worek i sparing. Trener S&C i promotor mają karty obok."
+      "fightBody": "Walka z cieniem, worek i sparing. Trener S&C i promotor mają karty obok.",
+      "coachLabel": "Twój Fight Coach",
+      "meetCoachName": "Poznaj {{name}}, twojego Fight Coacha.",
+      "meetCoach": "Poznaj swojego Fight Coacha.",
+      "fightTabTitle": "Następnym razem trenuj tutaj.",
+      "fightTabBody": "Karta Fight: walka z cieniem, worek i sparing. Trener S&C i promotor mają karty obok."
     }
   }
 }
