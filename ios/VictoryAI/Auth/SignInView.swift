@@ -11,6 +11,10 @@ struct SignInView: View {
     @State private var emailAddress = ""
     @State private var password = ""
     @State private var errorMessage: String?
+    // New people sign up here too: email and password, then a 6-digit code from their inbox.
+    @State private var creating = false
+    @State private var pendingSignUp: SignUp?
+    @State private var code = ""
 
     init(router: AppRouter) {
         self.router = router
@@ -34,20 +38,30 @@ struct SignInView: View {
                         .font(.largeTitle.bold())
                         .foregroundColor(.white)
 
-                    Text("Sign in to continue your training")
+                    Text(pendingSignUp != nil ? "We sent a 6-digit code to \(emailAddress)"
+                         : creating ? "Create your account" : "Sign in to continue your training")
                         .font(.subheadline)
                         .foregroundColor(Color(hex: "#8888A0"))
+                        .multilineTextAlignment(.center)
 
-                    VStack(spacing: 12) {
-                        TextField("Email", text: $emailAddress)
-                            .keyboardType(.emailAddress)
-                            .autocapitalization(.none)
-                            .textContentType(.emailAddress)
+                    if pendingSignUp != nil {
+                        TextField("6-digit code", text: $code)
+                            .keyboardType(.numberPad)
+                            .textContentType(.oneTimeCode)
                             .textFieldStyle(VictoryFieldStyle())
+                    } else {
+                        VStack(spacing: 12) {
+                            TextField("Email", text: $emailAddress)
+                                .keyboardType(.emailAddress)
+                                .autocapitalization(.none)
+                                .disableAutocorrection(true)
+                                .textContentType(.emailAddress)
+                                .textFieldStyle(VictoryFieldStyle())
 
-                        SecureField("Password", text: $password)
-                            .textContentType(.password)
-                            .textFieldStyle(VictoryFieldStyle())
+                            SecureField(creating ? "Choose a password (8+ characters)" : "Password", text: $password)
+                                .textContentType(creating ? .newPassword : .password)
+                                .textFieldStyle(VictoryFieldStyle())
+                        }
                     }
 
                     if let error = errorMessage {
@@ -58,13 +72,17 @@ struct SignInView: View {
                     }
 
                     Button {
-                        Task { await signIn() }
+                        Task {
+                            if pendingSignUp != nil { await verifyCode() }
+                            else if creating { await createAccount() }
+                            else { await signIn() }
+                        }
                     } label: {
                         ZStack {
                             if viewModel.isLoading {
                                 ProgressView().tint(Color(hex: "#12121A"))
                             } else {
-                                Text("Sign In")
+                                Text(pendingSignUp != nil ? "Verify" : creating ? "Create account" : "Sign In")
                                     .font(.headline)
                                     .foregroundColor(Color(hex: "#12121A"))
                             }
@@ -75,6 +93,17 @@ struct SignInView: View {
                         .cornerRadius(14)
                     }
                     .disabled(viewModel.isLoading)
+
+                    Button {
+                        errorMessage = nil
+                        if pendingSignUp != nil { pendingSignUp = nil; code = "" } else { creating.toggle() }
+                    } label: {
+                        Text(pendingSignUp != nil ? "Use a different email"
+                             : creating ? "Already have an account? Sign in" : "New here? Create an account")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundColor(Color(hex: "#E8FF47"))
+                            .frame(minHeight: 44)
+                    }
 
                     // Sign in with Apple must be offered (and at least as prominent
                     // as other social options) whenever any third-party login is —
@@ -107,8 +136,57 @@ struct SignInView: View {
                 errorMessage = "This account needs an extra verification step. Sign in on the web to finish setting it up."
             }
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = Self.plain(error)
         }
+    }
+
+    private func createAccount() async {
+        errorMessage = nil
+        viewModel.isLoading = true
+        defer { viewModel.isLoading = false }
+        do {
+            let signUp = try await Clerk.shared.auth.signUp(emailAddress: emailAddress.trimmingCharacters(in: .whitespaces), password: password)
+            pendingSignUp = try await signUp.sendEmailCode()
+        } catch {
+            errorMessage = Self.plain(error)
+        }
+    }
+
+    private func verifyCode() async {
+        guard let signUp = pendingSignUp else { return }
+        errorMessage = nil
+        viewModel.isLoading = true
+        do {
+            let done = try await signUp.verifyEmailCode(code.trimmingCharacters(in: .whitespaces))
+            viewModel.isLoading = false
+            guard done.status == .complete else {
+                errorMessage = "Almost there, but your account needs one more step. Try again in a minute."
+                return
+            }
+            if !ClerkSession.isSignedIn, let sessionId = done.createdSessionId {
+                try? await Clerk.shared.auth.setActive(sessionId: sessionId)
+            }
+            await viewModel.handleSignInComplete()
+        } catch {
+            viewModel.isLoading = false
+            errorMessage = Self.plain(error)
+        }
+    }
+
+    /// Clerk's messages are written for developers; say what to do instead.
+    private static func plain(_ error: Error) -> String {
+        let text = error.localizedDescription
+        let lower = text.lowercased()
+        if lower.contains("verification strategy") {
+            return "This account signs in with Google or Apple. Use one of those buttons below."
+        }
+        if lower.contains("taken") || lower.contains("already exists") {
+            return "There's already an account with this email. Sign in instead."
+        }
+        if lower.contains("pwned") || lower.contains("data breach") {
+            return "That password has shown up in a data leak elsewhere. Pick a different one."
+        }
+        return text
     }
 
     private func signInWith(_ provider: SocialProvider) async {
