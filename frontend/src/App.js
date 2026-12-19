@@ -630,6 +630,8 @@ const AppRouter = () => {
         <Route path="/fantasy/admin" element={<ProtectedRoute><FantasyAdminPage /></ProtectedRoute>} />
         <Route path="/admin/waitlist" element={<ProtectedRoute><AdminWaitlistPage /></ProtectedRoute>} />
         <Route path="/admin/growth" element={<ProtectedRoute><AdminGrowthPage /></ProtectedRoute>} />
+        {/* "/admin" on its own opens the growth dashboard instead of a 404. */}
+        <Route path="/admin" element={<Navigate to="/admin/growth" replace />} />
         <Route path="/fantasy/partners" element={<FantasyPartnersPage />} />
         <Route path="/fantasy/results/:cardId" element={<FantasyResultsPage />} />
         <Route path="/camp" element={<ProtectedRoute><FightCampPage /></ProtectedRoute>} />
