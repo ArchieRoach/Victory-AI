@@ -1138,7 +1138,12 @@
       "promiseCta": "さあ、始めよう",
       "whoBecome": "どんな自分になりたい？",
       "teamThere": "そこへ連れていくチーム",
-      "teamThereLine": "3人のコーチ、使命はひとつ：あなたを{{destination}}にすること。それぞれ顔と名前を選んでください。"
+      "teamThereLine": "3人のコーチ、使命はひとつ：あなたを{{destination}}にすること。それぞれ顔と名前を選んでください。",
+      "whoSentSaved": "ありがとう。その人に紹介の実績がつきます。",
+      "whoSentOpen": "誰かの紹介？コードを入力",
+      "whoSentFailed": "コードを保存できませんでした。なしで進めます。",
+      "whoSentPlaceholder": "紹介コード（例：kaistorm）",
+      "whoSentSave": "追加"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",

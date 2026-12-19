@@ -6,6 +6,7 @@ import { GOALS } from "@/lib/goals";
 import { labelLines, planLines, destinationOf, destinationLabel } from "@/lib/onboardingPitch";
 import { sayCombo } from "@/lib/comboCaller";
 import { unlockSpeech } from "@/lib/speech";
+import { appEvent, whoSentMe } from "@/lib/growthEvents";
 import { withCue } from "@/lib/verbalCues";
 
 const GOAL_ICONS = [Activity, TrendingUp, Shield, Zap, Swords, Trophy, Smile];
@@ -666,6 +667,36 @@ const CommitHold = ({ days, partnerName, onDone }) => {
   );
 };
 
+// Who sent you? An optional code (a creator's or gym's), so the right person gets the credit when an
+// App Store link can't say. Closed by default, never required, never blocks the next step.
+function WhoSentYou() {
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState("");
+  const [saved, setSaved] = useState(false);
+  if (saved) return <p className="text-victory-muted text-xs" data-testid="who-sent-saved">{tx("ui.onboardingFlow.whoSentSaved", "Thanks. They’ll get the credit.")}</p>;
+  if (!open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="text-victory-muted text-xs underline min-h-[44px]" data-testid="who-sent-open">
+        {tx("ui.onboardingFlow.whoSentOpen", "Did someone send you? Add their code")}
+      </button>
+    );
+  }
+  const save = (e) => {
+    e.preventDefault();
+    if (!code.trim()) return;
+    whoSentMe(code.trim()).then(() => setSaved(true)).catch(() => toast.error(tx("ui.onboardingFlow.whoSentFailed", "That code didn’t save. You can carry on without it.")));
+  };
+  return (
+    <form onSubmit={save} className="flex gap-2" data-testid="who-sent-form">
+      <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={40} autoCapitalize="none" autoCorrect="off"
+        placeholder={tx("ui.onboardingFlow.whoSentPlaceholder", "Their code, e.g. kaistorm")}
+        aria-label={tx("ui.onboardingFlow.whoSentPlaceholder", "Their code, e.g. kaistorm")}
+        className="flex-1 min-w-0 px-3 min-h-[44px] rounded-xl border bg-victory-card border-victory-border text-victory-text placeholder:text-victory-muted focus:outline-none focus:border-victory-lime" />
+      <button type="submit" className="victory-btn-secondary w-auto px-4 min-h-[44px]">{tx("ui.onboardingFlow.whoSentSave", "Add")}</button>
+    </form>
+  );
+}
+
 export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }) => {
   const name = partnerName || tx("lib.tips.yourFightCoach", "your Fight Coach");
   const plan = planLines(answers, partnerName || undefined);
@@ -717,6 +748,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
         </div>
         <CommitHold days={days} partnerName={name} onDone={commit} />
         <p className="text-victory-muted text-xs">{tx("ui.onboardingFlow.commitChange", "You can change it any time on the Team tab.")}</p>
+        <WhoSentYou />
       </section>
     </div>
   );
@@ -737,6 +769,7 @@ export default function OnboardingFlow() {
   const navigate = useNavigate();
   const { user, setUser } = useAuth();
   const { t } = useTranslation();
+  useEffect(() => { appEvent("onboarding_started"); }, []);
 
   const [phase, setPhase] = useState("birth_date");
   // Directional slides: forward steps come in from the right, Back brings the last one in from

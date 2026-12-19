@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { analytics } from "@/lib/analytics";
 import { destinationOf } from "@/lib/onboardingPitch";
 import { HARD_PAYWALL } from "@/lib/paywallMode";
+import { appEvent } from "@/lib/growthEvents";
 import { tx } from "@/i18n/tx";
 import { isNativeShell } from "@/lib/nativeShell";
 import { nativeOfferings, nativePurchase, nativeRestore, nativePaywall, storePlans, priceLabel, PLAN_NAME } from "@/lib/nativeBridge";
@@ -149,6 +150,8 @@ export default function PaywallPage() {
   const regularPrice = (id, fallback) => offer?.plans?.[id]?.regular_price ?? fallback;
   const perMonth = (yearly) => `${money(yearly / 12, currency, true)}${tx("ui.paywallPage.perMonth", "/month")}`;
 
+  // Growth funnel: one paywall_viewed per visit, server-side (backend/growth.py).
+  useEffect(() => { appEvent("paywall_viewed"); }, []);
   // Close rate (trial starts ÷ paywall views) is what tells us whether the price is right.
   useEffect(() => {
     if (native) {

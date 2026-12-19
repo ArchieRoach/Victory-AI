@@ -69,6 +69,7 @@ import gamification as gx
 import workouts as wk
 import frameworks as fw
 import attribution as attr
+import growth as grow
 import earnings as ern
 import jobs
 import launch_email as launch_mail
@@ -934,6 +935,8 @@ async def create_training_partner(partner_data: TrainingPartnerCreate, user: dic
     }
     
     await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"training_partner": training_partner, "onboarding_completed": True}})
+    if not user.get("onboarding_completed"):
+        await log_app_event(user, "onboarding_completed")
     return training_partner
 
 # Pollinations stamps its logo in the bottom-right corner unless the app is registered, and
@@ -2116,6 +2119,9 @@ async def get_payment_status(session_id: str, user: dict = Depends(get_current_u
             "current_period_end": subscription_end.isoformat(),
             "created_at": datetime.now(timezone.utc).isoformat()
         })
+        await log_app_event(user, "trial_started", {"route": "stripe", "plan": plan_id, "product_id": f"stripe_{plan_id}",
+                                                    "currency": (session.currency or "").upper(), "gross": None, "net": None,
+                                                    "trial": True, "store": "stripe"})
 
     meta = session.metadata or {}
     if meta.get("purchase_type") == "tokens" and session.payment_status == "paid" and meta.get("user_id") == user["user_id"]:
@@ -2401,6 +2407,25 @@ async def restore_subscription(user: dict = Depends(get_current_user)):
     )
     return {"restored": True, "status": live_sub.status, "plan_id": plan_id}
 
+async def _stripe_funnel(stripe_sub_id: str, name: str, obj, event_id) -> None:
+    """Web (Stripe) purchases in the same growth funnel as the App Store, once per Stripe event.
+    A £0 invoice (the trial starting) isn't a purchase."""
+    sub = await db.subscriptions.find_one({"subscription_id": stripe_sub_id}, {"_id": 0, "user_id": 1, "plan_id": 1})
+    if not sub:
+        return
+    paid = _sget(obj, "amount_paid")
+    if name != "subscription_cancelled" and not paid:
+        return
+    user = await db.users.find_one({"user_id": sub["user_id"]}, {"_id": 0, "user_id": 1, "email": 1, "growth_test": 1}) or {"user_id": sub["user_id"]}
+    gross = round(paid / 100, 2) if isinstance(paid, (int, float)) and paid else None
+    doc = {"route": "stripe", "plan": sub.get("plan_id") or "", "product_id": f"stripe_{sub.get('plan_id') or ''}",
+           "currency": str(_sget(obj, "currency") or "").upper(), "gross": gross, "net": None, "trial": False,
+           "store": "stripe", "stripe_event_id": event_id, "test": not bool(_sget(obj, "livemode"))}
+    if event_id and await db.growth_app_events.find_one({"stripe_event_id": event_id}):
+        return
+    await log_app_event(user, name, doc)
+
+
 @api_router.post("/webhook/stripe")
 async def stripe_webhook(request: Request):
     body = await request.body()
@@ -2433,6 +2458,8 @@ async def stripe_webhook(request: Request):
                     {"subscription_id": stripe_sub_id},
                     {"$set": {"status": "active", "subscription_active": True}}
                 )
+                await _stripe_funnel(stripe_sub_id, "subscription_renewed" if _sget(event_data, "billing_reason") == "subscription_cycle"
+                                     else "purchase_completed", event_data, _sget(event, "id"))
         elif event_type == "customer.subscription.deleted":
             stripe_sub_id = event_data.get("id") if isinstance(event_data, dict) else event_data.id
             if stripe_sub_id:
@@ -2440,6 +2467,7 @@ async def stripe_webhook(request: Request):
                     {"subscription_id": stripe_sub_id},
                     {"$set": {"status": "canceled", "subscription_active": False}}
                 )
+                await _stripe_funnel(stripe_sub_id, "subscription_cancelled", event_data, _sget(event, "id"))
         elif event_type == "invoice.payment_failed":
             stripe_sub_id = event_data.get("subscription") if isinstance(event_data, dict) else event_data.subscription
             if stripe_sub_id:
@@ -3179,9 +3207,27 @@ async def waitlist_signup(request: Request, data: WaitlistSignup):
     if _rate_limited(f"waitlist:{client_ip}", 5, 60):
         raise HTTPException(429, "Too many requests — try again in a minute")
 
-    # Prevent duplicate signups
-    existing = await db.waitlist.find_one({"email": data.email})
+    # Attribution (growth.py): first and last tracked link, the visit, test and bot flags.
+    touch = grow.touches(data.source)
+    test = grow.is_test(data.source)
+    ua = request.headers.get("user-agent", "")
+    bot = grow.is_bot(ua)
+    email_norm = grow.normalise_email(data.email)
+    session_id = grow.slug((data.source or {}).get("session_id"), 40) if isinstance(data.source, dict) else ""
+
+    # One person, one sign-up: matched on the normalised email (case, Gmail dots and +tags), so a
+    # repeat from another link never inflates that creator. The repeat is logged on its own and the
+    # original attribution stays.
+    existing = await db.waitlist.find_one({"$or": [{"email_norm": email_norm},
+                                                   {"email": {"$regex": f"^{re.escape(data.email.strip())}$", "$options": "i"}}]})
     if existing:
+        await db.growth_events.insert_one({
+            "event": "waitlist_signup_repeat", "at": datetime.now(timezone.utc).isoformat(), "session_id": session_id,
+            "first_touch": touch["first"], "last_touch": touch["last"], "touch": touch["last"],
+            "original_first_touch": existing.get("first_touch") or existing.get("source") or {},
+            "email_hash": _email_hash(email_norm), "test": test or bool(existing.get("test")), "bot": bot,
+            "device": grow.device_type(ua),
+        })
         # Same shape as a new sign-up, so the site shows the right message to someone
         # signing up twice (a founder stays a founder).
         return {"message": "Already on the waitlist", "already_registered": True,
@@ -3189,18 +3235,31 @@ async def waitlist_signup(request: Request, data: WaitlistSignup):
                 "founder_spots": await founder_spots()}
 
     # Founding pricing is for the first FOUNDER_SPOTS_LIMIT only; after that people still
-    # join the waitlist (the free tier is open to everyone) but get no founder code.
-    promo_code_str = await _new_founder_code()
+    # join the waitlist (the free tier is open to everyone) but get no founder code. Test sign-ups
+    # never take a founder spot or get an email.
+    promo_code_str = None if test else await _new_founder_code()
 
-    # Store in waitlist collection
+    now_iso = datetime.now(timezone.utc).isoformat()
     await db.waitlist.insert_one({
         "email": data.email,
+        "email_norm": email_norm,
         "name": data.name or "",
         "phone": (data.phone or "").strip() or None,
         "promo_code": promo_code_str,
-        "source": attr.clean_source(data.source),
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "source": touch["last"],
+        "first_touch": touch["first"], "last_touch": touch["last"],
+        "session_id": session_id, "device": grow.device_type(ua),
+        "test": test, "bot": bot,
+        "created_at": now_iso,
     })
+    await db.growth_events.insert_one({
+        "event": "waitlist_signup_completed", "at": now_iso, "session_id": session_id,
+        "first_touch": touch["first"], "last_touch": touch["last"], "touch": touch["last"],
+        "email_hash": _email_hash(email_norm), "test": test, "bot": bot, "device": grow.device_type(ua),
+    })
+    if test:
+        return {"message": "Signed up successfully (test)", "promo_code": None, "founder": False,
+                "founder_spots": await founder_spots(), "test": True}
 
     # The confirmation email (this used to be an n8n workflow). After early access opens, people
     # who join get the "you're in" email straight away instead.
@@ -3336,6 +3395,256 @@ async def admin_waitlist(user: dict = Depends(get_current_user)):
     return {"count": len(entries), "entries": entries, "signups": await waitlist_signups(),
             "sources": {"all_time": attr.breakdown(rows),
                         "last_7d": attr.breakdown([r for r in rows if (r.get("created_at") or "") >= week_ago])}}
+
+
+# ---- Growth tracking (growth.py): events, the creator/post registry and the report ----
+# Who can see it: admins and WAITLIST_VIEWERS (e.g. a co-founder), like the waitlist. For scripted
+# checks there's also GROWTH_ADMIN_TOKEN (header X-Growth-Token), off unless set in Railway.
+GROWTH_ADMIN_TOKEN = os.environ.get("GROWTH_ADMIN_TOKEN", "").strip()
+# Accounts whose app events are test traffic (founders, reviewers), so they never count.
+def growth_test_email(email: Optional[str]) -> bool:
+    return (email or "").strip().lower() in (ADMIN_LOGINS | WAITLIST_VIEWERS | APP_REVIEW_EMAILS)
+
+
+class GrowthEventIn(BaseModel):
+    event: str = Field(..., max_length=40)
+    session_id: Optional[str] = Field(None, max_length=60)
+    source: Optional[Dict[str, Any]] = None
+    path: Optional[str] = Field(None, max_length=80)
+
+
+@api_router.post("/growth/event")
+async def growth_event(request: Request, data: GrowthEventIn):
+    if data.event not in grow.SITE_EVENTS:
+        raise HTTPException(400, "Unknown event")
+    client_ip = request.client.host if request.client else "unknown"
+    if _rate_limited(f"growth_event:{client_ip}", 120, 60):
+        raise HTTPException(429, "Too many requests")
+    ua = request.headers.get("user-agent", "")
+    if grow.is_bot(ua):
+        # Bots never become rows; only a daily count, so the filter itself can be checked.
+        await db.growth_bot_counts.update_one({"day": datetime.now(timezone.utc).date().isoformat()},
+                                              {"$inc": {"hits": 1}}, upsert=True)
+        return {"ok": True, "ignored": "bot"}
+    touch = grow.touches(data.source)
+    await db.growth_events.insert_one({
+        "event": data.event, "at": datetime.now(timezone.utc).isoformat(),
+        "session_id": grow.slug(data.session_id, 40), "first_touch": touch["first"], "last_touch": touch["last"],
+        "touch": touch["last"], "test": grow.is_test(data.source), "device": grow.device_type(ua),
+        "path": (data.path or "")[:80] if (data.path or "").startswith("/") else "",
+    })
+    return {"ok": True}
+
+
+class AppEventIn(BaseModel):
+    event: str = Field(..., max_length=40)
+
+
+async def log_app_event(user: dict, event: str, extra: Optional[dict] = None, once_per_day: bool = False) -> None:
+    now = datetime.now(timezone.utc)
+    extra = dict(extra or {})
+    extra_test = bool(extra.pop("test", False))
+    doc = {"event": event, "user_id": user["user_id"], "at": now.isoformat(), **extra,
+           "test": extra_test or bool(user.get("growth_test")) or growth_test_email(user.get("email"))}
+    if once_per_day:
+        doc["day"] = now.date().isoformat()
+        await db.growth_app_events.update_one({"event": event, "user_id": user["user_id"], "day": doc["day"]},
+                                              {"$setOnInsert": doc}, upsert=True)
+    else:
+        await db.growth_app_events.insert_one(doc)
+
+
+@api_router.post("/growth/app-event")
+async def growth_app_event(data: AppEventIn, user: dict = Depends(get_current_user)):
+    # Purchases, renewals and cancellations come only from the stores (webhooks), never the app.
+    if data.event not in ("app_open", "onboarding_started", "paywall_viewed"):
+        raise HTTPException(400, "Unknown event")
+    if _rate_limited(f"growth_app:{user['user_id']}", 60, 60):
+        return {"ok": True}
+    await log_app_event(user, data.event, once_per_day=data.event in ("app_open", "onboarding_started"))
+    return {"ok": True}
+
+
+class WhoSentIn(BaseModel):
+    code: str = Field(..., min_length=2, max_length=40)
+
+
+@api_router.post("/growth/who-sent-me")
+async def growth_who_sent_me(data: WhoSentIn, user: dict = Depends(get_current_user)):
+    # The in-app backstop for attribution: optional, set once, never blocks onboarding.
+    code = grow.slug(data.code, 40)
+    if not code:
+        raise HTTPException(400, "That code doesn't look right")
+    await db.users.update_one({"user_id": user["user_id"], "growth_ref": {"$exists": False}},
+                              {"$set": {"growth_ref": code, "growth_ref_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True, "code": code}
+
+
+async def growth_admin(request: Request) -> dict:
+    token = request.headers.get("x-growth-token", "")
+    if GROWTH_ADMIN_TOKEN and token and secrets.compare_digest(token, GROWTH_ADMIN_TOKEN):
+        return {"user_id": "growth_token"}
+    user = await get_current_user(request)
+    if not await can_view_waitlist(user):
+        raise HTTPException(403, "Founders only")
+    return user
+
+
+class GrowthSourceIn(BaseModel):
+    channel_type: str
+    handle: str = Field(..., min_length=1, max_length=80)
+    platform: str = Field("", max_length=40)
+    url: str = Field("", max_length=300)
+    ref: Optional[str] = Field(None, max_length=60)
+    post: str = Field(..., min_length=1, max_length=60)
+    hook: str = Field("", max_length=200)
+    format: str = Field("", max_length=80)
+    angle: str = Field("", max_length=120)
+    published_at: str = Field("", max_length=30)
+    cost: float = Field(0, ge=0, le=1_000_000)
+    views: Optional[int] = Field(None, ge=0, le=10_000_000_000)
+    notes: str = Field("", max_length=1000)
+    test: bool = False
+
+
+class GrowthSourceEdit(BaseModel):
+    views: Optional[int] = Field(None, ge=0, le=10_000_000_000)
+    cost: Optional[float] = Field(None, ge=0, le=1_000_000)
+    url: Optional[str] = Field(None, max_length=300)
+    hook: Optional[str] = Field(None, max_length=200)
+    format: Optional[str] = Field(None, max_length=80)
+    angle: Optional[str] = Field(None, max_length=120)
+    published_at: Optional[str] = Field(None, max_length=30)
+    notes: Optional[str] = Field(None, max_length=1000)
+
+
+def _source_out(s: dict) -> dict:
+    return {**{k: v for k, v in s.items() if k != "_id"}, "link": grow.link_for(s["ref"], s["post"])
+            + ("&test=1" if s.get("test") else "")}
+
+
+@api_router.get("/admin/growth/sources")
+async def growth_sources(request: Request):
+    await growth_admin(request)
+    rows = await db.growth_sources.find({}, {"_id": 0}).sort("created_at", -1).to_list(5000)
+    return {"sources": [_source_out(s) for s in rows], "channel_types": list(grow.CHANNEL_TYPES)}
+
+
+@api_router.post("/admin/growth/sources")
+async def growth_add_source(request: Request, data: GrowthSourceIn):
+    who = await growth_admin(request)
+    if data.channel_type not in grow.CHANNEL_TYPES:
+        raise HTTPException(400, f"channel_type must be one of: {', '.join(grow.CHANNEL_TYPES)}")
+    ref, post = grow.slug(data.ref or data.handle), grow.slug(data.post)
+    if not ref or not post:
+        raise HTTPException(400, "The handle/ref and post ID need letters or numbers")
+    if await db.growth_sources.find_one({"post": post}):
+        raise HTTPException(409, "That post ID is already used. Each post or creative needs its own.")
+    clash = await db.growth_sources.find_one({"ref": ref, "channel_type": {"$ne": data.channel_type}})
+    if clash:
+        # Founding fighters and paid creators must never be merged: one ref belongs to one channel type.
+        raise HTTPException(409, f"The ref '{ref}' is already a {clash['channel_type']}. Use a different ref.")
+    now = datetime.now(timezone.utc).isoformat()
+    doc = {"source_id": f"gs_{uuid.uuid4().hex[:10]}", **data.model_dump(), "ref": ref, "post": post,
+           "handle": data.handle.strip(), "views_updated_at": now if data.views is not None else None,
+           "created_at": now, "created_by": who["user_id"]}
+    await db.growth_sources.insert_one({**doc})
+    return _source_out(doc)
+
+
+@api_router.patch("/admin/growth/sources/{source_id}")
+async def growth_edit_source(source_id: str, request: Request, data: GrowthSourceEdit):
+    await growth_admin(request)
+    changes = {k: v for k, v in data.model_dump().items() if v is not None}
+    if "views" in changes:
+        changes["views_updated_at"] = datetime.now(timezone.utc).isoformat()
+    if not changes:
+        raise HTTPException(400, "Nothing to change")
+    r = await db.growth_sources.update_one({"source_id": source_id[:20]}, {"$set": changes})
+    if not r.matched_count:
+        raise HTTPException(404, "Not found")
+    return _source_out(await db.growth_sources.find_one({"source_id": source_id[:20]}, {"_id": 0}))
+
+
+async def _growth_cohort_rows(registry: List[dict]) -> List[dict]:
+    by_post = {(s["ref"], s["post"]): s for s in registry}
+    by_ref = {}
+    for s in registry:
+        by_ref.setdefault(s["ref"], s)
+    users = await db.users.find({"growth_test": {"$ne": True}},
+                                {"_id": 0, "user_id": 1, "email": 1, "created_at": 1, "growth_ref": 1}).to_list(100000)
+    users = [u for u in users if not growth_test_email(u.get("email"))]
+    first_by_email = {}
+    async for w in db.waitlist.find({"test": {"$ne": True}}, {"_id": 0, "email": 1, "email_norm": 1, "first_touch": 1, "source": 1}):
+        first_by_email[w.get("email_norm") or grow.normalise_email(w.get("email"))] = w.get("first_touch") or w.get("source") or {}
+
+    def cohort_of(u):
+        t = first_by_email.get(grow.normalise_email(u.get("email")))
+        if t and (t.get("ref"), t.get("post")) in by_post:
+            s = by_post[(t["ref"], t["post"])]
+            return (s["channel_type"], s["handle"])
+        code = (t or {}).get("ref") or u.get("growth_ref")
+        if code and code in by_ref:
+            return (by_ref[code]["channel_type"], by_ref[code]["handle"])
+        return ("unknown", code) if code else ("no_ref", "no ref")
+
+    views, cost = {}, {}
+    for s in registry:
+        key = (s["channel_type"], s["handle"])
+        if s.get("views") is not None:
+            views[key] = (views.get(key) or 0) + s["views"]
+        cost[key] = cost.get(key, 0.0) + float(s.get("cost") or 0)
+    events = await db.growth_app_events.find({"test": {"$ne": True}}, {"_id": 0}).to_list(500000)
+    return grow.cohort_report(users, events, cohort_of, views, cost)
+
+
+async def _growth_report(touch: str, include_test: bool) -> dict:
+    if touch not in ("first", "last"):
+        touch = "first"
+    reg_q = {} if include_test else {"test": {"$ne": True}}
+    registry = await db.growth_sources.find(reg_q, {"_id": 0}).to_list(5000)
+    ev_q = {"event": "landing_viewed", **({} if include_test else {"test": {"$ne": True}})}
+    landings = await db.growth_events.find(ev_q, {"_id": 0, "touch": 1, "session_id": 1}).to_list(1000000)
+    su_q = {"bot": {"$ne": True}, **({} if include_test else {"test": {"$ne": True}})}
+    signups = await db.waitlist.find(su_q, {"_id": 0, "first_touch": 1, "last_touch": 1, "source": 1}).to_list(200000)
+    for s in signups:  # sign-ups from before first/last touch existed only kept the last link
+        s.setdefault("first_touch", s.get("source") or {})
+        s.setdefault("last_touch", s.get("source") or {})
+    rep = grow.report(registry, landings, signups, touch)
+    repeats = await db.growth_events.count_documents({"event": "waitlist_signup_repeat", **({} if include_test else {"test": {"$ne": True}})})
+    bots = await db.growth_bot_counts.find({}, {"_id": 0}).sort("day", -1).to_list(30)
+    rep.update({"repeat_signups_not_counted": repeats, "bot_hits_by_day": bots, "bot_rule": grow.BOT_RULE,
+                "includes_test": include_test, "app_cohorts": await _growth_cohort_rows(registry),
+                "benchmarks": {"signups_per_1k_views": grow.BENCHMARK_PER_1K, "paywall_rate": grow.PAYWALL_RATE_BENCHMARK,
+                               "paywall_conversion": grow.PAYWALL_CONVERSION_BENCHMARK}})
+    return rep
+
+
+@api_router.get("/admin/growth/report")
+async def growth_report(request: Request, touch: str = "first", include_test: bool = False):
+    await growth_admin(request)
+    return await _growth_report(touch, include_test)
+
+
+@api_router.get("/admin/growth/report.csv")
+async def growth_report_csv(request: Request, touch: str = "first", include_test: bool = False):
+    await growth_admin(request)
+    rep = await _growth_report(touch, include_test)
+    body = f"# {rep['touch_label']}{' (includes test data)' if include_test else ''}\n" + grow.to_csv(rep)
+    return Response(content=body, media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="victory-growth-{touch}-touch.csv"'})
+
+
+@api_router.post("/admin/growth/test-data/purge")
+async def growth_purge_test(request: Request):
+    """Deletes every row flagged as test (registry, events, waitlist), so it can never reach a number."""
+    who = await growth_admin(request)
+    out = {"sources": (await db.growth_sources.delete_many({"test": True})).deleted_count,
+           "events": (await db.growth_events.delete_many({"test": True})).deleted_count,
+           "waitlist": (await db.waitlist.delete_many({"test": True})).deleted_count}
+    await db.admin_audit.insert_one({"action": "growth_purge_test", "user_id": who["user_id"], **out,
+                                     "at": datetime.now(timezone.utc).isoformat()})
+    return out
 
 
 @api_router.post("/admin/waitlist/launch-email/test")
@@ -8448,6 +8757,8 @@ async def revenuecat_webhook(request: Request):
     # Sandbox events are honoured on purpose: App Review and TestFlight purchase in sandbox.
     ids = {event.get("app_user_id"), event.get("original_app_user_id"), *(event.get("aliases") or [])}
     ids = {i for i in ids if i and not i.startswith("$RCAnonymousID")}
+    funnel = grow.rc_event(event)
+    logged = False
     for rc_id in ids:
         owner = await find_user_by_clerk_id(rc_id)
         if owner:
@@ -8457,6 +8768,15 @@ async def revenuecat_webhook(request: Request):
             except Exception as e:
                 logger.error(f"RevenueCat sync failed for {uid}: {_redact(e)}")
                 raise HTTPException(502, "Sync failed; RevenueCat will retry")
+            # The store's own product, price, currency and trial state, once per RevenueCat event.
+            # Sandbox (TestFlight, App Review) is recorded as test and never counted.
+            if funnel and not logged:
+                await db.growth_app_events.update_one(
+                    {"rc_event_id": funnel["rc_event_id"]} if funnel["rc_event_id"] else {"_never": uuid.uuid4().hex},
+                    {"$setOnInsert": {**funnel, "user_id": uid, "at": datetime.now(timezone.utc).isoformat(),
+                                      "test": funnel["test"] or bool(owner.get("growth_test")) or growth_test_email(owner.get("email")),
+                                      "route": "revenuecat"}}, upsert=True)
+                logged = True
     return {"received": True}
 
 
@@ -15431,6 +15751,16 @@ async def startup():
     )
     if result.modified_count:
         logger.info(f"Migration: backfilled access_granted=True on {result.modified_count} users")
+    # Growth tracking: normalised emails on older waitlist rows (so repeats are caught), and indexes.
+    try:
+        async for w in db.waitlist.find({"email_norm": {"$exists": False}}, {"_id": 1, "email": 1}):
+            await db.waitlist.update_one({"_id": w["_id"]}, {"$set": {"email_norm": grow.normalise_email(w.get("email"))}})
+        await db.waitlist.create_index("email_norm")
+        await db.growth_events.create_index([("event", 1), ("test", 1)])
+        await db.growth_app_events.create_index([("user_id", 1), ("event", 1)])
+        await db.growth_sources.create_index("post", unique=True)
+    except Exception as e:
+        logger.warning(f"Growth tracking indexes/backfill skipped: {e}")
     await run_once_migrations()
     _aio.create_task(ensure_indexes())
     _aio.create_task(_merch_release_loop())

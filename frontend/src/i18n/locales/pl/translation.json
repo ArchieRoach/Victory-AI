@@ -1138,7 +1138,12 @@
       "promiseCta": "Zaprowadźmy cię tam",
       "whoBecome": "Kim chcesz się stać?",
       "teamThere": "Zespół, który cię tam zaprowadzi",
-      "teamThereLine": "Trzech trenerów, jedno zadanie: abyś stał się {{destination}}. Wybierz twarz i imię dla każdego."
+      "teamThereLine": "Trzech trenerów, jedno zadanie: abyś stał się {{destination}}. Wybierz twarz i imię dla każdego.",
+      "whoSentSaved": "Dzięki. Ta osoba dostanie zasługę.",
+      "whoSentOpen": "Ktoś cię polecił? Dodaj jego kod",
+      "whoSentFailed": "Kod się nie zapisał. Możesz kontynuować bez niego.",
+      "whoSentPlaceholder": "Jego kod, np. kaistorm",
+      "whoSentSave": "Dodaj"
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
