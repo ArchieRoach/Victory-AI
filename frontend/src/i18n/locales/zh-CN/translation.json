@@ -1130,7 +1130,15 @@
       "openLoop": "已完成 0/{{days}}。开视频打完第 1 回合后，{{name}}会告诉你最强的方面。",
       "roundClipLine": "这是一个真实的回合：你的搭档喊出组合拳，你打出来。",
       "roundClipAria": "应用喊出组合拳时，一名拳手在打沙袋",
-      "roundClipCaption": "由我们的创始人在平常的训练日拍摄"
+      "roundClipCaption": "由我们的创始人在平常的训练日拍摄",
+      "promise": "成为你想成为的拳手。",
+      "promiseLine": "教练喊出组合拳，你打出来。每个回合，你都更敏锐。",
+      "hearAgain": "再听一次",
+      "hearCoach": "听听你的教练",
+      "promiseCta": "带你到那里",
+      "whoBecome": "你想成为什么样的人？",
+      "teamThere": "带你到那里的团队",
+      "teamThereLine": "三位教练，一个目标：让你成为{{destination}}。为每位挑一张脸和一个名字。"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -2857,7 +2865,11 @@
       "subscribe": "订阅",
       "planReadyDays": "{{name}}已为你准备好{{days}}天计划，助你{{goal}}",
       "planReady": "{{name}}已为你准备好计划，助你{{goal}}",
-      "saveVsMonthly": "省 {{pct}}%"
+      "saveVsMonthly": "省 {{pct}}%",
+      "becomeReadyDays": "{{name}}为你准备好了{{days}}天计划，让你成为{{destination}}",
+      "becomeReady": "{{name}}为你准备好了计划，让你成为{{destination}}",
+      "account": "你的账户",
+      "billedMonthly": "按月计费"
     },
     "rankBoard": {
       "couldNotLoadRanks": "无法加载排名。请检查网络。",
@@ -3802,7 +3814,25 @@
       "everyRound": "每个回合",
       "step2": "打开视频，AI 会为你拳击的 16 个方面评分，让你清楚知道该练什么。",
       "weekByWeek": "一周又一周",
-      "step3": "你打中后组合拳会越来越难，课后训练也会围绕你的{{focus}}。"
+      "step3": "你打中后组合拳会越来越难，课后训练也会围绕你的{{focus}}。",
+      "destination": {
+        "Get_fitter": "每个回合都撑得住的拳手",
+        "Get_better_overall": "更敏锐、更聪明的拳手",
+        "Improve_my_defence": "很难被打中的拳手",
+        "Sharpen_my_attack": "组合拳又快又干净的拳手",
+        "Get_ready_to_spar": "有备而来去实战的拳手",
+        "Compete_in_fights": "为比赛之夜做好准备的拳手",
+        "Just_for_fun": "热爱像拳手一样训练的人",
+        "default": "你想成为的拳手"
+      },
+      "reflectBecomeHeld": "所以你想成为{{destination}}，而{{held}}一直在拖后腿。对吗？",
+      "reflectBecome": "所以你想成为{{destination}}。对吗？",
+      "yourFightCoach": "你的格斗教练",
+      "headlineBecome": "成为{{destination}}的路",
+      "step1BeginnerBecome": "和{{partner}}一起练简短的回合，他会盯着你的{{focus}}，你不用再瞎猜。",
+      "step1Become": "和{{partner}}一起练适合你水平的回合，他会盯着你的{{focus}}，你不用再瞎猜。",
+      "step2Become": "你能看到哪里进步了，以及下一步要练的一件事。",
+      "step3Become": "组合拳打中越多就越难，训练也会跟着你的{{focus}}调整。每周都离成为{{destination}}更近一步。"
     },
     "tips": {
       "technique": "技术",

@@ -2,8 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { whyWeAsk } from "@/lib/onboardingWhy";
 import { previousStep, cleanFighterName } from "@/lib/onboardingBack";
-import { GOALS, goalLabel } from "@/lib/goals";
-import { labelLines, planLines } from "@/lib/onboardingPitch";
+import { GOALS } from "@/lib/goals";
+import { labelLines, planLines, destinationOf, destinationLabel } from "@/lib/onboardingPitch";
+import { sayCombo } from "@/lib/comboCaller";
+import { unlockSpeech } from "@/lib/speech";
 import { withCue } from "@/lib/verbalCues";
 
 const GOAL_ICONS = [Activity, TrendingUp, Shield, Zap, Swords, Trophy, Smile];
@@ -93,17 +95,31 @@ const RoundClip = () => {
 };
 
 // PHASE 1: AFFIRMATION
+// Goal: the first 90 seconds sell who they're becoming, and they feel it before any question.
+// Psychology: sell the destination, not the flight; and the magic moment: the second someone
+//   hears a real call ("Jab, cross, slip") is when the app clicks. Half of paid starts happen on day one.
+// Design: the promise first (the same words the paywall repeats), the round clip, then one tap to
+//   hear their coach call a real combo, before any question is asked.
 export const AffirmationPhase = ({ stats, onNext }) => {
   const { t } = useTranslation();
+  const [heard, setHeard] = useState(false);
+  const hear = () => {
+    unlockSpeech();
+    sayCombo("1-2-slip");
+    setHeard(true);
+  };
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h1 className="text-2xl font-heading font-extrabold text-victory-text mb-2">
-          {t("onboarding.affirmation.title")}
+        <h1 className="text-2xl font-heading font-extrabold text-victory-text mb-2 text-balance">
+          {tx("ui.onboardingFlow.promise", "Become the fighter you want to be.")}
         </h1>
-        <p className="text-victory-muted">{tx("ui.onboardingFlow.roundClipLine", "One round in the app: your partner calls the combo, you throw it.")}</p>
+        <p className="text-victory-muted">{tx("ui.onboardingFlow.promiseLine", "Your coach calls the combo. You throw it. Every round, you get sharper.")}</p>
       </div>
       <RoundClip />
+      <button type="button" onClick={hear} className="victory-btn-secondary w-full" data-testid="hear-coach">
+        {heard ? tx("ui.onboardingFlow.hearAgain", "Hear it again") : tx("ui.onboardingFlow.hearCoach", "Hear your coach")}
+      </button>
 
       {/* Social proof only when it's real: live counts from the server, shown once they're
           big enough to mean something. No invented numbers or testimonials. */}
@@ -121,7 +137,7 @@ export const AffirmationPhase = ({ stats, onNext }) => {
       )}
 
       <button onClick={onNext} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="affirmation-next">
-        {t("onboarding.affirmation.cta")}
+        {tx("ui.onboardingFlow.promiseCta", "Let’s get you there")}
       </button>
     </div>
   );
@@ -139,9 +155,9 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
   const questions = [
     {
       id: "primary_goal",
-      get question() { return tx("ui.onboardingFlow.whatBringsYouTo", "What brings you to Victory AI?"); },
+      get question() { return tx("ui.onboardingFlow.whoBecome", "Who do you want to become?"); },
       get subtitle() { return tx("ui.onboardingFlow.pickTheOneThat", "Pick the one that matters most right now."); },
-      options: GOALS.map((g, i) => ({ value: g, label: goalLabel(g), icon: GOAL_ICONS[i] })),
+      options: GOALS.map((g, i) => ({ value: g, label: destinationLabel(g), icon: GOAL_ICONS[i] })),
     },
     {
       id: "biggest_frustration",
@@ -457,7 +473,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
 //   people. Defaults for the S&C Coach and Promoter keep it to one quick decision (never swamped).
 // Design: "Meet your team" replaces the old naming step, so onboarding is no longer. The Fight
 //   Coach needs a name and a face; the other two come ready-picked and can be changed. backend/team.py.
-export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
+export const TeamSetupPhase = ({ partnerData, styles, onComplete, goal }) => {
   const { t } = useTranslation();
   const [faces, setFaces] = useState(null);
   const [team, setTeam] = useState({
@@ -506,8 +522,9 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete }) => {
   return (
     <div className="space-y-4" data-testid="team-setup">
       <div className="text-center">
-        <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.onboardingFlow.meetYourTeam", "Meet your team")}</h1>
-        <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.meetYourTeamLine", "Three coaches, all yours. Pick a face and a name for each.")}</p>
+        {/* The team is the vehicle, not the destination: they're here to get you to who you said you want to be. */}
+        <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.onboardingFlow.teamThere", "The team getting you there")}</h1>
+        <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.teamThereLine", "Three coaches, one job: making you {{destination}}. Pick a face and a name for each.", { destination: destinationOf(goal) })}</p>
       </div>
       <CoachPicker role="fight" value={team.fight} faces={facesReady ? faces.fight : (faces ? null : undefined)}
         names={namesFor("fight", FIGHT_NAMES)}
@@ -650,8 +667,8 @@ const CommitHold = ({ days, partnerName, onDone }) => {
 };
 
 export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }) => {
-  const name = partnerName || "your partner";
-  const plan = planLines(answers, partnerName || "Your partner");
+  const name = partnerName || tx("lib.tips.yourFightCoach", "your Fight Coach");
+  const plan = planLines(answers, partnerName || undefined);
   const [days, setDays] = useState(3);
   const commit = () => {
     try { sessionStorage.setItem("victory_committed_days", String(days)); } catch {}
@@ -961,6 +978,7 @@ export default function OnboardingFlow() {
             partnerData={partnerData}
             styles={partnerStyles}
             onComplete={handlePartnerComplete}
+            goal={answers.primary_goal}
           />
         )}
 

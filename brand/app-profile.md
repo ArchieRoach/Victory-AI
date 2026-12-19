@@ -16,6 +16,8 @@ Facts here must stay true: if a feature, price or number changes, change it here
 | Web | https://app.victoryai.co.uk |
 | Waitlist / marketing site | https://victoryai.co.uk |
 | Instagram | [@victory.ai.boxing](https://www.instagram.com/victory.ai.boxing/) |
+| Promise | "Become the fighter you want to be." The same words on ads, the App Store, onboarding and the paywall. |
+| Trade mark | Victory AI® is a registered UK trade mark, No. UK00004412316, owned by Victory Real Estate Consultants Ltd (classes 9, 38, 41). Use ® in UK materials. |
 | Made by | Archie Roach, UK |
 
 ## Who it's for
@@ -114,7 +116,7 @@ When you sign up you meet your team. You pick a face and a name for each coach, 
 
 | Plan | Price |
 |---|---|
-| Free | Train free, with a monthly allowance of AI feedback |
+| Access | Subscription: every plan starts with the free trial, then Pro (charge on day one, `lib/paywallMode.js`) |
 | Pro monthly | £7.99 |
 | Pro annual | £59.99 |
 | Free trial | 14 days |

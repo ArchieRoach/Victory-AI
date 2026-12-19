@@ -1,9 +1,9 @@
-import { labelLines, planLines, goalPhrase } from "./onboardingPitch";
+import { labelLines, planLines, goalPhrase, destinationOf, destinationLabel } from "./onboardingPitch";
 import { verbalCue, withCue, VERBAL_CUES } from "./verbalCues";
 
 test("label reflects their own goal and what held them back, as a question", () => {
   const l = labelLines({ primary_goal: "Get fitter", biggest_frustration: "footwork" });
-  expect(l.reflect).toBe("So it sounds like you want to get fitter, and footwork that gets sloppy has been getting in the way. Does that sound about right?");
+  expect(l.reflect).toBe("So you want to become a fighter with the engine to go every round, and footwork that gets sloppy has been getting in the way. Does that sound about right?");
   expect(l.notYourFault).toMatch(/^That’s not on you/);
 });
 
@@ -14,9 +14,18 @@ test("old or missing goals still read naturally", () => {
 
 test("the plan sells the destination using only things the app really does", () => {
   const p = planLines({ primary_goal: "Get ready to spar", biggest_frustration: "defense_weak", experience_level: "3_plus_years" }, "Dee");
-  expect(p.headline).toBe("Your plan to get ready to spar");
-  expect(p.steps[0].what).toBe("Rounds at your level. Dee talks you through each one and watches your defence.");
-  expect(p.steps.map((s) => s.what).join(" ")).not.toMatch(/guarantee|within \d+ days|double|\d+%/i);
+  expect(p.headline).toBe("Your path to becoming a fighter who walks into sparring ready");
+  expect(p.steps[0].what).toBe("Rounds at your level with Dee, who watches your defence so you never have to guess.");
+  const all = [p.headline, ...p.steps.map((s) => s.what)].join(" ");
+  expect(all).not.toMatch(/guarantee|within \d+ days|double|\d+%/i);
+  // Sell the destination, not the flight: the pitch never leans on "AI".
+  expect(all).not.toMatch(/\bAI\b/);
+});
+
+test("every goal has a destination, and the question shows it as an answer", () => {
+  expect(destinationOf("Improve my defence")).toBe("the fighter who’s hard to hit");
+  expect(destinationLabel("Compete in fights")).toBe("A fighter ready for fight night");
+  expect(destinationOf(undefined)).toBe("a sharper, smarter boxer");
 });
 
 test("verbal cues are steady for the same moment and come from the list", () => {

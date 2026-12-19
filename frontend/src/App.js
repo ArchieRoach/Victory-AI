@@ -105,6 +105,7 @@ const AdminWaitlistPage = lazyPage(() => import("@/pages/AdminWaitlistPage"));
 const ReferralLandingPage = lazyPage(() => import("@/pages/ReferralLandingPage"));
 const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
 import { takePendingInvite, takePendingCopy } from "@/lib/pendingInvite";
+import { needsPlan } from "@/lib/paywallMode";
 import { takePendingReferral } from "@/lib/pendingReferral";
 import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
@@ -321,6 +322,9 @@ const PageLoader = () => <CornerLoader />;
 const ProtectedRoute = ({ children, requireSubscription = false }) => {
   const { isAuthenticated, loading, user } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // Charge on day one (lib/paywallMode.js): onboarded but no plan yet goes to the paywall.
+  const locked = !loading && isAuthenticated && needsPlan(user, pathname);
 
   useEffect(() => {
     if (!loading && !isAuthenticated) {
@@ -329,6 +333,8 @@ const ProtectedRoute = ({ children, requireSubscription = false }) => {
       // A new account always starts with onboarding (and its paywall), wherever it landed. The
       // iPhone app opens /home directly, so the /login redirect alone let new people skip it.
       navigate("/onboarding", { replace: true });
+    } else if (locked) {
+      navigate("/paywall", { replace: true });
     } else if (!loading && isAuthenticated && requireSubscription) {
       if (!user?.has_subscription) {
         if (!user?.onboarding_completed) {
@@ -338,13 +344,13 @@ const ProtectedRoute = ({ children, requireSubscription = false }) => {
         }
       }
     }
-  }, [loading, isAuthenticated, user, requireSubscription, navigate]);
+  }, [loading, isAuthenticated, user, requireSubscription, navigate, locked]);
 
   if (loading) {
     return <CornerLoader />;
   }
 
-  if (!isAuthenticated || !user?.onboarding_completed || (requireSubscription && !user?.has_subscription)) return null;
+  if (!isAuthenticated || !user?.onboarding_completed || locked || (requireSubscription && !user?.has_subscription)) return null;
   return children;
 };
 
@@ -426,10 +432,10 @@ const PendingCopy = () => {
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   useEffect(() => {
-    if (!isAuthenticated || !user?.onboarding_completed) return;
+    if (!isAuthenticated || !user?.onboarding_completed || needsPlan(user, "/train")) return;
     const workoutId = takePendingCopy();
     if (workoutId) navigate(`/train?copy=${workoutId}`);
-  }, [isAuthenticated, user?.onboarding_completed, navigate]);
+  }, [isAuthenticated, user, navigate]);
   return null;
 };
 

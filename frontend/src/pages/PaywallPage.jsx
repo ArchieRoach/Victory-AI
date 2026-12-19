@@ -7,7 +7,8 @@ import { toast } from "sonner";
 import { Check, Zap, Trophy, Target, Shield, ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { analytics } from "@/lib/analytics";
-import { goalPhrase } from "@/lib/onboardingPitch";
+import { destinationOf } from "@/lib/onboardingPitch";
+import { HARD_PAYWALL } from "@/lib/paywallMode";
 import { tx } from "@/i18n/tx";
 import { isNativeShell } from "@/lib/nativeShell";
 import { nativeOfferings, nativePurchase, nativeRestore, nativePaywall, storePlans, priceLabel, PLAN_NAME } from "@/lib/nativeBridge";
@@ -71,9 +72,10 @@ function StorePlanList({ plans, selected, onSelect }) {
               </div>
               <div className="text-right flex-shrink-0">
                 <p className="text-lg font-heading font-bold text-victory-text">{priceLabel(p)}</p>
-                {p.perWeek && p.periodUnit !== "week" && (
-                  <p className={`text-xs ${p.plan === "annual" ? "text-victory-lime font-semibold" : "text-victory-muted"}`}>
-                    {money(p.perWeek, p.currency || "gbp", true)}{tx("ui.paywallPage.perWeek", "/week")}
+                {/* Lead with annual, priced monthly: the yearly plan's real cost per month makes it the obvious pick. */}
+                {p.plan === "annual" && p.price > 0 && (
+                  <p className="text-xs text-victory-lime font-semibold">
+                    {money(p.price / 12, p.currency || "gbp", true)}{tx("ui.paywallPage.perMonth", "/month")}
                   </p>
                 )}
               </div>
@@ -145,7 +147,7 @@ export default function PaywallPage() {
   const currency = offer?.currency || "gbp";
   const planPrice = (id, fallback) => offer?.plans?.[id]?.price ?? fallback;
   const regularPrice = (id, fallback) => offer?.plans?.[id]?.regular_price ?? fallback;
-  const perWeek = (yearly) => `${money(yearly / 52, currency, true)}/week`;
+  const perMonth = (yearly) => `${money(yearly / 12, currency, true)}${tx("ui.paywallPage.perMonth", "/month")}`;
 
   // Close rate (trial starts ÷ paywall views) is what tells us whether the price is right.
   useEffect(() => {
@@ -239,7 +241,8 @@ export default function PaywallPage() {
     a: t(`paywall.concernsList.${k}A`),
   }));
 
-  const proAdds = [t("paywall.features.unlimitedAi"), t("paywall.features.adFree")];
+  // "No cap" and "ad-free" only mean something next to a free plan; with no free plan they go.
+  const proAdds = HARD_PAYWALL ? [] : [t("paywall.features.unlimitedAi"), t("paywall.features.adFree")];
 
   if (oldApp) return <NativePurchaseNoticePage />;
 
@@ -248,6 +251,7 @@ export default function PaywallPage() {
       <header className="p-4 flex items-center gap-3 sticky top-0 material-header z-10">
         <button
           onClick={back}
+          hidden={HARD_PAYWALL && step === 1}
           className="w-10 h-10 flex items-center justify-center rounded-full bg-victory-card text-victory-muted hover:text-victory-text transition-colors touch-target"
           aria-label={t("paywall.back")}
         >
@@ -270,8 +274,8 @@ export default function PaywallPage() {
             <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-victory-text mt-1">
               {user?.primary_goal && user?.training_partner?.name
                 ? (committedDays
-                  ? tx("ui.paywallPage.planReadyDays", "{{name}} has your {{days}}-day plan to {{goal}} ready", { name: user.training_partner.name, days: committedDays, goal: goalPhrase(user.primary_goal) })
-                  : tx("ui.paywallPage.planReady", "{{name}} has your plan to {{goal}} ready", { name: user.training_partner.name, goal: goalPhrase(user.primary_goal) }))
+                  ? tx("ui.paywallPage.becomeReadyDays", "{{name}} has your {{days}}-day plan to make you {{destination}}", { name: user.training_partner.name, days: committedDays, destination: destinationOf(user.primary_goal) })
+                  : tx("ui.paywallPage.becomeReady", "{{name}} has your plan to make you {{destination}}", { name: user.training_partner.name, destination: destinationOf(user.primary_goal) }))
                 : t("paywall.valueHeadline")}
             </h1>
             <div className="mt-3 mb-6">
@@ -307,9 +311,15 @@ export default function PaywallPage() {
             </button>
             {/* Reactance: a visible way out keeps the choice theirs, which makes yes more likely
                 and keeps it honest. */}
-            <button onClick={() => navigate("/home")} className="text-victory-muted text-sm mt-3 min-h-[44px]" data-testid="paywall-not-now">
-              {tx("ui.paywallPage.notNowStartFree", "Not now, start free")}
-            </button>
+            {HARD_PAYWALL ? (
+              <button onClick={() => navigate("/profile")} className="text-victory-muted text-sm mt-3 min-h-[44px]" data-testid="paywall-account">
+                {tx("ui.paywallPage.account", "Your account")}
+              </button>
+            ) : (
+              <button onClick={() => navigate("/home")} className="text-victory-muted text-sm mt-3 min-h-[44px]" data-testid="paywall-not-now">
+                {tx("ui.paywallPage.notNowStartFree", "Not now, start free")}
+              </button>
+            )}
           </div>
         )}
 
@@ -379,7 +389,7 @@ export default function PaywallPage() {
                       {founder && <span className="text-victory-muted text-sm font-normal line-through mr-1.5">{money(regularPrice("annual", 59.99), currency)}</span>}
                       {money(planPrice("annual", 59.99), currency)}
                     </p>
-                    <p className="text-victory-lime text-xs font-semibold">{perWeek(planPrice("annual", 59.99))}</p>
+                    <p className="text-victory-lime text-xs font-semibold">{perMonth(planPrice("annual", 59.99))}</p>
                   </div>
                 </div>
               </button>
@@ -404,7 +414,7 @@ export default function PaywallPage() {
                       {founder && <span className="text-victory-muted text-sm font-normal line-through mr-1.5">{money(regularPrice("monthly", 7.99), currency)}</span>}
                       {money(planPrice("monthly", 7.99), currency)}
                     </p>
-                    <p className="text-victory-muted text-xs">~{perWeek(planPrice("monthly", 7.99) * 12)}</p>
+                    <p className="text-victory-muted text-xs">{tx("ui.paywallPage.billedMonthly", "billed monthly")}</p>
                   </div>
                 </div>
               </button>
@@ -455,13 +465,15 @@ export default function PaywallPage() {
               {restoring ? t("paywall.restoring") : t("paywall.restore")}
             </button>
 
-            <button
-              onClick={() => navigate("/home")}
-              className="w-full touch-target flex items-center justify-center text-victory-muted text-sm mt-1 hover:text-victory-text"
-              data-testid="continue-free-btn"
-            >
-              {t("paywall.freePlan.cta")}
-            </button>
+            {!HARD_PAYWALL && (
+              <button
+                onClick={() => navigate("/home")}
+                className="w-full touch-target flex items-center justify-center text-victory-muted text-sm mt-1 hover:text-victory-text"
+                data-testid="continue-free-btn"
+              >
+                {t("paywall.freePlan.cta")}
+              </button>
+            )}
 
             <p className="text-victory-muted text-[11px] text-center mt-4">
               <button onClick={() => navigate("/terms")} className="underline">{t("profile.termsOfService")}</button>

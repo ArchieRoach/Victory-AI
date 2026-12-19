@@ -1130,7 +1130,15 @@
       "openLoop": "0 من {{days}} منجزة. بعد الجولة 1 بالفيديو، يُريك {{name}} أقوى جانب لديك.",
       "roundClipLine": "هذه جولة حقيقية: شريكك ينادي بالتركيبة، وأنت ترميها.",
       "roundClipAria": "ملاكم على الكيس بينما ينادي التطبيق بالتركيبات",
-      "roundClipCaption": "صوّره مؤسسنا في يوم تدريب عادي"
+      "roundClipCaption": "صوّره مؤسسنا في يوم تدريب عادي",
+      "promise": "كن المقاتل الذي تريد أن تكونه.",
+      "promiseLine": "مدربك ينادي التركيبة. أنت تسددها. كل جولة تصبح أحدّ.",
+      "hearAgain": "اسمعها مجددًا",
+      "hearCoach": "استمع لمدربك",
+      "promiseCta": "لنوصلك إلى هناك",
+      "whoBecome": "من تريد أن تصبح؟",
+      "teamThere": "الفريق الذي سيوصلك",
+      "teamThereLine": "ثلاثة مدربين بمهمة واحدة: أن تصبح {{destination}}. اختر وجهًا واسمًا لكل منهم."
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",
@@ -2857,7 +2865,11 @@
       "subscribe": "اشترك",
       "planReadyDays": "{{name}} جهّز خطتك لـ {{days}} أيام من أجل {{goal}}",
       "planReady": "{{name}} جهّز خطتك من أجل {{goal}}",
-      "saveVsMonthly": "وفّر {{pct}}%"
+      "saveVsMonthly": "وفّر {{pct}}%",
+      "becomeReadyDays": "{{name}} جهّز خطتك لـ{{days}} أيام لتصبح {{destination}}",
+      "becomeReady": "{{name}} جهّز خطتك لتصبح {{destination}}",
+      "account": "حسابك",
+      "billedMonthly": "يُدفع شهريًا"
     },
     "rankBoard": {
       "couldNotLoadRanks": "تعذّر تحميل التصنيفات. تحقق من اتصالك.",
@@ -3802,7 +3814,25 @@
       "everyRound": "كل جولة",
       "step2": "شغّل الفيديو وسيقيّم الذكاء الاصطناعي 16 جانبًا من ملاكمتك، لترى بالضبط ما تعمل عليه.",
       "weekByWeek": "أسبوعًا بعد أسبوع",
-      "step3": "تصبح التركيبات أصعب كلما أصبتها، وتمارين الواجب تتبع {{focus}}."
+      "step3": "تصبح التركيبات أصعب كلما أصبتها، وتمارين الواجب تتبع {{focus}}.",
+      "destination": {
+        "Get_fitter": "مقاتلًا بلياقة تكفي كل جولة",
+        "Get_better_overall": "ملاكمًا أذكى وأكثر حدة",
+        "Improve_my_defence": "المقاتل الذي يصعب إصابته",
+        "Sharpen_my_attack": "مقاتلًا بتركيبات سريعة ونظيفة",
+        "Get_ready_to_spar": "مقاتلًا يدخل السبارينغ مستعدًا",
+        "Compete_in_fights": "مقاتلًا جاهزًا لليلة النزال",
+        "Just_for_fun": "شخصًا يحب التدريب كالمقاتلين",
+        "default": "المقاتل الذي تريد أن تكونه"
+      },
+      "reflectBecomeHeld": "إذن تريد أن تصبح {{destination}}، و{{held}} كان يقف في طريقك. هل هذا صحيح؟",
+      "reflectBecome": "إذن تريد أن تصبح {{destination}}. هل هذا صحيح؟",
+      "yourFightCoach": "مدرب القتال",
+      "headlineBecome": "طريقك لتصبح {{destination}}",
+      "step1BeginnerBecome": "جولات قصيرة وبسيطة مع {{partner}}، الذي يراقب {{focus}} لديك فلا تضطر للتخمين.",
+      "step1Become": "جولات بمستواك مع {{partner}}، الذي يراقب {{focus}} لديك فلا تضطر للتخمين.",
+      "step2Become": "ترى ما تحسّن والشيء الوحيد الذي تعمل عليه بعد ذلك.",
+      "step3Become": "تصبح التركيبات أصعب كلما أتقنتها، وتمارينك تتبع {{focus}}. كل أسبوع خطوة نحو أن تصبح {{destination}}."
     },
     "tips": {
       "technique": "التقنية",
