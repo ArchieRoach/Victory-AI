@@ -1130,7 +1130,15 @@
       "openLoop": "{{days}}回中0回完了。動画ありでラウンド1を終えると、{{name}}があなたの一番の強みを見せます。",
       "roundClipLine": "これは本物のラウンドです。パートナーがコンビネーションを伝え、あなたが打ちます。",
       "roundClipAria": "アプリがコンビネーションを伝える中、サンドバッグを打つボクサー",
-      "roundClipCaption": "創業者が普段の練習日に撮影"
+      "roundClipCaption": "創業者が普段の練習日に撮影",
+      "promise": "なりたい自分のファイターになろう。",
+      "promiseLine": "コーチがコンビネーションをコール。あなたが打つ。ラウンドごとにシャープに。",
+      "hearAgain": "もう一度聞く",
+      "hearCoach": "コーチの声を聞く",
+      "promiseCta": "さあ、始めよう",
+      "whoBecome": "どんな自分になりたい？",
+      "teamThere": "そこへ連れていくチーム",
+      "teamThereLine": "3人のコーチ、使命はひとつ：あなたを{{destination}}にすること。それぞれ顔と名前を選んでください。"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",
@@ -2857,7 +2865,11 @@
       "subscribe": "登録する",
       "planReadyDays": "{{name}}が{{goal}}ための週{{days}}日プランを用意しました",
       "planReady": "{{name}}が{{goal}}ためのプランを用意しました",
-      "saveVsMonthly": "{{pct}}%お得"
+      "saveVsMonthly": "{{pct}}%お得",
+      "becomeReadyDays": "{{name}}があなたを{{destination}}にする{{days}}日間プランを用意しました",
+      "becomeReady": "{{name}}があなたを{{destination}}にするプランを用意しました",
+      "account": "アカウント",
+      "billedMonthly": "月額請求"
     },
     "rankBoard": {
       "couldNotLoadRanks": "ランキングを読み込めませんでした。接続を確認してください。",
@@ -3802,7 +3814,25 @@
       "everyRound": "毎ラウンド",
       "step2": "動画をオンにするとAIがボクシングの16項目を採点。何に取り組むべきかがはっきりわかります。",
       "weekByWeek": "週ごとに",
-      "step3": "当てるほどコンボは難しくなり、宿題のドリルはあなたの{{focus}}に合わせて出ます。"
+      "step3": "当てるほどコンボは難しくなり、宿題のドリルはあなたの{{focus}}に合わせて出ます。",
+      "destination": {
+        "Get_fitter": "全ラウンド戦い抜けるスタミナのあるファイター",
+        "Get_better_overall": "よりシャープで賢いボクサー",
+        "Improve_my_defence": "打たれにくいファイター",
+        "Sharpen_my_attack": "速くてきれいなコンビネーションのファイター",
+        "Get_ready_to_spar": "準備万端でスパーリングに臨むファイター",
+        "Compete_in_fights": "試合の夜に備えたファイター",
+        "Just_for_fun": "ファイターのように練習するのが大好きな人",
+        "default": "なりたい自分のファイター"
+      },
+      "reflectBecomeHeld": "つまり{{destination}}になりたくて、{{held}}が壁になってきた。合ってる？",
+      "reflectBecome": "つまり{{destination}}になりたい。合ってる？",
+      "yourFightCoach": "ファイトコーチ",
+      "headlineBecome": "{{destination}}になるための道",
+      "step1BeginnerBecome": "{{partner}}と短くシンプルなラウンド。あなたの{{focus}}を見てくれるので迷いません。",
+      "step1Become": "{{partner}}とあなたのレベルのラウンド。あなたの{{focus}}を見てくれるので迷いません。",
+      "step2Become": "何が良くなったか、次に取り組むひとつのことがわかります。",
+      "step3Become": "当てるほどコンビネーションは難しくなり、ドリルはあなたの{{focus}}に合わせて変わります。毎週が{{destination}}への一歩です。"
     },
     "tips": {
       "technique": "テクニック",

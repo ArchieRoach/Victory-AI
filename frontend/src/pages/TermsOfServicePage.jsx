@@ -19,7 +19,7 @@ export default function TermsOfServicePage() {
         </button>
         <div>
           <h1 className="text-victory-text font-heading font-extrabold text-base leading-tight">Terms of Service</h1>
-          <p className="text-victory-muted text-xs">Last updated 2 December 2026</p>
+          <p className="text-victory-muted text-xs">Last updated 19 December 2026</p>
         </div>
       </div>
 
@@ -56,8 +56,9 @@ export default function TermsOfServicePage() {
 
         <Section title="4. Subscriptions, trials and billing">
           <p>
-            Core features are free. Optional paid plans ("Pro") are billed through our payment
-            processor, Stripe. Paid plans start with a 14-day free trial; unless you cancel
+            Victory AI is a subscription service: after sign-up, using the app needs a plan ("Pro").
+            On the web, plans are billed through our payment processor, Stripe. Plans start with a
+            14-day free trial; unless you cancel
             before the trial ends, the plan renews automatically at the price shown at checkout
             (£7.99/month or £59.99/year, charged in GBP; founding members keep the discount shown at sign-up) and continues to renew each period until cancelled.
           </p>
@@ -163,7 +164,15 @@ export default function TermsOfServicePage() {
           </p>
         </Section>
 
-        <Section title="12. Changes and contact">
+        <Section title="12. Trade marks">
+          <p>
+            Victory AI® is a registered UK trade mark (No. UK00004412316) of Victory Real Estate
+            Consultants Ltd. You may not use it, or anything confusingly similar, without written
+            permission.
+          </p>
+        </Section>
+
+        <Section title="13. Changes and contact">
           <p>
             We may update these Terms; if a change is material we will notify you in the app or
             by email and update the date above. Continuing to use the Service after a change

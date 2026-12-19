@@ -61,9 +61,14 @@ first sessions must build that feeling, not test it.
   time after real sessions (`FEATURE_UNLOCKS` in `backend/gamification.py`, `lib/unlocks.js`),
   each with one plain line explaining it. Newcomers get a short results screen, with the rest
   folded under "See all your numbers".
-- Sign-up is the sales conversation (CLOSER, `lib/onboardingPitch.js`): ask why they're here, say it back
-  as a question, take the blame off them, show *their* plan, then the paywall as the next step, with
-  "Not now, start free" always visible. The AI partner speaks with verbal cues (`lib/verbalCues.js`).
+- Sign-up is the sales conversation (CLOSER, `lib/onboardingPitch.js`): ask who they want to become, say it
+  back as a question, take the blame off them, show *their* path there, then the paywall as the next step.
+  Sell the destination, not the flight: the goal is who they're becoming (`DESTINATION`), the team is what
+  gets them there, and the pitch never leans on "AI". The ad, onboarding and paywall make the SAME promise
+  ("Become the fighter you want to be."). The coach speaks with verbal cues (`lib/verbalCues.js`).
+- Charge on day one (`lib/paywallMode.js` `HARD_PAYWALL`): after onboarding the app opens once a plan's free
+  trial has started. The paywall always shows the trial terms, Restore, and a way to their account (sign out,
+  delete). Lead with annual, shown as its real cost per month. Switching it off brings back "Not now, start free".
 - Social proof is only ever real, live numbers (`real_social_proof` in `backend/server.py`). Never invent
   counts, results or testimonials.
 - Guarded by `frontend/src/lib/onboardingCalm.test.js`.

@@ -17,6 +17,19 @@ const GOAL_PHRASE = {
   "Just for fun": "enjoy your boxing more",
 };
 
+// Sell the destination, not the flight: each goal as the fighter they're becoming. These are
+// aspirations they chose, never results we promise (CLAUDE.md onboarding rule). The same words
+// run through the question, their plan and the paywall, so the promise never changes (funnel congruency).
+const DESTINATION = {
+  "Get fitter": "a fighter with the engine to go every round",
+  "Get better overall": "a sharper, smarter boxer",
+  "Improve my defence": "the fighter who’s hard to hit",
+  "Sharpen my attack": "a fighter with fast, clean combinations",
+  "Get ready to spar": "a fighter who walks into sparring ready",
+  "Compete in fights": "a fighter ready for fight night",
+  "Just for fun": "someone who loves training like a fighter",
+};
+
 const HELD_BACK = {
   no_feedback: "nobody telling you what you're doing wrong",
   bad_habits: "the same bad habits coming back",
@@ -35,33 +48,39 @@ const FOCUS = {
 
 const say = (group, table, id) => (table[id] ? tx(`lib.pitch.${group}.${id.replace(/\W+/g, "_")}`, table[id]) : undefined);
 export const goalPhrase = (goal) => say("goal", GOAL_PHRASE, normaliseGoal(goal));
+export const destinationOf = (goal) => say("destination", DESTINATION, normaliseGoal(goal)) || tx("lib.pitch.destination.default", "the fighter you want to be");
+// The same line as an answer on the "Who do you want to become?" question.
+export const destinationLabel = (goal) => { const d = destinationOf(goal); return d.charAt(0).toUpperCase() + d.slice(1); };
 export const focusOf = (frustration) => say("focus", FOCUS, frustration) || tx("lib.pitch.focus.default", "technique");
 
 // L + O: reflect their answers as a question, then take the blame off them.
 export function labelLines(answers = {}) {
-  const goal = goalPhrase(answers.primary_goal);
+  const destination = destinationOf(answers.primary_goal);
   const held = say("held", HELD_BACK, answers.biggest_frustration);
   const reflect = held
-    ? tx("lib.pitch.reflectHeld", "So it sounds like you want to {{goal}}, and {{held}} has been getting in the way. Does that sound about right?", { goal, held })
-    : tx("lib.pitch.reflect", "So it sounds like you want to {{goal}}. Does that sound about right?", { goal });
+    ? tx("lib.pitch.reflectBecomeHeld", "So you want to become {{destination}}, and {{held}} has been getting in the way. Does that sound about right?", { destination, held })
+    : tx("lib.pitch.reflectBecome", "So you want to become {{destination}}. Does that sound about right?", { destination });
   const notYourFault = answers.biggest_frustration === "no_feedback" || !held
     ? tx("lib.pitch.notYourFault1", "That's not on you. Most people train with nobody watching their technique. That's the missing piece.")
     : tx("lib.pitch.notYourFault2", "That's not on you. It's hard to fix what nobody points out while you're doing it. That's the missing piece.");
   return { reflect, notYourFault };
 }
 
-// S: the destination, as a plan made of things the app really does.
-export function planLines(answers = {}, partner = tx("lib.pitch.yourPartner", "Your partner")) {
+// S: the destination first (who they're becoming), then the steps that get them there. The team
+// is the vehicle, so it's named in the steps, never the headline. No "AI" in the pitch: it's how
+// it works, not what they're buying.
+export function planLines(answers = {}, partner = tx("lib.pitch.yourFightCoach", "Your Fight Coach")) {
   const focus = focusOf(answers.biggest_frustration);
+  const destination = destinationOf(answers.primary_goal);
   const beginner = answers.experience_level === "complete_beginner";
   return {
-    headline: tx("lib.pitch.headline", "Your plan to {{goal}}", { goal: goalPhrase(answers.primary_goal) }),
+    headline: tx("lib.pitch.headlineBecome", "Your path to becoming {{destination}}", { destination }),
     steps: [
       { when: tx("lib.pitch.thisWeek", "This week"), what: beginner
-        ? tx("lib.pitch.step1Beginner", "Short, simple rounds. {{partner}} talks you through each one and watches your {{focus}}.", { partner, focus })
-        : tx("lib.pitch.step1", "Rounds at your level. {{partner}} talks you through each one and watches your {{focus}}.", { partner, focus }) },
-      { when: tx("lib.pitch.everyRound", "Every round"), what: tx("lib.pitch.step2", "Turn on video and the AI scores 16 parts of your boxing, so you see exactly what to work on.") },
-      { when: tx("lib.pitch.weekByWeek", "Week by week"), what: tx("lib.pitch.step3", "Combos get harder as you land them, and your homework drills follow your {{focus}}.", { focus }) },
+        ? tx("lib.pitch.step1BeginnerBecome", "Short, simple rounds with {{partner}}, who watches your {{focus}} so you never have to guess.", { partner, focus })
+        : tx("lib.pitch.step1Become", "Rounds at your level with {{partner}}, who watches your {{focus}} so you never have to guess.", { partner, focus }) },
+      { when: tx("lib.pitch.everyRound", "Every round"), what: tx("lib.pitch.step2Become", "You see what got better and the one thing to work on next.") },
+      { when: tx("lib.pitch.weekByWeek", "Week by week"), what: tx("lib.pitch.step3Become", "Combos get harder as you land them, and your drills follow your {{focus}}. Each week is a step towards {{destination}}.", { focus, destination }) },
     ],
   };
 }

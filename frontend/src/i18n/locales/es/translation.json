@@ -1130,7 +1130,15 @@
       "openLoop": "0 de {{days}} hechos. Tras el asalto 1 con vídeo, {{name}} te muestra tu punto más fuerte.",
       "roundClipLine": "Este es un asalto real: tu compañero canta el combo y tú lo lanzas.",
       "roundClipAria": "Un boxeador en el saco mientras la app canta combos",
-      "roundClipCaption": "Grabado por nuestro fundador en un día normal de entreno"
+      "roundClipCaption": "Grabado por nuestro fundador en un día normal de entreno",
+      "promise": "Conviértete en el peleador que quieres ser.",
+      "promiseLine": "Tu coach canta el combo. Tú lo lanzas. Cada asalto, más afilado.",
+      "hearAgain": "Escúchalo otra vez",
+      "hearCoach": "Escucha a tu coach",
+      "promiseCta": "Vamos a llevarte allí",
+      "whoBecome": "¿En quién te quieres convertir?",
+      "teamThere": "El equipo que te lleva allí",
+      "teamThereLine": "Tres coaches, una misión: convertirte en {{destination}}. Elige una cara y un nombre para cada uno."
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",
@@ -2857,7 +2865,11 @@
       "subscribe": "Suscribirse",
       "planReadyDays": "{{name}} tiene listo tu plan de {{days}} días para {{goal}}",
       "planReady": "{{name}} tiene listo tu plan para {{goal}}",
-      "saveVsMonthly": "Ahorra un {{pct}} %"
+      "saveVsMonthly": "Ahorra un {{pct}} %",
+      "becomeReadyDays": "{{name}} tiene tu plan de {{days}} días para convertirte en {{destination}}",
+      "becomeReady": "{{name}} tiene tu plan para convertirte en {{destination}}",
+      "account": "Tu cuenta",
+      "billedMonthly": "facturado mensualmente"
     },
     "rankBoard": {
       "couldNotLoadRanks": "No se pudo cargar la clasificación. Revisa tu conexión.",
@@ -3802,7 +3814,25 @@
       "everyRound": "Cada asalto",
       "step2": "Activa el vídeo y la IA puntúa 16 aspectos de tu boxeo, para que veas exactamente qué trabajar.",
       "weekByWeek": "Semana a semana",
-      "step3": "Los combos se vuelven más difíciles a medida que los aciertas, y tus deberes siguen tu {{focus}}."
+      "step3": "Los combos se vuelven más difíciles a medida que los aciertas, y tus deberes siguen tu {{focus}}.",
+      "destination": {
+        "Get_fitter": "un peleador con fondo para cada asalto",
+        "Get_better_overall": "un boxeador más afilado e inteligente",
+        "Improve_my_defence": "el peleador al que cuesta golpear",
+        "Sharpen_my_attack": "un peleador con combinaciones rápidas y limpias",
+        "Get_ready_to_spar": "un peleador que llega listo al sparring",
+        "Compete_in_fights": "un peleador listo para la noche de pelea",
+        "Just_for_fun": "alguien a quien le encanta entrenar como un peleador",
+        "default": "el peleador que quieres ser"
+      },
+      "reflectBecomeHeld": "Así que quieres convertirte en {{destination}}, y {{held}} se ha interpuesto. ¿Es así?",
+      "reflectBecome": "Así que quieres convertirte en {{destination}}. ¿Es así?",
+      "yourFightCoach": "Tu Fight Coach",
+      "headlineBecome": "Tu camino para convertirte en {{destination}}",
+      "step1BeginnerBecome": "Asaltos cortos y sencillos con {{partner}}, que vigila tu {{focus}} para que nunca tengas que adivinar.",
+      "step1Become": "Asaltos a tu nivel con {{partner}}, que vigila tu {{focus}} para que nunca tengas que adivinar.",
+      "step2Become": "Ves qué mejoró y lo único en lo que trabajar después.",
+      "step3Become": "Los combos se ponen más difíciles a medida que los conectas, y tus ejercicios siguen tu {{focus}}. Cada semana es un paso para convertirte en {{destination}}."
     },
     "tips": {
       "technique": "técnica",

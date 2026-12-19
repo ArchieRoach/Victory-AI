@@ -1130,7 +1130,15 @@
       "openLoop": "0 sur {{days}} fait. Après le round 1 en vidéo, {{name}} te montre ton point le plus fort.",
       "roundClipLine": "Voici un vrai round : ton partenaire annonce l'enchaînement, tu le frappes.",
       "roundClipAria": "Un boxeur au sac pendant que l'appli annonce les enchaînements",
-      "roundClipCaption": "Filmé par notre fondateur lors d'un entraînement normal"
+      "roundClipCaption": "Filmé par notre fondateur lors d'un entraînement normal",
+      "promise": "Deviens le combattant que tu veux être.",
+      "promiseLine": "Ton coach annonce l’enchaînement. Tu le places. À chaque round, tu deviens plus vif.",
+      "hearAgain": "Réécouter",
+      "hearCoach": "Écoute ton coach",
+      "promiseCta": "On t’y emmène",
+      "whoBecome": "Qui veux-tu devenir ?",
+      "teamThere": "L’équipe qui t’y emmène",
+      "teamThereLine": "Trois coachs, une mission : faire de toi {{destination}}. Choisis un visage et un nom pour chacun."
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",
@@ -2857,7 +2865,11 @@
       "subscribe": "S'abonner",
       "planReadyDays": "{{name}} a prêt ton plan de {{days}} jours pour {{goal}}",
       "planReady": "{{name}} a prêt ton plan pour {{goal}}",
-      "saveVsMonthly": "Économise {{pct}} %"
+      "saveVsMonthly": "Économise {{pct}} %",
+      "becomeReadyDays": "{{name}} a ton plan de {{days}} jours pour devenir {{destination}}",
+      "becomeReady": "{{name}} a ton plan pour devenir {{destination}}",
+      "account": "Ton compte",
+      "billedMonthly": "facturé chaque mois"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Impossible de charger le classement. Vérifie ta connexion.",
@@ -3802,7 +3814,25 @@
       "everyRound": "Chaque round",
       "step2": "Active la vidéo et l'IA note 16 aspects de ta boxe, pour que tu saches exactement quoi travailler.",
       "weekByWeek": "Semaine après semaine",
-      "step3": "Les combos se corsent à mesure que tu les places, et tes exercices à la maison suivent {{focus}}."
+      "step3": "Les combos se corsent à mesure que tu les places, et tes exercices à la maison suivent {{focus}}.",
+      "destination": {
+        "Get_fitter": "un combattant qui tient chaque round",
+        "Get_better_overall": "un boxeur plus vif et plus malin",
+        "Improve_my_defence": "le combattant qu’on a du mal à toucher",
+        "Sharpen_my_attack": "un combattant aux enchaînements rapides et propres",
+        "Get_ready_to_spar": "un combattant qui arrive prêt au sparring",
+        "Compete_in_fights": "un combattant prêt pour le soir du combat",
+        "Just_for_fun": "quelqu’un qui aime s’entraîner comme un combattant",
+        "default": "le combattant que tu veux être"
+      },
+      "reflectBecomeHeld": "Donc tu veux devenir {{destination}}, et {{held}} t’en a empêché. C’est bien ça ?",
+      "reflectBecome": "Donc tu veux devenir {{destination}}. C’est bien ça ?",
+      "yourFightCoach": "Ton Fight Coach",
+      "headlineBecome": "Ton chemin pour devenir {{destination}}",
+      "step1BeginnerBecome": "Des rounds courts et simples avec {{partner}}, qui surveille ton {{focus}} pour que tu n’aies jamais à deviner.",
+      "step1Become": "Des rounds à ton niveau avec {{partner}}, qui surveille ton {{focus}} pour que tu n’aies jamais à deviner.",
+      "step2Become": "Tu vois ce qui s’est amélioré et la seule chose à travailler ensuite.",
+      "step3Become": "Les enchaînements se corsent à mesure que tu les places, et tes exercices suivent ton {{focus}}. Chaque semaine est un pas pour devenir {{destination}}."
     },
     "tips": {
       "technique": "ta technique",

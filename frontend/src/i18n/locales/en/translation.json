@@ -2383,7 +2383,15 @@
       "openLoop": "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area.",
       "roundClipAria": "A fighter on the bag while the app calls out combos",
       "roundClipCaption": "Filmed by our founder on a normal training day",
-      "roundClipLine": "One round in the app: your partner calls the combo, you throw it."
+      "roundClipLine": "One round in the app: your partner calls the combo, you throw it.",
+      "promise": "Become the fighter you want to be.",
+      "promiseLine": "Your coach calls the combo. You throw it. Every round, you get sharper.",
+      "hearAgain": "Hear it again",
+      "hearCoach": "Hear your coach",
+      "promiseCta": "Let’s get you there",
+      "whoBecome": "Who do you want to become?",
+      "teamThere": "The team getting you there",
+      "teamThereLine": "Three coaches, one job: making you {{destination}}. Pick a face and a name for each."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",
@@ -2439,7 +2447,11 @@
       "subscribe": "Subscribe",
       "planReadyDays": "{{name}} has your {{days}}-day plan to {{goal}} ready",
       "planReady": "{{name}} has your plan to {{goal}} ready",
-      "saveVsMonthly": "Save {{pct}}%"
+      "saveVsMonthly": "Save {{pct}}%",
+      "becomeReadyDays": "{{name}} has your {{days}}-day plan to make you {{destination}}",
+      "becomeReady": "{{name}} has your plan to make you {{destination}}",
+      "account": "Your account",
+      "billedMonthly": "billed monthly"
     },
     "proApplyPage": {
       "sentWeLlCheck": "Sent! We’ll check it and let you know.",
@@ -3802,7 +3814,25 @@
       "everyRound": "Every round",
       "step2": "Turn on video and the AI scores 16 parts of your boxing, so you see exactly what to work on.",
       "weekByWeek": "Week by week",
-      "step3": "Combos get harder as you land them, and your homework drills follow your {{focus}}."
+      "step3": "Combos get harder as you land them, and your homework drills follow your {{focus}}.",
+      "destination": {
+        "default": "the fighter you want to be",
+        "Get_fitter": "a fighter with the engine to go every round",
+        "Get_better_overall": "a sharper, smarter boxer",
+        "Improve_my_defence": "the fighter who’s hard to hit",
+        "Sharpen_my_attack": "a fighter with fast, clean combinations",
+        "Get_ready_to_spar": "a fighter who walks into sparring ready",
+        "Compete_in_fights": "a fighter ready for fight night",
+        "Just_for_fun": "someone who loves training like a fighter"
+      },
+      "reflectBecomeHeld": "So you want to become {{destination}}, and {{held}} has been getting in the way. Does that sound about right?",
+      "reflectBecome": "So you want to become {{destination}}. Does that sound about right?",
+      "yourFightCoach": "Your Fight Coach",
+      "headlineBecome": "Your path to becoming {{destination}}",
+      "step1BeginnerBecome": "Short, simple rounds with {{partner}}, who watches your {{focus}} so you never have to guess.",
+      "step1Become": "Rounds at your level with {{partner}}, who watches your {{focus}} so you never have to guess.",
+      "step2Become": "You see what got better and the one thing to work on next.",
+      "step3Become": "Combos get harder as you land them, and your drills follow your {{focus}}. Each week is a step towards {{destination}}."
     },
     "why": {
       "spot": {

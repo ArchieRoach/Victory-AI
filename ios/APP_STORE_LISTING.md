@@ -59,7 +59,7 @@ BUILT FOR YOUR IPHONE
 • AirPods head-motion tracking for slips and rolls.
 
 VICTORY AI PRO
-Free accounts get a monthly allowance of AI feedback. Pro unlocks unlimited AI feedback and season tables. Pro is an auto-renewing subscription charged to your Apple ID. It renews unless you cancel at least 24 hours before the end of the period. Manage or cancel it in your App Store account settings.
+Every plan starts with a free trial; after the trial, Victory AI needs a Pro subscription. Pro is an auto-renewing subscription charged to your Apple ID. It renews unless you cancel at least 24 hours before the end of the period. Manage or cancel it in your App Store account settings.
 
 Terms: https://app.victoryai.co.uk/terms
 Privacy: https://app.victoryai.co.uk/privacy
@@ -80,7 +80,7 @@ The first release of Victory AI. Thanks for training with us.
 | Support URL | https://app.victoryai.co.uk |
 | Marketing URL | https://app.victoryai.co.uk |
 | Privacy Policy URL | https://app.victoryai.co.uk/privacy |
-| Copyright | 2026 Archie Roach |
+| Copyright | 2026 Victory Real Estate Consultants Ltd (Victory AI® is its registered UK trade mark, UK00004412316) |
 
 ## In-App Event: Season 1 (create once the app is approved, publish 2 weeks before)
 

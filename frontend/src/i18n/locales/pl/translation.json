@@ -1130,7 +1130,15 @@
       "openLoop": "Zrobione: 0 z {{days}}. Po rundzie 1 z wideo {{name}} pokaże ci twoją najmocniejszą stronę.",
       "roundClipLine": "To prawdziwa runda: partner podaje kombinację, ty ją bijesz.",
       "roundClipAria": "Bokser przy worku, a aplikacja podaje kombinacje",
-      "roundClipCaption": "Nagrane przez naszego założyciela w zwykły dzień treningowy"
+      "roundClipCaption": "Nagrane przez naszego założyciela w zwykły dzień treningowy",
+      "promise": "Stań się zawodnikiem, którym chcesz być.",
+      "promiseLine": "Trener wywołuje kombinację. Ty ją zadajesz. Z każdą rundą jesteś ostrzejszy.",
+      "hearAgain": "Posłuchaj jeszcze raz",
+      "hearCoach": "Posłuchaj trenera",
+      "promiseCta": "Zaprowadźmy cię tam",
+      "whoBecome": "Kim chcesz się stać?",
+      "teamThere": "Zespół, który cię tam zaprowadzi",
+      "teamThereLine": "Trzech trenerów, jedno zadanie: abyś stał się {{destination}}. Wybierz twarz i imię dla każdego."
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
@@ -2857,7 +2865,11 @@
       "subscribe": "Subskrybuj",
       "planReadyDays": "{{name}} ma gotowy Twój {{days}}-dniowy plan, by {{goal}}",
       "planReady": "{{name}} ma gotowy Twój plan, by {{goal}}",
-      "saveVsMonthly": "Oszczędzasz {{pct}}%"
+      "saveVsMonthly": "Oszczędzasz {{pct}}%",
+      "becomeReadyDays": "{{name}} ma twój {{days}}-dniowy plan, abyś stał się {{destination}}",
+      "becomeReady": "{{name}} ma twój plan, abyś stał się {{destination}}",
+      "account": "Twoje konto",
+      "billedMonthly": "płatne co miesiąc"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Nie udało się wczytać rankingów. Sprawdź połączenie.",
@@ -3802,7 +3814,25 @@
       "everyRound": "Każda runda",
       "step2": "Włącz wideo, a AI oceni 16 elementów twojego boksu, żebyś wiedział dokładnie, nad czym pracować.",
       "weekByWeek": "Tydzień po tygodniu",
-      "step3": "Kombinacje stają się trudniejsze, gdy je trafiasz, a ćwiczenia domowe idą za tym, co wybrałeś: {{focus}}."
+      "step3": "Kombinacje stają się trudniejsze, gdy je trafiasz, a ćwiczenia domowe idą za tym, co wybrałeś: {{focus}}.",
+      "destination": {
+        "Get_fitter": "zawodnikiem z kondycją na każdą rundę",
+        "Get_better_overall": "ostrzejszym, mądrzejszym bokserem",
+        "Improve_my_defence": "zawodnikiem, którego trudno trafić",
+        "Sharpen_my_attack": "zawodnikiem z szybkimi, czystymi kombinacjami",
+        "Get_ready_to_spar": "zawodnikiem, który wchodzi na sparing gotowy",
+        "Compete_in_fights": "zawodnikiem gotowym na wieczór walki",
+        "Just_for_fun": "kimś, kto kocha trenować jak zawodnik",
+        "default": "zawodnikiem, którym chcesz być"
+      },
+      "reflectBecomeHeld": "Czyli chcesz stać się {{destination}}, a {{held}} stało ci na drodze. Zgadza się?",
+      "reflectBecome": "Czyli chcesz stać się {{destination}}. Zgadza się?",
+      "yourFightCoach": "Twój Fight Coach",
+      "headlineBecome": "Twoja droga, by stać się {{destination}}",
+      "step1BeginnerBecome": "Krótkie, proste rundy z {{partner}}, który pilnuje twojego {{focus}}, więc nie musisz zgadywać.",
+      "step1Become": "Rundy na twoim poziomie z {{partner}}, który pilnuje twojego {{focus}}, więc nie musisz zgadywać.",
+      "step2Become": "Widzisz, co się poprawiło, i jedną rzecz do pracy na następny raz.",
+      "step3Become": "Kombinacje stają się trudniejsze, gdy je trafiasz, a ćwiczenia idą za twoim {{focus}}. Każdy tydzień to krok, by stać się {{destination}}."
     },
     "tips": {
       "technique": "technikę",
