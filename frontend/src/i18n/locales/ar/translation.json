@@ -1138,7 +1138,12 @@
       "promiseCta": "لنوصلك إلى هناك",
       "whoBecome": "من تريد أن تصبح؟",
       "teamThere": "الفريق الذي سيوصلك",
-      "teamThereLine": "ثلاثة مدربين بمهمة واحدة: أن تصبح {{destination}}. اختر وجهًا واسمًا لكل منهم."
+      "teamThereLine": "ثلاثة مدربين بمهمة واحدة: أن تصبح {{destination}}. اختر وجهًا واسمًا لكل منهم.",
+      "whoSentSaved": "شكرًا. سيُنسب الفضل إليه.",
+      "whoSentOpen": "هل أرسلك أحد؟ أضف رمزه",
+      "whoSentFailed": "لم يُحفظ الرمز. يمكنك المتابعة بدونه.",
+      "whoSentPlaceholder": "رمزه، مثل kaistorm",
+      "whoSentSave": "أضف"
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",

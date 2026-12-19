@@ -1138,7 +1138,12 @@
       "promiseCta": "带你到那里",
       "whoBecome": "你想成为什么样的人？",
       "teamThere": "带你到那里的团队",
-      "teamThereLine": "三位教练，一个目标：让你成为{{destination}}。为每位挑一张脸和一个名字。"
+      "teamThereLine": "三位教练，一个目标：让你成为{{destination}}。为每位挑一张脸和一个名字。",
+      "whoSentSaved": "谢谢，推荐人会获得认可。",
+      "whoSentOpen": "是有人推荐你来的吗？填写对方的推荐码",
+      "whoSentFailed": "推荐码没有保存，你可以直接继续。",
+      "whoSentPlaceholder": "对方的推荐码，如 kaistorm",
+      "whoSentSave": "添加"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",

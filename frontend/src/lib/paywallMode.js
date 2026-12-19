@@ -5,9 +5,10 @@
 export const HARD_PAYWALL = true;
 
 // Pages someone without a plan can still open: their account (sign out, delete it; Apple
-// requires both to stay reachable) and blocked accounts. The paywall, legal pages and payment
+// requires both to stay reachable), blocked accounts, and the founders' admin pages (the server checks
+// admin rights itself). The paywall, legal pages and payment
 // screens sit outside the lock already.
-export const OPEN_WITHOUT_PLAN = ["/profile", "/blocked-accounts"];
+export const OPEN_WITHOUT_PLAN = ["/profile", "/blocked-accounts", "/admin/waitlist", "/admin/growth"];
 
 export const needsPlan = (user, path) => HARD_PAYWALL && !!user?.onboarding_completed && !user?.has_subscription
   && !OPEN_WITHOUT_PLAN.includes(path);

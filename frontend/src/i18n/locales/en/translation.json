@@ -2391,7 +2391,12 @@
       "promiseCta": "Let’s get you there",
       "whoBecome": "Who do you want to become?",
       "teamThere": "The team getting you there",
-      "teamThereLine": "Three coaches, one job: making you {{destination}}. Pick a face and a name for each."
+      "teamThereLine": "Three coaches, one job: making you {{destination}}. Pick a face and a name for each.",
+      "whoSentSaved": "Thanks. They’ll get the credit.",
+      "whoSentOpen": "Did someone send you? Add their code",
+      "whoSentFailed": "That code didn’t save. You can carry on without it.",
+      "whoSentPlaceholder": "Their code, e.g. kaistorm",
+      "whoSentSave": "Add"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",

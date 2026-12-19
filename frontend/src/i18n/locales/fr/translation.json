@@ -1138,7 +1138,12 @@
       "promiseCta": "On t’y emmène",
       "whoBecome": "Qui veux-tu devenir ?",
       "teamThere": "L’équipe qui t’y emmène",
-      "teamThereLine": "Trois coachs, une mission : faire de toi {{destination}}. Choisis un visage et un nom pour chacun."
+      "teamThereLine": "Trois coachs, une mission : faire de toi {{destination}}. Choisis un visage et un nom pour chacun.",
+      "whoSentSaved": "Merci. Le mérite lui reviendra.",
+      "whoSentOpen": "Quelqu’un t’a envoyé ? Ajoute son code",
+      "whoSentFailed": "Le code n’a pas été enregistré. Tu peux continuer sans.",
+      "whoSentPlaceholder": "Son code, ex. kaistorm",
+      "whoSentSave": "Ajouter"
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",

@@ -1138,7 +1138,12 @@
       "promiseCta": "Bring mich dahin",
       "whoBecome": "Wer willst du werden?",
       "teamThere": "Das Team, das dich dahin bringt",
-      "teamThereLine": "Drei Coaches, ein Job: dass du {{destination}} wirst. Wähl für jeden ein Gesicht und einen Namen."
+      "teamThereLine": "Drei Coaches, ein Job: dass du {{destination}} wirst. Wähl für jeden ein Gesicht und einen Namen.",
+      "whoSentSaved": "Danke. Die Person bekommt die Anerkennung.",
+      "whoSentOpen": "Hat dich jemand geschickt? Code eingeben",
+      "whoSentFailed": "Der Code wurde nicht gespeichert. Du kannst ohne weitermachen.",
+      "whoSentPlaceholder": "Ihr Code, z. B. kaistorm",
+      "whoSentSave": "Hinzufügen"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",

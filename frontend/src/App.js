@@ -92,6 +92,7 @@ const HighlightsPage = lazyPage(() => import("@/pages/HighlightsPage"));
 const RateRoundPage = lazyPage(() => import("@/pages/RateRoundPage"));
 const CalloutsPage = lazyPage(() => import("@/pages/CalloutsPage"));
 const JoinSquadPage = lazyPage(() => import("@/pages/JoinSquadPage"));
+const AdminGrowthPage = lazyPage(() => import("@/pages/AdminGrowthPage"));
 const CopyWorkoutPage = lazyPage(() => import("@/pages/CopyWorkoutPage"));
 const InvitePage = lazyPage(() => import("@/pages/InvitePage"));
 const FightHubPage = lazyPage(() => import("@/pages/FightHubPage"));
@@ -106,6 +107,7 @@ const ReferralLandingPage = lazyPage(() => import("@/pages/ReferralLandingPage")
 const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
 import { takePendingInvite, takePendingCopy } from "@/lib/pendingInvite";
 import { needsPlan } from "@/lib/paywallMode";
+import { appOpened } from "@/lib/growthEvents";
 import { takePendingReferral } from "@/lib/pendingReferral";
 import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
@@ -441,6 +443,19 @@ const PendingCopy = () => {
 
 // Keeps the iPhone home screen widget up to date: on opening the app, coming back to it, and
 // on the pages where this week's numbers change (home, results).
+// app_open for the growth funnel: once a day, when someone signed in opens the app or comes back to it.
+const AppOpen = () => {
+  const { isAuthenticated } = useAuth();
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    appOpened();
+    const onShow = () => { if (document.visibilityState === "visible") appOpened(); };
+    document.addEventListener("visibilitychange", onShow);
+    return () => document.removeEventListener("visibilitychange", onShow);
+  }, [isAuthenticated]);
+  return null;
+};
+
 const WidgetSync = () => {
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
@@ -528,6 +543,7 @@ const AppRouter = () => {
       <PushPrompt />
       <PendingInvite />
       <PendingCopy />
+      <AppOpen />
       <PendingReferral />
       <WidgetSync />
       <Suspense fallback={<PageLoader />}>
@@ -613,6 +629,7 @@ const AppRouter = () => {
         <Route path="/fantasy" element={<ProtectedRoute><FantasyPage /></ProtectedRoute>} />
         <Route path="/fantasy/admin" element={<ProtectedRoute><FantasyAdminPage /></ProtectedRoute>} />
         <Route path="/admin/waitlist" element={<ProtectedRoute><AdminWaitlistPage /></ProtectedRoute>} />
+        <Route path="/admin/growth" element={<ProtectedRoute><AdminGrowthPage /></ProtectedRoute>} />
         <Route path="/fantasy/partners" element={<FantasyPartnersPage />} />
         <Route path="/fantasy/results/:cardId" element={<FantasyResultsPage />} />
         <Route path="/camp" element={<ProtectedRoute><FightCampPage /></ProtectedRoute>} />
