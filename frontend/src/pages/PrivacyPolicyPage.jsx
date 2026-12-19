@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         </button>
         <div>
           <h1 className="text-victory-text font-heading font-extrabold text-base leading-tight">Privacy Policy</h1>
-          <p className="text-victory-muted text-xs">Last updated 4 December 2026</p>
+          <p className="text-victory-muted text-xs">Last updated 20 December 2026</p>
         </div>
       </div>
 
@@ -44,6 +44,7 @@ export default function PrivacyPolicyPage() {
           <p><strong className="text-victory-text">Device data:</strong> push-notification tokens and basic technical/log data (IP address, request metadata) for security and abuse prevention. We also record when you last opened the app, used only to time reminder notifications (see below) and never shown to other users.</p>
           <p><strong className="text-victory-text">Crash reports:</strong> if the app crashes, we automatically receive the error message, a technical stack trace, and the page you were on, so we can fix it — kept for 90 days, deleted automatically after.</p>
           <p><strong className="text-victory-text">Product analytics:</strong> we record which screens are used and a few key actions (e.g. starting a trial) to understand what's working, via PostHog. It's tied only to your app account ID — never your name or email — page addresses are stripped of anything identifying, and no analytics cookies are stored on your device. We don't use session recording.</p>
+          <p><strong className="text-victory-text">Waitlist website (victoryai.co.uk):</strong> only if you tap Accept on its banner, your browser remembers which of our links brought you (the first and the latest, for 30 days) and an ID for that visit, and we record that you viewed the page and started signing up. It's used only to see which posts, creators and adverts work. No cookies are used, no IP address is stored, and nothing is sold or used for advertising. Tap No thanks and nothing is remembered; change your mind any time with Cookie settings at the bottom of the site. If you join the waitlist, the link of the page you joined from is saved with your entry.</p>
           <p><strong className="text-victory-text">City (optional):</strong> if you add your city in Profile settings, it's used only to show you gyms in the same city. It's a city name you type yourself — we never request device location or store precise coordinates — and it's never shown to other users.</p>
           <p><strong className="text-victory-text">Contact sync (optional):</strong> if you use "Find friends from your contacts", your device's contact picker lets you choose which contacts to check — we only ever receive an irreversible SHA-256 hash of each selected email, never the real email address, name, or any other contact detail. Non-matching hashes are discarded immediately and never stored.</p>
         </Section>
