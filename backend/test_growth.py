@@ -138,6 +138,10 @@ def test_app_funnel_from_store_events():
     assert f["event"] == "purchase_completed" and f["plan"] == "annual" and f["net"] == 50.99 and not f["test"]
     assert grow.rc_event({**ev, "period_type": "TRIAL"})["event"] == "trial_started"
     assert grow.rc_event({**ev, "environment": "SANDBOX"})["test"] is True
+    day = 86_400_000
+    odd = {**ev, "product_id": "vai_pro_1", "purchased_at_ms": 0}
+    assert grow.rc_event({**odd, "expiration_at_ms": 365 * day})["plan"] == "annual"
+    assert grow.rc_event({**odd, "expiration_at_ms": 31 * day})["plan"] == "monthly"
     run(server.db.growth_app_events.insert_one({**f, "user_id": "u_jo", "at": old}))
     cohorts = client.get("/api/admin/growth/report", headers=ADMIN).json()["app_cohorts"]
     kai = next(c for c in cohorts if c["handle"] == "Kai Storm")  # Jo's waitlist first touch was Kai's post

@@ -234,11 +234,17 @@ def rc_event(event: dict) -> Optional[dict]:
             "PRODUCT_CHANGE": "purchase_completed", "UNCANCELLATION": "subscription_renewed"}.get(kind)
     if not name:
         return None
+    plan = plan_of(event.get("product_id") or "")
+    if plan not in ("annual", "monthly") and period != "TRIAL":
+        # Product IDs without "month"/"year" in them: tell the plan from the paid period's length.
+        start, end = event.get("purchased_at_ms"), event.get("expiration_at_ms")
+        if isinstance(start, (int, float)) and isinstance(end, (int, float)) and end > start:
+            plan = "annual" if (end - start) / 86_400_000 > 200 else "monthly"
     gross = event.get("price_in_purchased_currency")
     takehome = event.get("takehome_percentage")
     return {
         "event": name, "rc_event_id": event.get("id"), "rc_type": kind, "product_id": event.get("product_id") or "",
-        "plan": plan_of(event.get("product_id") or ""), "currency": event.get("currency") or "",
+        "plan": plan, "currency": event.get("currency") or "",
         "gross": float(gross) if isinstance(gross, (int, float)) else None,
         "net": round(float(gross) * float(takehome), 2) if isinstance(gross, (int, float)) and isinstance(takehome, (int, float)) else None,
         "trial": period == "TRIAL", "store": event.get("store") or "", "cancel_reason": event.get("cancel_reason") or "",
