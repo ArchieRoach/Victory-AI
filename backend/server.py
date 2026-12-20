@@ -76,8 +76,10 @@ import launch_email as launch_mail
 import referrals as rf
 import help_assistant as helpbot
 import partner_chat as pchat
+import reactivation
 import social
 import struggles as stg
+import tutorials as tut
 import team
 from cache import cache
 from concurrent.futures import ThreadPoolExecutor
@@ -8536,6 +8538,70 @@ async def pick_struggle(data: StruggleIn, user: dict = Depends(get_current_user)
             "progress": await _struggle_progress(user["user_id"], data.id)}
 
 
+# ── Tutorial videos (tutorials.py): made by the Victory team, labelled as such ──
+
+class TutorialIn(BaseModel):
+    title: str = Field(..., min_length=3, max_length=80)
+    kind: Literal["technique", "exercise"] = "technique"
+    topics: List[str] = Field(default_factory=list, max_length=5)
+    video_url: str = Field(..., max_length=500)
+    poster_url: Optional[str] = Field(None, max_length=500)
+    seconds: int = Field(0, ge=0, le=600)
+    cues: List[str] = Field(default_factory=list, max_length=10)  # trimmed to tut.MAX_CUES
+    published: bool = True
+
+
+def _tutorial_doc(data: TutorialIn) -> dict:
+    if not media.is_our_media(data.video_url) or (data.poster_url and not media.is_our_media(data.poster_url)):
+        raise HTTPException(400, "Upload the video in the app first")
+    return {"title": data.title.strip(), "kind": data.kind, "topics": tut.clean_topics(data.topics),
+            "video_url": data.video_url, "poster_url": data.poster_url, "seconds": data.seconds,
+            "cues": tut.clean_cues(data.cues), "published": data.published}
+
+
+@api_router.get("/tutorials")
+async def list_tutorials(topic: Optional[str] = None, kind: Optional[str] = None, user: dict = Depends(get_current_user)):
+    admin = await is_admin(user)
+    q = {} if admin else {"published": True}
+    rows = await db.tutorials.find(q, {"_id": 0}).sort("created_at", -1).to_list(300)
+    return {"tutorials": [tut.public(t) for t in rows if tut.matches(t, topic, kind)], "can_edit": admin}
+
+
+@api_router.post("/tutorials/{tutorial_id}/view")
+async def view_tutorial(tutorial_id: str, user: dict = Depends(get_current_user)):
+    if not _rate_limited(f"tut_view:{user['user_id']}:{tutorial_id}", 1, 3600):
+        await db.tutorials.update_one({"tutorial_id": tutorial_id}, {"$inc": {"views": 1}})
+    return {"ok": True}
+
+
+@api_router.post("/admin/tutorials")
+async def create_tutorial(data: TutorialIn, user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    doc = {**_tutorial_doc(data), "tutorial_id": f"tut_{uuid.uuid4().hex[:10]}", "views": 0,
+           "created_by": user["user_id"], "created_at": datetime.now(timezone.utc).isoformat()}
+    await db.tutorials.insert_one(dict(doc))
+    return tut.public(doc)
+
+
+@api_router.put("/admin/tutorials/{tutorial_id}")
+async def update_tutorial(tutorial_id: str, data: TutorialIn, user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    res = await db.tutorials.update_one({"tutorial_id": tutorial_id}, {"$set": _tutorial_doc(data)})
+    if not res.matched_count:
+        raise HTTPException(404, "Tutorial not found")
+    return tut.public(await db.tutorials.find_one({"tutorial_id": tutorial_id}, {"_id": 0}))
+
+
+@api_router.delete("/admin/tutorials/{tutorial_id}")
+async def delete_tutorial(tutorial_id: str, user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    await db.tutorials.delete_one({"tutorial_id": tutorial_id})
+    return {"ok": True}
+
+
 # ── The Promoter reads the fighter's Instagram numbers (social.py) ───────────
 
 INSTAGRAM_APP_ID = os.environ.get("INSTAGRAM_APP_ID", "")
@@ -15591,6 +15657,26 @@ WINBACK_INACTIVITY_DAYS = 3
 WINBACK_RESEND_COOLDOWN_DAYS = 7  # don't re-nag someone who's been gone a month every loop
 TRIAL_REMINDER_WINDOW_DAYS = 3
 
+async def _social_winback(user: dict) -> Optional[tuple]:
+    """Real people who did something since they were last here (reactivation.py)."""
+    uid, since = user["user_id"], user.get("last_active_at") or "1970"
+    blocked = {b["blocked_id"] for b in await db.blocks.find({"blocker_id": uid}, {"blocked_id": 1}).to_list(500)}
+
+    async def names(ids):
+        ids = [i for i in dict.fromkeys(ids) if i != uid and i not in blocked][:10]
+        rows = await db.users.find({"user_id": {"$in": ids}}, {"_id": 0, "display_name": 1, "name": 1}).to_list(len(ids) or 1)
+        return [r.get("display_name") or r.get("name") or "" for r in rows]
+
+    stamps = await db.highlight_stamps.find({"owner_id": uid, "created_at": {"$gt": since}}, {"user_id": 1}).to_list(50)
+    follows = await db.follows.find({"following_id": uid, "created_at": {"$gt": since}}, {"follower_id": 1}).to_list(50)
+    squad_ids = [s["squad_id"] for s in await db.squads.find({"members": uid}, {"squad_id": 1}).to_list(MAX_SQUADS_PER_USER)]
+    trained = await db.crew_feed.find({"squad_id": {"$in": squad_ids}, "kind": "trained", "at": {"$gt": since}},
+                                      {"user_id": 1}).to_list(50) if squad_ids else []
+    return reactivation.social_message(await names([s["user_id"] for s in stamps]),
+                                       await names([f["follower_id"] for f in follows]),
+                                       await names([t["user_id"] for t in trained]))
+
+
 async def _build_winback_message(user: dict) -> tuple:
     partner_name = (user.get("training_partner") or {}).get("name", "your coach")
     sessions = await db.sessions.find({"user_id": user["user_id"]}, {"date": 1}).to_list(1000)
@@ -15631,8 +15717,9 @@ async def _reengagement_loop():
                 ],
             }, {"_id": 0}).to_list(500)
             for u in candidates:
-                title, body = await _build_winback_message(u)
-                await _send_push(u["user_id"], title, body, url="/home", tag="winback")
+                social_msg = await _social_winback(u)
+                title, body, url = social_msg or (*await _build_winback_message(u), "/home")
+                await _send_push(u["user_id"], title, body, url=url, tag="winback")
                 await db.users.update_one({"user_id": u["user_id"]}, {"$set": {"last_winback_push_at": now.isoformat()}})
         except Exception as exc:
             logger.warning(f"Win-back loop error: {exc}")

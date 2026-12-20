@@ -2685,7 +2685,8 @@
       "workPick": "Auswählen",
       "workLine": "Dein Coach sagt in jeder Runde Kombis an, die genau dafür gebaut sind.",
       "workQ": "Womit hast du gerade am meisten zu kämpfen?",
-      "workOff": "Diesmal ohne Fokus"
+      "workOff": "Diesmal ohne Fokus",
+      "workWatch": "So geht's"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link kopiert: schick ihn einem Elternteil",
@@ -3417,7 +3418,9 @@
       "compare": "Seite an Seite mit einem Profi",
       "compareLine": "Sieh deine Runde neben der eines Profis.",
       "timer": "Nur der Rundentimer",
-      "timerLine": "Glocke und Pause für Pratzen oder Sandsack, mit Kamera."
+      "timerLine": "Glocke und Pause für Pratzen oder Sandsack, mit Kamera.",
+      "tutorials": "Anleitungsvideos",
+      "tutorialsLine": "Bewegungen, die man besser sieht als erklärt."
     },
     "promoterHub": {
       "goLive": "Live gehen",
@@ -3445,7 +3448,9 @@
       "rotationalLine": "Die Drehung hinter jedem Haken und jeder Geraden. Ein Zirkel mit 4 Übungen für deine Ausrüstung und dein Level.",
       "generate": "Mein Rotationsprogramm erstellen",
       "library": "Übungsbibliothek",
-      "libraryLine": "Jede Übung, mit Anleitung und Herkunft."
+      "libraryLine": "Jede Übung, mit Anleitung und Herkunft.",
+      "tutorials": "Anleitungsvideos",
+      "tutorialsLine": "Sieh dir jede Übung sauber vorgemacht an, bevor du startest."
     },
     "pinnedBrand": {
       "makeTitle": "Erstelle dein Logo und Kampfplakat",
@@ -3887,7 +3892,32 @@
       "replyProgress": "Verstanden. Deine Runden gehen ab jetzt genau das an. {{progress}}",
       "reply": "Verstanden. Deine Runden gehen ab jetzt genau das an. Willst du gleich eine machen?",
       "train": "Eine Runde dazu starten",
-      "later": "Später"
+      "later": "Später",
+      "watch": "Erst anschauen, wie es geht"
+    },
+    "tutorials": {
+      "technique": "Technik",
+      "exercises": "Übungen",
+      "needVideo": "Füge ein Video und einen Titel hinzu",
+      "added": "Video hinzugefügt",
+      "addFailed": "Video konnte nicht hinzugefügt werden. Versuch es nochmal.",
+      "addTitle": "Anleitungsvideo hinzufügen",
+      "titlePh": "Titel, z. B. Der Check Hook",
+      "fixes": "Wobei es hilft",
+      "cuePh": "Hinweis {{n}}, z. B. Auf dem vorderen Fuß drehen",
+      "uploading": "Wird hochgeladen {{pct}}%",
+      "save": "Video hinzufügen",
+      "copied": "Caption kopiert",
+      "title": "Anleitungsvideos",
+      "by": "Vom Victory-Team",
+      "for": "Für: {{struggle}}",
+      "empty": "Neue Videos sind unterwegs.",
+      "seconds": "{{n}} Sek.",
+      "draft": "Versteckt",
+      "try": "In einer Runde ausprobieren",
+      "copyCaption": "Caption kopieren",
+      "saveVideo": "Video speichern",
+      "delete": "Löschen"
     }
   },
   "feedback": {

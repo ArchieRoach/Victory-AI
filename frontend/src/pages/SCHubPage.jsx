@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { Flame, Zap, Dumbbell, Repeat, Plus, RotateCw, BookOpen } from "lucide-react";
+import { Flame, Zap, Dumbbell, Repeat, Plus, RotateCw, BookOpen, PlayCircle } from "lucide-react";
 import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
@@ -9,6 +9,7 @@ import { COACH_FOR_TYPE } from "@/lib/coaches";
 import { buildTimeline, clock, describe, totalSeconds } from "@/lib/workoutTimer";
 import { tx } from "@/i18n/tx";
 import { PartnerBuddy } from "@/components/PartnerBuddy";
+import { useTutorialCount } from "@/lib/tutorials";
 
 // The S&C Coach: live circuits, HIIT and Tabata. Each session runs on the workout timer, which
 // calls every move and rest out loud in the coach's voice (lib/workoutTimer.js spokenLine).
@@ -16,6 +17,7 @@ const ICONS = { hiit: Zap, circuit: Repeat, strength: Dumbbell, skipping: Flame 
 
 export default function SCHubPage() {
   const navigate = useNavigate();
+  const videos = useTutorialCount({ kind: "exercise" });
   const { user } = useAuth();
   const [presets, setPresets] = useState(null);
 
@@ -55,6 +57,9 @@ export default function SCHubPage() {
         <CoachOption icon={BookOpen} tone="teal" testId="sc-library" onClick={() => navigate("/sc/exercises")}
           title={tx("ui.scHub.library", "Exercise library")}
           line={tx("ui.scHub.libraryLine", "Every move, with how to do it and where it came from.")} />
+        {(videos.count > 0 || videos.canEdit) && <CoachOption icon={PlayCircle} tone="teal" testId="sc-tutorials" onClick={() => navigate("/tutorials?kind=exercise")}
+          title={tx("ui.scHub.tutorials", "How-to videos")}
+          line={tx("ui.scHub.tutorialsLine", "Watch each move done properly before you start.")} />}
         <CoachOption icon={Plus} testId="sc-build" onClick={() => navigate("/timer")}
           title={tx("ui.scHub.build", "Build your own")}
           line={tx("ui.scHub.buildLine", "Pick your moves, work and rest times. Your coach calls them live.")} />

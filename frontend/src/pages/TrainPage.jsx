@@ -30,6 +30,7 @@ import { tx } from "@/i18n/tx";
 import { CornerOrb } from "@/components/CornerOrb";
 import { ComboDisplay } from "@/components/ComboDisplay";
 import { StrugglePicker } from "@/components/StrugglePicker";
+import { useTutorialCount } from "@/lib/tutorials";
 import { isStruggle, struggleCombos, struggleGap, struggleLabel } from "@/lib/struggles";
 import { FramingCheck } from "@/components/FramingCheck";
 import { openTrainingCamera } from "@/lib/camera";
@@ -137,6 +138,7 @@ export default function TrainPage() {
   const [work, setWork] = useState(() => (isStruggle(urlWork) ? urlWork : null));
   const [workOptions, setWorkOptions] = useState([]);
   const [pickingWork, setPickingWork] = useState(false);
+  const workVideos = useTutorialCount({ topic: work });
   useEffect(() => {
     axios.get(`${API}/struggles`).then((r) => {
       setWorkOptions(r.data?.options || []);
@@ -1213,7 +1215,14 @@ export default function TrainPage() {
                     {work ? tx("ui.trainPage.workChange", "Change") : tx("ui.trainPage.workPick", "Pick")}
                   </button>
                 </div>
-                {work && !pickingWork && <p className="text-victory-muted text-xs">{tx("ui.trainPage.workLine", "Your coach calls combos built for this, every round.")}</p>}
+                {work && !pickingWork && (
+                  <p className="text-victory-muted text-xs">
+                    {tx("ui.trainPage.workLine", "Your coach calls combos built for this, every round.")}{" "}
+                    {workVideos.count > 0 && <button type="button" onClick={() => navigate(`/tutorials?topic=${work}`)} className="text-victory-lime underline min-h-[32px]" data-testid="train-work-watch">
+                      {tx("ui.trainPage.workWatch", "Watch how")}
+                    </button>}
+                  </p>
+                )}
                 {pickingWork && (
                   <>
                     <p className="text-victory-text text-sm font-semibold">{tx("ui.trainPage.workQ", "What do you feel like you’re struggling with?")}</p>

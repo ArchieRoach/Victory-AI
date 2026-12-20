@@ -1,14 +1,16 @@
 import { useNavigate } from "react-router-dom";
-import { Footprints, Target, Shield, Columns2, Timer } from "lucide-react";
+import { Footprints, Target, Shield, Columns2, Timer, PlayCircle } from "lucide-react";
 import { useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
 import { tx } from "@/i18n/tx";
 import { PartnerBuddy } from "@/components/PartnerBuddy";
+import { useTutorialCount } from "@/lib/tutorials";
 
 // The Fight Coach: your own training partner, running shadowboxing, bag work and sparring.
 export default function FightHubPage() {
   const navigate = useNavigate();
+  const videos = useTutorialCount({ kind: "technique" });
   const { user } = useAuth();
   const partner = user?.training_partner;
   return (
@@ -24,6 +26,9 @@ export default function FightHubPage() {
         <CoachOption icon={Shield} testId="fight-sparring" onClick={() => navigate("/train?style=sparring")}
           title={tx("ui.fightHub.sparring", "Sparring")}
           line={tx("ui.fightHub.sparringLine", "No calls, just the clock. Film it and your coach scores what happened.")} />
+        {(videos.count > 0 || videos.canEdit) && <CoachOption icon={PlayCircle} tone="teal" testId="fight-tutorials" onClick={() => navigate("/tutorials?kind=technique")}
+          title={tx("ui.fightHub.tutorials", "How-to videos")}
+          line={tx("ui.fightHub.tutorialsLine", "Moves that are easier to see than explain.")} />}
         <CoachOption icon={Columns2} tone="teal" testId="fight-compare" onClick={() => navigate("/compare")}
           title={tx("ui.fightHub.compare", "Side by side with a pro")}
           line={tx("ui.fightHub.compareLine", "Watch your round next to a pro's.")} />

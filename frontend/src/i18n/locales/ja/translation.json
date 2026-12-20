@@ -2685,7 +2685,8 @@
       "workPick": "選ぶ",
       "workLine": "毎ラウンド、コーチがこれ専用のコンビネーションをコールします。",
       "workQ": "今いちばん苦戦していると感じるのは？",
-      "workOff": "今回はテーマなし"
+      "workOff": "今回はテーマなし",
+      "workWatch": "やり方を見る"
     },
     "merchSheet": {
       "linkCopiedSendIt": "リンクをコピーしました：保護者に送ってください",
@@ -3417,7 +3418,9 @@
       "compare": "プロと並べて比較",
       "compareLine": "自分のラウンドをプロの横で見る。",
       "timer": "ラウンドタイマーだけ",
-      "timerLine": "ミットやサンドバッグ用のゴングと休憩、カメラ付き。"
+      "timerLine": "ミットやサンドバッグ用のゴングと休憩、カメラ付き。",
+      "tutorials": "ハウツー動画",
+      "tutorialsLine": "説明より見たほうが早い動き。"
     },
     "promoterHub": {
       "goLive": "ライブを始める",
@@ -3445,7 +3448,9 @@
       "rotationalLine": "フックやストレートを生む体のひねり。道具とレベルに合わせた4種目のサーキット。",
       "generate": "回旋プログラムを作る",
       "library": "エクササイズライブラリ",
-      "libraryLine": "すべての種目とやり方、出典。"
+      "libraryLine": "すべての種目とやり方、出典。",
+      "tutorials": "ハウツー動画",
+      "tutorialsLine": "始める前に、正しいフォームを動画で確認しよう。"
     },
     "pinnedBrand": {
       "makeTitle": "ロゴとファイトポスターを作ろう",
@@ -3887,7 +3892,32 @@
       "replyProgress": "了解。これからのラウンドはそこを狙います。{{progress}}",
       "reply": "了解。これからのラウンドはそこを狙います。今1ラウンドやる？",
       "train": "これでラウンドを始める",
-      "later": "あとで"
+      "later": "あとで",
+      "watch": "まずやり方を見る"
+    },
+    "tutorials": {
+      "technique": "テクニック",
+      "exercises": "エクササイズ",
+      "needVideo": "動画とタイトルを追加してください",
+      "added": "動画を追加しました",
+      "addFailed": "動画を追加できませんでした。もう一度試してください。",
+      "addTitle": "ハウツー動画を追加",
+      "titlePh": "タイトル（例：チェックフック）",
+      "fixes": "役立つ悩み",
+      "cuePh": "ポイント{{n}}（例：前足でピボット）",
+      "uploading": "アップロード中 {{pct}}%",
+      "save": "動画を追加",
+      "copied": "キャプションをコピーしました",
+      "title": "ハウツー動画",
+      "by": "Victoryチームより",
+      "for": "対象：{{struggle}}",
+      "empty": "新しい動画を準備中です。",
+      "seconds": "{{n}}秒",
+      "draft": "非公開",
+      "try": "ラウンドで試す",
+      "copyCaption": "キャプションをコピー",
+      "saveVideo": "動画を保存",
+      "delete": "削除"
     }
   },
   "feedback": {

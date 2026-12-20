@@ -77,6 +77,17 @@ first sessions must build that feeling, not test it.
   counts, results or testimonials.
 - Guarded by `frontend/src/lib/onboardingCalm.test.js`.
 
+## Bootstrapping rule: come for the tool, stay for the network (honest flintstoning)
+The single-player tool (coach, rounds, struggles) brings people in; the network (squads, reactions,
+pros, shop) keeps them. Fill the empty network by hand, but never fake people.
+- House content is made by the Victory team and labelled as such (how-to videos, `backend/tutorials.py`,
+  "From the Victory team"). The founder posting as himself is fine; dummy accounts posing as users are not.
+- Bots and coaches never like, stamp, comment on or follow a creator's content. Every reaction a streamer or
+  pro sees is from a real person, so status and feedback stay worth something.
+- Win-back pushes lead with real people's activity since they were last here (`backend/reactivation.py`),
+  never invented activity. Social proof stays real numbers only (see the onboarding rule).
+- Every manual step should have a path to automation or to real users taking it over; drop it when they do.
+
 ## Stack
 - **Frontend:** React (CRA + CRACO), JavaScript `.jsx` (no TypeScript, no Next.js). Tailwind only.
   Deployed to **Vercel** at `app.victoryai.co.uk` (the old `victory-ai-alpha.vercel.app` redirects there).

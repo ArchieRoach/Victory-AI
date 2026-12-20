@@ -7,6 +7,7 @@ import { coachFor } from "@/lib/team";
 import { localOptions, progressLine, struggleLabel } from "@/lib/struggles";
 import { StrugglePicker } from "@/components/StrugglePicker";
 import { BottomNav } from "@/components/BottomNav";
+import { useTutorialCount } from "@/lib/tutorials";
 
 // Goal: rounds keep going after what the fighter finds hardest right now (visible progress).
 // Psychology: a question from your coach is a conversation, not a form; three answers built from
@@ -22,6 +23,7 @@ export default function CoachCheckinPage() {
   const [options, setOptions] = useState(() => localOptions(user?.onboarding_answers || {}));
   const [picked, setPicked] = useState(null);
   const [busy, setBusy] = useState(false);
+  const videos = useTutorialCount({ topic: picked?.id || null });
 
   useEffect(() => {
     axios.get(`${API}/struggles`).then((r) => { if (r.data?.options?.length) setOptions(r.data.options); }).catch(() => {});
@@ -64,6 +66,9 @@ export default function CoachCheckinPage() {
             <button type="button" onClick={() => navigate(`/train?work=${picked.id}`)} className="victory-btn-primary w-full" data-testid="checkin-train">
               {tx("ui.coachCheckin.train", "Start a round on it")}
             </button>
+            {videos.count > 0 && <button type="button" onClick={() => navigate(`/tutorials?topic=${picked.id}`)} className="w-full min-h-[44px] text-victory-text text-sm underline" data-testid="checkin-watch">
+              {tx("ui.coachCheckin.watch", "Watch how it’s done first")}
+            </button>}
             <button type="button" onClick={() => navigate("/home")} className="w-full min-h-[44px] text-victory-muted text-sm">
               {tx("ui.coachCheckin.later", "Later")}
             </button>

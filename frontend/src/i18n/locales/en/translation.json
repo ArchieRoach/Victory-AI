@@ -3082,7 +3082,8 @@
       "workPick": "Pick",
       "workLine": "Your coach calls combos built for this, every round.",
       "workQ": "What do you feel like you’re struggling with?",
-      "workOff": "No focus this time"
+      "workOff": "No focus this time",
+      "workWatch": "Watch how"
     },
     "trendingClipsPage": {
       "viral": "VIRAL",
@@ -3433,7 +3434,9 @@
       "compare": "Side by side with a pro",
       "compareLine": "Watch your round next to a pro’s.",
       "timer": "Just the round timer",
-      "timerLine": "Bells and rest for pads or the bag, with the camera on."
+      "timerLine": "Bells and rest for pads or the bag, with the camera on.",
+      "tutorials": "How-to videos",
+      "tutorialsLine": "Moves that are easier to see than explain."
     },
     "promoterHub": {
       "goLive": "Go live",
@@ -3461,7 +3464,9 @@
       "rotationalLine": "The turn behind every hook and cross. A 4-move circuit built for your kit and level.",
       "generate": "Generate my rotational program",
       "library": "Exercise library",
-      "libraryLine": "Every move, with how to do it and where it came from."
+      "libraryLine": "Every move, with how to do it and where it came from.",
+      "tutorials": "How-to videos",
+      "tutorialsLine": "Watch each move done properly before you start."
     },
     "pinnedBrand": {
       "makeTitle": "Make your logo and fight poster",
@@ -3903,7 +3908,32 @@
       "replyProgress": "Got it. Your rounds go after that from now on. {{progress}}",
       "reply": "Got it. Your rounds go after that from now on. Want to do one now?",
       "train": "Start a round on it",
-      "later": "Later"
+      "later": "Later",
+      "watch": "Watch how it’s done first"
+    },
+    "tutorials": {
+      "technique": "Technique",
+      "exercises": "Exercises",
+      "needVideo": "Add a video and a title",
+      "added": "Video added",
+      "addFailed": "Couldn’t add that video. Try again.",
+      "addTitle": "Add a how-to video",
+      "titlePh": "Title, e.g. The check hook",
+      "fixes": "What it helps with",
+      "cuePh": "Cue {{n}}, e.g. Pivot on your lead foot",
+      "uploading": "Uploading {{pct}}%",
+      "save": "Add video",
+      "copied": "Caption copied",
+      "title": "How-to videos",
+      "by": "From the Victory team",
+      "for": "For: {{struggle}}",
+      "empty": "New videos are on the way.",
+      "seconds": "{{n}} sec",
+      "draft": "Hidden",
+      "try": "Try it in a round",
+      "copyCaption": "Copy caption",
+      "saveVideo": "Save video",
+      "delete": "Delete"
     }
   },
   "lib": {
