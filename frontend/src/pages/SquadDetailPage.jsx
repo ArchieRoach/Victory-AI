@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { CrewFeed } from "@/components/progress/QuestCard";
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
@@ -12,6 +13,8 @@ export default function SquadDetailPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { squadId } = useParams();
+  const [params] = useSearchParams();
+  const moment = params.get("moment");
   const { user } = useAuth();
   const [squad,   setSquad]   = useState(null);
   const [loading, setLoading] = useState(true);
@@ -92,6 +95,10 @@ export default function SquadDetailPage() {
       </header>
 
       <main className="p-4 space-y-4">
+        {/* Opened from a "Sam set a new PB" push: the moment, ready for a one-tap stamp. */}
+        <section className="victory-card p-4" data-testid="squad-moments">
+          <CrewFeed squadId={squadId} defaultOpen={!!moment} focus={moment} autoStamp={params.get("stamp")} />
+        </section>
         {/* Invite code */}
         <div className="victory-card p-4 flex items-center gap-3">
           <div className="flex-1 min-w-0">

@@ -1999,7 +1999,31 @@
       "atTheseMomentsWe": "in diesen Momenten. Wir prüfen jeden, bevor Fans ihn sehen.",
       "live": "Live ✓",
       "waitingForApproval": "Wartet auf Freigabe",
-      "upload": "Hochladen"
+      "upload": "Hochladen",
+      "guides": "Guides: Merch, das sich verkauft, bessere Runden filmen",
+      "startWithPhoto": "Fang mit einem Foto an",
+      "reading": "Dein Foto wird gelesen…",
+      "filled": "Wir haben das anhand deines Fotos ausgefüllt. Prüf es und ändere, was du willst.",
+      "kind": "Was ist es?",
+      "priceHint": "Ähnliche Artikel sind hier für {{low}} bis {{high}} eingestellt (aus {{n}} echten Angeboten).",
+      "deliveryLabel": "Versand",
+      "kinds": {
+        "tshirt": "T-Shirt",
+        "hoodie": "Hoodie",
+        "shorts": "Shorts",
+        "hat": "Cap",
+        "gloves": "Handschuhe",
+        "wraps": "Bandagen",
+        "supplement": "Supplement",
+        "poster": "Poster oder Druck",
+        "other": "Sonstiges"
+      },
+      "deliveryPresets": {
+        "free": "Kostenloser Versand",
+        "large_letter": "Großbrief",
+        "small_parcel": "Kleines Paket",
+        "medium_parcel": "Mittleres Paket"
+      }
     },
     "legendCard": {
       "watchBreakdown": "Analyse ansehen"
@@ -2208,7 +2232,9 @@
       "matesHave": "Kumpels haben abgestimmt",
       "weighedIn": "",
       "moreForTheVerdict": " · noch {{verdict_in}} bis zum Urteil",
-      "verdictRevealed": " · Urteil enthüllt"
+      "verdictRevealed": " · Urteil enthüllt",
+      "sendLine": "Deine Zeile senden",
+      "tapToSend": "Tippe auf einen Stempel, um ihn zu senden."
     },
     "schoolLeaderboardPage": {
       "goBack": "Zurück"
@@ -2412,7 +2438,8 @@
       "showOffTheSquad": "Zeig deinen Squad",
       "couldnTAddThat": "Stempel konnte nicht hinzugefügt werden",
       "squadMoments": "Squad-Momente",
-      "nothingYetTrainAnd": "Noch nichts. Trainiere und es erscheint hier."
+      "nothingYetTrainAnd": "Noch nichts. Trainiere und es erscheint hier.",
+      "stampSent": "Stempel gesendet"
     },
     "sessionCard": {
       "logged": "erfasst"
@@ -2699,7 +2726,9 @@
       "total": "Gesamt",
       "buyerProtectionWeHold": "Käuferschutz: Wir halten dein Geld zurück, bis du bestätigst, dass es angekommen ist. Kommt es nicht an oder entspricht nicht der Beschreibung, bekommst du dein Geld zurück.",
       "pickASize": "Wähle eine Größe",
-      "openingCheckout": "Kasse wird geöffnet…"
+      "openingCheckout": "Kasse wird geöffnet…",
+      "wallets": "Mit einem Tipp bezahlen: Apple Pay, Google Pay oder eine gespeicherte Karte.",
+      "buyFor": "Für {{total}} kaufen"
     },
     "fantasySidecar": {
       "fantasyBoxing": "Fantasy-Boxen",
@@ -2762,7 +2791,8 @@
       "trainWith": "Trainiere mit",
       "yourAiTrainingPartner": "deinem KI-Trainingspartner. Eine Pro-Funktion.",
       "shop": "Shop",
-      "noMerchYet": "Noch kein Merch."
+      "noMerchYet": "Noch kein Merch.",
+      "founding": "Founding Fighter"
     },
     "comingUp": {
       "comingUp": "Demnächst",
@@ -3437,7 +3467,9 @@
       "watch": "Wer gerade live ist",
       "watchLine": "Fighter, die gerade streamen.",
       "brand": "Markenstudio",
-      "brandLine": "Dein Logo und deine Kampfplakate, bereit für Merch und dein Profil."
+      "brandLine": "Dein Logo und deine Kampfplakate, bereit für Merch und dein Profil.",
+      "guides": "Guides für Creator",
+      "guidesLine": "Bessere Runden filmen, mehr Merch verkaufen, richtig wachsen."
     },
     "scHub": {
       "sessions": "Live-Einheiten",
@@ -3573,7 +3605,8 @@
       "gone": "Dieser Kampf wird hier nicht mehr verkauft",
       "openApp": "Victory AI öffnen",
       "line": "Komm und sieh mir beim Kämpfen zu",
-      "train": "Sieh dir das Training von {{name}} auf Victory AI an"
+      "train": "Sieh dir das Training von {{name}} auf Victory AI an",
+      "merch": "Trag am Kampfabend ihre Farben"
     },
     "exercises": {
       "oneSide": "eine Seite nach der anderen",
@@ -3885,7 +3918,10 @@
       "doneTitle": "Runde eins, geschafft",
       "doneCalls": "{{n}} Kombis, jede gezielt auf: {{struggle}}.",
       "doneHow": "So läuft jede Runde. Du sagst {{coach}}, was schwer ist, und jede Runde geht genau das an. Filme deine Runden und {{coach}} bewertet sie auch, damit du siehst, wie es besser wird.",
-      "keepGoing": "Weiter geht's"
+      "keepGoing": "Weiter geht's",
+      "whySec": "Sehen heißt glauben. {{coach}} sagt die Kombis an, du schlägst sie. Dauert {{seconds}} Sekunden.",
+      "readyBagSec": "1 Runde Sandsackarbeit, {{seconds}} Sekunden.",
+      "readyShadowSec": "1 Runde Schattenboxen, {{seconds}} Sekunden."
     },
     "coachCheckin": {
       "ask": "Womit hast du gerade am meisten zu kämpfen?",
@@ -3918,6 +3954,48 @@
       "copyCaption": "Caption kopieren",
       "saveVideo": "Video speichern",
       "delete": "Löschen"
+    },
+    "askFounder": {
+      "asked": "Gesendet. Archie, der Victory gebaut hat, schaut es sich an und schickt dir sein Urteil.",
+      "line": "Willst du das Urteil eines echten Menschen? Archie, der Victory gebaut hat, schaut sich frühe Runden selbst an.",
+      "button": "Archie bitten, es anzusehen"
+    },
+    "gymSquads": {
+      "failed": "Das hat nicht geklappt. Versuch es nochmal.",
+      "title": "Squads bei {{gym}}",
+      "members": "{{n}} trainieren zusammen",
+      "join": "Beitreten",
+      "none": "Hier gibt es noch keine Squad. Starte eine, dann kann die nächste Person aus deinem Gym mit einem Tipp beitreten.",
+      "start": "Eine {{gym}}-Squad starten"
+    },
+    "merchStrip": {
+      "title": "Ihr Merch"
+    },
+    "creators": {
+      "filmTitle": "Filme eine Runde, die Leute sehen wollen",
+      "film1": "Stell dein Handy auf Brusthöhe, etwa 2 Meter entfernt, damit dein ganzer Körper im Bild ist.",
+      "film2": "Schau ins Licht. Ein Fenster oder eine Lampe vor dir, nie hinter dir.",
+      "film3": "Nimm eine Kombi und mach sie sauber. Eine scharfe Kombi schlägt eine Minute müder Schläge.",
+      "film4": "Poste sie direkt nach einer Bestleistung, solange der Erfolg frisch ist, mit einer Zeile dazu, woran du gearbeitet hast.",
+      "sellTitle": "Merch einstellen, das sich verkauft",
+      "sell1": "Fang mit einem klaren Foto vor schlichtem Hintergrund an. Die App füllt den Rest daraus aus.",
+      "sell2": "Sag im Titel, was es ist: „Reaper Hoodie, schwarz“. Käufer suchen nach Dingen, nicht nach Sprüchen.",
+      "sell3": "Setz den Preis nahe an ähnliche Artikel. Die App zeigt dir echte Preise, wenn es genug zum Vergleichen gibt.",
+      "sell4": "Versende innerhalb von 3 Tagen und tippe auf „Als versendet markiert“. Schnelle Verkäufer bekommen Stammkunden.",
+      "growTitle": "Wachse mit deinem Promoter",
+      "grow1": "Verbinde Instagram, damit dein Promoter sieht, welche Posts dir wirklich Follower bringen.",
+      "grow2": "Kampfwoche: Füg deinen Ticket-Link hinzu. Dein Merch erscheint daneben auf deiner Kampfseite.",
+      "grow3": "Antworte in der ersten Stunde auf Kommentare. Echte Antworten bringen Leute zu deinem nächsten Post zurück.",
+      "grow4": "Stempel die Runden deiner Squad. Wer Feedback gibt, bekommt am meisten zurück.",
+      "realTitle": "Bleib echt",
+      "real1": "Keine Fake-Accounts, gekauften Likes oder Bots. Jeder Stempel auf Victory kommt von einem echten Menschen, deshalb zählt er.",
+      "real2": "Poste nur Leute, die zugestimmt haben, in deinem Video zu sein.",
+      "real3": "Beschreibe Merch ehrlich. Der Käuferschutz erstattet alles, was nicht wie beschrieben ist.",
+      "real4": "Sei das Gym, in dem du selbst trainieren willst: ehrlich, ermutigend, kein Draufhauen.",
+      "title": "Guides für Fighter, die posten und verkaufen"
+    },
+    "publicProfile": {
+      "founding": "Founding Fighter"
     }
   },
   "feedback": {

@@ -17,6 +17,8 @@ import { comboWords } from "@/lib/comboCaller";
 //   struggling with?" with three answers from their onboarding. One 90-second round calls combos
 //   built for that answer, in the coach's natural voice. Nothing is filmed, so nothing is scored.
 const ROUND_SECONDS = 90;
+// A/B test "try_round_length" (backend/insights.py): 90 or 60 seconds, measured on trial starts.
+const LENGTHS = { 90: 90, 60: 60 };
 
 const Option = ({ icon: Icon, label, selected, onClick, testid }) => (
   <button type="button" onClick={onClick} data-testid={testid} aria-pressed={selected}
@@ -38,6 +40,10 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
   const coach = coachName || tx("ui.tryRound.yourCoach", "Your coach");
   const style = kit.bag && kit.gloves ? "bag" : "shadow";
 
+  const [seconds, setSeconds] = useState(ROUND_SECONDS);
+  useEffect(() => {
+    axios.get(`${API}/experiments`).then((r) => { const v = LENGTHS[r.data?.try_round_length]; if (v) setSeconds(v); }).catch(() => {});
+  }, []);
   useEffect(() => {
     axios.get(`${API}/struggles`).then((r) => { if (r.data?.options?.length) setOptions(r.data.options); }).catch(() => {});
   }, []);
@@ -55,7 +61,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
       <div className="space-y-5" data-testid="try-space">
         <div>
           <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.tryRound.title", "Want to try a round right now?")}</h1>
-          <p className="text-victory-muted text-sm">{tx("ui.tryRound.why", "Seeing is believing. {{coach}} calls the combos, you throw them. It takes 90 seconds.", { coach })}</p>
+          <p className="text-victory-muted text-sm">{tx("ui.tryRound.whySec", "Seeing is believing. {{coach}} calls the combos, you throw them. It takes {{seconds}} seconds.", { coach, seconds })}</p>
         </div>
         <h2 className="text-victory-text font-heading font-bold">{tx("ui.tryRound.spaceQ", "Are you somewhere private with room to move?")}</h2>
         <div className="space-y-3 stagger-rows">
@@ -107,7 +113,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
         <div className="victory-card p-4 space-y-2">
           <p className="text-victory-text font-heading font-bold">{struggleLabel(struggle)}</p>
           <p className="text-victory-muted text-sm">
-            {style === "bag" ? tx("ui.tryRound.readyBag", "1 round of bag work, 90 seconds.") : tx("ui.tryRound.readyShadow", "1 round of shadowboxing, 90 seconds.")}
+            {style === "bag" ? tx("ui.tryRound.readyBagSec", "1 round of bag work, {{seconds}} seconds.", { seconds }) : tx("ui.tryRound.readyShadowSec", "1 round of shadowboxing, {{seconds}} seconds.", { seconds })}
           </p>
           <p className="text-victory-muted text-sm">{tx("ui.tryRound.readyCombos", "Combos you’ll hear, like:")}</p>
           <ul className="space-y-1">
@@ -132,7 +138,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
 
   if (step === "round") {
     return (
-      <FocusRound struggle={struggle} stance={stance} seconds={ROUND_SECONDS}
+      <FocusRound struggle={struggle} stance={stance} seconds={seconds}
         onDone={(r) => { setResult(r); setStep("done"); }}
         onQuit={() => { setResult({ calls: 0, stopped: true }); setStep("done"); }} />
     );

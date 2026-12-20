@@ -106,6 +106,7 @@ export default function AdminGrowthPage() {
       <header className="sticky top-0 material-header z-10 px-4 py-3 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label="Back" className="w-10 h-10 flex items-center justify-center text-victory-muted"><ArrowLeft className="w-5 h-5" /></button>
         <h1 className="font-heading font-extrabold text-victory-text">Growth: links, creators and posts</h1>
+        <button type="button" onClick={() => navigate("/admin/network")} className="ml-auto text-victory-lime text-sm font-semibold min-h-[40px] px-2" data-testid="to-network">Network →</button>
       </header>
       <main className="px-4 max-w-6xl mx-auto space-y-6 pt-4">
         {error && <p className="victory-card p-4 text-victory-text">{error}</p>}

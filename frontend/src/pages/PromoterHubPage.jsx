@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Radio, Tv, Store, Wallet, BadgeCheck, Share2, Palette } from "lucide-react";
+import { Radio, Tv, Store, Wallet, BadgeCheck, Share2, Palette, BookOpen } from "lucide-react";
 import { useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
@@ -44,6 +44,9 @@ export default function PromoterHubPage() {
             line={tx("ui.promoterHub.becomeProLine", "Pros get a Fighter Card and their own merch shop.")} />
         )}
         <p className="section-label pt-2">{tx("ui.promoterHub.more", "More")}</p>
+        <CoachOption icon={BookOpen} tone="teal" testId="promoter-guides" onClick={() => navigate("/creators")}
+          title={tx("ui.promoterHub.guides", "Guides for creators")}
+          line={tx("ui.promoterHub.guidesLine", "Film better rounds, sell more merch, grow the right way.")} />
         <CoachOption icon={Wallet} tone="orange" testId="promoter-earnings" onClick={() => navigate("/dashboard")}
           title={tx("ui.promoterHub.earnings", "Your earnings")}
           line={tx("ui.promoterHub.earningsLine", "Gifts from your lives and your shop sales, in one place.")} />

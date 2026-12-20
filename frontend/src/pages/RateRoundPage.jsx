@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { API } from "@/App";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import { STAMPS } from "@/lib/stamps";
 import { analytics } from "@/lib/analytics";
 import { tx } from "@/i18n/tx";
 import { enterTo } from "@/lib/enterTo";
+import { MerchStrip } from "@/components/pro/MerchStrip";
 
 export default function RateRoundPage() {
   const { highlightId } = useParams();
@@ -20,6 +21,8 @@ export default function RateRoundPage() {
   const [sending,  setSending]  = useState(false);
   const [done,     setDone]     = useState(false);
   const [missing,  setMissing]  = useState(false);
+  const [params]  = useSearchParams();
+  const autoDone  = useRef(false);
 
   useEffect(() => {
     Promise.all([
@@ -32,19 +35,29 @@ export default function RateRoundPage() {
     }).catch(() => setMissing(true));
   }, [highlightId]);
 
-  const submit = async () => {
-    if (!picked) return;
+  // One tap: tapping a stamp sends it. The optional line can follow and updates the same verdict.
+  const submit = async (stamp = picked) => {
+    if (!stamp) return;
+    setPicked(stamp);
     setSending(true);
     try {
-      const res = await axios.post(`${API}/highlights/${highlightId}/stamps`, { stamp: picked, comment });
+      const res = await axios.post(`${API}/highlights/${highlightId}/stamps`, { stamp, comment });
       setSummary((s) => ({ ...s, ...res.data }));
       setDone(true);
-      analytics.capture("round_stamped", { stamp: picked, with_comment: !!comment.trim() });
+      analytics.capture("round_stamped", { stamp, with_comment: !!comment.trim() });
     } catch (err) {
       toast.error(err?.response?.data?.detail || tx("ui.rateRoundPage.couldnTSendYour", "Couldn't send your verdict"));
     }
     setSending(false);
   };
+
+  // A quick-reply button on the push ("Clean") lands here with ?stamp=clean and sends it straight away.
+  useEffect(() => {
+    const k = params.get("stamp");
+    if (!hl || done || autoDone.current || !STAMPS.some((x) => x.key === k)) return;
+    autoDone.current = true;
+    submit(k);
+  }, [hl, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="min-h-screen bg-victory-bg pb-nav">
@@ -90,7 +103,8 @@ export default function RateRoundPage() {
                     key={key}
                     role="radio"
                     aria-checked={active}
-                    onClick={() => setPicked(key)}
+                    onClick={() => submit(key)}
+                    disabled={sending}
                     className={`min-h-[52px] rounded-xl border flex items-center justify-center gap-2 font-heading font-bold text-sm transition-colors ${
                       active ? "bg-victory-card-highlight border-victory-lime text-victory-lime" : "bg-victory-card border-victory-border text-victory-text"
                     }`}
@@ -107,12 +121,15 @@ export default function RateRoundPage() {
               maxLength={80}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              onKeyDown={enterTo(submit, !picked || sending)} enterKeyHint="send"
+              onKeyDown={enterTo(() => submit(), !picked || sending)} enterKeyHint="send"
             />
 
-            <button onClick={submit} disabled={!picked || sending} className="victory-btn-primary disabled:opacity-50 flex items-center justify-center gap-2">
-              {done ? <><Check className="w-5 h-5" /> {tx("ui.rateRoundPage.updateVerdict", "Update verdict")}</> : sending ? tx("ui.rateRoundPage.sending", "Sending…") : tx("ui.rateRoundPage.sendVerdict", "Send verdict")}
-            </button>
+            {done && comment.trim() && (
+              <button onClick={() => submit()} disabled={sending} className="victory-btn-secondary disabled:opacity-50 flex items-center justify-center gap-2">
+                <Check className="w-5 h-5" /> {sending ? tx("ui.rateRoundPage.sending", "Sending…") : tx("ui.rateRoundPage.sendLine", "Send your line")}
+              </button>
+            )}
+            {!done && <p className="text-victory-muted text-xs text-center">{tx("ui.rateRoundPage.tapToSend", "Tap a stamp to send it.")}</p>}
 
             {done && summary && (
               <p className="text-victory-muted text-sm text-center animate-fade-in">
@@ -120,6 +137,7 @@ export default function RateRoundPage() {
                 {summary.verdict_in > 0 ? tx("ui.rateRoundPage.moreForTheVerdict", " · {{verdict_in}} more for the verdict", { verdict_in: summary.verdict_in }) : tx("ui.rateRoundPage.verdictRevealed", " · verdict revealed")}
               </p>
             )}
+            {done && <MerchStrip sellerId={hl.streamer_id} />}
           </>
         )}
       </main>

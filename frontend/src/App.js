@@ -49,6 +49,8 @@ const FightStoryPage = lazyPage(() => import("@/pages/FightStoryPage"));
 const CheckinPage = lazyPage(() => import("@/pages/CheckinPage"));
 const CoachCheckinPage = lazyPage(() => import("@/pages/CoachCheckinPage"));
 const TutorialsPage = lazyPage(() => import("@/pages/TutorialsPage"));
+const AdminNetworkPage = lazyPage(() => import("@/pages/AdminNetworkPage"));
+const CreatorGuidesPage = lazyPage(() => import("@/pages/CreatorGuidesPage"));
 const SeasonWrappedPage = lazyPage(() => import("@/pages/SeasonWrappedPage"));
 const GymPosterPage = lazyPage(() => import("@/pages/GymPosterPage"));
 const RunClubPage = lazyPage(() => import("@/pages/RunClubPage"));
@@ -638,6 +640,8 @@ const AppRouter = () => {
         <Route path="/fantasy/admin" element={<ProtectedRoute><FantasyAdminPage /></ProtectedRoute>} />
         <Route path="/admin/waitlist" element={<ProtectedRoute><AdminWaitlistPage /></ProtectedRoute>} />
         <Route path="/admin/growth" element={<ProtectedRoute><AdminGrowthPage /></ProtectedRoute>} />
+        <Route path="/admin/network" element={<ProtectedRoute><AdminNetworkPage /></ProtectedRoute>} />
+        <Route path="/creators" element={<ProtectedRoute><CreatorGuidesPage /></ProtectedRoute>} />
         {/* "/admin" on its own opens the growth dashboard instead of a 404. */}
         <Route path="/admin" element={<Navigate to="/admin/growth" replace />} />
         <Route path="/fantasy/partners" element={<FantasyPartnersPage />} />

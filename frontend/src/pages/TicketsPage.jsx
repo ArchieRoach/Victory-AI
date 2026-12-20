@@ -5,6 +5,7 @@ import { tx } from "@/i18n/tx";
 import { analytics } from "@/lib/analytics";
 import { NextFightCard } from "@/components/NextFightCard";
 import { Ticket } from "lucide-react";
+import { MerchStrip } from "@/components/pro/MerchStrip";
 
 // The public fight page a fighter shares (and the poster's QR code opens). No sign-in needed:
 // a fan who scanned a poster should reach the ticket button in one step.
@@ -42,6 +43,7 @@ export default function TicketsPage() {
               </div>
             </div>
             <NextFightCard userId={page.user_id} fight={page.fight} fighterName={page.fighter} />
+            <MerchStrip sellerId={page.user_id} items={page.merch || []} title={tx("ui.ticketsPage.merch", "Wear their colours on fight night")} />
             <button type="button" onClick={() => navigate(`/profile/${encodeURIComponent(page.user_id)}`)} className="victory-btn-ghost w-full">
               {tx("ui.ticketsPage.train", "See {{name}}'s training on Victory AI", { name: page.fighter })}
             </button>

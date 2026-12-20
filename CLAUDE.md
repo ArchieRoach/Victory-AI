@@ -60,7 +60,8 @@ first sessions must build that feeling, not test it.
 - Seeing is believing: just before the paywall, "Try a round" (`components/TryRound.jsx`) asks if they have
   private space and what kit they have (bag/gloves, or shadowbox), then "What do you feel like you're
   struggling with?" (three answers + "Something else", `lib/struggles.js`), and runs one 90-second round of
-  combos built for that answer. "Not right now" always skips straight on; nothing is filmed or scored.
+  combos built for that answer (90 or 60 seconds: A/B test `try_round_length`). "Not right now" always skips
+  straight on; nothing is filmed or scored.
 - The first session is one clear thing: one round with your partner. Features unlock one at a
   time after real sessions (`FEATURE_UNLOCKS` in `backend/gamification.py`, `lib/unlocks.js`),
   each with one plain line explaining it. Newcomers get a short results screen, with the rest
@@ -86,7 +87,11 @@ pros, shop) keeps them. Fill the empty network by hand, but never fake people.
   pro sees is from a real person, so status and feedback stay worth something.
 - Win-back pushes lead with real people's activity since they were last here (`backend/reactivation.py`),
   never invented activity. Social proof stays real numbers only (see the onboarding rule).
+- Founder feedback is opt-in and adults only: a fighter asks for it on an early round (`ask-founder`), the founder
+  stamps it as himself from `/admin/network`. Founding Fighters (max 25) are hand-picked, badge only.
 - Every manual step should have a path to automation or to real users taking it over; drop it when they do.
+- Measure before you guess: `/admin/network` compares first-week habits of people who stayed vs left
+  (`backend/insights.py`); prove a lever with an A/B test (`EXPERIMENTS`), one change at a time, 100+ per version.
 
 ## Stack
 - **Frontend:** React (CRA + CRACO), JavaScript `.jsx` (no TypeScript, no Next.js). Tailwind only.

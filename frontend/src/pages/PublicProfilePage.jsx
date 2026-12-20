@@ -10,6 +10,7 @@ import {
   ArrowLeft, Trophy, Swords, Building2,
   Clapperboard, CalendarDays, Radio, Play, Clock, X, Share2, Flame, Users,
   MoreVertical, Flag, Ban,
+  Star,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
@@ -720,6 +721,11 @@ export default function PublicProfilePage() {
             <div className="flex-1 min-w-0">
               <h2 className="font-heading font-bold text-xl text-victory-text truncate">{displayName}</h2>
               <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                {profile.founding_fighter && (
+                  <span className="text-xs text-victory-lime bg-victory-card px-2 py-0.5 rounded-md flex items-center gap-1" data-testid="founding-badge">
+                    <Star className="w-3 h-3" aria-hidden="true" /> {tx("ui.publicProfile.founding", "Founding Fighter")}
+                  </span>
+                )}
                 {profile.stance && (
                   <span className="text-xs text-victory-muted bg-victory-card px-2 py-0.5 rounded-md capitalize">{profile.stance}</span>
                 )}
