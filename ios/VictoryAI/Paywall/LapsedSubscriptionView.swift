@@ -64,7 +64,7 @@ struct LapsedSubscriptionView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
-                        .background(Color(hex: "#E8FF47"))
+                        .background(Color(hex: "#FFCD00"))
                         .cornerRadius(14)
                     }
                     .disabled(isValidating)
@@ -75,7 +75,7 @@ struct LapsedSubscriptionView: View {
                         } label: {
                             Text("See plans")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundColor(Color(hex: "#E8FF47"))
+                                .foregroundColor(Color(hex: "#FFCD00"))
                         }
                     }
 

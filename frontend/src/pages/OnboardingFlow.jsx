@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { whyWeAsk } from "@/lib/onboardingWhy";
-import { previousStep, cleanFighterName } from "@/lib/onboardingBack";
+import { previousStep } from "@/lib/onboardingBack";
 import { GOALS } from "@/lib/goals";
-import { labelLines, planLines, destinationOf, destinationLabel } from "@/lib/onboardingPitch";
-import { sayCombo } from "@/lib/comboCaller";
-import { unlockSpeech } from "@/lib/speech";
+import { labelLines, planLines, destinationOf, destinationLabel, PAYOFF_IDS } from "@/lib/onboardingPitch";
+import { sayCombo, comboSpeech } from "@/lib/comboCaller";
+import { unlockSpeech, primeVoice } from "@/lib/speech";
 import { appEvent, whoSentMe } from "@/lib/growthEvents";
 import { withCue } from "@/lib/verbalCues";
 
@@ -89,7 +89,7 @@ const RoundClip = () => {
       <video src="/media/onboarding-round.mp4" poster="/media/onboarding-round.jpg"
         muted loop playsInline autoPlay={!still} controls={still} preload="metadata"
         aria-label={tx("ui.onboardingFlow.roundClipAria", "A fighter on the bag while the app calls out combos")}
-        className="mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl object-cover bg-victory-card" />
+        className="mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl object-cover bg-victory-card grayscale" />
       <figcaption className="text-victory-muted text-xs text-center">{tx("ui.onboardingFlow.roundClipCaption", "Filmed by our founder on a normal training day")}</figcaption>
     </figure>
   );
@@ -104,6 +104,8 @@ const RoundClip = () => {
 export const AffirmationPhase = ({ stats, onNext }) => {
   const { t } = useTranslation();
   const [heard, setHeard] = useState(false);
+  // The coach's natural voice, fetched now so the tap plays it straight away (no robot voice).
+  useEffect(() => { primeVoice([comboSpeech("1-2-slip")]); }, []);
   const hear = () => {
     unlockSpeech();
     sayCombo("1-2-slip");
@@ -137,6 +139,12 @@ export const AffirmationPhase = ({ stats, onNext }) => {
         </div>
       )}
 
+      {/* Intent statement (Tom Hopkins): say how this will go and that it may not be for everyone.
+          People relax when they know the road, and an honest "it may not be for you" earns trust. */}
+      <div className="victory-card p-4 space-y-1" data-testid="intent-statement">
+        <p className="text-victory-text text-sm font-heading font-bold">{tx("ui.onboardingFlow.intentTitle", "Here’s how this works")}</p>
+        <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.intentLine", "Four quick questions, then we build your plan. If it’s right for you, you start with 14 days free. If it isn’t, no hard feelings.")}</p>
+      </div>
       <button onClick={onNext} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="affirmation-next">
         {tx("ui.onboardingFlow.promiseCta", "Let’s get you there")}
       </button>
@@ -145,24 +153,20 @@ export const AffirmationPhase = ({ stats, onNext }) => {
 };
 
 // PHASE 2: WHY HOOK
-const OTHER_FIGHTER = "__other";
-
 const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
   const { t } = useTranslation();
-  const [typing, setTyping] = useState(false);
-  const [otherName, setOtherName] = useState("");
 
   // C: clarify why they're here first; O: then what's held them back.
   const questions = [
     {
       id: "primary_goal",
-      get question() { return tx("ui.onboardingFlow.whoBecome", "Who do you want to become?"); },
-      get subtitle() { return tx("ui.onboardingFlow.pickTheOneThat", "Pick the one that matters most right now."); },
+      get question() { return tx("ui.onboardingFlow.whatBringsToday", "What brings you here today?"); },
+      get subtitle() { return tx("ui.onboardingFlow.pickWhoBecome", "Pick who you want to become."); },
       options: GOALS.map((g, i) => ({ value: g, label: destinationLabel(g), icon: GOAL_ICONS[i] })),
     },
     {
       id: "biggest_frustration",
-      get question() { return tx("ui.onboardingFlow.whatSHeldYou", "What's held you back so far?"); },
+      get question() { return tx("ui.onboardingFlow.inTheWay", "What’s been getting in the way?"); },
       subtitle: t("onboarding.biggest_frustration.subtitle"),
       options: [
         { value: "no_feedback", label: t("onboarding.biggest_frustration.no_feedback"), icon: HelpCircle },
@@ -170,6 +174,17 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         { value: "defense_weak", label: t("onboarding.biggest_frustration.defense_weak"), icon: Shield },
         { value: "no_power", label: t("onboarding.biggest_frustration.no_power"), icon: Dumbbell },
         { value: "footwork", label: t("onboarding.biggest_frustration.footwork"), icon: Footprints },
+      ],
+    },
+    // SPIN implication: grow the challenge into a reason to act, in their own words.
+    {
+      id: "what_it_led_to",
+      get question() { return tx("ui.onboardingFlow.ledToQ", "And what has that led to so far?"); },
+      options: [
+        { value: "stuck", get label() { return tx("ui.onboardingFlow.ledToStuck", "I’ve stayed stuck at the same level"); }, icon: Repeat },
+        { value: "stopped", get label() { return tx("ui.onboardingFlow.ledToStopped", "I’ve lost motivation and stopped"); }, icon: CalendarDays },
+        { value: "caught", get label() { return tx("ui.onboardingFlow.ledToCaught", "I get caught too much in sparring"); }, icon: Shield },
+        { value: "no_progress", get label() { return tx("ui.onboardingFlow.ledToNoProgress", "I train hard but can’t see progress"); }, icon: TrendingUp },
       ],
     },
     {
@@ -183,40 +198,14 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         { value: "3_plus_years", label: t("onboarding.experience_level.3_plus_years"), icon: Trophy },
       ],
     },
-    // Hick's law: every extra option slows the choice. Six of the most-picked names plus
-    // "Someone else" keeps it one glance; anyone else can still be typed.
-    {
-      id: "favorite_fighter",
-      question: t("onboarding.favorite_fighter.question"),
-      subtitle: t("onboarding.favorite_fighter.subtitle"),
-      options: [
-        { value: "Muhammad Ali", get label() { return tx("ui.onboardingFlow.muhammadAli", "Muhammad Ali"); } },
-        { value: "Mike Tyson", get label() { return tx("ui.onboardingFlow.mikeTyson", "Mike Tyson"); } },
-        { value: "Floyd Mayweather", get label() { return tx("ui.onboardingFlow.floydMayweather", "Floyd Mayweather"); } },
-        { value: "Terence Crawford", get label() { return tx("ui.onboardingFlow.terenceCrawford", "Terence Crawford"); } },
-        { value: "Usyk", get label() { return tx("ui.onboardingFlow.usyk", "Usyk"); } },
-        { value: "Canelo Alvarez", get label() { return tx("ui.onboardingFlow.caneloAlvarez", "Canelo Alvarez"); } },
-        { value: OTHER_FIGHTER, label: t("onboarding.favorite_fighter.other", "Someone else") },
-      ],
-    },
   ];
 
   const q = questions[currentQuestion];
   if (!q) return null;
-  const showTyping = typing && q.id === "favorite_fighter";
 
   const questionsLeft = questions.length - currentQuestion;
 
-  const pick = (option) => {
-    if (option.value === OTHER_FIGHTER) { setTyping(true); return; }
-    onAnswer(q.id, option.value);
-  };
-  const submitOther = (e) => {
-    e.preventDefault();
-    const name = cleanFighterName(otherName);
-    if (!name) return toast.error(t("onboarding.favorite_fighter.otherInvalid", "Type a boxer's name, like Naseem Hamed."));
-    onAnswer(q.id, name);
-  };
+  const pick = (option) => onAnswer(q.id, option.value);
 
   return (
     <div>
@@ -231,24 +220,6 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         <WhyLine text={whyWeAsk(q.id, answers)} />
       </div>
 
-      {showTyping ? (
-        <form onSubmit={submitOther} className="space-y-3" data-testid="other-fighter">
-          <input
-            autoFocus
-            value={otherName}
-            onChange={(e) => setOtherName(e.target.value)}
-            maxLength={40}
-            placeholder={t("onboarding.favorite_fighter.otherPlaceholder", "Boxer's name")}
-            className="w-full p-4 rounded-lg border bg-victory-card-highlight border-victory-border text-victory-text placeholder:text-victory-muted focus:outline-none focus:border-victory-lime"
-          />
-          <button type="submit" disabled={submitting} className="victory-btn-primary w-full disabled:opacity-50">
-            {t("common.continue", "Continue")}
-          </button>
-          <button type="button" onClick={() => setTyping(false)} className="text-victory-muted text-sm w-full touch-target">
-            {t("onboarding.favorite_fighter.backToList", "Pick from the list instead")}
-          </button>
-        </form>
-      ) : (
       <div className="space-y-3 stagger-rows">
         {q.options.map((option) => (
           <button
@@ -263,7 +234,6 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
           </button>
         ))}
       </div>
-      )}
 
       {submitting && (
         <div className="flex items-center justify-center gap-2 mt-4 text-victory-muted text-sm animate-fade-in">
@@ -280,82 +250,52 @@ function WhyLine({ text }) {
   return <p className="text-victory-muted text-xs mt-2 flex items-start gap-1.5" data-testid="why-we-ask"><span aria-hidden="true" className="text-victory-lime">•</span>{text}</p>;
 }
 
-// PHASE 3: PERSONALIZED AFFIRMATION
-const PersonalizedAffirmation = ({ answers, onNext, onEdit }) => {
-  const { t } = useTranslation();
-
-  // Goal: the fighter finishes onboarding feeling capable, and believes what we say.
-  // Psychology: competence (Self-Determination Theory) and the labelling effect: reflect back
-  //   something smart they actually did (named their weak spot, picked a role model) rather
-  //   than promising results. Honest expectations beat hype for trust.
-  // Design: three short cards built only from their own answers.
-  const getAffirmation = () => {
-    const frustration = answers.biggest_frustration;
-    const fighter = answers.favorite_fighter;
-
-    const weakSpot = {
-      no_feedback: "real feedback",
-      bad_habits: "bad habits",
-      defense_weak: "defence",
-      no_power: "power",
-      footwork: "footwork",
-    };
-
-    // What each fighter is known for, so the pick reads as boxing knowledge, not trivia.
-    const fighterSkill = {
-      "Muhammad Ali": "his jab and footwork",
-      "Mike Tyson": "head movement before every attack",
-      "Floyd Mayweather": "defence: making people miss",
-      "Terence Crawford": "switching stance mid-fight",
-      "Usyk": "footwork and angles",
-      "Canelo Alvarez": "counter-punching and body work",
-      "Manny Pacquiao": "hand speed and angles",
-      "Artur Beterbiev": "pressure and heavy shots",
-      "Dmitry Bivol": "his jab and ring IQ",
-      "Roberto Duran": "fighting on the inside",
-    };
-
-    const level = answers.experience_level;
-    const start = level === "complete_beginner"
-      ? "Starting from zero is fine. Your first rounds are short and simple, and new tools unlock as you train."
-      : "You already know your way around a round, so your partner will skip the basics you don't need.";
-
-    const skill = fighterSkill[fighter];
-    return {
-      main: weakSpot[frustration]
-        ? `You named your weak spot: ${weakSpot[frustration]}. Knowing exactly what to fix is how good boxers train.`
-        : "Your partner will focus on exactly what you need.",
-      fighter: skill
-        ? `${fighter} was famous for ${skill}. Your partner will point it out when you do it too.`
-        : "Your partner will point out what you do well, not just what to fix.",
-      honesty: start,
-    };
-  };
-
-  const aff = getAffirmation();
+// PHASE 3: SAY IT BACK, THEN THE NEED-PAYOFF QUESTION
+// Goal: they hear their own situation back and name, in their own words, why fixing it matters.
+// Psychology: need acknowledgement ("Let me see if I understand…", Tom Hopkins) shows we listened;
+//   SPIN need-payoff questions get the buyer to state the benefit, so they sell themselves and
+//   nothing is pushed on them. Taking the blame off them lowers resistance. No promised results.
+// Design: their reflection as a question, "that's not on you", one honest line about their level,
+//   then "If that changed, what would it mean for you?" Tapping an answer is their yes.
+const PayoffIcon = { confident: Shield, progress: TrendingUp, ready: Swords, enjoy: Smile };
+const PersonalizedAffirmation = ({ answers, onPayoff, onEdit }) => {
   const label = labelLines(answers);
-
+  const start = answers.experience_level === "complete_beginner"
+    ? tx("ui.onboardingFlow.startBeginner", "Starting from zero is fine. Your first rounds are short and simple, and new tools unlock as you train.")
+    : tx("ui.onboardingFlow.startExperienced", "You already know your way around a round, so your coach skips the basics you don’t need.");
+  const options = {
+    confident: tx("ui.onboardingFlow.payoffConfident", "I’d feel confident every time I train"),
+    progress: tx("ui.onboardingFlow.payoffProgress", "I’d see real progress every week"),
+    ready: tx("ui.onboardingFlow.payoffReady", "I’d be ready to spar or fight"),
+    enjoy: tx("ui.onboardingFlow.payoffEnjoy", "I’d actually enjoy training again"),
+  };
   return (
     <div className="space-y-5">
-      {/* L: say it back as a question (NEPQ verbal cue first), O: it's not their fault. */}
       <div className="victory-card p-4 space-y-2 border-victory-border" data-testid="label-reflect">
         <p className="text-victory-text text-lg font-heading font-bold leading-snug">
           {withCue(label.reflect, `label:${answers.primary_goal}`)}
         </p>
-      </div>
-      <div className="victory-card p-4">
-        <p className="text-victory-text text-sm">{label.notYourFault}</p>
+        <button type="button" onClick={onEdit} className="text-victory-muted text-xs underline min-h-[44px]" data-testid="label-not-quite">
+          {tx("ui.onboardingFlow.notQuiteChange", "Not quite? Change my answers")}
+        </button>
       </div>
       <div className="victory-card p-4 space-y-2">
-        <p className="text-victory-text text-sm">{aff.fighter}</p>
-        <p className="text-victory-muted text-sm">{aff.honesty}</p>
+        <p className="text-victory-text text-sm">{label.notYourFault}</p>
+        <p className="text-victory-muted text-sm">{start}</p>
       </div>
-
-      <div className="grid grid-cols-2 gap-2">
-        <button onClick={onEdit} className="victory-btn-ghost min-h-[48px]" data-testid="label-not-quite">{tx("ui.onboardingFlow.notQuite", "Not quite")}</button>
-        <button onClick={onNext} className="victory-btn-primary min-h-[48px] flex items-center justify-center gap-1" data-testid="affirmation-continue">
-          {tx("ui.onboardingFlow.thatSMe", "That's me")}
-        </button>
+      <div>
+        <h2 className="text-xl font-heading font-extrabold text-victory-text mb-3">
+          {tx("ui.onboardingFlow.payoffQ", "If that changed, what would it mean for you?")}
+        </h2>
+        <div className="space-y-3 stagger-rows">
+          {PAYOFF_IDS.map((id) => (
+            <button key={id} type="button" onClick={() => onPayoff(id)} data-testid={`payoff-${id}`}
+              className="w-full p-4 rounded-lg border bg-victory-card border-victory-border text-left flex items-center gap-4 touch-target transition-all hover:border-victory-lime active:scale-[0.98]">
+              <OptionIcon icon={PayoffIcon[id]} />
+              <span className="text-victory-text font-medium">{options[id]}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -712,6 +652,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
         {/* Investment (the honest side of sunk cost): name the real work they've put in, so the
             plan reads as theirs. A true count of their answers, never padded. */}
         <h1 className="text-2xl font-heading font-extrabold text-victory-text leading-tight">{plan.headline}</h1>
+        {plan.promise && <p className="text-victory-text text-sm mt-2" data-testid="plan-promise">{plan.promise}</p>}
         {answerCount > 0 && (
           <p className="text-victory-muted text-sm mt-1" data-testid="answer-count">
             {tx("ui.onboardingFlow.builtFromAnswers", "Built from your {{n}} answers", { n: answerCount })}
@@ -991,7 +932,14 @@ export default function OnboardingFlow() {
         )}
 
         {phase === "personalized" && (
-          <PersonalizedAffirmation answers={answers} onNext={() => setPhase("partner")}
+          <PersonalizedAffirmation answers={answers}
+            onPayoff={(id) => {
+              const next = { ...answers, what_it_would_mean: id };
+              setAnswers(next);
+              // Saved with the other answers, so the plan and the paywall can say it back.
+              axios.post(`${API}/onboarding/submit`, next, { withCredentials: true }).catch(() => {});
+              setPhase("partner");
+            }}
             onEdit={() => { setCurrentQuestion(0); setPhase("why_hook"); }} />
         )}
 

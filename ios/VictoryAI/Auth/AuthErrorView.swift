@@ -23,7 +23,7 @@ struct AuthErrorView: View {
                     .font(.headline)
                     .foregroundColor(Color(hex: "#12121A"))
                     .frame(width: 160, height: 48)
-                    .background(Color(hex: "#E8FF47"))
+                    .background(Color(hex: "#FFCD00"))
                     .cornerRadius(12)
             }
         }

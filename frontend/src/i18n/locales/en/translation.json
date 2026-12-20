@@ -1026,7 +1026,8 @@
       "enabling": "Enabling…",
       "enableNotifications": "Enable notifications",
       "notNow": "Not now",
-      "dismiss": "Dismiss"
+      "dismiss": "Dismiss",
+      "nudgeLine": "Your coach nudges you on training days, and you hear when your squad reacts to your rounds."
     },
     "radarChart": {
       "thisSession": "This session",
@@ -2396,7 +2397,25 @@
       "whoSentOpen": "Did someone send you? Add their code",
       "whoSentFailed": "That code didn’t save. You can carry on without it.",
       "whoSentPlaceholder": "Their code, e.g. kaistorm",
-      "whoSentSave": "Add"
+      "whoSentSave": "Add",
+      "intentTitle": "Here’s how this works",
+      "intentLine": "Four quick questions, then we build your plan. If it’s right for you, you start with 14 days free. If it isn’t, no hard feelings.",
+      "whatBringsToday": "What brings you here today?",
+      "pickWhoBecome": "Pick who you want to become.",
+      "inTheWay": "What’s been getting in the way?",
+      "ledToQ": "And what has that led to so far?",
+      "ledToStuck": "I’ve stayed stuck at the same level",
+      "ledToStopped": "I’ve lost motivation and stopped",
+      "ledToCaught": "I get caught too much in sparring",
+      "ledToNoProgress": "I train hard but can’t see progress",
+      "startBeginner": "Starting from zero is fine. Your first rounds are short and simple, and new tools unlock as you train.",
+      "startExperienced": "You already know your way around a round, so your coach skips the basics you don’t need.",
+      "payoffConfident": "I’d feel confident every time I train",
+      "payoffProgress": "I’d see real progress every week",
+      "payoffReady": "I’d be ready to spar or fight",
+      "payoffEnjoy": "I’d actually enjoy training again",
+      "notQuiteChange": "Not quite? Change my answers",
+      "payoffQ": "If that changed, what would it mean for you?"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",
@@ -2456,7 +2475,30 @@
       "becomeReadyDays": "{{name}} has your {{days}}-day plan to make you {{destination}}",
       "becomeReady": "{{name}} has your plan to make you {{destination}}",
       "account": "Your account",
-      "billedMonthly": "billed monthly"
+      "billedMonthly": "billed monthly",
+      "yearTotal": "Total investment {{total}} a year",
+      "benefitWatch": "{{coach}} watches your {{focus}} every round and gives you the one thing to fix next",
+      "benefitSee": "You see what got better after every round, so you always know where you stand",
+      "benefitDrills": "A drill plan built around your weak spots, ready every day",
+      "benefitRemember": "A coach who remembers every round you’ve done together",
+      "cInvestQ": "Is there an initial investment?",
+      "cInvestA": "No. Your first 14 days are free. Nothing is taken until day 15, and only if you stay.",
+      "cFitQ": "What if it’s not for me?",
+      "cFitA": "Cancel any time before day 15 and you pay nothing. No questions asked.",
+      "cWorksQ": "How will I know it’s working?",
+      "cWorksA": "Your coach checks 16 techniques every round on video and shows you the scores, so you can see exactly where you stand.",
+      "cSafeQ": "Is my payment safe?",
+      "cSafeA": "In the iPhone app, Apple handles it. On the web, Stripe does. We never see your card details.",
+      "cWhyQ": "Why not just train on my own?",
+      "cWhyA": "On your own, nobody calls your combos or catches what you keep doing wrong. That’s the part your coach does.",
+      "payoffLine": "All aimed at helping you {{payoff}}.",
+      "concernsBefore": "Before you decide, anything you’d like to know?",
+      "stackTitle": "Your Fighter’s Corner",
+      "stackFight": "{{name}}, your Fight Coach: calls your combos and scores every round",
+      "stackSc": "{{name}}, your S&C Coach: circuits built for boxers",
+      "stackPromoter": "{{name}}, your Promoter: posters and clips to build your name",
+      "stackDrills": "Your daily drill plan, built around your weak spots",
+      "perWeekLine": "That’s {{week}} a week"
     },
     "proApplyPage": {
       "sentWeLlCheck": "Sent! We’ll check it and let you know.",
@@ -3030,7 +3072,8 @@
       "countInHint": "Hands up. Tap to start now",
       "copyMissing": "That workout link doesn’t work any more.",
       "copyingTitle": "Copying {{name}}’s workout",
-      "copyingLine": "{{rounds}} rounds of {{minutes}} min. The same {{count}} combos, called at the same moments."
+      "copyingLine": "{{rounds}} rounds of {{minutes}} min. The same {{count}} combos, called at the same moments.",
+      "voiceMissing": "Your coach’s voice is still loading. Check your connection and try again."
     },
     "trendingClipsPage": {
       "viral": "VIRAL",
@@ -3755,7 +3798,9 @@
       "scoreTitle": "Every round scored",
       "chatTitle": "A coach who remembers you",
       "circuitTitle": "Circuits called out live",
-      "posterTitle": "Build your name"
+      "posterTitle": "Build your name",
+      "promoterJobClips": "Posters, clips and your name",
+      "posterLineTickets": "Poster and tickets link"
     },
     "cornerLoader": {
       "label": "Loading",
@@ -3801,7 +3846,7 @@
       },
       "focus": {
         "no_feedback": "technique",
-        "bad_habits": "your habits",
+        "bad_habits": "habits",
         "defense_weak": "defence",
         "no_power": "power",
         "footwork": "footwork",
@@ -3837,7 +3882,21 @@
       "step1BeginnerBecome": "Short, simple rounds with {{partner}}, who watches your {{focus}} so you never have to guess.",
       "step1Become": "Rounds at your level with {{partner}}, who watches your {{focus}} so you never have to guess.",
       "step2Become": "You see what got better and the one thing to work on next.",
-      "step3Become": "Combos get harder as you land them, and your drills follow your {{focus}}. Each week is a step towards {{destination}}."
+      "step3Become": "Combos get harder as you land them, and your drills follow your {{focus}}. Each week is a step towards {{destination}}.",
+      "reflectFull": "Let me see if I understand. You want to become {{destination}}, {{held}} has been getting in the way, and it’s left you {{ledTo}}. Is that right?",
+      "planPromise": "Everything here is aimed at one thing: helping you {{payoff}}.",
+      "ledTo": {
+        "stuck": "stuck at the same level",
+        "stopped": "out of motivation",
+        "caught": "getting caught too much in sparring",
+        "no_progress": "training hard without seeing progress"
+      },
+      "payoff": {
+        "confident": "feel confident every time you train",
+        "progress": "see real progress every week",
+        "ready": "be ready to spar or fight",
+        "enjoy": "actually enjoy training again"
+      }
     },
     "why": {
       "spot": {
@@ -3857,7 +3916,9 @@
       "fighter": "Your partner will point it out when you do something they were famous for.",
       "style": "This is how your partner talks to you. You can change it any time.",
       "focusSpot": "Pick up to 2. {{spot}} is a good place to start.",
-      "focus": "Pick up to 2. Your partner watches these first."
+      "focus": "Pick up to 2. Your partner watches these first.",
+      "ledTo": "Being straight about this is how it gets fixed. Nobody else sees your answers.",
+      "frustrationBecome": "Good. Your first rounds go straight at this, on your way to becoming {{destination}}."
     },
     "trophy": {
       "gloves": {

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Bell, X } from 'lucide-react';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { toast } from 'sonner';
@@ -7,8 +8,12 @@ import { tx } from "@/i18n/tx";
 const STORAGE_KEY = 'victory_push_prompt_dismissed';
 
 // Show the prompt once, at least 60s after first login, never if already denied/granted.
+// Never during sign-up, onboarding or the paywall: one thing at a time, and the sale comes first.
+const QUIET = /^\/(onboarding|paywall|payment|login|welcome|w\/|join\/)/;
+
 export function PushPrompt() {
   const { supported, permission, subscribed, loading, subscribe } = usePushNotifications();
+  const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -37,7 +42,7 @@ export function PushPrompt() {
     }
   };
 
-  if (!visible) return null;
+  if (!visible || QUIET.test(pathname)) return null;
 
   return (
     <div className="fixed bottom-20 left-4 right-4 z-50 max-w-sm mx-auto">
@@ -48,7 +53,7 @@ export function PushPrompt() {
         <div className="flex-1 min-w-0">
           <p className="text-victory-text text-sm font-bold">{tx("ui.pushPrompt.stayInTheFight", "Stay in the fight")}</p>
           <p className="text-victory-muted text-xs mt-0.5">
-            {tx("ui.pushPrompt.getNotifiedWhenSomeone", "Get notified when someone tips you, goes live, or reacts to your posts.")}
+            {tx("ui.pushPrompt.nudgeLine", "Your coach nudges you on training days, and you hear when your squad reacts to your rounds.")}
           </p>
           <div className="flex gap-2 mt-3">
             <button

@@ -14,8 +14,8 @@ struct SafariBrowser: UIViewControllerRepresentable {
         let vc = SFSafariViewController(url: url, configuration: config)
         // #12121A
         vc.preferredBarTintColor = UIColor(red: 0.071, green: 0.071, blue: 0.102, alpha: 1)
-        // #E8FF47
-        vc.preferredControlTintColor = UIColor(red: 0.910, green: 1.0, blue: 0.278, alpha: 1)
+        // #FFCD00
+        vc.preferredControlTintColor = UIColor(red: 1.0, green: 0.804, blue: 0.0, alpha: 1)
         vc.dismissButtonStyle = .done
         return vc
     }

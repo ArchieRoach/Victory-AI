@@ -173,14 +173,14 @@ export default function TrainPage() {
   const [pace, setPace] = useState(callPace);
   const [voiceTest, setVoiceTest] = useState(null);
   // Hear the coach before the bell. The tap also wakes up the phone's audio, and the result says
-  // whether the natural voice is working or the phone's own voice is standing in.
+  // whether the coach's voice is ready (there's no robot fallback: lib/speech.js).
   const testVoice = async () => {
     unlockSpeech();
     const line = tx("ui.trainPage.voiceTestLine", "Hands up, chin down. Let's work.");
     setVoiceTest("loading");
     await Promise.race([primeVoice([line]), new Promise((r) => setTimeout(r, 6000))]);
     say(line, { interrupt: true });
-    setVoiceTest(hasClip(line) ? "natural" : "phone");
+    setVoiceTest(hasClip(line) ? "natural" : "missing");
   };
   const stance = user?.stance;
 
@@ -1155,7 +1155,7 @@ export default function TrainPage() {
                     <Volume2 className="w-4 h-4" /> {voiceTest === "loading" ? tx("ui.trainPage.voiceTestLoading", "Getting the voice ready…") : tx("ui.trainPage.voiceTest", "Test the coach's voice")}
                   </button>
                   {voiceTest === "natural" && <span className="text-victory-lime text-xs">{tx("ui.trainPage.voiceNatural", "Natural voice ✓")}</span>}
-                  {voiceTest === "phone" && <span className="text-victory-orange text-xs">{tx("ui.trainPage.voicePhone", "Phone voice. Can't hear it? Turn the volume up.")}</span>}
+                  {voiceTest === "missing" && <span className="text-victory-orange text-xs">{tx("ui.trainPage.voiceMissing", "Your coach’s voice is still loading. Check your connection and try again.")}</span>}
                 </div>
                 {callsOn && (
                   <div className="mt-3" data-testid="call-pace">

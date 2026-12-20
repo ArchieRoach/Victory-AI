@@ -35,7 +35,7 @@
 
   <!-- Outer badge ring -->
   <circle cx="200" cy="200" r="196" fill="#0A0A0F"/>
-  <circle cx="200" cy="200" r="178" fill="#12121A" stroke="#E8FF47" stroke-width="4"/>
+  <circle cx="200" cy="200" r="178" fill="#12121A" stroke="#FFCD00" stroke-width="4"/>
   <circle cx="200" cy="200" r="168" fill="url(#badgeGrad)"/>
 
   <!-- Shoulders / chest — tapered torso silhouette, more body visible, rounded base

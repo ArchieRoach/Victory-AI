@@ -162,7 +162,7 @@ The price only changes after 100+ paywall views of real data (see `CLAUDE.md`, t
   | Card | `#12121A` |
   | Text | `#F0F0F5` |
   | Muted text | `#8888A0` |
-  | Lime accent | `#E8FF47`, one lime button per screen |
+  | Lime accent | `#FFCD00`, one lime button per screen |
   | Orange | `#FF6B35` |
   | Teal | `#47E8C8` |
 

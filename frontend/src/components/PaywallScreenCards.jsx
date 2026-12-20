@@ -39,7 +39,7 @@ function TeamScreen({ team }) {
   const rows = [
     ["fight", tx("ui.paywallCards.fightRole", "Fight Coach"), tx("ui.paywallCards.fightJob", "Calls your combos, scores your rounds")],
     ["sc", tx("ui.paywallCards.scRole", "S&C Coach"), tx("ui.paywallCards.scJob", "Circuits, HIIT and recovery")],
-    ["promoter", tx("ui.paywallCards.promoterRole", "Promoter"), tx("ui.paywallCards.promoterJob", "Posters, streams and your name")],
+    ["promoter", tx("ui.paywallCards.promoterRole", "Promoter"), tx("ui.paywallCards.promoterJobClips", "Posters, clips and your name")],
   ];
   return (
     <div className="space-y-2">
@@ -136,7 +136,7 @@ function PosterScreen({ name }) {
       <p className="text-victory-muted text-[10px] font-bold my-1">VS</p>
       <p className="text-victory-text font-heading font-extrabold text-sm">{tx("ui.paywallCards.opponent", "Your next opponent")}</p>
       <div className="mt-3 rounded-lg bg-victory-bg/70 py-1.5">
-        <p className="text-[10px] text-victory-text">{tx("ui.paywallCards.posterLine", "Poster, tickets link and live stream")}</p>
+        <p className="text-[10px] text-victory-text">{tx("ui.paywallCards.posterLineTickets", "Poster and tickets link")}</p>
       </div>
     </div>
   );

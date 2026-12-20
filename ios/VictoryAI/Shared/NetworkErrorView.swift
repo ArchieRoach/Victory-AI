@@ -37,7 +37,7 @@ struct NetworkErrorView: View {
                         .font(.headline)
                         .foregroundColor(Color(hex: "#12121A"))
                         .frame(width: 200, height: 52)
-                        .background(Color(hex: "#E8FF47"))
+                        .background(Color(hex: "#FFCD00"))
                         .cornerRadius(14)
                 }
             }

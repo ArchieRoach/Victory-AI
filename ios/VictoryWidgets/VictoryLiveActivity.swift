@@ -10,7 +10,7 @@ struct VictoryWidgetsBundle: WidgetBundle {
     }
 }
 
-private let lime = Color(red: 0.91, green: 1.0, blue: 0.28)
+private let lime = Color(red: 1.0, green: 0.804, blue: 0.0)
 private let night = Color(red: 0.04, green: 0.04, blue: 0.06)
 
 private func icon(_ kind: String) -> String {

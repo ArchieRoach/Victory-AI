@@ -342,7 +342,10 @@ class OnboardingAnswers(BaseModel):
     boxing_stance: Optional[str] = None
     primary_goal: Optional[str] = Field(None, max_length=60)
     training_partner_style: Optional[str] = None
-    favorite_fighter: Optional[str] = Field(None, max_length=40)
+    favorite_fighter: Optional[str] = Field(None, max_length=40)  # no longer asked
+    # SPIN implication and need-payoff, in their own words (frontend/src/lib/onboardingPitch.js).
+    what_it_led_to: Optional[str] = Field(None, max_length=30)
+    what_it_would_mean: Optional[str] = Field(None, max_length=30)
 
 class TrainingPartnerCreate(BaseModel):
     name: str
@@ -6740,7 +6743,7 @@ async def pro_review_page(user_id: str, t: str = ""):
                                 ("Status", "status")))
     btn = "padding:14px 22px;border-radius:999px;border:0;font-weight:700;font-size:16px;margin:16px 8px 0 0"
     form = (f"<form method=post><input type=hidden name=t value='{html.escape(t)}'>"
-            f"<button name=action value=approve style='{btn};background:#E8FF47;color:#0A0A0F'>Approve</button>"
+            f"<button name=action value=approve style='{btn};background:#FFCD00;color:#0A0A0F'>Approve</button>"
             f"<button name=action value=reject style='{btn};background:#2A2A3A;color:#F0F0F5'>Reject</button></form>")
     return _review_page(f"Fighter Card: {pro.get('alias') or ''}", rows + form)
 
@@ -8510,14 +8513,14 @@ async def submit_feedback(data: FeedbackCreate, user: dict = Depends(get_current
         rating_str = f"{'⭐' * data.rating} ({data.rating}/5)" if data.rating else "Not rated"
         email_html = f"""
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#12121A;color:#F0F0F5;padding:32px;border-radius:12px;">
-          <h2 style="color:#E8FF47;margin-top:0;">New Beta Feedback</h2>
+          <h2 style="color:#FFCD00;margin-top:0;">New Beta Feedback</h2>
           <table style="width:100%;border-collapse:collapse;">
             <tr><td style="color:#8888A0;padding:6px 0;width:120px;">Type</td><td>{type_label}</td></tr>
             <tr><td style="color:#8888A0;padding:6px 0;">From</td><td>{html.escape(doc['user_name'])} &lt;{html.escape(doc['user_email'])}&gt;</td></tr>
             <tr><td style="color:#8888A0;padding:6px 0;">Rating</td><td>{rating_str}</td></tr>
             <tr><td style="color:#8888A0;padding:6px 0;">Page</td><td>{html.escape(data.page or 'Unknown')}</td></tr>
           </table>
-          <div style="margin-top:20px;padding:16px;background:#1A1A2E;border-radius:8px;border-left:3px solid #E8FF47;">
+          <div style="margin-top:20px;padding:16px;background:#1A1A2E;border-radius:8px;border-left:3px solid #FFCD00;">
             <p style="margin:0;line-height:1.6;">{html.escape(data.message)}</p>
           </div>
         </div>"""
@@ -9106,14 +9109,14 @@ def highlight_share_urls(public_id: str, handle: str, badge: Optional[str] = Non
     layers = [
         {"width": 1080, "height": 1920, "crop": "pad", "background": "blurred:400:15"},
         {"overlay": {"font_family": "Arial", "font_size": 64, "font_weight": "bold", "text": "VICTORY AI"},
-         "color": "#E8FF47", "gravity": "north_west", "x": 48, "y": 96},
+         "color": "#FFCD00", "gravity": "north_west", "x": 48, "y": 96},
         {"overlay": {"font_family": "Arial", "font_size": 44, "font_weight": "bold", "text": handle},
          "color": "#F0F0F5", "gravity": "north_west", "x": 48, "y": 176},
     ]
     if badge:
         layers.append(
             {"overlay": {"font_family": "Arial", "font_size": 40, "font_weight": "bold", "text": badge},
-             "color": "#E8FF47", "gravity": "south", "y": 160}
+             "color": "#FFCD00", "gravity": "south", "y": 160}
         )
     video_tf = layers + [{"quality": "auto", "video_codec": "h264", "audio_codec": "aac"}]
     video_url, _ = cloudinary.utils.cloudinary_url(
@@ -11699,7 +11702,7 @@ async def _email_fantasy_admin(subject: str, rows: dict, reply_to: Optional[str]
         return
     body = "".join(f"<tr><td style='padding:4px 12px 4px 0;color:#888'>{html.escape(str(k))}</td>"
                    f"<td style='padding:4px 0'>{html.escape(str(v))}</td></tr>" for k, v in rows.items())
-    cta = (f"<p style='margin-top:18px'><a href='{html.escape(button[1])}' style='background:#E8FF47;color:#0A0A0F;"
+    cta = (f"<p style='margin-top:18px'><a href='{html.escape(button[1])}' style='background:#FFCD00;color:#0A0A0F;"
            f"padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none'>{html.escape(button[0])}</a></p>"
            if button else "")
     payload = {"from": RESEND_FROM, "to": [FANTASY_ADMIN_EMAIL], "subject": f"[Victory Fantasy] {subject}",

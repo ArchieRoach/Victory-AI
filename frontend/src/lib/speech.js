@@ -1,22 +1,23 @@
 import { preferPlayback } from "@/lib/audioSession";
 // Spoken coaching (combo calls, Live Coach cues, round feedback).
-// Lines play as natural voice clips made once on the server (/voice/clips, reasoning next to it
-// in backend/server.py). Until a line's clip exists, the phone's own voice says it and the clip
-// is fetched for next time.
+// Lines play ONLY as natural voice clips made once on the server (/voice/clips, reasoning next to
+// it in backend/server.py). There is no robot voice: the phone's built-in speech is never used.
+// A line whose clip isn't ready is fetched and played the moment it arrives, if that's within
+// LATE_MS; otherwise it's skipped (a combo call is still on screen) and is ready next time.
 // iPhone Safari stays silent unless audio is started inside a tap. unlockSpeech() runs on the
 // Start tap: it asks for the "playback" audio session (so calls play like music, through the
-// silent switch), starts the one audio player every clip uses, and speaks an empty line so
-// every later fallback is allowed.
+// silent switch) and starts the one audio player every clip uses.
 
 const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
 const BATCH = 60;
+const LATE_MS = 2500;
 
-let unlocked = false;
 let player = null;
 let source = null;
 let queue = [];
 const clips = new Map();
 const pending = new Set();
+const jobs = new Map(); // line -> the fetch that will bring its clip
 
 // Anyone can listen for when the coach starts and stops talking (the session orb glows with it).
 const listeners = new Set();
@@ -54,12 +55,16 @@ export async function waitForVoice(ms = 10000) {
 }
 
 export function primeVoice(texts) {
-  const want = [...new Set((texts || []).filter((t) => t && !clips.has(t) && !pending.has(t)))];
-  if (!want.length || !source) return Promise.resolve();
+  const asked = [...new Set((texts || []).filter((t) => t && !clips.has(t)))];
+  const already = asked.filter((t) => pending.has(t)).map((t) => jobs.get(t)).filter(Boolean);
+  const want = asked.filter((t) => !pending.has(t));
+  if ((!want.length || !source) && !already.length) return Promise.resolve();
+  if (!want.length || !source) return Promise.allSettled(already);
   const job = fetchClips(want);
+  want.forEach((t) => jobs.set(t, job));
   inflight.add(job);
-  job.finally(() => inflight.delete(job));
-  return job;
+  job.finally(() => { inflight.delete(job); want.forEach((t) => { if (jobs.get(t) === job) jobs.delete(t); }); });
+  return already.length ? Promise.allSettled([job, ...already]) : job;
 }
 
 async function fetchClips(want) {
@@ -75,8 +80,8 @@ async function fetchClips(want) {
           clips.set(text, url);
           return;
         }
-        // A missing or broken clip is never kept: trying it on every call (fail, then fall back)
-        // stalls the round on iPhone. The phone's own voice says that line instead.
+        // A missing or broken clip is never kept: trying it on every call stalls the round on
+        // iPhone. That line is skipped and asked for again next time.
         const type = res.headers?.get?.("content-type") || "";
         if (res.ok === false || (type && !/audio|octet-stream/i.test(type))) return;
         try {
@@ -111,14 +116,6 @@ export function unlockSpeech() {
       player.play().catch(() => {});
     }
   } catch {}
-  try {
-    const synth = window.speechSynthesis;
-    if (!synth || unlocked) return;
-    const u = new SpeechSynthesisUtterance(" ");
-    u.volume = 0;
-    synth.speak(u);
-    unlocked = true;
-  } catch {}
 }
 
 function playNext() {
@@ -141,64 +138,26 @@ function playClip(text, rate) {
       if (e?.name === "AbortError") return;
       voiceProblem(`phone refused to play a clip (${e?.name || "error"})`);
       dropClip(text);
-      speakFallback(text, rate);
+      speaking(false);
     });
   } catch {
     dropClip(text);
-    speakFallback(text, rate);
+    speaking(false);
   }
 }
 
-// The deepest natural-sounding voice the phone has: downloaded "Enhanced"/"Premium" voices
-// first, then known deeper English voices, pitched slightly down.
-const DEEP_VOICES = /Daniel|Arthur|Oliver|Aaron|Evan|Tom|Alex|Fred|Rishi|Gordon/i;
-
-export function pickFallbackVoice(voices) {
-  const english = (voices || []).filter((v) => /^en/i.test(v.lang));
-  const score = (v) => (/premium|enhanced|neural|natural/i.test(v.name) ? 4 : 0)
-    + (DEEP_VOICES.test(v.name) ? 2 : 0) + (/en-GB/i.test(v.lang) ? 1 : 0);
-  return english.sort((a, b) => score(b) - score(a))[0] || null;
-}
-
-// Which voice said the last line: "natural" (a server clip) or "phone" (the phone's own voice).
+// Which voice said the last line: "natural" (a server clip) or "none" (skipped: no clip in time).
 let lastSource = null;
 export const lastVoiceSource = () => lastSource;
 
-// iPhone Safari silently drops a line spoken straight after cancel(), so after an interruption
-// the phone voice waits a moment before speaking.
-let cancelledAt = 0;
-
-function speakFallback(text, rate) {
-  const wait = Math.max(0, 120 - (Date.now() - cancelledAt));
-  if (wait > 0) { setTimeout(() => speakFallback(text, rate), wait); return; }
-  lastSource = "phone";
-  try {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    if (synth.paused) synth.resume();
-    const u = new SpeechSynthesisUtterance(text);
-    const voice = pickFallbackVoice(synth.getVoices?.());
-    if (voice) u.voice = voice;
-    u.rate = rate;
-    u.pitch = 0.85;
-    u.volume = 1;
-    u.onstart = () => speaking(true);
-    u.onend = () => speaking(false);
-    u.onerror = () => speaking(false);
-    synth.speak(u);
-  } catch {}
-}
+// The latest line still waiting for its clip; a newer call replaces it.
+let wanted = null;
 
 export function say(text, { rate = 1.05, interrupt = false } = {}) {
   if (!text) return;
   if (interrupt) {
     queue = [];
-    try {
-      if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending) {
-        window.speechSynthesis.cancel();
-        cancelledAt = Date.now();
-      }
-    } catch {}
+    wanted = null;
   }
   if (player && clips.has(text)) {
     if (!interrupt && !player.paused && !player.ended && player.src !== SILENT) {
@@ -211,24 +170,32 @@ export function say(text, { rate = 1.05, interrupt = false } = {}) {
   if (interrupt && player) {
     try { player.pause(); } catch {}
   }
-  speakFallback(text, rate);
-  primeVoice([text]);
+  // No clip yet: fetch it and play it the moment it lands, unless a newer line took its place or
+  // it would come too late to mean anything. Never the robot voice.
+  lastSource = "none";
+  const ask = { text, rate, at: Date.now() };
+  wanted = ask;
+  primeVoice([text]).then(() => {
+    if (wanted !== ask) return;
+    wanted = null;
+    if (!player || !clips.has(text) || Date.now() - ask.at > LATE_MS) return;
+    if (!player.paused && !player.ended && player.src !== SILENT) { queue.push({ text, rate }); return; }
+    playClip(text, rate);
+  });
 }
 
 // Short mid-round asides ("That's it", "Hands up"): extras, never worth a pause in the combos.
 // Played only as a ready natural clip while the coach is quiet; otherwise dropped. Never queued
-// behind a call, and never the phone's own voice: on iPhone, switching between the phone voice
-// and the clip player mid-round can stall the next calls.
+// behind a call.
 export function sayAside(text) {
   if (!text || !player || !clips.has(text)) return false;
   if (!player.paused && !player.ended && player.src !== SILENT) return false;
-  try { if (window.speechSynthesis?.speaking) return false; } catch {}
   playClip(text, 1);
   return true;
 }
 
-// For lines that aren't timed to the round (feedback between rounds): wait briefly for the
-// natural clip rather than reading it in the phone's voice.
+// For lines that aren't timed to the round (feedback between rounds): wait for the natural clips
+// first, so the whole note plays.
 // Natural clips are made one short line at a time (the server takes up to 160 letters), so a long
 // line is split into sentences, each made naturally and played one after another.
 export function splitForVoice(text, max = 150) {
@@ -255,9 +222,9 @@ export async function sayNatural(text, waitMs = 6000) {
 }
 
 export const _resetSpeech = () => {
-  unlocked = false;
   player = null;
-  cancelledAt = 0;
+  wanted = null;
+  jobs.clear();
   lastSource = null;
   queue = [];
   clips.clear();

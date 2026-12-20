@@ -108,6 +108,7 @@ const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
 import { takePendingInvite, takePendingCopy } from "@/lib/pendingInvite";
 import { needsPlan } from "@/lib/paywallMode";
 import { appOpened } from "@/lib/growthEvents";
+import { setVoiceSource } from "@/lib/speech";
 import { takePendingReferral } from "@/lib/pendingReferral";
 import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
@@ -443,6 +444,9 @@ const PendingCopy = () => {
 
 // Keeps the iPhone home screen widget up to date: on opening the app, coming back to it, and
 // on the pages where this week's numbers change (home, results).
+// The coach's natural voice on every screen (onboarding included), never the phone's robot voice.
+setVoiceSource((texts) => axios.post(`${API}/voice/clips`, { texts }).then((r) => r.data));
+
 // app_open for the growth funnel: once a day, when someone signed in opens the app or comes back to it.
 const AppOpen = () => {
   const { isAuthenticated } = useAuth();

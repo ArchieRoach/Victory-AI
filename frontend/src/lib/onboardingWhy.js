@@ -1,5 +1,5 @@
 import { tx } from "@/i18n/tx";
-import { goalLabel } from "@/lib/goals";
+import { destinationOf } from "@/lib/onboardingPitch";
 
 // Personalised first-run explanations: one short line under each question saying why we ask,
 // using what they've already told us. Knowing why makes a question feel like coaching, not a form.
@@ -9,8 +9,9 @@ export function whyWeAsk(id, answers = {}) {
   switch (id) {
     case "primary_goal": return tx("lib.why.goal", "Your plan is built around this. You can change it any time.");
     case "biggest_frustration": return answers.primary_goal
-      ? tx("lib.why.frustrationGoal", "Good. Your first rounds go straight at this, on the way to \"{{goal}}\".", { goal: goalLabel(answers.primary_goal).toLowerCase() })
+      ? tx("lib.why.frustrationBecome", "Good. Your first rounds go straight at this, on your way to becoming {{destination}}.", { destination: destinationOf(answers.primary_goal) })
       : tx("lib.why.frustration", "Your first rounds start with whatever you pick here.");
+    case "what_it_led_to": return tx("lib.why.ledTo", "Being straight about this is how it gets fixed. Nobody else sees your answers.");
     case "experience_level": return spot ? tx("lib.why.levelSpot", "Good pick on {{spot}}. Your level sets how quickly new drills arrive.", { spot }) : tx("lib.why.level", "Your level sets how quickly new drills arrive.");
     case "boxing_stance": return answers.experience_level === "complete_beginner"
       ? tx("lib.why.stanceBeginner", "Not sure is a fine answer. It tells the AI which hand is your lead.")

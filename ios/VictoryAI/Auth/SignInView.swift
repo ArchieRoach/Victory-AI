@@ -89,7 +89,7 @@ struct SignInView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
-                        .background(Color(hex: "#E8FF47"))
+                        .background(Color(hex: "#FFCD00"))
                         .cornerRadius(14)
                     }
                     .disabled(viewModel.isLoading)
@@ -101,7 +101,7 @@ struct SignInView: View {
                         Text(pendingSignUp != nil ? "Use a different email"
                              : creating ? "Already have an account? Sign in" : "New here? Create an account")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundColor(Color(hex: "#E8FF47"))
+                            .foregroundColor(Color(hex: "#FFCD00"))
                             .frame(minHeight: 44)
                     }
 

@@ -17,7 +17,7 @@ frontend/src/components/*.jsx. Focus areas (pick whichever needs it most):
 - Colour consistency: use victory-lime/victory-teal instead of raw Tailwind colours
 - Typography: section titles should use .section-label, not ad-hoc className combos
 
-Design tokens: victory-lime=#E8FF47, victory-teal=#47E8C8, victory-bg=#0A0A0F,
+Design tokens: victory-lime=#FFCD00, victory-teal=#47E8C8, victory-bg=#0A0A0F,
 victory-card=#12121A, victory-card-highlight=#1A1A26, victory-border=#2A2A3A,
 victory-muted=#8888A0, victory-text=#F0F0F5
 CSS classes: .victory-btn-primary .victory-btn-secondary .victory-btn-ghost

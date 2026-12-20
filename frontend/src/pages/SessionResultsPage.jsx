@@ -314,10 +314,10 @@ export default function SessionResultsPage() {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 600, 760);
 
-      ctx.fillStyle = "#E8FF47";
+      ctx.fillStyle = "#FFCD00";
       ctx.fillRect(0, 0, 600, 4);
 
-      ctx.fillStyle = "#E8FF47";
+      ctx.fillStyle = "#FFCD00";
       ctx.font = "bold 20px Arial";
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
@@ -335,7 +335,7 @@ export default function SessionResultsPage() {
       ctx.fillText("My Boxing Scorecard", 300, 80);
 
       // Overall score — big and simple, no 16-point radar polygon to squint at
-      ctx.fillStyle = "#E8FF47";
+      ctx.fillStyle = "#FFCD00";
       ctx.font = "bold 56px Arial";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -398,7 +398,7 @@ export default function SessionResultsPage() {
 
       top3.forEach((d, i) => {
         const y = 490 + i * 28;
-        ctx.fillStyle = "#E8FF47";
+        ctx.fillStyle = "#FFCD00";
         ctx.textAlign = "left";
         ctx.font = "bold 13px Arial";
         ctx.fillText(`${d.score}/10`, 32, y);
@@ -420,7 +420,7 @@ export default function SessionResultsPage() {
 
       ctx.fillStyle = "#2A2A3A";
       ctx.fillRect(0, 726, 600, 34);
-      ctx.fillStyle = "#E8FF47";
+      ctx.fillStyle = "#FFCD00";
       ctx.font = "bold 13px Arial";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";

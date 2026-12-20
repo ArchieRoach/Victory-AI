@@ -14,7 +14,7 @@ calls. Only change the layout and copy as described here.
 
 ## Match the app's look exactly
 - Background `#0A0A0F`, cards `#12121A`, raised surfaces/inputs `#1A1A26`, borders `#2A2A3A`.
-- Text `#F0F0F5`, secondary text `#8888A0`. Main accent lime `#E8FF47`, second accent teal `#47E8C8`.
+- Text `#F0F0F5`, secondary text `#8888A0`. Main accent lime `#FFCD00`, second accent teal `#47E8C8`.
 - Headings use **Space Grotesk** (extra bold, tight letter spacing). Body uses **Inter**. Numbers and
   prices use **JetBrains Mono** (bold).
 - **One** lime button per screen. Use solid lime with dark text, not a gradient. Corners are rounded,

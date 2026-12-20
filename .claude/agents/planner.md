@@ -10,7 +10,7 @@ You are a planning specialist for the Victory-AI project. You do NOT write imple
 ## Project context (read this before planning)
 - **Frontend**: React (CRA + CRACO), JavaScript `.jsx` (NOT TypeScript, NOT Next.js). Pages live in `frontend/src/pages/`, components in `frontend/src/components/`. All pages import `{ API, useAuth } from "@/App"`.
 - **Backend**: FastAPI + Motor (async MongoDB) in `backend/server.py`. One file — all routes are in there. Auth via `get_current_user` dependency.
-- **Styling**: Tailwind CSS. Design tokens: `victory-lime` (#E8FF47), `victory-teal`, `victory-bg`, `victory-card`, `victory-border`, `victory-muted`, `victory-text`. Always use these, never raw hex.
+- **Styling**: Tailwind CSS. Design tokens: `victory-lime` (#FFCD00), `victory-teal`, `victory-bg`, `victory-card`, `victory-border`, `victory-muted`, `victory-text`. Always use these, never raw hex.
 - **Token economy**: `token_balance` on user docs. All debits need `{"token_balance": {"$gte": amount}}` atomic guard.
 - **Deploy**: `git push origin main` auto-deploys Vercel (frontend) + Railway (backend).
 

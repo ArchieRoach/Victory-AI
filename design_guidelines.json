@@ -21,7 +21,7 @@
         "card": "#12121A",
         "card-highlight": "#1A1A26",
         "border": "#2A2A3A",
-        "primary": "#E8FF47",
+        "primary": "#FFCD00",
         "secondary": "#FF6B35",
         "chart-teal": "#47E8C8",
         "destructive": "#FF4757",
@@ -30,7 +30,7 @@
         "muted-foreground": "#8888A0"
       },
       "usage": {
-        "primary_button": "bg-[#E8FF47] text-[#0A0A0F] hover:bg-[#D4E630]",
+        "primary_button": "bg-[#FFCD00] text-[#0A0A0F] hover:bg-[#D4E630]",
         "secondary_button": "bg-[#1A1A26] text-[#F0F0F5] border border-[#2A2A3A] hover:bg-[#2A2A3A]",
         "card_surface": "bg-[#12121A] border border-[#2A2A3A]",
         "chart_accent": "text-[#47E8C8]",
@@ -61,14 +61,14 @@
         "cx": "50%",
         "cy": "50%",
         "outerRadius": "80%",
-        "stroke": "#E8FF47",
-        "fill": "#E8FF47",
+        "stroke": "#FFCD00",
+        "fill": "#FFCD00",
         "fillOpacity": 0.6
       }
     },
     "Slider": {
       "library": "shadcn/ui",
-      "customization": "h-12 thumb-h-6 thumb-w-6 track-h-2 bg-[#1A1A26] text-[#E8FF47]"
+      "customization": "h-12 thumb-h-6 thumb-w-6 track-h-2 bg-[#1A1A26] text-[#FFCD00]"
     },
     "BottomNav": {
       "type": "fixed",
@@ -88,7 +88,7 @@
     "2. TAILWIND: Update tailwind.config.js with the custom colors exactly as defined. Do not use default slate/zinc.",
     "3. BASE STYLES: In index.css, set body { background-color: #0A0A0F; color: #F0F0F5; font-family: 'Inter', sans-serif; }.",
     "4. COMPONENTS: When using Shadcn, override the default radius to '0.5rem' or '0.3rem' for a sharper athletic look.",
-    "5. CHARTS: Use Recharts. For the Radar Chart, ensure the grid is visible (stroke='#2A2A3A') and the data polygon is filled with Primary color (#E8FF47) at 50% opacity.",
+    "5. CHARTS: Use Recharts. For the Radar Chart, ensure the grid is visible (stroke='#2A2A3A') and the data polygon is filled with Primary color (#FFCD00) at 50% opacity.",
     "6. MOBILE: Ensure the bottom navigation bar is fixed and has a high z-index. Add padding-bottom to the main container so content isn't hidden behind the nav.",
     "7. FORMS: Auto-save is a requirement. Implement debounced saving on inputs.",
     "8. TIMER: The timer text must be HUGE (text-6xl or larger) using 'Space Grotesk' font.",
