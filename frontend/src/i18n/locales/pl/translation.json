@@ -2185,7 +2185,9 @@
       "photoSaved": "Zapisano nowe zdjęcie",
       "photoFailed": "Nie udało się przesłać zdjęcia. Spróbuj ponownie.",
       "dayStreak": "Dni z rzędu",
-      "viewProfile": "Zobacz profil"
+      "viewProfile": "Zobacz profil",
+      "coachCheckin": "Pytania od trenera",
+      "coachCheckinDesc": "Co kilka dni twój Fight Coach pyta, z czym masz problem"
     },
     "rateRoundPage": {
       "goBack": "Wróć",
@@ -2676,7 +2678,14 @@
       "copyMissing": "Ten link do treningu już nie działa.",
       "copyingTitle": "Kopiujesz trening: {{name}}",
       "copyingLine": "{{rounds}} rund po {{minutes}} min. Te same {{count}} kombinacje, wywoływane w tych samych momentach.",
-      "voiceMissing": "Głos trenera jeszcze się ładuje. Sprawdź połączenie i spróbuj ponownie."
+      "voiceMissing": "Głos trenera jeszcze się ładuje. Sprawdź połączenie i spróbuj ponownie.",
+      "workingOn": "Pracujesz nad",
+      "workNone": "Nic jeszcze nie wybrano",
+      "workChange": "Zmień",
+      "workPick": "Wybierz",
+      "workLine": "Twój trener w każdej rundzie wywołuje kombinacje ułożone pod to.",
+      "workQ": "Z czym czujesz, że masz największy problem?",
+      "workOff": "Tym razem bez celu"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",
@@ -3253,7 +3262,14 @@
       "forgotten": "{{name}} zapomniał wasze rozmowy.",
       "forgetFailed": "Nie udało się wyczyścić. Spróbuj ponownie.",
       "typing": "{{name}} pisze…",
-      "forget": "Zapomnij nasze rozmowy"
+      "forget": "Zapomnij nasze rozmowy",
+      "recordAdded": "Dodano do twojego rekordu.",
+      "recordFailed": "Nie udało się dodać. Spróbuj ponownie.",
+      "offerDraw": "Dodać remis do twojego rekordu walk?",
+      "offerWin": "Dodać wygraną ({{method}}) do twojego rekordu walk?",
+      "offerLoss": "Dodać przegraną ({{method}}) do twojego rekordu walk?",
+      "offerAdd": "Dodaj",
+      "offerNo": "Nie teraz"
     },
     "trophyCelebration": {
       "newTrophy": "Nowe trofeum: {{name}}",
@@ -3738,7 +3754,8 @@
       "compareLine": "Obejrzyj tę rundę obok rundy zawodowca.",
       "saveFailed": "Nie udało się jeszcze zapisać treningu: sygnał zniknął.",
       "savingInline": "Zapisuję trening…",
-      "identityAgain": "Znów {{name}}: już {{count}} razy"
+      "identityAgain": "Znów {{name}}: już {{count}} razy",
+      "workingOn": "Pracujesz nad"
     },
     "team": {
       "scRole": "Trener przygotowania",
@@ -3808,6 +3825,69 @@
       "line": "Dokładnie te kombinacje, które zadał {{name}}, wywoływane w tych samych momentach. Dasz radę?",
       "button": "Skopiuj mój trening",
       "copies": "Skopiowano {{count}} razy"
+    },
+    "focusRound": {
+      "sayStart": "Runda pierwsza. Ręce w górę. Zaczynamy.",
+      "sayHalf": "Połowa. Bądź czujny.",
+      "sayEnd": "Czas. Dobra robota.",
+      "firstCall": "Pierwsze wywołanie zaraz…",
+      "resume": "Wznów",
+      "pause": "Pauza",
+      "stop": "Zakończ rundę"
+    },
+    "socialNumbers": {
+      "connected": "Instagram połączony. {{name}} widzi teraz twoje liczby.",
+      "failed": "Instagram się nie połączył. Potrzebne jest konto profesjonalne (twórcy lub firmowe).",
+      "connectFailed": "Nie udało się otworzyć Instagrama. Spróbuj ponownie.",
+      "title": "Twoje liczby",
+      "why": "Połącz Instagram, a {{name}} będzie śledzić twoich obserwujących i wyniki postów, żeby rady opierały się na twoich prawdziwych liczbach. Tylko odczyt: nic nie jest publikowane.",
+      "connect": "Połącz Instagram",
+      "followers": "Obserwujący",
+      "week": "Ten tydzień",
+      "likes": "Polubienia, ostatnie {{n}} postów",
+      "disconnect": "Odłącz Instagram",
+      "loading": "Pierwsze liczby pojawią się w ciągu doby."
+    },
+    "strugglePicker": {
+      "somethingElse": "Coś innego"
+    },
+    "tryRound": {
+      "yourCoach": "Twój trener",
+      "title": "Chcesz spróbować rundy już teraz?",
+      "why": "Zobaczyć znaczy uwierzyć. {{coach}} wywołuje kombinacje, ty je zadajesz. To 90 sekund.",
+      "spaceQ": "Jesteś w ustronnym miejscu z miejscem do ruchu?",
+      "spaceYes": "Tak, mam miejsce",
+      "spaceNo": "Nie teraz",
+      "spaceNote": "Nic nie szkodzi. Twoja pierwsza runda poczeka, aż będziesz gotowy.",
+      "kitBag": "Więc worek. Stań na długość ręki od worka.",
+      "kitBagNoGloves": "Bez rękawic? Dziś walcz z cieniem obok worka. Twoje dłonie podziękują.",
+      "kitShadow": "Więc walka z cieniem. Nic nie potrzeba, tylko miejsce do ruchu.",
+      "kitQ": "Co masz teraz przy sobie?",
+      "kitBagOpt": "Worek bokserski",
+      "kitGlovesOpt": "Rękawice bokserskie",
+      "next": "Dalej",
+      "justMe": "Tylko ja, walczymy z cieniem",
+      "focusQ": "Z czym czujesz, że masz największy problem?",
+      "focusSub": "{{coach}} buduje tę rundę wokół twojej odpowiedzi.",
+      "readyTitle": "Twoja runda jest gotowa",
+      "readyBag": "1 runda na worku, 90 sekund.",
+      "readyShadow": "1 runda walki z cieniem, 90 sekund.",
+      "readyCombos": "Kombinacje, które usłyszysz, np.:",
+      "readyTip": "Podgłośnij dźwięk i postaw telefon tak, żebyś go widział.",
+      "start": "Zacznij rundę",
+      "later": "Spróbuję później",
+      "doneStopped": "Tak to wygląda",
+      "doneTitle": "Runda pierwsza za tobą",
+      "doneCalls": "{{n}} kombinacji, każda wymierzona w: {{struggle}}.",
+      "doneHow": "Tak działa każda runda. Mówisz trenerowi {{coach}}, co jest trudne, a każda runda bierze to na cel. Nagrywaj rundy, a {{coach}} też je oceni, żebyś widział postęp.",
+      "keepGoing": "Dalej"
+    },
+    "coachCheckin": {
+      "ask": "Z czym czujesz, że masz największy problem?",
+      "replyProgress": "Jasne. Od teraz twoje rundy biorą to na cel. {{progress}}",
+      "reply": "Jasne. Od teraz twoje rundy biorą to na cel. Robimy jedną teraz?",
+      "train": "Zacznij rundę nad tym",
+      "later": "Później"
     }
   },
   "feedback": {
@@ -4005,6 +4085,23 @@
       "meetCoach": "Poznaj swojego Fight Coacha.",
       "fightTabTitle": "Następnym razem trenuj tutaj.",
       "fightTabBody": "Karta Fight: walka z cieniem, worek i sparing. Trener S&C i promotor mają karty obok."
+    },
+    "struggles": {
+      "progressUp": "Trafione wywołania w tym: {{first}}% na pierwszej sesji, {{last}}% na ostatniej.",
+      "progressSame": "Trafione wywołania w tym: {{first}}% na pierwszej sesji, {{last}}% na ostatniej. Tak trzymaj.",
+      "progressFirst": "Pierwsza sesja nad tym. Nagraj następną, a trener pokaże ci postęp.",
+      "progressCount": "Jak dotąd {{sessions}} sesji i {{rounds}} rund nad tym.",
+      "angles": "Obrót i zmiana kąta po kombinacji",
+      "guard": "Opuszczanie rąk po ciosie",
+      "hit_back": "Obrywanie po moich kombinacjach",
+      "head_movement": "Brak ruchu głową",
+      "footwork": "Stanie w miejscu przed rywalem",
+      "power": "Ciosy bez większej siły",
+      "body": "Zapominanie o ciosach na korpus",
+      "flow": "Kombinacje są wolne lub niezgrabne",
+      "jab": "Za rzadkie używanie prostego",
+      "counter": "Zamieranie zamiast kontrowania",
+      "gas": "Brak tchu przed końcem rundy"
     }
   }
 }

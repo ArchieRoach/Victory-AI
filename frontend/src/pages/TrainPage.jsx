@@ -29,6 +29,8 @@ import { useUnlocks, isUnlocked } from "@/lib/unlocks";
 import { tx } from "@/i18n/tx";
 import { CornerOrb } from "@/components/CornerOrb";
 import { ComboDisplay } from "@/components/ComboDisplay";
+import { StrugglePicker } from "@/components/StrugglePicker";
+import { isStruggle, struggleCombos, struggleGap, struggleLabel } from "@/lib/struggles";
 import { FramingCheck } from "@/components/FramingCheck";
 import { openTrainingCamera } from "@/lib/camera";
 import { creatorMode, setCreatorMode, videoShape, setVideoShape, voiceBoost, setVoiceBoost, earbudsTipHidden, hideEarbudsTip } from "@/lib/trainingPrefs";
@@ -129,6 +131,23 @@ export default function TrainPage() {
   // Set by a booked-round or callout push: "/train?focus=Footwork".
   const [searchParams] = useSearchParams();
   const focus = searchParams.get("focus");
+  // What they told the Fight Coach they're struggling with (lib/struggles.js): "/train?work=angles"
+  // from the check-in, or their latest answer. The calls go after it and the results show progress.
+  const urlWork = searchParams.get("work");
+  const [work, setWork] = useState(() => (isStruggle(urlWork) ? urlWork : null));
+  const [workOptions, setWorkOptions] = useState([]);
+  const [pickingWork, setPickingWork] = useState(false);
+  useEffect(() => {
+    axios.get(`${API}/struggles`).then((r) => {
+      setWorkOptions(r.data?.options || []);
+      if (!isStruggle(urlWork) && isStruggle(r.data?.current)) setWork(r.data.current);
+    }).catch(() => {});
+  }, [urlWork]);
+  const chooseWork = (id) => {
+    setWork(id);
+    setPickingWork(false);
+    axios.post(`${API}/struggles`, { id, source: "train" }).catch(() => {});
+  };
   // Picked on the Fight Coach's screen: shadowboxing, bag work or sparring (no calls in sparring).
   const urlStyle = ["shadow", "bag", "sparring"].includes(searchParams.get("style")) ? searchParams.get("style") : null;
   // Remembered quietly so Live Coach uses the bag rules when you hit the bag (it steers the combo calls).
@@ -190,12 +209,13 @@ export default function TrainPage() {
     setVoiceSource((texts) => axios.post(`${API}/voice/clips`, { texts }).then((r) => r.data));
     const combos = CALL_LEVELS.flatMap((l) => l.combos);
     if (weeklyCombo?.label) combos.push(weeklyCombo.label);
+    if (work) combos.push(...struggleCombos(work));
     primeVoice([
       ...combos.map((c) => comboSpeech(c, stance, numbersOn)),
       ...Object.values(COACH_CUES),
       ...Object.values(FREESTYLE_CUES),
     ]);
-  }, [stance, numbersOn, weeklyCombo]);
+  }, [stance, numbersOn, weeklyCombo, work]);
   useEffect(() => {
     axios.get(`${API}/combos`).then((r) => setWeeklyCombo(r.data.active || null)).catch(() => {});
   }, []);
@@ -799,7 +819,10 @@ export default function TrainPage() {
     }
     scriptRef.current = [];
     roundClockRef.current = { round: 0, ms: 0, last: null };
-    callerRef.current = copying ? createScriptCaller(copying.script) : callsOn && canCall && kind !== "boss"
+    const focused = work && kind === "standard" && style !== "sparring";
+    callerRef.current = copying ? createScriptCaller(copying.script) : focused
+      ? createComboCaller({ combos: struggleCombos(work), gapScale: CALL_PACES[pace] * struggleGap(work) })
+      : callsOn && canCall && kind !== "boss"
       ? createComboCaller({ level: startingLevel(user?.experience_level), floor: levelRange(user?.experience_level).floor, gapScale: CALL_PACES[pace] * (kind === "freestyle" ? 1.4 : 1), weekly: weeklyCombo?.label || null })
       : null;
     // Start once Live Coach and the coach's natural voice are ready (each waits a few seconds at most).
@@ -931,7 +954,8 @@ export default function TrainPage() {
     if (sessionId) {
       // The save runs in the background; the results page opens now and fills in when it lands.
       const script = !copying && scriptRef.current.length ? scriptRef.current : null;
-      const body = { ...(calls ? { calls } : {}), ...(script ? { script } : {}) };
+      const worked = work && kind === "standard" && style !== "sparring" && !copying ? work : null;
+      const body = { ...(calls ? { calls } : {}), ...(script ? { script } : {}), ...(worked ? { work: worked } : {}) };
       saveSession(API, sessionId, body);
       if (copying) axios.post(`${API}/workouts/${copying.workout_id}/copied`).catch(() => {});
       const copied = copying ? { workout_id: copying.workout_id, name: copying.fighter?.ring_name || copying.fighter?.alias, alias: copying.fighter?.alias } : null;
@@ -1173,6 +1197,35 @@ export default function TrainPage() {
                 )}
               </div>
               </CoachMark>
+            )}
+
+            {kind === "standard" && style !== "sparring" && !copying && (work || workOptions.length > 0) && (
+              <div className="victory-card p-4 space-y-3" data-testid="train-work">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
+                    <Target className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-victory-muted text-xs">{tx("ui.trainPage.workingOn", "Working on")}</p>
+                    <p className="text-victory-text font-heading font-bold text-sm">{work ? struggleLabel(work) : tx("ui.trainPage.workNone", "Nothing picked yet")}</p>
+                  </div>
+                  <button type="button" onClick={() => setPickingWork((o) => !o)} className="text-victory-lime text-sm font-semibold min-h-[44px] px-2" data-testid="train-work-change">
+                    {work ? tx("ui.trainPage.workChange", "Change") : tx("ui.trainPage.workPick", "Pick")}
+                  </button>
+                </div>
+                {work && !pickingWork && <p className="text-victory-muted text-xs">{tx("ui.trainPage.workLine", "Your coach calls combos built for this, every round.")}</p>}
+                {pickingWork && (
+                  <>
+                    <p className="text-victory-text text-sm font-semibold">{tx("ui.trainPage.workQ", "What do you feel like you’re struggling with?")}</p>
+                    <StrugglePicker options={workOptions.length ? workOptions : ["guard", "angles", "flow"]} onPick={chooseWork} />
+                    {work && (
+                      <button type="button" onClick={() => { setWork(null); setPickingWork(false); }} className="text-victory-muted text-xs underline min-h-[44px]" data-testid="train-work-off">
+                        {tx("ui.trainPage.workOff", "No focus this time")}
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
             )}
 
             {focus && (

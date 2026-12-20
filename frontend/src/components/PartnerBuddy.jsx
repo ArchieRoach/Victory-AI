@@ -125,13 +125,30 @@ export function PartnerBuddy({ coach = "fight" }) {
     let reply;
     try {
       const { data } = await axios.post(`${API}/partner/ask`, { messages: toMessages(sofar).slice(-8), deeper: dig, coach });
-      reply = { role: "assistant", bubbles: data.bubbles?.length ? data.bubbles : [tx("ui.partnerBuddy.offline", "I can't answer that right now. Ask me again in a minute.")], deeper: dig };
+      reply = { role: "assistant", bubbles: data.bubbles?.length ? data.bubbles : [tx("ui.partnerBuddy.offline", "I can't answer that right now. Ask me again in a minute.")], deeper: dig,
+        offer: data.record_offer || null };
     } catch {
       reply = { role: "assistant", bubbles: [tx("ui.partnerBuddy.offline", "I can't answer that right now. Ask me again in a minute.")], deeper: dig };
     }
     setThread((t) => [...t, reply]);
     setThinking(false);
   };
+
+  // The coach heard a real fight result: one tap puts it on their record (nothing is added on a guess).
+  const settleOffer = async (i, add) => {
+    const offer = thread[i]?.offer;
+    setThread((t) => t.map((m, k) => (k === i ? { ...m, offer: null } : m)));
+    if (!add || !offer) return;
+    try {
+      const { data } = await axios.post(`${API}/amateur/record/add`, { outcome: offer.outcome, method: offer.method || undefined });
+      setThread((t) => [...t, { role: "assistant", bubbles: [data.reply?.text || tx("ui.partnerBuddy.recordAdded", "Added to your record.")], note: true }]);
+    } catch (e) {
+      toast.error(e?.response?.data?.detail || tx("ui.partnerBuddy.recordFailed", "Couldn't add that. Try again."));
+    }
+  };
+  const offerText = (o) => (o.outcome === "draw" ? tx("ui.partnerBuddy.offerDraw", "Add a draw to your fight record?")
+    : o.outcome === "win" ? tx("ui.partnerBuddy.offerWin", "Add a win ({{method}}) to your fight record?", { method: o.method })
+    : tx("ui.partnerBuddy.offerLoss", "Add a loss ({{method}}) to your fight record?", { method: o.method }));
 
   const helped = (yes) => {
     axios.post(`${API}/partner/feedback`, { helpful: yes, deeper: !!lastReply?.deeper }).catch(() => {});
@@ -168,6 +185,21 @@ export function PartnerBuddy({ coach = "fight" }) {
         ) : (
           <div key={i} className="space-y-2" data-testid="buddy-answer">
             {m.bubbles.map((b, j) => <CoachSays key={j} coach={coach} avatar={avatar} text={b} last={j === m.bubbles.length - 1} />)}
+            {m.offer && (
+              <div className="ml-9 rounded-2xl border border-victory-border p-3 space-y-2" data-testid="record-offer">
+                <p className="text-sm text-victory-text">{offerText(m.offer)}</p>
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => settleOffer(i, true)} data-testid="record-offer-add"
+                    className="rounded-full px-4 min-h-[36px] text-xs font-semibold bg-victory-card-highlight text-victory-lime">
+                    {tx("ui.partnerBuddy.offerAdd", "Add it")}
+                  </button>
+                  <button type="button" onClick={() => settleOffer(i, false)} data-testid="record-offer-no"
+                    className="rounded-full px-4 min-h-[36px] text-xs font-semibold border border-victory-border text-victory-muted">
+                    {tx("ui.partnerBuddy.offerNo", "Not now")}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         ))}
         {thinking && (

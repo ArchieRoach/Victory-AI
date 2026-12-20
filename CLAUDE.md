@@ -57,6 +57,10 @@ New users decide in their first few sessions whether they're "good at this". Onb
 first sessions must build that feeling, not test it.
 - Ask only what we use (4 questions + 2 partner steps max). Reflect their own answers back as
   smart choices; promise no results we can't prove.
+- Seeing is believing: just before the paywall, "Try a round" (`components/TryRound.jsx`) asks if they have
+  private space and what kit they have (bag/gloves, or shadowbox), then "What do you feel like you're
+  struggling with?" (three answers + "Something else", `lib/struggles.js`), and runs one 90-second round of
+  combos built for that answer. "Not right now" always skips straight on; nothing is filmed or scored.
 - The first session is one clear thing: one round with your partner. Features unlock one at a
   time after real sessions (`FEATURE_UNLOCKS` in `backend/gamification.py`, `lib/unlocks.js`),
   each with one plain line explaining it. Newcomers get a short results screen, with the rest

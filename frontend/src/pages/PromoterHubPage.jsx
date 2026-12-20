@@ -8,6 +8,7 @@ import { MerchFeeds } from "@/components/MerchFeeds";
 import { FightTicketsEditor } from "@/components/FightTicketsEditor";
 import { tx } from "@/i18n/tx";
 import { PartnerBuddy } from "@/components/PartnerBuddy";
+import { SocialNumbers } from "@/components/SocialNumbers";
 
 // The Promoter: streaming everywhere at once and selling merch, so fighters build an audience
 // and earn from it (backend/promoter.py).
@@ -24,6 +25,7 @@ export default function PromoterHubPage() {
           <Radio className="w-5 h-5" /> {tx("ui.promoterHub.goLive", "Go live")}
         </button>
         <FightTicketsEditor />
+        <SocialNumbers promoterName={user?.team?.promoter?.name} />
         <CoachOption icon={Palette} tone="orange" testId="promoter-brand" onClick={() => navigate("/brand")}
           title={tx("ui.promoterHub.brand", "Brand studio")}
           line={tx("ui.promoterHub.brandLine", "Your logo and fight posters, ready for merch and your profile.")} />

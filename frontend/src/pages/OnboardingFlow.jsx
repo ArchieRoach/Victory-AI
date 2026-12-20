@@ -24,6 +24,7 @@ import { SPRING } from "@/lib/motion";
 import { CoachPicker } from "@/components/CoachPicker";
 import { suggestedFightCoach } from "@/lib/coachMatch";
 import { DrawCheck } from "@/components/DrawCheck";
+import { TryRound } from "@/components/TryRound";
 
 
 // One icon set across the app (no emoji as icons): a lime line icon on the lighter surface.
@@ -779,7 +780,8 @@ export default function OnboardingFlow() {
     if (phase === "personalized") return 58;
     if (phase === "partner") return 62 + (currentPartnerStep / totalPartnerSteps) * 24;
     if (phase === "naming") return 90;
-    if (phase === "your_plan") return 100;
+    if (phase === "your_plan") return 96;
+    if (phase === "try_round") return 100;
     return 100;
   };
 
@@ -967,7 +969,16 @@ export default function OnboardingFlow() {
           <YourPlanScreen partnerName={createdPartnerName} answers={answers}
             answerCount={Object.values(answers).filter(Boolean).length
               + Object.values(partnerData).filter((v) => (Array.isArray(v) ? v.length : v)).length}
-            onNext={() => navigate("/paywall", { replace: true })} />
+            onNext={() => setPhase("try_round")} />
+        )}
+
+        {/* Seeing is believing: one round aimed at what they're struggling with, before the paywall. */}
+        {phase === "try_round" && (
+          <TryRound answers={answers} coachName={createdPartnerName} stance={user?.stance}
+            onFinish={({ tried }) => {
+              appEvent(tried ? "try_round_done" : "try_round_skipped");
+              navigate("/paywall", { replace: true });
+            }} />
         )}
 
         </div>

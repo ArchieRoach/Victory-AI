@@ -1,5 +1,5 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, Response, Request, Query, File, Form, UploadFile, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -76,6 +76,8 @@ import launch_email as launch_mail
 import referrals as rf
 import help_assistant as helpbot
 import partner_chat as pchat
+import social
+import struggles as stg
 import team
 from cache import cache
 from concurrent.futures import ThreadPoolExecutor
@@ -834,6 +836,7 @@ async def get_me(user: dict = Depends(get_current_user_with_subscription)):
         )
     # Stream keys for other platforms stay on the server, even encrypted (promoter.py).
     user.pop("stream_destinations", None)
+    user.pop("social", None)  # Instagram tokens stay on the server too (social.py)
     return user
 
 @api_router.post("/auth/logout")
@@ -1848,6 +1851,8 @@ class CompleteIn(BaseModel):
     calls: Optional[CallSummary] = None
     # The exact combos called and when ("Copy my workout" replays them): round, ms into the round, combo.
     script: Optional[List[ScriptCall]] = Field(None, max_length=1200)
+    # The struggle this session worked on (struggles.py), so progress on it can be shown.
+    work: Optional[str] = Field(None, max_length=20)
 
 
 def clean_script(script, total_rounds: int) -> list:
@@ -1904,6 +1909,8 @@ async def complete_training_session(session_id: str, data: Optional[CompleteIn] 
         script = clean_script(data.script, session["total_rounds"])
         if script:
             session_record["script"] = script
+    if data and stg.valid(data.work):
+        session_record["work"] = data.work
     if session.get("boss"):
         live = (session.get("live_rounds") or [None])[0]
         session_record["boss"] = {**session["boss"], **gx.boss_result(session["boss"]["target"], live),
@@ -1936,6 +1943,8 @@ async def complete_training_session(session_id: str, data: Optional[CompleteIn] 
     except Exception as e:
         logger.error(f"Live records failed for {session_id}: {e}")
         result["live_records"] = []
+    if session_record.get("work"):
+        result["work_progress"] = await _struggle_progress(user["user_id"], session_record["work"])
     return result
 
 # ============== STRIPE PAYMENT ENDPOINTS ==============
@@ -3460,7 +3469,7 @@ async def log_app_event(user: dict, event: str, extra: Optional[dict] = None, on
 @api_router.post("/growth/app-event")
 async def growth_app_event(data: AppEventIn, user: dict = Depends(get_current_user)):
     # Purchases, renewals and cancellations come only from the stores (webhooks), never the app.
-    if data.event not in ("app_open", "onboarding_started", "paywall_viewed"):
+    if data.event not in ("app_open", "onboarding_started", "paywall_viewed", "try_round_done", "try_round_skipped"):
         raise HTTPException(400, "Unknown event")
     if _rate_limited(f"growth_app:{user['user_id']}", 60, 60):
         return {"ok": True}
@@ -3762,6 +3771,7 @@ async def delete_account(user: dict = Depends(get_current_user)):
     await db.round_videos.delete_many({"user_id": user_id})
     await db.score_copies.delete_many({"user_id": user_id})
     await db.coach_memory.delete_many({"user_id": user_id})
+    await db.social_snapshots.delete_many({"user_id": user_id})
     await db.follows.delete_many({"$or": [{"follower_id": user_id}, {"following_id": user_id}]})
     await db.blocks.delete_many({"$or": [{"blocker_id": user_id}, {"blocked_id": user_id}]})
     # Squads: hand ownership to another member rather than deleting a group of people
@@ -3842,7 +3852,7 @@ async def export_my_data(user: dict = Depends(get_current_user)):
     chat_in_own_streams = await db.chat_messages.find({"stream_id": {"$in": stream_ids}}, proj).to_list(10000) if stream_ids else []
 
     export = {
-        "profile": await db.users.find_one({"user_id": user_id}, {**proj, "password": 0, "stream_destinations.key_sealed": 0}),
+        "profile": await db.users.find_one({"user_id": user_id}, {**proj, "password": 0, "stream_destinations.key_sealed": 0, "social.instagram.token": 0}),
         "posts": await db.posts.find({"user_id": user_id}, proj).to_list(10000),
         "comments_authored": await db.comments.find({"user_id": user_id}, proj).to_list(10000),
         "comments_on_own_posts": comments_on_own_posts,
@@ -3859,6 +3869,7 @@ async def export_my_data(user: dict = Depends(get_current_user)):
         "reports_filed": await db.reports.find({"reporter_id": user_id}, proj).to_list(10000),
         "crash_reports": await db.crash_reports.find({"user_id": user_id}, proj).to_list(1000),
         "coach_memory": await db.coach_memory.find({"user_id": user_id}, proj).to_list(10),
+        "social_snapshots": await db.social_snapshots.find({"user_id": user_id}, proj).to_list(5000),
         "highlights": await db.highlights.find({"streamer_id": user_id}, proj).to_list(1000),
         "round_stamps_given": await db.highlight_stamps.find({"user_id": user_id}, proj).to_list(10000),
         "season_stats": await db.season_stats.find({"user_id": user_id}, proj).to_list(1000),
@@ -8416,16 +8427,25 @@ async def partner_ask(data: PartnerAsk, user: dict = Depends(get_current_user)):
         {"_id": 0, "date": 1, "overall_score": 1, "dimension_scores": 1, "live_stats": 1},
     ).sort("date", -1).to_list(20)
     memory = await _coach_memory(user["user_id"], data.coach)
-    system = pchat.chat_prompt(partner, pchat.facts(user, sessions), data.deeper, data.coach,
+    fact_lines = pchat.facts(user, sessions)
+    if data.coach == "promoter":
+        connected = bool(((user.get("social") or {}).get("instagram") or {}).get("token"))
+        fact_lines += social.promoter_lines(await _ig_summary(user["user_id"]) if connected else None)
+    system = pchat.chat_prompt(partner, fact_lines, data.deeper, data.coach,
                                memory.get("notes") or [], memory.get("goal"))
     try:
-        out, notes, goal = pchat.parse_reply(await _partner_reply(system, history, data.deeper, json_mode=True))
+        raw = await _partner_reply(system, history, data.deeper, json_mode=True)
+        out, notes, goal = pchat.parse_reply(raw)
     except Exception as e:
         logger.warning(f"Partner chat failed: {type(e).__name__}: {e}")
         return {"name": name, "bubbles": [PARTNER_FALLBACK], "offline": True}
     if notes or goal:
         await _save_coach_memory(user["user_id"], data.coach, memory, notes, goal)
-    return {"name": name, "bubbles": out or [PARTNER_FALLBACK]}
+    reply = {"name": name, "bubbles": out or [PARTNER_FALLBACK]}
+    fight = pchat.parse_fight(raw) if data.coach == "fight" else None
+    if fight and (fight["outcome"] == "draw" or fight["method"]):
+        reply["record_offer"] = fight  # added only when they tap "Add it" (POST /amateur/record/add)
+    return reply
 
 
 # Each coach's short notes from past chats (partner_chat.py, CONVERSATION_RULES). One small record
@@ -8477,6 +8497,174 @@ async def partner_opener(coach: Literal["fight", "sc", "promoter"] = "fight", us
 async def forget_partner_memory(coach: Literal["fight", "sc", "promoter"] = "fight", user: dict = Depends(get_current_user)):
     await db.coach_memory.delete_many({"user_id": user["user_id"], "coach": coach})
     return {"ok": True}
+
+
+# ── What are you struggling with? (struggles.py) ─────────────────────────────
+
+async def _struggle_progress(user_id: str, sid: str) -> dict:
+    since = (datetime.now(timezone.utc) - timedelta(days=60)).isoformat()
+    sessions = await db.sessions.find({"user_id": user_id, "work": sid, "completed_at": {"$gte": since}},
+                                      {"_id": 0, "work": 1, "calls": 1, "training_config": 1, "completed_at": 1, "date": 1}
+                                      ).to_list(200)
+    return stg.progress(sessions, sid)
+
+
+@api_router.get("/struggles")
+async def get_struggles(user: dict = Depends(get_current_user)):
+    cur = stg.current(user)
+    return {"options": stg.tailored(user), "all": list(stg.STRUGGLES), "current": cur,
+            "progress": await _struggle_progress(user["user_id"], cur) if cur else None}
+
+
+class StruggleIn(BaseModel):
+    id: str = Field(..., max_length=20)
+    source: Literal["onboarding", "checkin", "train", "chat"] = "train"
+
+
+@api_router.post("/struggles")
+async def pick_struggle(data: StruggleIn, user: dict = Depends(get_current_user)):
+    if not stg.valid(data.id):
+        raise HTTPException(400, "Pick one from the list")
+    now = datetime.now(timezone.utc)
+    history = stg.add_pick(user.get("struggles"), data.id, data.source, now)
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {
+        "struggles": history, **({"last_struggle_checkin_at": now.isoformat()} if data.source == "checkin" else {})}})
+    # The Fight Coach remembers it, so its chats and openers pick it up ("Last time you said...").
+    memory = await _coach_memory(user["user_id"], "fight")
+    await _save_coach_memory(user["user_id"], "fight", memory, [stg.memory_note(data.id)], "")
+    return {"current": data.id, "options": stg.tailored({**user, "struggles": history}),
+            "progress": await _struggle_progress(user["user_id"], data.id)}
+
+
+# ── The Promoter reads the fighter's Instagram numbers (social.py) ───────────
+
+INSTAGRAM_APP_ID = os.environ.get("INSTAGRAM_APP_ID", "")
+INSTAGRAM_APP_SECRET = os.environ.get("INSTAGRAM_APP_SECRET", "")
+IG_REDIRECT = f"{BACKEND_PUBLIC_URL}/api/promoter/instagram/callback"
+
+
+async def _ig_summary(user_id: str) -> Optional[dict]:
+    snaps = await db.social_snapshots.find({"user_id": user_id, "platform": "instagram"}, {"_id": 0}
+                                           ).sort("at", -1).to_list(40)
+    return social.summary(snaps, datetime.now(timezone.utc))
+
+
+async def _ig_fetch(token: str) -> tuple:
+    async with httpx.AsyncClient(timeout=20) as client:
+        p = await client.get(f"{social.GRAPH}/me", params={"fields": "user_id,username,followers_count,media_count", "access_token": token})
+        p.raise_for_status()
+        m = await client.get(f"{social.GRAPH}/me/media", params={"fields": "id,like_count,comments_count,timestamp", "limit": 10, "access_token": token})
+        media = m.json().get("data", []) if m.status_code == 200 else []
+    return p.json(), media
+
+
+async def _ig_snapshot(user_id: str, link: dict, now: datetime) -> None:
+    token = prm.unseal(link.get("token") or "")
+    if not token:
+        return
+    profile, media = await _ig_fetch(token)
+    await db.social_snapshots.insert_one({"user_id": user_id, "platform": "instagram", **social.snapshot(profile, media, now)})
+    update = {"social.instagram.username": profile.get("username"), "social.instagram.last_snapshot_at": now.isoformat()}
+    expires = link.get("expires_at")
+    if expires and datetime.fromisoformat(expires) - now < social.REFRESH_WITHIN:
+        async with httpx.AsyncClient(timeout=20) as client:
+            r = await client.get(f"{social.GRAPH}/refresh_access_token", params={"grant_type": "ig_refresh_token", "access_token": token})
+        if r.status_code == 200:
+            update["social.instagram.token"] = prm.seal(r.json()["access_token"])
+            update["social.instagram.expires_at"] = (now + timedelta(seconds=int(r.json().get("expires_in") or 5184000))).isoformat()
+    await db.users.update_one({"user_id": user_id}, {"$set": update})
+
+
+@api_router.get("/promoter/social")
+async def promoter_social(user: dict = Depends(get_current_user)):
+    link = ((user.get("social") or {}).get("instagram")) or {}
+    return {"available": bool(INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET), "connected": bool(link.get("token")),
+            "instagram": await _ig_summary(user["user_id"]) if link.get("token") else None}
+
+
+@api_router.get("/promoter/instagram/connect")
+async def instagram_connect(user: dict = Depends(get_current_user)):
+    if not (INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET):
+        raise HTTPException(503, "Instagram connection isn't switched on yet")
+    return {"url": social.authorize_url(INSTAGRAM_APP_ID, IG_REDIRECT, social.sign_state(user["user_id"], JWT_SECRET))}
+
+
+@api_router.get("/promoter/instagram/callback")
+async def instagram_callback(state: str = "", code: str = "", error: str = ""):
+    back = f"{FRONTEND_URL}/promoter"
+    user_id = social.read_state(state, JWT_SECRET)
+    if error or not code or not user_id or not INSTAGRAM_APP_SECRET:
+        return RedirectResponse(f"{back}?ig=failed", status_code=302)
+    try:
+        async with httpx.AsyncClient(timeout=20) as client:
+            r = await client.post(social.TOKEN_URL, data={"client_id": INSTAGRAM_APP_ID, "client_secret": INSTAGRAM_APP_SECRET,
+                                                          "grant_type": "authorization_code", "redirect_uri": IG_REDIRECT, "code": code})
+            r.raise_for_status()
+            short = r.json()["access_token"]
+            r = await client.get(f"{social.GRAPH}/access_token", params={"grant_type": "ig_exchange_token",
+                                                                       "client_secret": INSTAGRAM_APP_SECRET, "access_token": short})
+            r.raise_for_status()
+            long = r.json()
+        now = datetime.now(timezone.utc)
+        link = {"token": prm.seal(long["access_token"]), "connected_at": now.isoformat(),
+                "expires_at": (now + timedelta(seconds=int(long.get("expires_in") or 5184000))).isoformat()}
+        await db.users.update_one({"user_id": user_id}, {"$set": {"social.instagram": link}})
+        await _ig_snapshot(user_id, link, now)
+    except Exception as e:
+        logger.warning(f"Instagram connect failed: {type(e).__name__}")
+        return RedirectResponse(f"{back}?ig=failed", status_code=302)
+    return RedirectResponse(f"{back}?ig=connected", status_code=302)
+
+
+@api_router.delete("/promoter/instagram")
+async def instagram_disconnect(user: dict = Depends(get_current_user)):
+    await db.users.update_one({"user_id": user["user_id"]}, {"$unset": {"social.instagram": ""}})
+    await db.social_snapshots.delete_many({"user_id": user["user_id"], "platform": "instagram"})
+    return {"ok": True}
+
+
+async def _refresh_social(now: datetime) -> int:
+    if not INSTAGRAM_APP_SECRET:
+        return 0
+    cutoff = (now - social.SNAPSHOT_EVERY).isoformat()
+    users = await db.users.find({"social.instagram.token": {"$exists": True},
+                                 "$or": [{"social.instagram.last_snapshot_at": {"$exists": False}},
+                                         {"social.instagram.last_snapshot_at": {"$lt": cutoff}}]},
+                                {"_id": 0, "user_id": 1, "social": 1}).to_list(2000)
+    done = 0
+    for u in users:
+        try:
+            await _ig_snapshot(u["user_id"], u["social"]["instagram"], now)
+            done += 1
+        except Exception as e:
+            logger.warning(f"Instagram snapshot failed: {type(e).__name__}")
+    return done
+
+
+LOCAL_SEND_HOUR_CHECKIN = 16
+
+
+# The Fight Coach asks what they're struggling with every few days, on a day they haven't trained
+# yet, at 4pm their time. The tap opens the check-in with three answers from what it remembers.
+async def _send_struggle_checkins(now: datetime) -> int:
+    since = (now - stg.CHECKIN_EVERY + timedelta(hours=1)).isoformat()  # same hour, three days on
+    day_ago = (now - timedelta(days=1)).isoformat()
+    candidates = await db.users.find({
+        "onboarding_completed": True,
+        "notification_prefs.coach_checkin": {"$ne": False},
+        "$or": [{"last_struggle_checkin_at": {"$exists": False}}, {"last_struggle_checkin_at": {"$lt": since}}],
+    }, {"_id": 0, "user_id": 1, "tz_offset_minutes": 1, "created_at": 1, "training_partner": 1, "team": 1}).to_list(5000)
+    sent = 0
+    for u in candidates:
+        if not is_local_hour(now, u, LOCAL_SEND_HOUR_CHECKIN) or not joined_before(u, now - timedelta(days=2)):
+            continue
+        if await db.sessions.find_one({"user_id": u["user_id"], "completed_at": {"$gte": day_ago}}, {"_id": 1}):
+            continue
+        await _send_push(u["user_id"], title=team.coach(u, "fight").get("name") or "Your coach",
+                         body="What do you feel like you're struggling with?", url="/coach-checkin", tag="coach-checkin")
+        await db.users.update_one({"user_id": u["user_id"]}, {"$set": {"last_struggle_checkin_at": now.isoformat()}})
+        sent += 1
+    return sent
 
 
 class PartnerFeedback(BaseModel):
@@ -11044,12 +11232,18 @@ async def squad_rounds_inbox(user: dict = Depends(get_current_user)):
 class NotificationPrefs(BaseModel):
     teasers: Optional[bool] = None
     weekly_reminder: Optional[bool] = None
+    coach_checkin: Optional[bool] = None
     tz_offset_minutes: Optional[int] = Field(None, ge=-840, le=840)
+
+
+def _prefs_out(u: dict) -> dict:
+    return {"teasers": teasers_enabled(u), "weekly_reminder": weekly_reminder_prefs_on(u),
+            "coach_checkin": ((u or {}).get("notification_prefs") or {}).get("coach_checkin", True)}
 
 
 @api_router.get("/users/me/notification-prefs")
 async def get_notification_prefs(user: dict = Depends(get_current_user)):
-    return {"teasers": teasers_enabled(user), "weekly_reminder": weekly_reminder_prefs_on(user)}
+    return _prefs_out(user)
 
 
 @api_router.put("/users/me/notification-prefs")
@@ -11059,12 +11253,14 @@ async def set_notification_prefs(data: NotificationPrefs, user: dict = Depends(g
         updates["notification_prefs.teasers"] = data.teasers
     if data.weekly_reminder is not None:
         updates["notification_prefs.weekly_reminder"] = data.weekly_reminder
+    if data.coach_checkin is not None:
+        updates["notification_prefs.coach_checkin"] = data.coach_checkin
     if data.tz_offset_minutes is not None:
         updates["tz_offset_minutes"] = data.tz_offset_minutes
     if updates:
         await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
     fresh = await db.users.find_one({"user_id": user["user_id"]}, {"notification_prefs": 1}) or {}
-    return {"teasers": teasers_enabled(fresh), "weekly_reminder": weekly_reminder_prefs_on(fresh)}
+    return _prefs_out(fresh)
 
 
 # ============== INVESTMENT LOOPS ==============
@@ -11595,6 +11791,8 @@ async def run_hourly_jobs(now: datetime) -> dict:
     results = {}
     for name, job in (("weekly_reminders", lambda: _send_weekly_reminders(now)),
                       ("habit_reminders", lambda: _send_habit_reminders(now)),
+                      ("coach_checkins", lambda: _send_struggle_checkins(now)),
+                      ("social_snapshots", lambda: _refresh_social(now)),
                       ("streak_nudges", lambda: _send_streak_nudges(now)),
                       ("expire_gift_pro", lambda: _expire_gift_pro(now)),
                       ("film_digests", lambda: _send_film_digests(now)),
@@ -12960,6 +13158,36 @@ async def report_amateur_result(fight_id: str, data: ResultIn, user: dict = Depe
         await sync_amateur_card(fight["fantasy_group"], fight["week"])
     reply = await _buddy_say(fresh, result_reply(data.outcome, _record(fresh)), fight_id, push=False, kind="reply")
     return {"record": _record_status(fresh), "reply": reply}
+
+
+class RecordAddIn(BaseModel):
+    outcome: Literal["win", "loss", "draw"]
+    method: Optional[Literal["KO", "TKO", "DQ", "UD", "SD", "MD"]] = None
+
+
+# From the Fight Coach chat ("I won on Saturday, unanimous decision"): one tap adds it. If a booked
+# fight is due, the result goes on that fight; otherwise it's added as a past bout. Changing the
+# record clears any gym verification until the gym checks it again (_record_status).
+@api_router.post("/amateur/record/add")
+async def add_record_from_chat(data: RecordAddIn, user: dict = Depends(get_current_user)):
+    if data.outcome != "draw" and not data.method:
+        raise HTTPException(400, "How did it end? Pick the method")
+    if _rate_limited(f"record_add:{user['user_id']}", 5, 86400):
+        raise HTTPException(429, "That's a lot of fights for one day. Add the rest tomorrow.")
+    today = _uk_today().isoformat()
+    due = await db.amateur_fights.find_one({"user_id": user["user_id"], "status": "upcoming", "date": {"$lte": today}},
+                                           {"_id": 0}, sort=[("date", -1)])
+    if due:
+        return await report_amateur_result(due["fight_id"], ResultIn(outcome=data.outcome, method=data.method), user)
+    now = datetime.now(timezone.utc).isoformat()
+    await db.amateur_fights.insert_one({
+        "fight_id": f"af_{uuid.uuid4().hex[:10]}", "user_id": user["user_id"], "status": "done", "source": "chat",
+        "date": today, "event_name": "Told your coach", "result": {"outcome": data.outcome, "method": data.method,
+                                                                  "round": None, "reported_at": now}})
+    field = {"win": "amateur_wins", "loss": "amateur_losses", "draw": "amateur_draws"}[data.outcome]
+    await db.users.update_one({"user_id": user["user_id"]}, {"$inc": {field: 1}})
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0}) or user
+    return {"record": _record_status(fresh), "reply": {"text": result_reply(data.outcome, _record(fresh))}}
 
 
 class OpenToIn(BaseModel):

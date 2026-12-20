@@ -2185,7 +2185,9 @@
       "photoSaved": "Neues Foto gespeichert",
       "photoFailed": "Das Foto konnte nicht hochgeladen werden. Versuch es noch mal.",
       "dayStreak": "Tage in Folge",
-      "viewProfile": "Profil ansehen"
+      "viewProfile": "Profil ansehen",
+      "coachCheckin": "Coach-Check-ins",
+      "coachCheckinDesc": "Alle paar Tage fragt dich dein Fight Coach, womit du zu kämpfen hast"
     },
     "rateRoundPage": {
       "goBack": "Zurück",
@@ -2676,7 +2678,14 @@
       "copyMissing": "Dieser Workout-Link funktioniert nicht mehr.",
       "copyingTitle": "Du machst das Workout von {{name}}",
       "copyingLine": "{{rounds}} Runden à {{minutes}} Min. Dieselben {{count}} Kombos, im selben Moment angesagt.",
-      "voiceMissing": "Die Stimme deines Coaches lädt noch. Prüf deine Verbindung und versuch es erneut."
+      "voiceMissing": "Die Stimme deines Coaches lädt noch. Prüf deine Verbindung und versuch es erneut.",
+      "workingOn": "Daran arbeitest du",
+      "workNone": "Noch nichts ausgewählt",
+      "workChange": "Ändern",
+      "workPick": "Auswählen",
+      "workLine": "Dein Coach sagt in jeder Runde Kombis an, die genau dafür gebaut sind.",
+      "workQ": "Womit hast du gerade am meisten zu kämpfen?",
+      "workOff": "Diesmal ohne Fokus"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link kopiert: schick ihn einem Elternteil",
@@ -3253,7 +3262,14 @@
       "forgotten": "{{name}} hat eure Chats vergessen.",
       "forgetFailed": "Das hat nicht geklappt. Versuch es noch mal.",
       "typing": "{{name}} schreibt…",
-      "forget": "Unsere Chats vergessen"
+      "forget": "Unsere Chats vergessen",
+      "recordAdded": "Zu deinem Kampfrekord hinzugefügt.",
+      "recordFailed": "Konnte das nicht hinzufügen. Versuch es nochmal.",
+      "offerDraw": "Ein Unentschieden zu deinem Kampfrekord hinzufügen?",
+      "offerWin": "Einen Sieg ({{method}}) zu deinem Kampfrekord hinzufügen?",
+      "offerLoss": "Eine Niederlage ({{method}}) zu deinem Kampfrekord hinzufügen?",
+      "offerAdd": "Hinzufügen",
+      "offerNo": "Nicht jetzt"
     },
     "trophyCelebration": {
       "newTrophy": "Neue Trophäe: {{name}}",
@@ -3738,7 +3754,8 @@
       "compareLine": "Sieh dir diese Runde neben der eines Profis an.",
       "saveFailed": "Deine Session konnte noch nicht gespeichert werden: das Signal ist abgebrochen.",
       "savingInline": "Deine Session wird gespeichert…",
-      "identityAgain": "Wieder {{name}}: jetzt {{count}}-mal"
+      "identityAgain": "Wieder {{name}}: jetzt {{count}}-mal",
+      "workingOn": "Daran arbeitest du"
     },
     "team": {
       "scRole": "Athletiktrainer",
@@ -3808,6 +3825,69 @@
       "line": "Genau die Kombos, die {{name}} geschlagen hat, im selben Moment angesagt. Hältst du mit?",
       "button": "Mach mein Workout nach",
       "copies": "{{count}}-mal nachgemacht"
+    },
+    "focusRound": {
+      "sayStart": "Runde eins. Hände hoch. Los geht's.",
+      "sayHalf": "Halbzeit. Bleib scharf.",
+      "sayEnd": "Zeit. Gute Arbeit.",
+      "firstCall": "Erste Ansage kommt…",
+      "resume": "Weiter",
+      "pause": "Pause",
+      "stop": "Runde beenden"
+    },
+    "socialNumbers": {
+      "connected": "Instagram verbunden. {{name}} sieht jetzt deine Zahlen.",
+      "failed": "Instagram wurde nicht verbunden. Dafür brauchst du ein professionelles Konto (Creator oder Business).",
+      "connectFailed": "Instagram ließ sich nicht öffnen. Versuch es nochmal.",
+      "title": "Deine Zahlen",
+      "why": "Verbinde Instagram und {{name}} verfolgt deine Follower und wie deine Posts ankommen, damit die Tipps zu deinen echten Zahlen passen. Nur lesen: Es wird nie etwas gepostet.",
+      "connect": "Instagram verbinden",
+      "followers": "Follower",
+      "week": "Diese Woche",
+      "likes": "Likes, letzte {{n}} Posts",
+      "disconnect": "Instagram trennen",
+      "loading": "Deine ersten Zahlen kommen innerhalb eines Tages."
+    },
+    "strugglePicker": {
+      "somethingElse": "Etwas anderes"
+    },
+    "tryRound": {
+      "yourCoach": "Dein Coach",
+      "title": "Willst du jetzt gleich eine Runde ausprobieren?",
+      "why": "Sehen heißt glauben. {{coach}} sagt die Kombis an, du schlägst sie. Dauert 90 Sekunden.",
+      "spaceQ": "Bist du an einem ungestörten Ort mit Platz zum Bewegen?",
+      "spaceYes": "Ja, ich habe Platz",
+      "spaceNo": "Gerade nicht",
+      "spaceNote": "Kein Problem. Deine erste Runde wartet auf dich, wenn du so weit bist.",
+      "kitBag": "Dann Sandsackarbeit. Stell dich eine Armlänge vom Sack entfernt hin.",
+      "kitBagNoGloves": "Keine Handschuhe? Dann heute Schattenboxen neben dem Sack. Das schont deine Hände.",
+      "kitShadow": "Dann Schattenboxen. Du brauchst nichts, nur Platz zum Bewegen.",
+      "kitQ": "Was hast du gerade dabei?",
+      "kitBagOpt": "Einen Boxsack",
+      "kitGlovesOpt": "Boxhandschuhe",
+      "next": "Weiter",
+      "justMe": "Nur mich, lass uns schattenboxen",
+      "focusQ": "Womit hast du gerade am meisten zu kämpfen?",
+      "focusSub": "{{coach}} baut diese Runde um deine Antwort.",
+      "readyTitle": "Deine Runde ist bereit",
+      "readyBag": "1 Runde Sandsackarbeit, 90 Sekunden.",
+      "readyShadow": "1 Runde Schattenboxen, 90 Sekunden.",
+      "readyCombos": "Kombis, die du hören wirst, zum Beispiel:",
+      "readyTip": "Mach den Ton laut und stell das Handy so hin, dass du es siehst.",
+      "start": "Runde starten",
+      "later": "Ich probiere es später",
+      "doneStopped": "So fühlt es sich an",
+      "doneTitle": "Runde eins, geschafft",
+      "doneCalls": "{{n}} Kombis, jede gezielt auf: {{struggle}}.",
+      "doneHow": "So läuft jede Runde. Du sagst {{coach}}, was schwer ist, und jede Runde geht genau das an. Filme deine Runden und {{coach}} bewertet sie auch, damit du siehst, wie es besser wird.",
+      "keepGoing": "Weiter geht's"
+    },
+    "coachCheckin": {
+      "ask": "Womit hast du gerade am meisten zu kämpfen?",
+      "replyProgress": "Verstanden. Deine Runden gehen ab jetzt genau das an. {{progress}}",
+      "reply": "Verstanden. Deine Runden gehen ab jetzt genau das an. Willst du gleich eine machen?",
+      "train": "Eine Runde dazu starten",
+      "later": "Später"
     }
   },
   "feedback": {
@@ -4005,6 +4085,23 @@
       "meetCoach": "Lern deinen Fight-Coach kennen.",
       "fightTabTitle": "Hier trainierst du beim nächsten Mal.",
       "fightTabBody": "Der Fight-Tab: Schattenboxen, Sandsack und Sparring. S&C-Coach und Promoter haben daneben eigene Tabs."
+    },
+    "struggles": {
+      "progressUp": "Getroffene Ansagen dabei: {{first}}% in deiner ersten Einheit, {{last}}% in deiner letzten.",
+      "progressSame": "Getroffene Ansagen dabei: {{first}}% in deiner ersten Einheit, {{last}}% in deiner letzten. Bleib dran.",
+      "progressFirst": "Erste Einheit daran. Filme die nächste, dann kann dir dein Coach zeigen, wie es besser wird.",
+      "progressCount": "Bisher {{sessions}} Einheiten und {{rounds}} Runden daran.",
+      "angles": "Nach einer Kombi abdrehen und den Winkel wechseln",
+      "guard": "Nach dem Schlagen die Hände fallen lassen",
+      "hit_back": "Nach meinen Kombis getroffen werden",
+      "head_movement": "Den Kopf nicht bewegen",
+      "footwork": "Vor dem Gegner stehen bleiben",
+      "power": "Schläge ohne viel Wucht",
+      "body": "Den Körper vergessen",
+      "flow": "Kombis fühlen sich langsam oder holprig an",
+      "jab": "Den Jab zu wenig einsetzen",
+      "counter": "Erstarren statt kontern",
+      "gas": "Vor Rundenende die Luft verlieren"
     }
   }
 }
