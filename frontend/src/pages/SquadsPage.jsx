@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { tx } from "@/i18n/tx";
 import { enterTo } from "@/lib/enterTo";
 import { cleanInviteCode } from "@/lib/inviteCode";
+import { GymSquads } from "@/components/GymSquads";
 
 function CreateSquadModal({ onClose, onCreated }) {
   const { t } = useTranslation();
@@ -147,6 +148,7 @@ export default function SquadsPage() {
       </header>
 
       <main className="p-4 space-y-3">
+        <GymSquads />
         <button
           onClick={() => navigate("/invite")}
           className="victory-card w-full p-4 flex items-center gap-3 text-left active:scale-[0.99] transition-transform"

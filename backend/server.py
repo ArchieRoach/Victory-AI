@@ -76,6 +76,7 @@ import launch_email as launch_mail
 import referrals as rf
 import help_assistant as helpbot
 import partner_chat as pchat
+import insights
 import reactivation
 import social
 import struggles as stg
@@ -3634,6 +3635,84 @@ async def _growth_report(touch: str, include_test: bool) -> dict:
     return rep
 
 
+def _iso(dt: datetime) -> str:
+    return dt.isoformat()
+
+
+async def _first_week(u: dict) -> set:
+    uid, start = u["user_id"], u["created_at"]
+    start_dt = _parse_utc(start) if isinstance(start, str) else start
+    if start_dt.tzinfo is None:
+        start_dt = start_dt.replace(tzinfo=timezone.utc)
+    end = _iso(start_dt + timedelta(days=insights.FIRST_WEEK_DAYS))
+    start = _iso(start_dt)
+    win = {"$gte": start, "$lt": end}
+    did = set()
+    sessions = await db.sessions.find({"user_id": uid, "created_at": win}, {"scored": 1}).to_list(50)
+    if len(sessions) >= 3:
+        did.add("three_sessions")
+    if any(s.get("scored") for s in sessions):
+        did.add("filmed")
+    if any(start <= str(h.get("at") or "") < end for h in u.get("struggles") or [] if isinstance(h, dict)):
+        did.add("picked_struggle")
+    if await db.growth_app_events.find_one({"user_id": uid, "event": "try_round_done"}, {"_id": 1}):
+        did.add("tried_round")
+    if await db.crew_feed.find_one({"user_id": uid, "at": win}, {"_id": 1}):
+        did.add("trained_in_squad")
+    if await db.highlights.find_one({"streamer_id": uid, "sent_to_squad_at": win}, {"_id": 1}):
+        did.add("sent_to_squad")
+    if await db.highlight_stamps.find_one({"owner_id": uid, "user_id": {"$ne": uid}, "created_at": win}, {"_id": 1}):
+        did.add("got_stamp")
+    if await db.follows.find_one({"follower_id": uid, "created_at": win}, {"_id": 1}):
+        did.add("followed")
+    return did
+
+
+@api_router.get("/admin/insights/cohorts")
+async def cohort_insights(user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    now = datetime.now(timezone.utc)
+    users = await db.users.find({"created_at": {"$gte": _iso(now - timedelta(days=insights.COHORT_MAX_DAYS)),
+                                                "$lte": _iso(now - timedelta(days=insights.COHORT_MIN_DAYS))},
+                                 "growth_test": {"$ne": True}},
+                                {"_id": 0, "user_id": 1, "created_at": 1, "last_active_at": 1, "struggles": 1}).to_list(5000)
+    active_since = _iso(now - timedelta(days=insights.ACTIVE_WITHIN_DAYS))
+    rows = []
+    for u in users:
+        if not isinstance(u.get("created_at"), str):
+            continue
+        rows.append({"retained": (u.get("last_active_at") or "") >= active_since, "did": await _first_week(u)})
+    return insights.compare(rows)
+
+
+@api_router.get("/experiments")
+async def my_experiments(user: dict = Depends(get_current_user)):
+    out = {}
+    for name in insights.EXPERIMENTS:
+        v = insights.assign(user["user_id"], name)
+        if v:
+            out[name] = v
+            await db.experiment_exposures.update_one({"user_id": user["user_id"], "name": name},
+                                                     {"$setOnInsert": {"variant": v, "at": _iso(datetime.now(timezone.utc))}},
+                                                     upsert=True)
+    return out
+
+
+@api_router.get("/admin/experiments")
+async def experiment_results(user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    out = []
+    for name, exp in insights.EXPERIMENTS.items():
+        exposures = await db.experiment_exposures.find({"name": name}, {"_id": 0}).to_list(200000)
+        ids = [e["user_id"] for e in exposures]
+        converted = {e["user_id"] for e in await db.growth_app_events.find(
+            {"event": exp["goal"], "user_id": {"$in": ids}, "test": {"$ne": True}}, {"user_id": 1}).to_list(200000)}
+        out.append({**insights.results(name, exposures, converted), "on": exp.get("on", False)})
+    return {"experiments": out}
+
+
 @api_router.get("/admin/growth/report")
 async def growth_report(request: Request, touch: str = "first", include_test: bool = False):
     await growth_admin(request)
@@ -3774,6 +3853,7 @@ async def delete_account(user: dict = Depends(get_current_user)):
     await db.score_copies.delete_many({"user_id": user_id})
     await db.coach_memory.delete_many({"user_id": user_id})
     await db.social_snapshots.delete_many({"user_id": user_id})
+    await db.experiment_exposures.delete_many({"user_id": user_id})
     await db.follows.delete_many({"$or": [{"follower_id": user_id}, {"following_id": user_id}]})
     await db.blocks.delete_many({"$or": [{"blocker_id": user_id}, {"blocked_id": user_id}]})
     # Squads: hand ownership to another member rather than deleting a group of people
@@ -4700,6 +4780,7 @@ def safe_user(user: dict) -> dict:
         "stance": user.get("stance"),
         "gym_id": user.get("gym_id"),
         "bio": user.get("bio", ""),
+        "founding_fighter": bool(user.get("founding_fighter")),
         "amateur_wins": user.get("amateur_wins", 0),
         "amateur_losses": user.get("amateur_losses", 0),
         "amateur_draws": user.get("amateur_draws", 0),
@@ -5444,7 +5525,8 @@ def tag_push_url(url: str, tag: Optional[str]) -> str:
     return f"{url}{'&' if '?' in url else '?'}src={push_kind(tag)}"
 
 
-async def _send_push(user_id: str, title: str, body: str, url: str = "/live", tag: str | None = None):
+async def _send_push(user_id: str, title: str, body: str, url: str = "/live", tag: str | None = None,
+                     actions: Optional[list] = None):
     """Fire-and-forget push to all web subscriptions and iOS devices for a user. Cleans up expired ones."""
     tag = tag or f"v-{uuid.uuid4().hex[:6]}"
     url = tag_push_url(url, tag)
@@ -5465,7 +5547,8 @@ async def _send_push(user_id: str, title: str, body: str, url: str = "/live", ta
         logger.warning("pywebpush not installed — push skipped")
         return
 
-    payload = json.dumps({"title": title, "body": body, "url": url, "tag": tag})
+    # Quick-reply buttons (Android and desktop show up to two; iPhone opens `url` instead).
+    payload = json.dumps({"title": title, "body": body, "url": url, "tag": tag, **({"actions": actions[:2]} if actions else {})})
     loop = asyncio.get_running_loop()
     gone = []
 
@@ -6092,6 +6175,62 @@ async def _join_squad(user: dict, squad: dict):
     )
     if joined.modified_count == 0:
         raise HTTPException(status_code=400, detail="Already a member")
+
+# ── Gym squads ────────────────────────────────────────────────────────────────
+# Goal: everyone has enough real connections to close the loop (critical density, one gym at a time).
+# Psychology: people you already train with are the ones whose stamp matters; a ready-made group
+#   beats building one from nothing (defaults).
+# Design: members of a gym (approved by the gym) see their gym's squads and join with one tap, or
+#   start one. Under-18s and adults are never put in the same gym squad (high-privacy defaults).
+
+def _age_group(user: dict) -> str:
+    return "minor" if _is_minor(user) else "adult"
+
+
+async def _my_gym(user: dict) -> Optional[dict]:
+    return await db.gyms.find_one({"members": user["user_id"]}, {"_id": 0, "gym_id": 1, "name": 1})
+
+
+@api_router.get("/squads/gym")
+async def gym_squads(user: dict = Depends(get_current_user)):
+    gym = await _my_gym(user)
+    if not gym:
+        return {"gym": None, "squads": []}
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "birth_date": 1}) or {}
+    rows = await db.squads.find({"gym_id": gym["gym_id"], "age_group": _age_group(fresh),
+                                 "members": {"$ne": user["user_id"]}}, {"_id": 0}).to_list(20)
+    open_ = [s for s in rows if len(s.get("members") or []) < MAX_SQUAD_SIZE]
+    return {"gym": gym["name"], "squads": [{"squad_id": s["squad_id"], "name": s["name"],
+                                            "member_count": len(s["members"])} for s in open_[:5]]}
+
+
+class GymSquadIn(BaseModel):
+    squad_id: Optional[str] = Field(None, max_length=40)
+
+
+@api_router.post("/squads/gym")
+async def join_or_start_gym_squad(data: GymSquadIn, user: dict = Depends(get_current_user)):
+    gym = await _my_gym(user)
+    if not gym:
+        raise HTTPException(403, "Join your gym in the app first")
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0}) or user
+    group = _age_group(fresh)
+    if data.squad_id:
+        squad = await db.squads.find_one({"squad_id": data.squad_id, "gym_id": gym["gym_id"], "age_group": group})
+        if not squad:
+            raise HTTPException(404, "Squad not found")
+        await _join_squad(fresh, squad)
+        return {"squad_id": squad["squad_id"], "name": squad["name"]}
+    if await db.squads.count_documents({"members": user["user_id"]}) >= MAX_SQUADS_PER_USER:
+        raise HTTPException(400, f"You're already in {MAX_SQUADS_PER_USER} squads — leave one to create another")
+    if _rate_limited(f"squad_create:{user['user_id']}", 5, 3600):
+        raise HTTPException(429, "Too many squads created — try again later")
+    doc = {"squad_id": f"squad_{uuid.uuid4().hex[:12]}", "name": f"{gym['name'][:33]} squad", "owner_id": user["user_id"],
+           "members": [user["user_id"]], "invite_code": uuid.uuid4().hex[:8].upper(), "gym_id": gym["gym_id"],
+           "age_group": group, "created_at": datetime.now(timezone.utc).isoformat()}
+    await db.squads.insert_one(dict(doc))
+    return {"squad_id": doc["squad_id"], "name": doc["name"]}
+
 
 @api_router.get("/squads/mine")
 async def get_my_squads(user: dict = Depends(get_current_user)):
@@ -6800,7 +6939,8 @@ async def get_pro(user_id: str):
     now = datetime.now(timezone.utc).isoformat()
     items.sort(key=lambda i: px.market_sort_key(i, now))
     clips = {k: v.get("url") for k, v in ((u.get("pro") or {}).get("clips") or {}).items() if v.get("approved")}
-    return {"fighter": _pro_public(u), "merch": [_merch_out(i) for i in items], "clips": clips}
+    return {"fighter": {**_pro_public(u), "founding_fighter": bool(u.get("founding_fighter"))},
+            "merch": [_merch_out(i) for i in items], "clips": clips}
 
 
 # Goal: one pro's real round becomes something fans can do (show off by association, and reach).
@@ -6972,6 +7112,76 @@ class MerchIn(BaseModel):
     image_url: str = Field(..., max_length=400)
     sizes: List[str] = Field(default_factory=list, max_length=8)
     stock: int = 1
+    kind: Optional[str] = Field(None, max_length=20)
+
+
+class MerchSuggestIn(BaseModel):
+    image_url: str = Field(..., max_length=400)
+
+
+MERCH_SUGGEST_PROMPT = """You help a boxer list merch in their shop. Look at the photo and reply as JSON:
+{"kind": one of %s, "title": a short product title (max 6 words, no prices, no brand names you can't see),
+ "description": one or two plain sentences about what it is and what it's made of, only what you can see}.
+If you can't tell, use "other" and keep the title simple.""" % list(px.KINDS)
+
+
+async def _merch_ai_read(image_url: str) -> dict:
+    from google.genai import types
+    async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
+        r = await client.get(image_url)
+        r.raise_for_status()
+    mime = (r.headers.get("content-type") or "image/jpeg").split(";")[0]
+    response = await _gemini().aio.models.generate_content(
+        model=await _chat_model(GEMINI_HELP_MODEL),
+        contents=[types.Content(role="user", parts=[types.Part(inline_data=types.Blob(data=r.content, mime_type=mime)),
+                                                     types.Part(text=MERCH_SUGGEST_PROMPT)])],
+        config=types.GenerateContentConfig(temperature=0.2, max_output_tokens=400, response_mime_type="application/json"))
+    return json.loads(response.text or "{}")
+
+
+# Photo first: the AI fills in a draft, the price hint comes from real listings of the same kind.
+@api_router.post("/pro/merch/suggest")
+async def suggest_merch(data: MerchSuggestIn, user: dict = Depends(get_current_user)):
+    await _verified_pro(user)
+    if not media.is_our_media(data.image_url):
+        raise HTTPException(400, "Add a photo")
+    ai = {}
+    if GEMINI_API_KEY and not _rate_limited(f"merch_suggest:{user['user_id']}", 20, 3600):
+        try:
+            ai = await _merch_ai_read(data.image_url)
+        except Exception as e:
+            logger.warning(f"Merch suggest failed: {type(e).__name__}")
+    out = px.suggestion_from_ai(ai)
+    prices = [i["price_gbp"] for i in await db.merch_items.find(
+        {"active": True, "kind": out["kind"]}, {"price_gbp": 1}).to_list(500)]
+    return {**out, "price_hint": px.price_hint(prices), "kinds": {k: v["label"] for k, v in px.KINDS.items()},
+            "delivery_presets": px.DELIVERY_PRESETS}
+
+
+DROP_ALERT_EVERY = timedelta(days=7)
+
+
+# New drop: followers hear about it, at most once a week per fighter, and only if they want teasers.
+async def _announce_drop(seller: dict, item: dict) -> int:
+    p = seller.get("pro") or {}
+    last = p.get("last_drop_alert_at")
+    now = datetime.now(timezone.utc)
+    if last and now - datetime.fromisoformat(last) < DROP_ALERT_EVERY:
+        return 0
+    await db.users.update_one({"user_id": seller["user_id"]}, {"$set": {"pro.last_drop_alert_at": now.isoformat()}})
+    for sq in await db.squads.find({"members": seller["user_id"]}, {"squad_id": 1}).to_list(MAX_SQUADS_PER_USER):
+        await db.crew_feed.insert_one({"squad_id": sq["squad_id"], "user_id": seller["user_id"], "kind": "drop",
+                                       "date": now.strftime("%Y-%m-%d"), "event_id": f"fe_{uuid.uuid4().hex[:12]}",
+                                       "text": f"{item.get('alias') or 'Your squad-mate'} dropped new merch: {item['title']}",
+                                       "link": f"/pro/{seller['user_id']}?item={item['item_id']}",
+                                       "stamps": {}, "at": now.isoformat()})
+    fans = [f["follower_id"] for f in await db.follows.find({"following_id": seller["user_id"]}, {"follower_id": 1}).to_list(5000)]
+    users = await db.users.find({"user_id": {"$in": fans}}, {"user_id": 1, "notification_prefs": 1}).to_list(len(fans) or 1)
+    targets = [u["user_id"] for u in users if teasers_enabled(u)]
+    await asyncio.gather(*[_send_push(uid, title=f"{item.get('alias') or 'A fighter you follow'} just dropped merch",
+                                      body=item["title"], url=f"/pro/{seller['user_id']}?item={item['item_id']}",
+                                      tag=f"drop-{seller['user_id']}") for uid in targets], return_exceptions=True)
+    return len(targets)
 
 
 @api_router.post("/pro/merch")
@@ -6989,8 +7199,9 @@ async def create_merch(data: MerchIn, user: dict = Depends(get_current_user)):
            "title": data.title.strip(), "description": data.description.strip(), "price_gbp": round(data.price_gbp, 2),
            "shipping_gbp": round(data.shipping_gbp, 2), "image_url": data.image_url, "sizes": [s.strip() for s in data.sizes],
            "stock": data.stock, "active": True, "spotlight_until": p.get("spotlight_until"),
-           "created_at": datetime.now(timezone.utc).isoformat()}
+           "kind": px.clean_kind(data.kind), "created_at": datetime.now(timezone.utc).isoformat()}
     await db.merch_items.insert_one(dict(doc))
+    _spawn(_announce_drop(fresh, doc))
     return _merch_out(doc)
 
 
@@ -7003,7 +7214,7 @@ async def update_merch(item_id: str, data: MerchIn, user: dict = Depends(get_cur
     res = await db.merch_items.update_one({"item_id": item_id, "seller_id": user["user_id"]}, {"$set": {
         "title": data.title.strip(), "description": data.description.strip(), "price_gbp": round(data.price_gbp, 2),
         "shipping_gbp": round(data.shipping_gbp, 2), "image_url": data.image_url,
-        "sizes": [s.strip() for s in data.sizes], "stock": data.stock}})
+        "sizes": [s.strip() for s in data.sizes], "stock": data.stock, "kind": px.clean_kind(data.kind)}})
     if not res.matched_count:
         raise HTTPException(404, "Item not found")
     return {"ok": True}
@@ -7151,8 +7362,12 @@ async def public_fight_page(user_id: str, request: Request):
     if _rate_limited(f"fight_page:{client_ip}", 60, 60):
         raise HTTPException(429, "Too many requests — slow down")
     owner = await _public_fight_owner(user_id)
+    # Fight week is when fans care most: their merch sits next to the tickets.
+    merch = await db.merch_items.find({"seller_id": owner["user_id"], "active": True, "stock": {"$gt": 0}},
+                                      {"_id": 0, "item_id": 1, "title": 1, "price_gbp": 1, "image_url": 1}).to_list(4)
     return {"user_id": owner["user_id"], "fighter": _fighter_name(owner),
-            "picture": owner.get("avatar_url") or owner.get("picture"), "fight": tkt.public_fight(owner["next_fight"])}
+            "picture": owner.get("avatar_url") or owner.get("picture"), "fight": tkt.public_fight(owner["next_fight"]),
+            "merch": merch}
 
 
 @api_router.post("/fights/{user_id}/ticket-click")
@@ -7236,7 +7451,9 @@ async def merch_checkout(item_id: str, data: MerchBuy, user: dict = Depends(get_
                                      "product_data": {"name": "Shipping"}}, "quantity": 1})
     try:
         session = await _asyncio.to_thread(
-            stripe_lib.checkout.Session.create, mode="payment", payment_method_types=["card"], line_items=lines,
+            # No payment_method_types: Stripe shows Apple Pay, Google Pay and Link (saved card) when the
+            # buyer has them, so paying is one tap. Cards still work for everyone else.
+            stripe_lib.checkout.Session.create, mode="payment", line_items=lines,
             shipping_address_collection={"allowed_countries": px.SHIP_COUNTRIES},
             success_url=f"{host}/orders?paid={{CHECKOUT_SESSION_ID}}", cancel_url=f"{host}/pro/{item['seller_id']}",
             customer_email=None if minor else (fresh.get("email") or None),
@@ -9570,6 +9787,7 @@ def _public_highlight(hl: dict) -> dict:
     hl.pop("error", None)
     hl.pop("source_public_id", None)
     hl["sent_to_squad"] = len(hl.pop("squad_viewer_ids", None) or [])
+    hl.pop("founder_viewer_ids", None)
     return hl
 
 
@@ -10073,7 +10291,7 @@ async def _get_highlight_for(highlight_id: str, user: dict, owner_only: bool = F
     if not is_owner:
         if hl.get("status") != "ready":
             raise HTTPException(404, "Highlight not found")
-        if user["user_id"] not in (hl.get("squad_viewer_ids") or []):
+        if user["user_id"] not in (hl.get("squad_viewer_ids") or []) + (hl.get("founder_viewer_ids") or []):
             await _require_profile_visible(hl["streamer_id"], user)
     return hl
 
@@ -11210,7 +11428,9 @@ async def send_highlight_to_squad(highlight_id: str, user: dict = Depends(get_cu
         {"user_id": {"$in": new_mates}}, {"user_id": 1, "notification_prefs": 1}).to_list(len(new_mates) or 1)}
     await asyncio.gather(*[
         _send_push(m, title=f"{name} wants your verdict", body="Rate their round — one tap",
-                   url=f"/rate/{highlight_id}", tag=f"rate-{highlight_id}")
+                   url=f"/rate/{highlight_id}", tag=f"rate-{highlight_id}",
+                   actions=[{"action": k, "title": SQUAD_STAMPS[k], "url": f"/rate/{highlight_id}?stamp={k}"}
+                            for k in ("clean", "heavy_hands")])
         for m in new_mates if teasers_enabled(prefs.get(m))
     ], return_exceptions=True)
     return {"sent_to": len(mates)}
@@ -11224,7 +11444,7 @@ class StampCreate(BaseModel):
 @api_router.post("/highlights/{highlight_id}/stamps")
 async def stamp_highlight(highlight_id: str, data: StampCreate, user: dict = Depends(get_current_user)):
     hl = await db.highlights.find_one({"highlight_id": highlight_id}, {"_id": 0})
-    if not hl or user["user_id"] not in (hl.get("squad_viewer_ids") or []):
+    if not hl or user["user_id"] not in (hl.get("squad_viewer_ids") or []) + (hl.get("founder_viewer_ids") or []):
         raise HTTPException(404, "Round not found")
     if data.stamp not in SQUAD_STAMPS:
         raise HTTPException(400, "Unknown stamp")
@@ -11242,7 +11462,15 @@ async def stamp_highlight(highlight_id: str, data: StampCreate, user: dict = Dep
     )
     stamps = await db.highlight_stamps.find({"highlight_id": highlight_id}, {"stamp": 1}).to_list(100)
     summary = stamp_summary(stamps)
-    if res.upserted_id is not None:
+    founder = bool(hl.get("founder_requested_at")) and user["user_id"] in (hl.get("founder_viewer_ids") or [])
+    if founder and res.upserted_id is not None:
+        # They asked for it, so it always reaches them, labelled as the founder (a real person, as himself).
+        await db.highlights.update_one({"highlight_id": highlight_id}, {"$set": {"founder_stamped_at": now}})
+        first = (user.get("display_name") or user.get("name") or "The founder").split()[0]
+        _spawn(_send_push(hl["streamer_id"], title=f"{first}, Victory's founder, watched your round",
+                          body=f"He gave it: {SQUAD_STAMPS[data.stamp]}" + (f" · \"{comment}\"" if comment else ""),
+                          url=f"/highlights?open={highlight_id}", tag=f"founder-{highlight_id}"))
+    elif res.upserted_id is not None:
         owner = await db.users.find_one({"user_id": hl["streamer_id"]}, {"notification_prefs": 1})
         if teasers_enabled(owner):
             n = summary["count"]
@@ -11253,13 +11481,91 @@ async def stamp_highlight(highlight_id: str, data: StampCreate, user: dict = Dep
     return {**summary, "my_stamp": data.stamp}
 
 
+# ── Founder feedback and Founding Fighters (CLAUDE.md bootstrapping rule) ─────
+# Goal: every early fighter gets real feedback on their first rounds before their squad is big
+#   enough to give it (the hard side gets status and feedback from day one).
+# Psychology: a reply from a real person, the founder, as himself, is the strongest early reason to
+#   come back; asking for it keeps it consensual. Founding Fighters get status for taking a chance.
+# Design: adults can ask for the founder's verdict on one of their first rounds; the admin queue lists
+#   those rounds and the founder stamps them in the normal Rate screen. Never under-18s, never unasked.
+FOUNDER_ROUNDS_WINDOW = 5
+FOUNDING_FIGHTERS_MAX = 25
+
+
+@api_router.post("/highlights/{highlight_id}/ask-founder")
+async def ask_founder(highlight_id: str, user: dict = Depends(get_current_user)):
+    hl = await _get_highlight_for(highlight_id, user, owner_only=True)
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "birth_date": 1}) or {}
+    if _is_minor(fresh):
+        raise HTTPException(403, "Your squad's verdict is the one that counts")
+    if hl.get("status") != "ready":
+        raise HTTPException(400, "Your round is still processing")
+    if await db.sessions.count_documents({"user_id": user["user_id"]}) > FOUNDER_ROUNDS_WINDOW:
+        raise HTTPException(400, "This is for your first few rounds")
+    if not hl.get("founder_requested_at"):
+        await db.highlights.update_one({"highlight_id": highlight_id},
+                                       {"$set": {"founder_requested_at": datetime.now(timezone.utc).isoformat()}})
+    return {"requested": True}
+
+
+@api_router.get("/admin/first-rounds")
+async def founder_queue(user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    rows = await db.highlights.find({"founder_requested_at": {"$exists": True}, "founder_stamped_at": {"$exists": False}},
+                                    {"_id": 0}).sort("founder_requested_at", 1).to_list(100)
+    return {"rounds": [{"highlight_id": h["highlight_id"], "name": h.get("streamer_name") or "Fighter",
+                        "thumbnail_url": h.get("thumbnail_url"), "asked_at": h["founder_requested_at"]} for h in rows]}
+
+
+@api_router.post("/admin/first-rounds/{highlight_id}/open")
+async def open_founder_round(highlight_id: str, user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    res = await db.highlights.update_one({"highlight_id": highlight_id, "founder_requested_at": {"$exists": True}},
+                                         {"$addToSet": {"founder_viewer_ids": user["user_id"]}})
+    if not res.matched_count:
+        raise HTTPException(404, "Round not found")
+    return {"url": f"/rate/{highlight_id}"}
+
+
+@api_router.get("/admin/founding")
+async def founding_list(user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    rows = await db.users.find({"founding_fighter": True}, {"_id": 0, "user_id": 1, "display_name": 1, "name": 1, "pro": 1}).to_list(100)
+    return {"max": FOUNDING_FIGHTERS_MAX, "fighters": [{"user_id": r["user_id"], "name": (r.get("pro") or {}).get("alias")
+                                                        or r.get("display_name") or r.get("name")} for r in rows]}
+
+
+class FoundingIn(BaseModel):
+    user_id: str = Field(..., max_length=64)
+    on: bool = True
+
+
+@api_router.post("/admin/founding")
+async def set_founding(data: FoundingIn, user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    if data.on and await db.users.count_documents({"founding_fighter": True}) >= FOUNDING_FIGHTERS_MAX:
+        raise HTTPException(400, f"Founding Fighters are capped at {FOUNDING_FIGHTERS_MAX}")
+    res = await db.users.update_one({"user_id": data.user_id}, {"$set": {"founding_fighter": data.on}})
+    if not res.matched_count:
+        raise HTTPException(404, "No one with that ID")
+    if data.on:
+        _spawn(_send_push(data.user_id, title="You're a Founding Fighter",
+                          body="One of the first fighters on Victory. The badge is on your profile.", url="/profile",
+                          tag="founding"))
+    return {"ok": True}
+
+
 @api_router.get("/highlights/{highlight_id}/stamps")
 async def get_highlight_stamps(highlight_id: str, user: dict = Depends(get_current_user)):
     hl = await db.highlights.find_one({"highlight_id": highlight_id}, {"_id": 0})
     if not hl:
         raise HTTPException(404, "Round not found")
     is_owner = hl["streamer_id"] == user["user_id"]
-    if not is_owner and user["user_id"] not in (hl.get("squad_viewer_ids") or []):
+    if not is_owner and user["user_id"] not in (hl.get("squad_viewer_ids") or []) + (hl.get("founder_viewer_ids") or []):
         raise HTTPException(404, "Round not found")
     stamps = await db.highlight_stamps.find({"highlight_id": highlight_id}, {"_id": 0}).sort("created_at", 1).to_list(100)
     summary = stamp_summary(stamps)
@@ -15562,8 +15868,30 @@ async def post_crew_moments(user: dict, rewards: dict):
             key = {"squad_id": sq["squad_id"], "user_id": uid, "kind": m["kind"], "date": today}
             if m["kind"] in ("trained", "quest") and await db.crew_feed.find_one(key):
                 continue
-            await db.crew_feed.insert_one({**key, "event_id": f"fe_{uuid.uuid4().hex[:12]}", "text": m["text"],
+            event_id = f"fe_{uuid.uuid4().hex[:12]}"
+            await db.crew_feed.insert_one({**key, "event_id": event_id, "text": m["text"],
                                            "stamps": {}, "at": datetime.now(timezone.utc).isoformat()})
+            if m["kind"] in WIN_KINDS:
+                await _ping_squad_win(uid, sq["squad_id"], event_id, m["text"])
+
+
+# Goal: every win gets a reaction from real people (the loop closes).
+# Psychology: a named squad-mate's win is worth a tap; a reply from them is what brings you back.
+# Design: squad-mates get one push per person per day for a real win (PB, level, boss), which opens
+#   the squad feed on that moment so the stamp is one tap; the winner hears who stamped it.
+WIN_KINDS = ("pb", "level", "boss")
+
+
+async def _ping_squad_win(uid: str, squad_id: str, event_id: str, text: str) -> None:
+    sq = await db.squads.find_one({"squad_id": squad_id}, {"members": 1}) or {}
+    mates = [m for m in sq.get("members") or [] if m != uid]
+    prefs = {u["user_id"]: u for u in await db.users.find({"user_id": {"$in": mates}}, {"user_id": 1, "notification_prefs": 1}).to_list(len(mates) or 1)}
+    for m in mates:
+        if teasers_enabled(prefs.get(m)) and not _rate_limited(f"win_ping:{uid}:{m}", 1, 86400):
+            _spawn(_send_push(m, title=text, body="Give them a stamp. One tap.", url=f"/squads/{squad_id}?moment={event_id}",
+                              tag=f"win-{event_id}",
+                              actions=[{"action": k, "title": gx.FEED_STAMPS[k], "url": f"/squads/{squad_id}?moment={event_id}&stamp={k}"}
+                                       for k in ("fire", "respect")]))
 
 
 @api_router.get("/squads/{squad_id}/feed")
@@ -15575,7 +15903,7 @@ async def crew_feed(squad_id: str, user: dict = Depends(get_current_user)):
     out = []
     for r in rows:
         stamps = r.get("stamps") or {}
-        out.append({"event_id": r["event_id"], "text": r["text"], "kind": r["kind"], "at": r["at"],
+        out.append({"event_id": r["event_id"], "text": r["text"], "kind": r["kind"], "at": r["at"], "link": r.get("link"),
                     "stamps": {k: sum(1 for v in stamps.values() if v == k) for k in gx.FEED_STAMPS},
                     "mine": stamps.get(user["user_id"])})
     return {"events": out, "stamp_names": gx.FEED_STAMPS}
@@ -15587,13 +15915,21 @@ class FeedStamp(BaseModel):
 
 @api_router.post("/squads/feed/{event_id}/stamp")
 async def stamp_crew_moment(event_id: str, data: FeedStamp, user: dict = Depends(get_current_user)):
-    ev = await db.crew_feed.find_one({"event_id": event_id[:20]}, {"squad_id": 1})
+    ev = await db.crew_feed.find_one({"event_id": event_id[:20]}, {"squad_id": 1, "user_id": 1, "stamps": 1})
     if not ev or not await db.squads.find_one({"squad_id": ev["squad_id"], "members": user["user_id"]}, {"_id": 1}):
         raise HTTPException(404, "Moment not found")
     if data.stamp is not None and data.stamp not in gx.FEED_STAMPS:
         raise HTTPException(400, "Pick one of the stamps")
     op = {"$set": {f"stamps.{user['user_id']}": data.stamp}} if data.stamp else {"$unset": {f"stamps.{user['user_id']}": ""}}
     await db.crew_feed.update_one({"event_id": event_id[:20]}, op)
+    first = data.stamp and user["user_id"] not in (ev.get("stamps") or {})
+    if first and ev.get("user_id") and ev["user_id"] != user["user_id"]:
+        owner = await db.users.find_one({"user_id": ev["user_id"]}, {"notification_prefs": 1}) or {}
+        if teasers_enabled(owner) and not _rate_limited(f"stamp_ping:{user['user_id']}:{ev['user_id']}", 3, 86400):
+            name = (user.get("display_name") or user.get("name") or "A squad-mate").split()[0]
+            _spawn(_send_push(ev["user_id"], title=f"{name} gave you {gx.FEED_STAMPS[data.stamp]}",
+                              body="Your squad saw it.", url=f"/squads/{ev['squad_id']}?moment={event_id[:20]}",
+                              tag=f"stamp-{event_id[:20]}"))
     return {"ok": True}
 
 

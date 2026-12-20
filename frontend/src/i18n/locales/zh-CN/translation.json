@@ -1999,7 +1999,31 @@
       "atTheseMomentsWe": "一起训练的粉丝。每条在粉丝看到前都会经过我们审核。",
       "live": "已上线 ✓",
       "waitingForApproval": "等待审核",
-      "upload": "上传"
+      "upload": "上传",
+      "guides": "指南：好卖的周边、拍出更好的回合",
+      "startWithPhoto": "从一张照片开始",
+      "reading": "正在读取你的照片…",
+      "filled": "我们根据你的照片填好了。检查一下，想改什么都行。",
+      "kind": "这是什么？",
+      "priceHint": "同类商品在这里的价格为 {{low}} 至 {{high}}（来自 {{n}} 个真实商品）。",
+      "deliveryLabel": "配送",
+      "kinds": {
+        "tshirt": "T 恤",
+        "hoodie": "连帽衫",
+        "shorts": "短裤",
+        "hat": "帽子",
+        "gloves": "拳套",
+        "wraps": "绑手带",
+        "supplement": "补剂",
+        "poster": "海报或印刷品",
+        "other": "其他"
+      },
+      "deliveryPresets": {
+        "free": "免运费",
+        "large_letter": "大信封",
+        "small_parcel": "小包裹",
+        "medium_parcel": "中包裹"
+      }
     },
     "legendCard": {
       "watchBreakdown": "观看分析"
@@ -2208,7 +2232,9 @@
       "matesHave": "位队友已评价",
       "weighedIn": "",
       "moreForTheVerdict": " · 还差 {{verdict_in}} 个即可出评价",
-      "verdictRevealed": " · 评价已揭晓"
+      "verdictRevealed": " · 评价已揭晓",
+      "sendLine": "发送你的留言",
+      "tapToSend": "点一个印章即可发送。"
     },
     "schoolLeaderboardPage": {
       "goBack": "返回"
@@ -2412,7 +2438,8 @@
       "showOffTheSquad": "秀出小队",
       "couldnTAddThat": "无法添加这个印章",
       "squadMoments": "小队时刻",
-      "nothingYetTrainAnd": "还没有内容。去训练，就会出现在这里。"
+      "nothingYetTrainAnd": "还没有内容。去训练，就会出现在这里。",
+      "stampSent": "印章已发送"
     },
     "sessionCard": {
       "logged": "已记录"
@@ -2699,7 +2726,9 @@
       "total": "合计",
       "buyerProtectionWeHold": "买家保障：在你确认收货前，我们会替你保管货款。如果没收到或与描述不符，你将获得退款。",
       "pickASize": "选择尺码",
-      "openingCheckout": "正在打开结账…"
+      "openingCheckout": "正在打开结账…",
+      "wallets": "用 Apple Pay、Google Pay 或已保存的卡一键支付。",
+      "buyFor": "以 {{total}} 购买"
     },
     "fantasySidecar": {
       "fantasyBoxing": "梦幻拳击",
@@ -2762,7 +2791,8 @@
       "trainWith": "一起训练：",
       "yourAiTrainingPartner": "你的 AI 训练搭档。Pro 功能。",
       "shop": "商店",
-      "noMerchYet": "还没有周边。"
+      "noMerchYet": "还没有周边。",
+      "founding": "创始拳手"
     },
     "comingUp": {
       "comingUp": "即将开始",
@@ -3437,7 +3467,9 @@
       "watch": "谁在直播",
       "watchLine": "正在直播的拳手。",
       "brand": "品牌工作室",
-      "brandLine": "你的标志和比赛海报，可用于周边和个人主页。"
+      "brandLine": "你的标志和比赛海报，可用于周边和个人主页。",
+      "guides": "创作者指南",
+      "guidesLine": "拍出更好的回合，卖出更多周边，用对的方式成长。"
     },
     "scHub": {
       "sessions": "实时训练",
@@ -3573,7 +3605,8 @@
       "gone": "这场比赛已不在这里售票",
       "openApp": "打开 Victory AI",
       "line": "来看我比赛吧",
-      "train": "在 Victory AI 上看看 {{name}} 的训练"
+      "train": "在 Victory AI 上看看 {{name}} 的训练",
+      "merch": "比赛之夜穿上他们的颜色"
     },
     "exercises": {
       "oneSide": "一次练一侧",
@@ -3885,7 +3918,10 @@
       "doneTitle": "第一回合，完成",
       "doneCalls": "{{n}} 组组合拳，每一组都针对：{{struggle}}。",
       "doneHow": "每个回合都是这样：你告诉 {{coach}} 哪里难，每个回合就专攻那里。录下你的回合，{{coach}} 还会打分，让你看到进步。",
-      "keepGoing": "继续"
+      "keepGoing": "继续",
+      "whySec": "眼见为实。{{coach}} 喊组合拳，你打出来。只要 {{seconds}} 秒。",
+      "readyBagSec": "1 回合沙袋，{{seconds}} 秒。",
+      "readyShadowSec": "1 回合空击，{{seconds}} 秒。"
     },
     "coachCheckin": {
       "ask": "你觉得自己现在最吃力的是什么？",
@@ -3918,6 +3954,48 @@
       "copyCaption": "复制文案",
       "saveVideo": "保存视频",
       "delete": "删除"
+    },
+    "askFounder": {
+      "asked": "已发送。Victory 的创始人 Archie 会亲自看并发给你他的评价。",
+      "line": "想要真人的评价吗？Victory 的创始人 Archie 会亲自看早期的回合。",
+      "button": "请 Archie 看看"
+    },
+    "gymSquads": {
+      "failed": "没成功，请再试一次。",
+      "title": "{{gym}} 的 squad",
+      "members": "{{n}} 人一起训练",
+      "join": "加入",
+      "none": "这里还没有 squad。创建一个，你健身房的下一个人就能一键加入。",
+      "start": "创建 {{gym}} squad"
+    },
+    "merchStrip": {
+      "title": "他们的周边"
+    },
+    "creators": {
+      "filmTitle": "拍一个大家想看的回合",
+      "film1": "把手机放在胸口高度，大约 2 米远，让全身都在画面里。",
+      "film2": "面向光源。窗户或灯在你前面，别在身后。",
+      "film3": "选一组组合拳打干净。一组利落的组合，胜过一分钟疲惫的出拳。",
+      "film4": "刚破个人纪录就发，趁热打铁，配一句你练了什么。",
+      "sellTitle": "上架好卖的周边",
+      "sell1": "先拍一张背景干净的清晰照片。其余的由应用根据照片填写。",
+      "sell2": "标题写清楚是什么：“Reaper 连帽衫，黑色”。买家搜的是东西，不是口号。",
+      "sell3": "价格贴近同类商品。数量够比较时，应用会显示真实价格。",
+      "sell4": "3 天内发货并点“已标记发货”。发货快的卖家回头客多。",
+      "growTitle": "和你的推广经理一起成长",
+      "grow1": "连接 Instagram，让推广经理看到哪些帖子真正带来粉丝。",
+      "grow2": "比赛周：加上你的购票链接。你的周边会显示在比赛页面旁边。",
+      "grow3": "第一个小时内回复评论。真诚的回复会把人带回你的下一条帖子。",
+      "grow4": "给你 squad 的回合盖章。给反馈的人得到的最多。",
+      "realTitle": "保持真实",
+      "real1": "不要假账号、买来的赞或机器人。Victory 上的每个印章都来自真人，所以才有意义。",
+      "real2": "只发布同意出镜的人。",
+      "real3": "如实描述周边。买家保障会为不符合描述的商品退款。",
+      "real4": "做你自己想去训练的那种拳馆：诚实、鼓励、不落井下石。",
+      "title": "给发布和销售的拳手的指南"
+    },
+    "publicProfile": {
+      "founding": "创始拳手"
     }
   },
   "feedback": {

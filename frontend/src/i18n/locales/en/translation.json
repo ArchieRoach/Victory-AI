@@ -1350,7 +1350,9 @@
       "total": "Total",
       "buyerProtectionWeHold": "Buyer Protection: we hold your money until you confirm it arrived. If it doesn’t, or it’s not as described, you get a refund.",
       "pickASize": "Pick a size",
-      "openingCheckout": "Opening checkout…"
+      "openingCheckout": "Opening checkout…",
+      "wallets": "Pay in one tap with Apple Pay, Google Pay or a saved card.",
+      "buyFor": "Buy for {{total}}"
     },
     "bragButton": {
       "copiedPasteItAnywhere": "Copied. Paste it anywhere.",
@@ -1465,7 +1467,8 @@
       "showOffTheSquad": "Show off the squad",
       "couldnTAddThat": "Couldn’t add that stamp",
       "squadMoments": "Squad moments",
-      "nothingYetTrainAnd": "Nothing yet. Train and it shows up here."
+      "nothingYetTrainAnd": "Nothing yet. Train and it shows up here.",
+      "stampSent": "Stamp sent"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Could not load ranks. Check your connection.",
@@ -2525,7 +2528,8 @@
       "yourAiTrainingPartner": "your AI training partner. A Pro feature.",
       "shop": "Shop",
       "noMerchYet": "No merch yet.",
-      "buyerProtection": "Buyer Protection"
+      "buyerProtection": "Buyer Protection",
+      "founding": "Founding Fighter"
     },
     "proDashboardPage": {
       "photoUploadFailed": "Photo upload failed: {{message}}",
@@ -2588,7 +2592,31 @@
       "atTheseMomentsWe": "at these moments. We check each one before fans see it.",
       "live": "Live ✓",
       "waitingForApproval": "Waiting for approval",
-      "upload": "Upload"
+      "upload": "Upload",
+      "guides": "Guides: list merch that sells, film better rounds",
+      "startWithPhoto": "Start with a photo",
+      "reading": "Reading your photo…",
+      "filled": "We filled this in from your photo. Check it and change anything.",
+      "kind": "What is it?",
+      "priceHint": "Similar items here are listed at {{low}} to {{high}} (from {{n}} real listings).",
+      "deliveryLabel": "Delivery",
+      "kinds": {
+        "tshirt": "T-shirt",
+        "hoodie": "Hoodie",
+        "shorts": "Shorts",
+        "hat": "Hat",
+        "gloves": "Gloves",
+        "wraps": "Hand wraps",
+        "supplement": "Supplement",
+        "poster": "Poster or print",
+        "other": "Other"
+      },
+      "deliveryPresets": {
+        "free": "Free delivery",
+        "large_letter": "Large letter",
+        "small_parcel": "Small parcel",
+        "medium_parcel": "Medium parcel"
+      }
     },
     "profilePage": {
       "couldnTSaveTry": "Couldn’t save — try again",
@@ -2718,7 +2746,9 @@
       "matesHave": "mates have",
       "weighedIn": "weighed in",
       "moreForTheVerdict": " · {{verdict_in}} more for the verdict",
-      "verdictRevealed": " · verdict revealed"
+      "verdictRevealed": " · verdict revealed",
+      "sendLine": "Send your line",
+      "tapToSend": "Tap a stamp to send it."
     },
     "schoolLeaderboardPage": {
       "goBack": "Go back"
@@ -3453,7 +3483,9 @@
       "watch": "Watch who’s live",
       "watchLine": "Fighters streaming right now.",
       "brand": "Brand studio",
-      "brandLine": "Your logo and fight posters, ready for merch and your profile."
+      "brandLine": "Your logo and fight posters, ready for merch and your profile.",
+      "guides": "Guides for creators",
+      "guidesLine": "Film better rounds, sell more merch, grow the right way."
     },
     "scHub": {
       "sessions": "Live sessions",
@@ -3589,7 +3621,8 @@
       "gone": "This fight isn’t on sale here any more",
       "openApp": "Open Victory AI",
       "line": "Come and watch me fight",
-      "train": "See {{name}}'s training on Victory AI"
+      "train": "See {{name}}'s training on Victory AI",
+      "merch": "Wear their colours on fight night"
     },
     "exercises": {
       "oneSide": "one side at a time",
@@ -3901,7 +3934,10 @@
       "doneTitle": "Round one, done",
       "doneCalls": "{{n}} combos, every one aimed at {{struggle}}.",
       "doneHow": "That’s how every round works. You tell {{coach}} what’s hard, and every round goes after it. Film your rounds and {{coach}} scores them too, so you can see it getting better.",
-      "keepGoing": "Keep going"
+      "keepGoing": "Keep going",
+      "whySec": "Seeing is believing. {{coach}} calls the combos, you throw them. It takes {{seconds}} seconds.",
+      "readyBagSec": "1 round of bag work, {{seconds}} seconds.",
+      "readyShadowSec": "1 round of shadowboxing, {{seconds}} seconds."
     },
     "coachCheckin": {
       "ask": "What do you feel like you’re struggling with?",
@@ -3934,6 +3970,48 @@
       "copyCaption": "Copy caption",
       "saveVideo": "Save video",
       "delete": "Delete"
+    },
+    "askFounder": {
+      "asked": "Sent. Archie, who built Victory, will watch it and send you his verdict.",
+      "line": "Want a real person's verdict? Archie, who built Victory, watches early rounds himself.",
+      "button": "Ask Archie to watch it"
+    },
+    "gymSquads": {
+      "failed": "Couldn't do that. Try again.",
+      "title": "Squads at {{gym}}",
+      "members": "{{n}} training together",
+      "join": "Join",
+      "none": "No squad here yet. Start one and the next person from your gym can join in one tap.",
+      "start": "Start a squad for {{gym}}"
+    },
+    "merchStrip": {
+      "title": "Their merch"
+    },
+    "creators": {
+      "filmTitle": "Film a round people want to watch",
+      "film1": "Prop your phone at chest height, about 2 metres away, so your whole body is in the frame.",
+      "film2": "Face the light. A window or lamp in front of you, never behind.",
+      "film3": "Pick one combo and do it clean. One sharp combo beats a minute of tired punches.",
+      "film4": "Post it straight after a PB, while the win is fresh, with one line about what you worked on.",
+      "sellTitle": "List merch that sells",
+      "sell1": "Start with one clear photo on a plain background. The app fills in the rest from it.",
+      "sell2": "Say what it is in the title: “Reaper hoodie, black”. Buyers search for things, not slogans.",
+      "sell3": "Price it near similar items. The app shows you real prices when there are enough to compare.",
+      "sell4": "Ship within 3 days and tap “Marked shipped”. Fast sellers get repeat buyers.",
+      "growTitle": "Grow with your Promoter",
+      "grow1": "Connect Instagram so your Promoter can see which posts actually grow your followers.",
+      "grow2": "Fight week: add your ticket link. Your merch shows next to it on your fight page.",
+      "grow3": "Reply to comments in the first hour. Real replies bring people back to your next post.",
+      "grow4": "Stamp your squad's rounds. The fighters who give feedback get the most back.",
+      "realTitle": "Keep it real",
+      "real1": "No fake accounts, bought likes or bots. Every stamp you get on Victory is from a real person, so it means something.",
+      "real2": "Only post people who agreed to be in your video.",
+      "real3": "Describe merch honestly. Buyer Protection refunds anything that isn't as described.",
+      "real4": "Be the gym you'd want to train in: honest, encouraging, no piling on.",
+      "title": "Guides for fighters who post and sell"
+    },
+    "publicProfile": {
+      "founding": "Founding Fighter"
     }
   },
   "lib": {

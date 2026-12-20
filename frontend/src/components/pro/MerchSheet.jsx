@@ -10,7 +10,7 @@ import { tx } from "@/i18n/tx";
 // Physical merch can be paid for outside Apple's in-app purchase (App Store rule 3.1.5),
 // so this checkout works inside the iPhone app too.
 export function MerchSheet({ item, onClose }) {
-  const [size, setSize] = useState(item.sizes?.length ? null : "");
+  const [size, setSize] = useState(item.sizes?.length > 1 ? null : (item.sizes?.[0] || ""));
   const [busy, setBusy] = useState(false);
   const t = orderTotals(item.price_gbp, item.shipping_gbp || 0);
 
@@ -55,9 +55,10 @@ export function MerchSheet({ item, onClose }) {
           <div className="flex justify-between"><dt className="text-victory-muted flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5 text-victory-teal" /> {tx("ui.merchSheet.buyerProtection", "Buyer Protection")}</dt><dd className="font-mono">{gbp(t.buyerProtection)}</dd></div>
           <div className="flex justify-between pt-1 font-semibold"><dt>{tx("ui.merchSheet.total", "Total")}</dt><dd className="font-mono text-victory-lime">{gbp(t.total)}</dd></div>
         </dl>
+        <p className="text-victory-muted text-xs" data-testid="wallets-line">{tx("ui.merchSheet.wallets", "Pay in one tap with Apple Pay, Google Pay or a saved card.")}</p>
         <p className="text-victory-muted text-xs">{tx("ui.merchSheet.buyerProtectionWeHold", "Buyer Protection: we hold your money until you confirm it arrived. If it doesn't, or it's not as described, you get a refund.")}</p>
         <button className="victory-btn-primary" disabled={busy || size === null} onClick={buy} data-testid="buy-merch">
-          {size === null ? tx("ui.merchSheet.pickASize", "Pick a size") : busy ? tx("ui.merchSheet.openingCheckout", "Opening checkout…") : `Buy for ${gbp(t.total)}`}
+          {size === null ? tx("ui.merchSheet.pickASize", "Pick a size") : busy ? tx("ui.merchSheet.openingCheckout", "Opening checkout…") : tx("ui.merchSheet.buyFor", "Buy for {{total}}", { total: gbp(t.total) })}
         </button>
       </div>
     </BottomSheet>

@@ -1999,7 +1999,31 @@
       "atTheseMomentsWe": "（これらの場面で）。ファンに見せる前にすべて確認します。",
       "live": "公開中 ✓",
       "waitingForApproval": "承認待ち",
-      "upload": "アップロード"
+      "upload": "アップロード",
+      "guides": "ガイド：売れるグッズ、もっといいラウンドの撮り方",
+      "startWithPhoto": "写真から始める",
+      "reading": "写真を読み取り中…",
+      "filled": "写真から入力しました。確認して、自由に変更してください。",
+      "kind": "これは何？",
+      "priceHint": "ここでは似た商品が{{low}}〜{{high}}で出品されています（実際の出品{{n}}件より）。",
+      "deliveryLabel": "配送",
+      "kinds": {
+        "tshirt": "Tシャツ",
+        "hoodie": "パーカー",
+        "shorts": "ショーツ",
+        "hat": "帽子",
+        "gloves": "グローブ",
+        "wraps": "バンテージ",
+        "supplement": "サプリメント",
+        "poster": "ポスター・プリント",
+        "other": "その他"
+      },
+      "deliveryPresets": {
+        "free": "送料無料",
+        "large_letter": "大型郵便",
+        "small_parcel": "小型の荷物",
+        "medium_parcel": "中型の荷物"
+      }
     },
     "legendCard": {
       "watchBreakdown": "分析を見る"
@@ -2208,7 +2232,9 @@
       "matesHave": "人の仲間が判定",
       "weighedIn": "",
       "moreForTheVerdict": " · 判定まであと{{verdict_in}}",
-      "verdictRevealed": " · 判定公開"
+      "verdictRevealed": " · 判定公開",
+      "sendLine": "ひとことを送る",
+      "tapToSend": "スタンプをタップして送信。"
     },
     "schoolLeaderboardPage": {
       "goBack": "戻る"
@@ -2412,7 +2438,8 @@
       "showOffTheSquad": "スクワッドを自慢",
       "couldnTAddThat": "スタンプを追加できませんでした",
       "squadMoments": "スクワッドの瞬間",
-      "nothingYetTrainAnd": "まだ何もありません。トレーニングするとここに表示されます。"
+      "nothingYetTrainAnd": "まだ何もありません。トレーニングするとここに表示されます。",
+      "stampSent": "スタンプを送りました"
     },
     "sessionCard": {
       "logged": "記録"
@@ -2699,7 +2726,9 @@
       "total": "合計",
       "buyerProtectionWeHold": "購入者保護：届いたことを確認するまで代金をお預かりします。届かない、または説明と違う場合は返金されます。",
       "pickASize": "サイズを選ぶ",
-      "openingCheckout": "決済を開いています…"
+      "openingCheckout": "決済を開いています…",
+      "wallets": "Apple Pay、Google Pay、保存したカードでワンタップ支払い。",
+      "buyFor": "{{total}}で購入"
     },
     "fantasySidecar": {
       "fantasyBoxing": "ファンタジーボクシング",
@@ -2762,7 +2791,8 @@
       "trainWith": "一緒にトレーニング：",
       "yourAiTrainingPartner": "あなたのAIトレーニングパートナー。Pro機能。",
       "shop": "ショップ",
-      "noMerchYet": "まだグッズはありません。"
+      "noMerchYet": "まだグッズはありません。",
+      "founding": "創設ファイター"
     },
     "comingUp": {
       "comingUp": "今後の予定",
@@ -3437,7 +3467,9 @@
       "watch": "ライブ中の人",
       "watchLine": "今配信中のファイター。",
       "brand": "ブランドスタジオ",
-      "brandLine": "ロゴとファイトポスター。グッズにもプロフィールにも使えます。"
+      "brandLine": "ロゴとファイトポスター。グッズにもプロフィールにも使えます。",
+      "guides": "クリエイター向けガイド",
+      "guidesLine": "もっといいラウンドを撮り、グッズを売り、正しく伸ばそう。"
     },
     "scHub": {
       "sessions": "ライブセッション",
@@ -3573,7 +3605,8 @@
       "gone": "この試合はここでの販売を終了しました",
       "openApp": "Victory AIを開く",
       "line": "試合を観に来てね",
-      "train": "Victory AIで{{name}}のトレーニングを見る"
+      "train": "Victory AIで{{name}}のトレーニングを見る",
+      "merch": "試合の夜は彼らのカラーを身につけよう"
     },
     "exercises": {
       "oneSide": "片側ずつ",
@@ -3885,7 +3918,10 @@
       "doneTitle": "第1ラウンド、完了",
       "doneCalls": "{{n}}本のコンビネーション、すべて「{{struggle}}」が狙いです。",
       "doneHow": "すべてのラウンドがこの流れです。{{coach}}に苦手を伝えれば、毎ラウンドそこを鍛えます。ラウンドを撮れば{{coach}}が採点もするので、上達が見えます。",
-      "keepGoing": "続ける"
+      "keepGoing": "続ける",
+      "whySec": "百聞は一見にしかず。{{coach}}がコンビネーションをコールし、あなたが打つ。{{seconds}}秒です。",
+      "readyBagSec": "バッグ打ち1ラウンド、{{seconds}}秒。",
+      "readyShadowSec": "シャドー1ラウンド、{{seconds}}秒。"
     },
     "coachCheckin": {
       "ask": "今いちばん苦戦していると感じるのは？",
@@ -3918,6 +3954,48 @@
       "copyCaption": "キャプションをコピー",
       "saveVideo": "動画を保存",
       "delete": "削除"
+    },
+    "askFounder": {
+      "asked": "送信しました。Victoryをつくったアーチーが見て、評価を送ります。",
+      "line": "本物の人の評価がほしい？Victoryをつくったアーチーが、最初のラウンドを自分で見ています。",
+      "button": "アーチーに見てもらう"
+    },
+    "gymSquads": {
+      "failed": "うまくいきませんでした。もう一度試してください。",
+      "title": "{{gym}}のスクワッド",
+      "members": "{{n}}人が一緒にトレーニング中",
+      "join": "参加する",
+      "none": "ここにはまだスクワッドがありません。作れば、ジムの次の人がワンタップで参加できます。",
+      "start": "{{gym}}のスクワッドを作る"
+    },
+    "merchStrip": {
+      "title": "グッズ"
+    },
+    "creators": {
+      "filmTitle": "見たくなるラウンドを撮る",
+      "film1": "スマホを胸の高さ、約2メートル離して置き、全身が映るようにする。",
+      "film2": "光の方を向く。窓やライトは前に、後ろには置かない。",
+      "film3": "コンビネーションをひとつに絞ってきれいに。鋭い1本は、疲れた1分間に勝る。",
+      "film4": "自己ベストの直後、勢いがあるうちに、何に取り組んだかを一言添えて投稿する。",
+      "sellTitle": "売れるグッズを出品する",
+      "sell1": "無地の背景で撮ったはっきりした写真1枚から始める。残りはアプリが写真から入力します。",
+      "sell2": "タイトルで何かを伝える：「Reaperパーカー、黒」。買う人はスローガンではなく物を探します。",
+      "sell3": "似た商品に近い価格にする。比べられる数があれば、アプリが実際の価格を見せます。",
+      "sell4": "3日以内に発送して「発送済み」をタップ。発送が早い人はリピーターがつきます。",
+      "growTitle": "プロモーターと一緒に伸ばす",
+      "grow1": "Instagramをつなぐと、どの投稿が本当にフォロワーを増やすかプロモーターがわかります。",
+      "grow2": "試合週はチケットリンクを追加。試合ページでその横にグッズが並びます。",
+      "grow3": "最初の1時間でコメントに返信する。本当の返信が次の投稿に人を呼び戻します。",
+      "grow4": "スクワッドのラウンドにスタンプを送ろう。フィードバックを送る人ほど多く受け取れます。",
+      "realTitle": "本物でいよう",
+      "real1": "偽アカウント、買ったいいね、ボットは禁止。Victoryのスタンプはすべて本物の人からだから、価値があります。",
+      "real2": "動画に出ることに同意した人だけを投稿する。",
+      "real3": "グッズは正直に説明する。説明と違う場合、購入者保護で返金されます。",
+      "real4": "自分が通いたいジムのように：正直で、励まし合い、責め立てない。",
+      "title": "投稿・販売するファイターのためのガイド"
+    },
+    "publicProfile": {
+      "founding": "創設ファイター"
     }
   },
   "feedback": {

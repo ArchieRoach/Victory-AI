@@ -7,6 +7,7 @@ import { X, Share2, Download, Link, Scissors, Flame, RotateCcw, Send, Users, Dum
 import { analytics } from "@/lib/analytics";
 import { fetchVideoFile, canShareFile, shareVideoFile, downloadFile, highlightCaption } from "@/lib/shareVideo";
 import { SquadVerdict } from "@/components/SquadVerdict";
+import { AskFounder } from "@/components/AskFounder";
 import { tx } from "@/i18n/tx";
 
 const POLL_MS = 4000;
@@ -311,6 +312,9 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
 
           {isOwner && status === "ready" && (
             <SquadVerdict highlightId={highlightId} sentToSquad={hl.sent_to_squad || 0} />
+          )}
+          {isOwner && status === "ready" && hl.source === "training" && (
+            <AskFounder highlightId={highlightId} user={user} asked={!!hl.founder_requested_at} />
           )}
         </div>
       </div>

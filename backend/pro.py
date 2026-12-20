@@ -151,3 +151,52 @@ def transfers_status(account: dict) -> Optional[str]:
     for key in ("configuration", "recipient", "capabilities", "stripe_balance", "stripe_transfers", "status"):
         node = node.get(key) if isinstance(node, dict) else None
     return node
+
+
+# ---- Listing help: photo first, then the app fills in the rest (the seller can change anything) ----
+# Goal: more listings, faster (the hard side of the shop is supply).
+# Psychology: a blank form is effort; a filled-in draft you only check is easy (defaults, the
+#   endowed-progress effect). A price hint from real listings beats guessing, and is never invented.
+# Design: the photo goes up, the AI reads it and suggests a title, a short description, what kind of
+#   thing it is and sizes; delivery is one tap from common UK options.
+KINDS = {
+    "tshirt": {"label": "T-shirt", "sizes": ["S", "M", "L", "XL"], "delivery": "large_letter"},
+    "hoodie": {"label": "Hoodie", "sizes": ["S", "M", "L", "XL"], "delivery": "small_parcel"},
+    "shorts": {"label": "Shorts", "sizes": ["S", "M", "L", "XL"], "delivery": "large_letter"},
+    "hat": {"label": "Hat", "sizes": [], "delivery": "large_letter"},
+    "gloves": {"label": "Gloves", "sizes": ["10oz", "12oz", "14oz", "16oz"], "delivery": "medium_parcel"},
+    "wraps": {"label": "Hand wraps", "sizes": [], "delivery": "large_letter"},
+    "supplement": {"label": "Supplement", "sizes": [], "delivery": "small_parcel"},
+    "poster": {"label": "Poster or print", "sizes": [], "delivery": "large_letter"},
+    "other": {"label": "Other", "sizes": [], "delivery": "small_parcel"},
+}
+# Typical UK delivery charges a seller can pick with one tap (they can type their own instead).
+DELIVERY_PRESETS = {
+    "free": {"label": "Free delivery", "gbp": 0.0},
+    "large_letter": {"label": "Large letter", "gbp": 2.99},
+    "small_parcel": {"label": "Small parcel", "gbp": 3.99},
+    "medium_parcel": {"label": "Medium parcel", "gbp": 6.99},
+}
+PRICE_HINT_MIN = 3  # never show a "similar items" price from fewer real listings than this
+
+
+def clean_kind(kind: Optional[str]) -> str:
+    return kind if kind in KINDS else "other"
+
+
+def price_hint(prices: List[float]) -> Optional[dict]:
+    """The middle half of real prices for the same kind of thing, or nothing if there aren't enough."""
+    prices = sorted(p for p in prices if isinstance(p, (int, float)) and p > 0)
+    if len(prices) < PRICE_HINT_MIN:
+        return None
+    q = lambda f: prices[min(len(prices) - 1, int(f * (len(prices) - 1) + 0.5))]
+    return {"low": round(q(0.25), 2), "high": round(q(0.75), 2), "from": len(prices)}
+
+
+def suggestion_from_ai(data: dict) -> dict:
+    """Keep only safe, short fields from the AI's reading of the photo."""
+    kind = clean_kind(str((data or {}).get("kind") or "").lower())
+    title = re.sub(r"\s+", " ", str((data or {}).get("title") or "")).strip()[:60]
+    desc = re.sub(r"\s+", " ", str((data or {}).get("description") or "")).strip()[:300]
+    return {"kind": kind, "title": title, "description": desc, "sizes": KINDS[kind]["sizes"],
+            "delivery": KINDS[kind]["delivery"]}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Target, CheckCircle2, Zap, Vote, Swords, MessagesSquare } from "lucide-react";
@@ -130,26 +130,41 @@ export function QuestList() {
 }
 
 // The water cooler: real crew moments with a few fixed stamps. No free text, so it stays safe
-// for under-18s. Reasoning in backend/gamification.py (crew_moments).
-function CrewFeed({ squadId }) {
+// for under-18s. Reasoning in backend/gamification.py (crew_moments). Opened from a push it lands
+// on that moment (`focus`), and a quick-reply button on the push stamps it straight away (`autoStamp`).
+export function CrewFeed({ squadId, defaultOpen = false, focus = null, autoStamp = null }) {
+  const navigate = useNavigate();
   const [feed, setFeed] = useState(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
+  const stamped = useRef(false);
   const load = useCallback(() => axios.get(`${API}/squads/${squadId}/feed`).then((r) => setFeed(r.data)).catch(() => setFeed(false)), [squadId]);
   useEffect(() => { if (open && feed === null) load(); }, [open, feed, load]);
   const stamp = async (id, mine, key) => {
     try { await axios.post(`${API}/squads/feed/${id}/stamp`, { stamp: mine === key ? null : key }); load(); }
     catch { toast.error(tx("ui.questCard.couldnTAddThat", "Couldn't add that stamp")); }
   };
+  useEffect(() => {
+    if (!feed || !focus || stamped.current) return;
+    const ev = feed.events.find((e) => e.event_id === focus);
+    document.getElementById(`moment-${focus}`)?.scrollIntoView?.({ block: "center" });
+    if (ev && autoStamp && feed.stamp_names[autoStamp] && !ev.mine) {
+      stamped.current = true;
+      stamp(ev.event_id, null, autoStamp);
+      toast.success(tx("ui.questCard.stampSent", "Stamp sent"));
+    }
+  }, [feed, focus, autoStamp]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <details className="pt-1" onToggle={(e) => setOpen(e.currentTarget.open)} data-testid="crew-feed">
+    <details className="pt-1" open={open} onToggle={(e) => setOpen(e.currentTarget.open)} data-testid="crew-feed">
       <summary className="text-[12px] text-victory-muted cursor-pointer min-h-[44px] flex items-center gap-1.5"><MessagesSquare className="w-3.5 h-3.5" /> {tx("ui.questCard.squadMoments", "Squad moments")}</summary>
       {feed === null && open && <div className="skeleton-shimmer h-16 rounded-lg" />}
       {feed && feed.events.length === 0 && <p className="text-[12px] text-victory-muted pb-2">{tx("ui.questCard.nothingYetTrainAnd", "Nothing yet. Train and it shows up here.")}</p>}
       {feed && (
         <ul className="space-y-2 pb-1">
           {feed.events.map((e) => (
-            <li key={e.event_id} className="space-y-1">
-              <p className="text-sm text-victory-text">{e.text}</p>
+            <li key={e.event_id} id={`moment-${e.event_id}`} className={`space-y-1 ${e.event_id === focus ? "rounded-lg ring-1 ring-victory-lime p-2 -m-2" : ""}`}>
+              {e.link
+                ? <button type="button" onClick={() => navigate(e.link)} className="text-sm text-victory-text underline text-left">{e.text}</button>
+                : <p className="text-sm text-victory-text">{e.text}</p>}
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(feed.stamp_names).map(([key, label]) => (
                   <button key={key} onClick={() => stamp(e.event_id, e.mine, key)} aria-pressed={e.mine === key}

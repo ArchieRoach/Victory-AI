@@ -10,7 +10,9 @@ self.addEventListener('push', (event) => {
     body:     data.body    || '',
     icon:     '/victory-logo.png',
     badge:    '/victory-logo.png',
-    data:     { url: data.url || '/live' },
+    data:     { url: data.url || '/live', actions: data.actions || [] },
+    // Quick replies (a stamp in one tap) where the browser supports them; iPhone just opens the app.
+    actions:  (data.actions || []).slice(0, 2).map((a) => ({ action: a.action, title: a.title })),
     tag:      data.tag    || 'victory-default',
     renotify: !!data.tag,
     vibrate:  [200, 100, 200],
@@ -21,7 +23,8 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = event.notification.data?.url || '/live';
+  const picked = (event.notification.data?.actions || []).find((a) => a.action === event.action);
+  const targetUrl = picked?.url || event.notification.data?.url || '/live';
 
   event.waitUntil(
     clients

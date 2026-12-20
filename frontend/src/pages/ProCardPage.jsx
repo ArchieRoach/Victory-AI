@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft, BadgeCheck, Instagram, ShieldCheck, Swords, Trophy } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Instagram, ShieldCheck, Swords, Trophy, Star } from "lucide-react";
 import { API, useAuth } from "@/App";
 import { MerchSheet } from "@/components/pro/MerchSheet";
 import { gbp } from "@/lib/proShop";
@@ -18,9 +18,16 @@ export default function ProCardPage() {
   const [open, setOpen] = useState(null);
   const [busy, setBusy] = useState(false);
 
+  const [params] = useSearchParams();
   useEffect(() => {
-    axios.get(`${API}/pros/${userId}`).then((r) => setData(r.data)).catch(() => setData(false));
-  }, [userId]);
+    axios.get(`${API}/pros/${userId}`).then((r) => {
+      setData(r.data);
+      // From a "new drop" push, the fight page or a squad moment: open that item straight away.
+      const want = params.get("item");
+      const hit = want && r.data.merch.find((i) => i.item_id === want);
+      if (hit) setOpen(hit);
+    }).catch(() => setData(false));
+  }, [userId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (data === false) return <div className="min-h-screen bg-victory-bg p-6 text-victory-muted">{tx("ui.proCardPage.fighterNotFound", "Fighter not found.")}</div>;
   if (!data) return <div className="min-h-screen bg-victory-bg p-6"><div className="skeleton-shimmer h-48 rounded-lg" /></div>;
@@ -52,6 +59,11 @@ export default function ProCardPage() {
           {f.picture && <img src={f.picture} alt="" className="w-24 h-24 rounded-full object-cover mx-auto border-2 border-victory-lime" />}
           <h1 className="font-heading font-extrabold text-victory-lime text-3xl leading-none">{f.alias}</h1>
           <p className="text-victory-text font-semibold flex items-center justify-center gap-1.5">{f.ring_name} {f.verified && <BadgeCheck className="w-4 h-4 text-victory-teal" aria-label={tx("ui.proCardPage.verifiedPro", "Verified pro")} />}</p>
+          {f.founding_fighter && (
+            <p className="text-victory-lime text-xs font-semibold flex items-center justify-center gap-1" data-testid="founding-badge">
+              <Star className="w-3.5 h-3.5" aria-hidden="true" /> {tx("ui.proCardPage.founding", "Founding Fighter")}
+            </p>
+          )}
           <p className="text-victory-muted text-sm">{f.division} · <span className="font-mono">{f.record}</span></p>
           {f.titles.length > 0 && (
             <div className="flex flex-wrap justify-center gap-1.5 pt-1">

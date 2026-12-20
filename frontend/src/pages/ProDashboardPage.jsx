@@ -22,7 +22,10 @@ export default function ProDashboardPage() {
   const [me, setMe] = useState(null);
   const [items, setItems] = useState([]);
   const [orders, setOrders] = useState([]);
-  const [draft, setDraft] = useState({ title: "", description: "", price_gbp: "", shipping_gbp: "3.99", sizes: "S, M, L, XL", stock: "10", image_url: "" });
+  const [draft, setDraft] = useState({ title: "", description: "", price_gbp: "", shipping_gbp: "3.99", sizes: "S, M, L, XL", stock: "10", image_url: "", kind: "other" });
+  // Photo first: the app reads the photo and fills in a draft (backend/pro.py, listing help).
+  const [help, setHelp] = useState(null);
+  const [reading, setReading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [tracking, setTracking] = useState({});
   const [partner, setPartner] = useState({ consent: false, style: "tough_love", look: "", catchphrases: "" });
@@ -53,9 +56,20 @@ export default function ProDashboardPage() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
-    try { setDraft((d) => ({ ...d, image_url: "" })); const url = await uploadFile(axios, API, file, "image"); setDraft((d) => ({ ...d, image_url: url })); }
+    let url = null;
+    try { setDraft((d) => ({ ...d, image_url: "" })); url = await uploadFile(axios, API, file, "image"); setDraft((d) => ({ ...d, image_url: url })); }
     catch (x) { toast.error(tx("ui.proDashboardPage.photoUploadFailed", "Photo upload failed: {{message}}", { message: x.message })); }
     setUploading(false);
+    if (!url) return;
+    setReading(true);
+    try {
+      const { data } = await axios.post(`${API}/pro/merch/suggest`, { image_url: url });
+      setHelp(data);
+      const preset = data.delivery_presets?.[data.delivery];
+      setDraft((d) => ({ ...d, kind: data.kind, title: d.title || data.title, description: d.description || data.description,
+        sizes: data.sizes.join(", "), shipping_gbp: preset ? String(preset.gbp) : d.shipping_gbp }));
+    } catch {}
+    setReading(false);
   };
 
   const list = async (e) => {
@@ -64,7 +78,8 @@ export default function ProDashboardPage() {
       await axios.post(`${API}/pro/merch`, { ...draft, price_gbp: Number(draft.price_gbp), shipping_gbp: Number(draft.shipping_gbp || 0),
         stock: Number(draft.stock || 0), sizes: draft.sizes.split(",").map((s) => s.trim()).filter(Boolean) });
       toast.success(tx("ui.proDashboardPage.listedInTheFighter", "Listed in the Fighter Market"));
-      setDraft((d) => ({ ...d, title: "", description: "", price_gbp: "", image_url: "" }));
+      setDraft((d) => ({ ...d, title: "", description: "", price_gbp: "", image_url: "", kind: "other" }));
+      setHelp(null);
       load();
     } catch (x) { err(x, "Couldn't list that. Try again."); }
   };
@@ -124,6 +139,9 @@ export default function ProDashboardPage() {
         </button>
 
         <WalletCard always />
+        <button type="button" onClick={() => navigate("/creators")} className="text-victory-lime text-sm underline min-h-[44px]" data-testid="pro-guides">
+          {tx("ui.proDashboardPage.guides", "Guides: list merch that sells, film better rounds")}
+        </button>
 
         <section className="victory-card p-4 space-y-2">
           <p className="section-label flex items-center gap-1.5"><Banknote className="w-3 h-3" /> {tx("ui.proDashboardPage.payouts", "Payouts")}</p>
@@ -151,17 +169,43 @@ export default function ProDashboardPage() {
           <form onSubmit={list} className="victory-card p-4 space-y-3">
             <p className="text-victory-text font-semibold text-sm">{tx("ui.proDashboardPage.listSomething", "List something")}</p>
             <label className="victory-btn-ghost min-h-[44px] text-sm flex items-center justify-center cursor-pointer">
-              {uploading ? tx("ui.proDashboardPage.uploading", "Uploading…") : draft.image_url ? tx("ui.proDashboardPage.photoAdded", "Photo added ✓") : tx("ui.proDashboardPage.addAPhoto", "Add a photo")}
+              {uploading ? tx("ui.proDashboardPage.uploading", "Uploading…") : draft.image_url ? tx("ui.proDashboardPage.photoAdded", "Photo added ✓") : tx("ui.proDashboardPage.startWithPhoto", "Start with a photo")}
               <input type="file" accept="image/*" className="hidden" onChange={uploadPhoto} />
             </label>
+            {reading && <p className="text-victory-muted text-xs" data-testid="listing-reading">{tx("ui.proDashboardPage.reading", "Reading your photo…")}</p>}
+            {help && !reading && <p className="text-victory-muted text-xs" data-testid="listing-filled">{tx("ui.proDashboardPage.filled", "We filled this in from your photo. Check it and change anything.")}</p>}
+            {(draft.image_url || help) && (<>
             <input aria-label={tx("ui.proDashboardPage.title", "Title")} className="victory-input" placeholder={tx("ui.proDashboardPage.reaperHoodie", "Reaper hoodie")} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} maxLength={60} />
+            {help?.kinds && (
+              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={tx("ui.proDashboardPage.kind", "What is it?")}>
+                {Object.entries(help.kinds).map(([k, label]) => (
+                  <button key={k} type="button" role="radio" aria-checked={draft.kind === k} onClick={() => setDraft({ ...draft, kind: k })}
+                    className={`filter-pill text-[11px] ${draft.kind === k ? "filter-pill-active" : "filter-pill-inactive"}`}>{tx(`ui.proDashboardPage.kinds.${k}`, label)}</button>
+                ))}
+              </div>
+            )}
             <textarea aria-label={tx("ui.proDashboardPage.description", "Description")} className="victory-input min-h-[72px]" placeholder={tx("ui.proDashboardPage.heavyweightCottonLimitedRun", "Heavyweight cotton, limited run")} value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} maxLength={600} />
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <input aria-label={tx("ui.proDashboardPage.price", "Price £")} className="victory-input" inputMode="decimal" placeholder={tx("ui.proDashboardPage.price", "Price £")} value={draft.price_gbp} onChange={(e) => setDraft({ ...draft, price_gbp: e.target.value })} />
-              <input aria-label={tx("ui.proDashboardPage.delivery", "Delivery £")} className="victory-input" inputMode="decimal" placeholder={tx("ui.proDashboardPage.delivery", "Delivery £")} value={draft.shipping_gbp} onChange={(e) => setDraft({ ...draft, shipping_gbp: e.target.value })} />
               <input aria-label={tx("ui.proDashboardPage.stock", "Stock")} className="victory-input" inputMode="numeric" placeholder={tx("ui.proDashboardPage.stock", "Stock")} value={draft.stock} onChange={(e) => setDraft({ ...draft, stock: e.target.value })} />
             </div>
+            {help?.price_hint && (
+              <p className="text-victory-muted text-xs" data-testid="price-hint">
+                {tx("ui.proDashboardPage.priceHint", "Similar items here are listed at {{low}} to {{high}} (from {{n}} real listings).", { low: gbp(help.price_hint.low), high: gbp(help.price_hint.high), n: help.price_hint.from })}
+              </p>
+            )}
+            <p className="text-victory-muted text-xs">{tx("ui.proDashboardPage.deliveryLabel", "Delivery")}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {Object.entries(help?.delivery_presets || {}).map(([k, p]) => (
+                <button key={k} type="button" aria-pressed={Number(draft.shipping_gbp) === p.gbp} onClick={() => setDraft({ ...draft, shipping_gbp: String(p.gbp) })}
+                  className={`filter-pill text-[11px] ${Number(draft.shipping_gbp) === p.gbp ? "filter-pill-active" : "filter-pill-inactive"}`}>
+                  {tx(`ui.proDashboardPage.deliveryPresets.${k}`, p.label)}{p.gbp ? ` · ${gbp(p.gbp)}` : ""}
+                </button>
+              ))}
+              <input aria-label={tx("ui.proDashboardPage.delivery", "Delivery £")} className="victory-input w-28" inputMode="decimal" placeholder={tx("ui.proDashboardPage.delivery", "Delivery £")} value={draft.shipping_gbp} onChange={(e) => setDraft({ ...draft, shipping_gbp: e.target.value })} />
+            </div>
             <input aria-label={tx("ui.proDashboardPage.sizes", "Sizes")} className="victory-input" placeholder={tx("ui.proDashboardPage.sizesEGS", "Sizes, e.g. S, M, L (leave empty for none)")} value={draft.sizes} onChange={(e) => setDraft({ ...draft, sizes: e.target.value })} />
+            </>)}
             <button className="victory-btn-primary" disabled={!draft.image_url || !draft.title || !draft.price_gbp}>{tx("ui.proDashboardPage.listIt", "List it")}</button>
           </form>
           {!native && (
