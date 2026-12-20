@@ -7,13 +7,13 @@ import { toast } from "sonner";
 import { Check, Zap, Trophy, Target, Shield, ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { analytics } from "@/lib/analytics";
-import { destinationOf } from "@/lib/onboardingPitch";
+import { destinationOf, focusOf, payoffOf } from "@/lib/onboardingPitch";
+import { PaywallScreenCards, teamFor } from "@/components/PaywallScreenCards";
 import { HARD_PAYWALL } from "@/lib/paywallMode";
 import { appEvent } from "@/lib/growthEvents";
 import { tx } from "@/i18n/tx";
 import { isNativeShell } from "@/lib/nativeShell";
 import { nativeOfferings, nativePurchase, nativeRestore, nativePaywall, storePlans, priceLabel, PLAN_NAME } from "@/lib/nativeBridge";
-import { PaywallScreenCards } from "@/components/PaywallScreenCards";
 import { defaultPlan } from "@/lib/planDefault";
 import { NativePurchaseNoticePage } from "@/components/NativePurchaseNotice";
 
@@ -77,6 +77,11 @@ function StorePlanList({ plans, selected, onSelect }) {
                 {p.plan === "annual" && p.price > 0 && (
                   <p className="text-xs text-victory-lime font-semibold">
                     {money(p.price / 12, p.currency || "gbp", true)}{tx("ui.paywallPage.perMonth", "/month")}
+                  </p>
+                )}
+                {p.plan === "monthly" && p.price > 0 && (
+                  <p className="text-xs text-victory-muted">
+                    {tx("ui.paywallPage.yearTotal", "Total investment {{total}} a year", { total: money(p.price * 12, p.currency || "gbp") })}
                   </p>
                 )}
               </div>
@@ -230,19 +235,27 @@ export default function PaywallPage() {
 
   const back = () => (step === 1 ? navigate(-1) : setStep((s) => s - 1));
 
-  // ── Page 1 — communicate value (≤7 chunks: partner + preview + 4 points) ──
+  // ── Page 1: the benefits, in their terms (SPIN: benefits meet the needs they named; features
+  // and "AI" don't sell). Built from their own answers, so it reads as their plan.
+  const answers = user?.onboarding_answers || {};
+  const team = teamFor(user);
+  const payoff = payoffOf(answers.what_it_would_mean);
   const valuePoints = [
-    { icon: Target, text: t("paywall.valuePoints.scores") },
-    { icon: Zap, text: t("paywall.valuePoints.weakness") },
-    { icon: Trophy, text: t("paywall.valuePoints.drills") },
-    { icon: Shield, text: t("paywall.valuePoints.partner") },
+    { icon: Target, text: tx("ui.paywallPage.benefitWatch", "{{coach}} watches your {{focus}} every round and gives you the one thing to fix next", { coach: team.fight.name, focus: focusOf(answers.biggest_frustration) }) },
+    { icon: Zap, text: tx("ui.paywallPage.benefitSee", "You see what got better after every round, so you always know where you stand") },
+    { icon: Trophy, text: tx("ui.paywallPage.benefitDrills", "A drill plan built around your weak spots, ready every day") },
+    { icon: Shield, text: tx("ui.paywallPage.benefitRemember", "A coach who remembers every round you’ve done together") },
   ];
 
-  // ── Page 2 — address concerns (5 Q&A) ──
-  const concerns = ["free", "cancel", "works", "secure", "forever"].map((k) => ({
-    q: t(`paywall.concernsList.${k}Q`),
-    a: t(`paywall.concernsList.${k}A`),
-  }));
+  // ── Page 2: check every concern is covered before the commitment (SPIN), with the risk taken
+  // away. Every answer is true today: there's no free plan, so none is promised.
+  const concerns = [
+    [tx("ui.paywallPage.cInvestQ", "Is there an initial investment?"), tx("ui.paywallPage.cInvestA", "No. Your first 14 days are free. Nothing is taken until day 15, and only if you stay.")],
+    [tx("ui.paywallPage.cFitQ", "What if it’s not for me?"), tx("ui.paywallPage.cFitA", "Cancel any time before day 15 and you pay nothing. No questions asked.")],
+    [tx("ui.paywallPage.cWorksQ", "How will I know it’s working?"), tx("ui.paywallPage.cWorksA", "Your coach checks 16 techniques every round on video and shows you the scores, so you can see exactly where you stand.")],
+    [tx("ui.paywallPage.cSafeQ", "Is my payment safe?"), tx("ui.paywallPage.cSafeA", "In the iPhone app, Apple handles it. On the web, Stripe does. We never see your card details.")],
+    [tx("ui.paywallPage.cWhyQ", "Why not just train on my own?"), tx("ui.paywallPage.cWhyA", "On your own, nobody calls your combos or catches what you keep doing wrong. That’s the part your coach does.")],
+  ].map(([q, a]) => ({ q, a }));
 
   // "No cap" and "ad-free" only mean something next to a free plan; with no free plan they go.
   const proAdds = HARD_PAYWALL ? [] : [t("paywall.features.unlimitedAi"), t("paywall.features.adFree")];
@@ -281,6 +294,11 @@ export default function PaywallPage() {
                   : tx("ui.paywallPage.becomeReady", "{{name}} has your plan to make you {{destination}}", { name: user.training_partner.name, destination: destinationOf(user.primary_goal) }))
                 : t("paywall.valueHeadline")}
             </h1>
+            {payoff && (
+              <p className="text-victory-text text-sm mt-2" data-testid="paywall-payoff">
+                {tx("ui.paywallPage.payoffLine", "All aimed at helping you {{payoff}}.", { payoff })}
+              </p>
+            )}
             <div className="mt-3 mb-6">
               <PaywallScreenCards user={user} />
             </div>
@@ -329,7 +347,7 @@ export default function PaywallPage() {
         {step === 2 && (
           <div className="flex flex-col animate-fade-in">
             <h1 className="text-2xl font-heading font-extrabold text-victory-text mt-2 mb-6">
-              {t("paywall.concernsHeadline")}
+              {tx("ui.paywallPage.concernsBefore", "Before you decide, anything you’d like to know?")}
             </h1>
 
             <div className="space-y-3 mb-8">
@@ -364,6 +382,17 @@ export default function PaywallPage() {
               </div>
             )}
 
+            {/* What they own, as one named bundle (Hormozi's value stack): their whole team, by name. */}
+            <div className="victory-card p-4 mb-5 space-y-2" data-testid="value-stack">
+              <p className="text-victory-text font-heading font-bold">{tx("ui.paywallPage.stackTitle", "Your Fighter’s Corner")}</p>
+              <ul className="space-y-1.5 text-sm">
+                <li className="text-victory-text">{tx("ui.paywallPage.stackFight", "{{name}}, your Fight Coach: calls your combos and scores every round", { name: team.fight.name })}</li>
+                <li className="text-victory-text">{tx("ui.paywallPage.stackSc", "{{name}}, your S&C Coach: circuits built for boxers", { name: team.sc.name })}</li>
+                <li className="text-victory-text">{tx("ui.paywallPage.stackPromoter", "{{name}}, your Promoter: posters and clips to build your name", { name: team.promoter.name })}</li>
+                <li className="text-victory-text">{tx("ui.paywallPage.stackDrills", "Your daily drill plan, built around your weak spots")}</li>
+              </ul>
+            </div>
+
             {native ? (
               <StorePlanList plans={plans} selected={selectedPlan} onSelect={choosePlan} />
             ) : (
@@ -393,6 +422,7 @@ export default function PaywallPage() {
                       {money(planPrice("annual", 59.99), currency)}
                     </p>
                     <p className="text-victory-lime text-xs font-semibold">{perMonth(planPrice("annual", 59.99))}</p>
+                    <p className="text-victory-muted text-xs">{tx("ui.paywallPage.perWeekLine", "That’s {{week}} a week", { week: money(planPrice("annual", 59.99) / 52, currency, true) })}</p>
                   </div>
                 </div>
               </button>
@@ -417,7 +447,7 @@ export default function PaywallPage() {
                       {founder && <span className="text-victory-muted text-sm font-normal line-through mr-1.5">{money(regularPrice("monthly", 7.99), currency)}</span>}
                       {money(planPrice("monthly", 7.99), currency)}
                     </p>
-                    <p className="text-victory-muted text-xs">{tx("ui.paywallPage.billedMonthly", "billed monthly")}</p>
+                    <p className="text-victory-muted text-xs">{tx("ui.paywallPage.yearTotal", "Total investment {{total}} a year", { total: money(planPrice("monthly", 7.99) * 12, currency) })}</p>
                   </div>
                 </div>
               </button>

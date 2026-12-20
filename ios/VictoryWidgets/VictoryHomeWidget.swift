@@ -8,7 +8,7 @@ import WidgetKit
 //   home and lock screen. Every tap opens straight to a round. It only shows real numbers the
 //   app saved; with nothing saved it simply invites a first round.
 
-private let widgetLime = Color(red: 0.91, green: 1.0, blue: 0.28)
+private let widgetLime = Color(red: 1.0, green: 0.804, blue: 0.0)
 private let widgetNight = Color(red: 0.04, green: 0.04, blue: 0.06)
 private let widgetMuted = Color.white.opacity(0.6)
 

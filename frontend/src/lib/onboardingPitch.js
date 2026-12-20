@@ -40,10 +40,26 @@ const HELD_BACK = {
 
 const FOCUS = {
   no_feedback: "technique",
-  bad_habits: "your habits",
+  bad_habits: "habits",
   defense_weak: "defence",
   no_power: "power",
   footwork: "footwork",
+};
+
+// SPIN implication: what the challenge has led to, in their words.
+const LED_TO = {
+  stuck: "stuck at the same level",
+  stopped: "out of motivation",
+  caught: "getting caught too much in sparring",
+  no_progress: "training hard without seeing progress",
+};
+
+// SPIN need-payoff: what changing it would mean to them. They say the benefit, we don't.
+const PAYOFF = {
+  confident: "feel confident every time you train",
+  progress: "see real progress every week",
+  ready: "be ready to spar or fight",
+  enjoy: "actually enjoy training again",
 };
 
 const say = (group, table, id) => (table[id] ? tx(`lib.pitch.${group}.${id.replace(/\W+/g, "_")}`, table[id]) : undefined);
@@ -51,15 +67,22 @@ export const goalPhrase = (goal) => say("goal", GOAL_PHRASE, normaliseGoal(goal)
 export const destinationOf = (goal) => say("destination", DESTINATION, normaliseGoal(goal)) || tx("lib.pitch.destination.default", "the fighter you want to be");
 // The same line as an answer on the "Who do you want to become?" question.
 export const destinationLabel = (goal) => { const d = destinationOf(goal); return d.charAt(0).toUpperCase() + d.slice(1); };
+export const ledToOf = (id) => say("ledTo", LED_TO, id);
+export const payoffOf = (id) => say("payoff", PAYOFF, id);
+export const LED_TO_IDS = Object.keys(LED_TO);
+export const PAYOFF_IDS = Object.keys(PAYOFF);
 export const focusOf = (frustration) => say("focus", FOCUS, frustration) || tx("lib.pitch.focus.default", "technique");
 
 // L + O: reflect their answers as a question, then take the blame off them.
 export function labelLines(answers = {}) {
   const destination = destinationOf(answers.primary_goal);
   const held = say("held", HELD_BACK, answers.biggest_frustration);
-  const reflect = held
-    ? tx("lib.pitch.reflectBecomeHeld", "So you want to become {{destination}}, and {{held}} has been getting in the way. Does that sound about right?", { destination, held })
-    : tx("lib.pitch.reflectBecome", "So you want to become {{destination}}. Does that sound about right?", { destination });
+  const ledTo = ledToOf(answers.what_it_led_to);
+  const reflect = held && ledTo
+    ? tx("lib.pitch.reflectFull", "Let me see if I understand. You want to become {{destination}}, {{held}} has been getting in the way, and it’s left you {{ledTo}}. Is that right?", { destination, held, ledTo })
+    : held
+      ? tx("lib.pitch.reflectBecomeHeld", "So you want to become {{destination}}, and {{held}} has been getting in the way. Does that sound about right?", { destination, held })
+      : tx("lib.pitch.reflectBecome", "So you want to become {{destination}}. Does that sound about right?", { destination });
   const notYourFault = answers.biggest_frustration === "no_feedback" || !held
     ? tx("lib.pitch.notYourFault1", "That's not on you. Most people train with nobody watching their technique. That's the missing piece.")
     : tx("lib.pitch.notYourFault2", "That's not on you. It's hard to fix what nobody points out while you're doing it. That's the missing piece.");
@@ -73,7 +96,10 @@ export function planLines(answers = {}, partner = tx("lib.pitch.yourFightCoach",
   const focus = focusOf(answers.biggest_frustration);
   const destination = destinationOf(answers.primary_goal);
   const beginner = answers.experience_level === "complete_beginner";
+  const payoff = payoffOf(answers.what_it_would_mean);
   return {
+    // SPIN close: sum up the benefit they named themselves, just before the commitment.
+    promise: payoff ? tx("lib.pitch.planPromise", "Everything here is aimed at one thing: helping you {{payoff}}.", { payoff }) : null,
     headline: tx("lib.pitch.headlineBecome", "Your path to becoming {{destination}}", { destination }),
     steps: [
       { when: tx("lib.pitch.thisWeek", "This week"), what: beginner

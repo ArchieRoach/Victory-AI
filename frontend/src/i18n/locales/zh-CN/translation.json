@@ -812,7 +812,8 @@
       "stayInTheFight": "保持战斗状态",
       "getNotifiedWhenSomeone": "有人打赏你、开播或回应你的帖子时收到通知。",
       "enabling": "开启中…",
-      "enableNotifications": "开启通知"
+      "enableNotifications": "开启通知",
+      "nudgeLine": "训练日教练会提醒你，squad 对你的回合有反应时你也会收到通知。"
     },
     "liveCoachPanel": {
       "liveCoach": "实时教练",
@@ -1143,7 +1144,25 @@
       "whoSentOpen": "是有人推荐你来的吗？填写对方的推荐码",
       "whoSentFailed": "推荐码没有保存，你可以直接继续。",
       "whoSentPlaceholder": "对方的推荐码，如 kaistorm",
-      "whoSentSave": "添加"
+      "whoSentSave": "添加",
+      "intentTitle": "流程是这样的",
+      "intentLine": "四个简单问题，然后我们为你制定计划。适合你的话，从 14 天免费开始；不适合也没关系。",
+      "whatBringsToday": "今天是什么让你来到这里？",
+      "pickWhoBecome": "选择你想成为的人。",
+      "inTheWay": "到目前为止，是什么在拖你后腿？",
+      "ledToQ": "这到目前为止导致了什么？",
+      "ledToStuck": "我一直卡在同一个水平",
+      "ledToStopped": "我失去动力，停下来了",
+      "ledToCaught": "我在实战中被打中太多",
+      "ledToNoProgress": "我练得很努力，却看不到进步",
+      "startBeginner": "从零开始完全没问题。最初的回合简短易上手，新功能会随着训练逐步解锁。",
+      "startExperienced": "你已经熟悉回合训练，所以教练会跳过你不需要的基础。",
+      "payoffConfident": "每次训练我都会更有信心",
+      "payoffProgress": "我每周都能看到真正的进步",
+      "payoffReady": "我会准备好去实战或比赛",
+      "payoffEnjoy": "我会重新享受训练",
+      "notQuiteChange": "不太对？修改我的回答",
+      "payoffQ": "如果这些改变了，对你意味着什么？"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -2656,7 +2675,8 @@
       "countInHint": "举起双手。点击立即开始",
       "copyMissing": "这个训练链接已失效。",
       "copyingTitle": "正在复刻 {{name}} 的训练",
-      "copyingLine": "{{rounds}} 回合，每回合 {{minutes}} 分钟。同样的 {{count}} 个组合拳，在同样的时刻喊出。"
+      "copyingLine": "{{rounds}} 回合，每回合 {{minutes}} 分钟。同样的 {{count}} 个组合拳，在同样的时刻喊出。",
+      "voiceMissing": "教练的声音还在加载。请检查网络后重试。"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",
@@ -2874,7 +2894,30 @@
       "becomeReadyDays": "{{name}}为你准备好了{{days}}天计划，让你成为{{destination}}",
       "becomeReady": "{{name}}为你准备好了计划，让你成为{{destination}}",
       "account": "你的账户",
-      "billedMonthly": "按月计费"
+      "billedMonthly": "按月计费",
+      "yearTotal": "每年总投入 {{total}}",
+      "benefitWatch": "{{coach}} 每个回合都盯着你（重点：{{focus}}），并告诉你下一步要改的一件事",
+      "benefitSee": "每个回合后都能看到哪里进步了，你始终知道自己的位置",
+      "benefitDrills": "围绕你的弱点制定的训练计划，每天准备好",
+      "benefitRemember": "一位记得你们一起打过的每个回合的教练",
+      "cInvestQ": "需要初始投入吗？",
+      "cInvestA": "不需要。前 14 天免费。第 15 天前不会扣款，而且只在你继续使用时才扣。",
+      "cFitQ": "如果不适合我怎么办？",
+      "cFitA": "第 15 天前随时取消，一分钱都不用付，无需任何理由。",
+      "cWorksQ": "我怎么知道有效果？",
+      "cWorksA": "教练每个回合都通过视频检查 16 项技术并展示分数，让你清楚看到自己的位置。",
+      "cSafeQ": "我的付款安全吗？",
+      "cSafeA": "在 iPhone 应用中由 Apple 处理，在网页上由 Stripe 处理。我们永远看不到你的卡信息。",
+      "cWhyQ": "为什么不自己练？",
+      "cWhyA": "自己练没人给你喊组合拳，也没人发现你一直犯的错误。这正是教练的作用。",
+      "payoffLine": "一切只为一个目标：{{payoff}}。",
+      "concernsBefore": "做决定之前，还有什么想了解的吗？",
+      "stackTitle": "你的拳手角落",
+      "stackFight": "{{name}}，你的格斗教练：喊出组合拳并为每个回合打分",
+      "stackSc": "{{name}}，你的体能教练：专为拳手设计的循环训练",
+      "stackPromoter": "{{name}}，你的推广经理：海报和短片，帮你打响名气",
+      "stackDrills": "围绕你弱点的每日训练计划",
+      "perWeekLine": "相当于每周 {{week}}"
     },
     "rankBoard": {
       "couldNotLoadRanks": "无法加载排名。请检查网络。",
@@ -3739,7 +3782,9 @@
       "scoreTitle": "每个回合都评分",
       "chatTitle": "记得你的教练",
       "circuitTitle": "实时喊出循环训练",
-      "posterTitle": "打响你的名气"
+      "posterTitle": "打响你的名气",
+      "promoterJobClips": "海报、短片和你的名字",
+      "posterLineTickets": "海报和购票链接"
     },
     "cornerLoader": {
       "label": "加载中",
@@ -3837,7 +3882,21 @@
       "step1BeginnerBecome": "和{{partner}}一起练简短的回合，他会盯着你的{{focus}}，你不用再瞎猜。",
       "step1Become": "和{{partner}}一起练适合你水平的回合，他会盯着你的{{focus}}，你不用再瞎猜。",
       "step2Become": "你能看到哪里进步了，以及下一步要练的一件事。",
-      "step3Become": "组合拳打中越多就越难，训练也会跟着你的{{focus}}调整。每周都离成为{{destination}}更近一步。"
+      "step3Become": "组合拳打中越多就越难，训练也会跟着你的{{focus}}调整。每周都离成为{{destination}}更近一步。",
+      "reflectFull": "让我确认一下：你想成为{{destination}}，{{held}}一直在拖后腿，结果是：{{ledTo}}。对吗？",
+      "planPromise": "这里的一切只为一个目标：{{payoff}}。",
+      "ledTo": {
+        "stuck": "卡在同一个水平",
+        "stopped": "失去动力停了下来",
+        "caught": "实战中被打中太多",
+        "no_progress": "练得很努力却看不到进步"
+      },
+      "payoff": {
+        "confident": "每次训练都更有信心",
+        "progress": "每周都看到真正的进步",
+        "ready": "准备好去实战或比赛",
+        "enjoy": "重新享受训练"
+      }
     },
     "tips": {
       "technique": "技术",
@@ -3876,7 +3935,9 @@
       "fighter": "当你做出那位拳手的招牌动作时，你的搭档会指出来。",
       "style": "这是你的搭档和你说话的方式。随时可以更改。",
       "focusSpot": "最多选 2 个。{{spot}}是个好起点。",
-      "focus": "最多选 2 个。你的搭档会先关注这些。"
+      "focus": "最多选 2 个。你的搭档会先关注这些。",
+      "ledTo": "坦诚面对是解决的第一步。没有其他人能看到你的回答。",
+      "frustrationBecome": "很好。你最初的回合会直接针对这一点，帮你一步步成为{{destination}}。"
     },
     "trophy": {
       "gloves": {

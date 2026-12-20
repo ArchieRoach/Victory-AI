@@ -812,7 +812,8 @@
       "stayInTheFight": "Zostań w walce",
       "getNotifiedWhenSomeone": "Dostawaj powiadomienia, gdy ktoś da ci napiwek, zacznie transmisję lub zareaguje na twoje posty.",
       "enabling": "Włączanie…",
-      "enableNotifications": "Włącz powiadomienia"
+      "enableNotifications": "Włącz powiadomienia",
+      "nudgeLine": "Trener przypomina ci w dni treningowe, a ty wiesz, kiedy twój squad reaguje na twoje rundy."
     },
     "liveCoachPanel": {
       "liveCoach": "Trener na żywo",
@@ -1143,7 +1144,25 @@
       "whoSentOpen": "Ktoś cię polecił? Dodaj jego kod",
       "whoSentFailed": "Kod się nie zapisał. Możesz kontynuować bez niego.",
       "whoSentPlaceholder": "Jego kod, np. kaistorm",
-      "whoSentSave": "Dodaj"
+      "whoSentSave": "Dodaj",
+      "intentTitle": "Jak to działa",
+      "intentLine": "Cztery szybkie pytania, a potem układamy twój plan. Jeśli to dla ciebie, zaczynasz od 14 dni za darmo. Jeśli nie, nic się nie stało.",
+      "whatBringsToday": "Co cię dziś tu sprowadza?",
+      "pickWhoBecome": "Wybierz, kim chcesz się stać.",
+      "inTheWay": "Co ci do tej pory przeszkadzało?",
+      "ledToQ": "A do czego to do tej pory doprowadziło?",
+      "ledToStuck": "Utknąłem na tym samym poziomie",
+      "ledToStopped": "Straciłem motywację i przestałem",
+      "ledToCaught": "Za często obrywam na sparingach",
+      "ledToNoProgress": "Trenuję ciężko, ale nie widzę postępów",
+      "startBeginner": "Zaczynanie od zera jest w porządku. Pierwsze rundy są krótkie i proste, a nowe narzędzia odblokowują się w miarę treningu.",
+      "startExperienced": "Znasz się już na rundach, więc trener pomija podstawy, których nie potrzebujesz.",
+      "payoffConfident": "Czułbym się pewnie na każdym treningu",
+      "payoffProgress": "Widziałbym prawdziwe postępy co tydzień",
+      "payoffReady": "Byłbym gotowy na sparing albo walkę",
+      "payoffEnjoy": "Znowu cieszyłbym się treningiem",
+      "notQuiteChange": "Nie do końca? Zmień moje odpowiedzi",
+      "payoffQ": "Gdyby to się zmieniło, co by to dla ciebie znaczyło?"
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
@@ -2656,7 +2675,8 @@
       "countInHint": "Ręce w górę. Stuknij, by zacząć teraz",
       "copyMissing": "Ten link do treningu już nie działa.",
       "copyingTitle": "Kopiujesz trening: {{name}}",
-      "copyingLine": "{{rounds}} rund po {{minutes}} min. Te same {{count}} kombinacje, wywoływane w tych samych momentach."
+      "copyingLine": "{{rounds}} rund po {{minutes}} min. Te same {{count}} kombinacje, wywoływane w tych samych momentach.",
+      "voiceMissing": "Głos trenera jeszcze się ładuje. Sprawdź połączenie i spróbuj ponownie."
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",
@@ -2874,7 +2894,30 @@
       "becomeReadyDays": "{{name}} ma twój {{days}}-dniowy plan, abyś stał się {{destination}}",
       "becomeReady": "{{name}} ma twój plan, abyś stał się {{destination}}",
       "account": "Twoje konto",
-      "billedMonthly": "płatne co miesiąc"
+      "billedMonthly": "płatne co miesiąc",
+      "yearTotal": "Łączna inwestycja {{total}} rocznie",
+      "benefitWatch": "{{coach}} obserwuje cię w każdej rundzie (priorytet: {{focus}}) i daje ci jedną rzecz do poprawy",
+      "benefitSee": "Po każdej rundzie widzisz, co się poprawiło, więc zawsze wiesz, na czym stoisz",
+      "benefitDrills": "Plan ćwiczeń zbudowany wokół twoich słabych stron, gotowy każdego dnia",
+      "benefitRemember": "Trener, który pamięta każdą waszą wspólną rundę",
+      "cInvestQ": "Czy jest inwestycja na start?",
+      "cInvestA": "Nie. Pierwsze 14 dni są za darmo. Nic nie jest pobierane do 15. dnia i tylko jeśli zostaniesz.",
+      "cFitQ": "A jeśli to nie dla mnie?",
+      "cFitA": "Anuluj w dowolnym momencie przed 15. dniem i nic nie płacisz. Bez pytań.",
+      "cWorksQ": "Skąd będę wiedzieć, że to działa?",
+      "cWorksA": "Trener sprawdza 16 technik w każdej rundzie na wideo i pokazuje wyniki, więc widzisz dokładnie, na czym stoisz.",
+      "cSafeQ": "Czy moja płatność jest bezpieczna?",
+      "cSafeA": "W aplikacji na iPhone’a obsługuje ją Apple, w sieci Stripe. Nigdy nie widzimy danych twojej karty.",
+      "cWhyQ": "Dlaczego nie trenować samemu?",
+      "cWhyA": "Sam nikt nie wywoła ci kombinacji ani nie wyłapie tego, co wciąż robisz źle. To robi twój trener.",
+      "payoffLine": "Wszystko z jednym celem: {{payoff}}.",
+      "concernsBefore": "Zanim zdecydujesz: czy chcesz jeszcze coś wiedzieć?",
+      "stackTitle": "Twój Fighter’s Corner",
+      "stackFight": "{{name}}, twój Fight Coach: wywołuje kombinacje i ocenia każdą rundę",
+      "stackSc": "{{name}}, twój trener S&C: obwody stworzone dla bokserów",
+      "stackPromoter": "{{name}}, twój promotor: plakaty i klipy, by zbudować twoje nazwisko",
+      "stackDrills": "Twój codzienny plan ćwiczeń zbudowany wokół słabych stron",
+      "perWeekLine": "To {{week}} tygodniowo"
     },
     "rankBoard": {
       "couldNotLoadRanks": "Nie udało się wczytać rankingów. Sprawdź połączenie.",
@@ -3739,7 +3782,9 @@
       "scoreTitle": "Każda runda oceniona",
       "chatTitle": "Trener, który Cię pamięta",
       "circuitTitle": "Obwody podawane na żywo",
-      "posterTitle": "Zbuduj swoje nazwisko"
+      "posterTitle": "Zbuduj swoje nazwisko",
+      "promoterJobClips": "Plakaty, klipy i twoje nazwisko",
+      "posterLineTickets": "Plakat i link do biletów"
     },
     "cornerLoader": {
       "label": "Ładowanie",
@@ -3801,12 +3846,12 @@
         "footwork": "praca nóg, która robi się niedbała"
       },
       "focus": {
-        "no_feedback": "technikę",
-        "default": "technikę",
-        "bad_habits": "twoje nawyki",
-        "defense_weak": "obronę",
-        "no_power": "siłę",
-        "footwork": "pracę nóg"
+        "no_feedback": "technika",
+        "default": "technika",
+        "bad_habits": "nawyki",
+        "defense_weak": "obrona",
+        "no_power": "siła",
+        "footwork": "praca nóg"
       },
       "reflectHeld": "Brzmi to tak, jakbyś chciał {{goal}}, a przeszkadza ci {{held}}. Zgadza się?",
       "reflect": "Brzmi to tak, jakbyś chciał {{goal}}. Zgadza się?",
@@ -3834,10 +3879,24 @@
       "reflectBecome": "Czyli chcesz stać się {{destination}}. Zgadza się?",
       "yourFightCoach": "Twój Fight Coach",
       "headlineBecome": "Twoja droga, by stać się {{destination}}",
-      "step1BeginnerBecome": "Krótkie, proste rundy z {{partner}}, który pilnuje twojego {{focus}}, więc nie musisz zgadywać.",
-      "step1Become": "Rundy na twoim poziomie z {{partner}}, który pilnuje twojego {{focus}}, więc nie musisz zgadywać.",
+      "step1BeginnerBecome": "Krótkie, proste rundy z {{partner}}, który pilnuje tego, co najważniejsze (priorytet: {{focus}}), więc nie musisz zgadywać.",
+      "step1Become": "Rundy na twoim poziomie z {{partner}}, który pilnuje tego, co najważniejsze (priorytet: {{focus}}), więc nie musisz zgadywać.",
       "step2Become": "Widzisz, co się poprawiło, i jedną rzecz do pracy na następny raz.",
-      "step3Become": "Kombinacje stają się trudniejsze, gdy je trafiasz, a ćwiczenia idą za twoim {{focus}}. Każdy tydzień to krok, by stać się {{destination}}."
+      "step3Become": "Kombinacje stają się trudniejsze, gdy je trafiasz, a ćwiczenia idą za twoim priorytetem: {{focus}}. Każdy tydzień to krok, by stać się {{destination}}.",
+      "reflectFull": "Sprawdźmy, czy dobrze rozumiem: chcesz stać się {{destination}}, {{held}} ci przeszkadzało, a skutek: {{ledTo}}. Zgadza się?",
+      "planPromise": "Wszystko tutaj ma jeden cel: {{payoff}}.",
+      "ledTo": {
+        "stuck": "utknąłeś na tym samym poziomie",
+        "stopped": "straciłeś motywację i przestałeś",
+        "caught": "za często obrywasz na sparingach",
+        "no_progress": "trenujesz ciężko bez widocznych postępów"
+      },
+      "payoff": {
+        "confident": "pewność siebie na każdym treningu",
+        "progress": "prawdziwe postępy co tydzień",
+        "ready": "gotowość na sparing albo walkę",
+        "enjoy": "znowu radość z treningu"
+      }
     },
     "tips": {
       "technique": "technikę",
@@ -3876,7 +3935,9 @@
       "fighter": "Partner zwróci uwagę, gdy zrobisz coś, z czego ten bokser słynął.",
       "style": "Tak partner będzie do ciebie mówić. Możesz to zmienić w każdej chwili.",
       "focusSpot": "Wybierz do 2. {{spot}} to dobry początek.",
-      "focus": "Wybierz do 2. Partner obserwuje to w pierwszej kolejności."
+      "focus": "Wybierz do 2. Partner obserwuje to w pierwszej kolejności.",
+      "ledTo": "Szczerość w tej sprawie to pierwszy krok do naprawy. Nikt inny nie widzi twoich odpowiedzi.",
+      "frustrationBecome": "Dobrze. Twoje pierwsze rundy idą prosto w to, w drodze, by stać się {{destination}}."
     },
     "trophy": {
       "gloves": {

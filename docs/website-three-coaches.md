@@ -15,7 +15,7 @@ the form, the demo card, the dates from the API and the FAQ. Only say what's lis
 - Button and early-access line: unchanged.
 
 ## Replace "Everything in Victory AI" with "Meet your team" (3 big cards)
-Each card: lucide icon in a rounded square, title, one line, 3 ticks. Colours: Fight lime `#E8FF47`,
+Each card: lucide icon in a rounded square, title, one line, 3 ticks. Colours: Fight lime `#FFCD00`,
 S&C teal `#47E8C8`, Promoter orange `#FF6B35` (icon and title only; card stays `#12121A`).
 
 1. **Fight Coach** (icon `swords`)

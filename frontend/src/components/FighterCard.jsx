@@ -7,7 +7,7 @@ import { fighterCardContent } from "@/lib/fighterCard";
 import { tx } from "@/i18n/tx";
 
 const W = 1080, H = 1920;
-const BG = "#0A0A0F", LIME = "#E8FF47", TEAL = "#47E8C8", TEXT = "#F0F0F5", MUTED = "#8888A0";
+const BG = "#0A0A0F", LIME = "#FFCD00", TEAL = "#47E8C8", TEXT = "#F0F0F5", MUTED = "#8888A0";
 
 const loadImage = (src) => new Promise((resolve) => {
   const img = new Image();
@@ -32,8 +32,8 @@ async function drawCard(c) {
   ctx.fillRect(0, 0, W, H);
 
   const glow = ctx.createRadialGradient(W / 2, 720, 50, W / 2, 720, 650);
-  glow.addColorStop(0, "rgba(232,255,71,0.22)");
-  glow.addColorStop(1, "rgba(232,255,71,0)");
+  glow.addColorStop(0, "rgba(255, 205, 0,0.22)");
+  glow.addColorStop(1, "rgba(255, 205, 0,0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
@@ -68,7 +68,7 @@ async function drawCard(c) {
     c.stats.forEach((s, i) => {
       const x = 60 + i * (boxW + gap);
       ctx.fillStyle = "rgba(255,255,255,0.06)";
-      ctx.strokeStyle = "rgba(232,255,71,0.35)";
+      ctx.strokeStyle = "rgba(255, 205, 0,0.35)";
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect ? ctx.roundRect(x, top, boxW, 230, 28) : ctx.rect(x, top, boxW, 230);

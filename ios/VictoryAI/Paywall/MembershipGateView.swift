@@ -29,7 +29,7 @@ struct MembershipGateView: View {
 
                     iconBadge(
                         systemName: isRevoked ? "hand.raised.fill" : "lock.fill",
-                        color: isRevoked ? .red : Color(hex: "#E8FF47")
+                        color: isRevoked ? .red : Color(hex: "#FFCD00")
                     )
                     .padding(.bottom, 28)
 
@@ -106,7 +106,7 @@ struct MembershipGateView: View {
                         .foregroundColor(Color(hex: "#12121A"))
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
-                        .background(Color(hex: "#E8FF47"))
+                        .background(Color(hex: "#FFCD00"))
                         .cornerRadius(14)
                 }
             }
@@ -127,7 +127,7 @@ struct MembershipGateView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: canBuy ? 44 : 52)
-                .background(canBuy ? Color.clear : Color(hex: "#E8FF47"))
+                .background(canBuy ? Color.clear : Color(hex: "#FFCD00"))
                 .cornerRadius(14)
             }
             .disabled(isValidating)
@@ -215,7 +215,7 @@ struct FeatureRow: View {
         HStack(spacing: 14) {
             Image(systemName: icon)
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundColor(Color(hex: "#E8FF47"))
+                .foregroundColor(Color(hex: "#FFCD00"))
                 .frame(width: 22)
             Text(text)
                 .font(.subheadline)

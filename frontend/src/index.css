@@ -131,7 +131,7 @@ input[type="range"]::-webkit-slider-thumb {
   background: rgb(var(--victory-lime));
   border-radius: 50%;
   margin-top: -8px;
-  box-shadow: 0 2px 8px rgba(232, 255, 71, 0.3);
+  box-shadow: 0 2px 8px rgba(255, 205, 0, 0.3);
 }
 
 input[type="range"]::-moz-range-track {
@@ -146,7 +146,7 @@ input[type="range"]::-moz-range-thumb {
   background: rgb(var(--victory-lime));
   border-radius: 50%;
   border: none;
-  box-shadow: 0 2px 8px rgba(232, 255, 71, 0.3);
+  box-shadow: 0 2px 8px rgba(255, 205, 0, 0.3);
 }
 
 /* Animation for radar chart spokes */

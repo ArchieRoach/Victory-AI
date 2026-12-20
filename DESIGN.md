@@ -25,7 +25,7 @@ The hex values in the table below are the dark palette; the light palette lives 
 | `victory-card` | `#12121A` | Card surfaces, list items |
 | `victory-card-highlight` | `#1A1A26` | Elevated cards, inputs, secondary surfaces |
 | `victory-border` | `#2A2A3A` | All borders and dividers |
-| `victory-lime` | `#E8FF47` | Primary accent — CTAs, active states, highlights |
+| `victory-lime` | `#FFCD00` | Primary accent — CTAs, active states, highlights |
 | `victory-teal` | `#47E8C8` | Secondary accent — badges, streaks |
 | `victory-orange` | `#FF6B35` | Energy, warnings, fight metrics |
 | `victory-danger` | `#FF4757` | Destructive actions, errors, losses |
@@ -282,7 +282,7 @@ toast.success("Session saved!");
 
 - **Minimum touch target**: 44px × 44px on all interactive elements. Use `w-11 h-11` or the `.touch-target` class.
 - **Every icon-only button** must have `aria-label`.
-- **Focus styles**: `outline: 2px solid #E8FF47; outline-offset: 2px` — applied globally via `button:focus-visible`.
+- **Focus styles**: `outline: 2px solid #FFCD00; outline-offset: 2px` — applied globally via `button:focus-visible`.
 - **Tap highlight**: Disabled globally (`-webkit-tap-highlight-color: transparent`).
 - **Text selection**: Disabled on interactive elements via `.no-select`.
 
@@ -434,7 +434,7 @@ export default function ExamplePage() {
 | `console.error(err)` in catch | `toast.error("User-facing message")` |
 | `w-8 h-8` interactive element | `w-11 h-11` (44px minimum) |
 | Icon-only button with no label | `aria-label="Action name"` required |
-| Hardcoded `#E8FF47` | `text-victory-lime` / `bg-victory-lime` |
+| Hardcoded `#FFCD00` | `text-victory-lime` / `bg-victory-lime` |
 | Generic Tailwind `text-sm text-gray-500` subtitle | `text-victory-muted text-sm` |
 
 ---

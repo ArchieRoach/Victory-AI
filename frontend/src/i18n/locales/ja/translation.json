@@ -812,7 +812,8 @@
       "stayInTheFight": "戦い続けよう",
       "getNotifiedWhenSomeone": "チップ、ライブ開始、投稿へのリアクションがあったら通知を受け取れます。",
       "enabling": "有効化中…",
-      "enableNotifications": "通知を有効にする"
+      "enableNotifications": "通知を有効にする",
+      "nudgeLine": "トレーニングの日にコーチがリマインドし、スクワッドがあなたのラウンドに反応すると通知が届きます。"
     },
     "liveCoachPanel": {
       "liveCoach": "ライブコーチ",
@@ -1143,7 +1144,25 @@
       "whoSentOpen": "誰かの紹介？コードを入力",
       "whoSentFailed": "コードを保存できませんでした。なしで進めます。",
       "whoSentPlaceholder": "紹介コード（例：kaistorm）",
-      "whoSentSave": "追加"
+      "whoSentSave": "追加",
+      "intentTitle": "進め方",
+      "intentLine": "4つの質問のあと、あなたのプランを作ります。合っていれば14日間無料でスタート。合わなくても大丈夫です。",
+      "whatBringsToday": "今日はどうしてここに？",
+      "pickWhoBecome": "なりたい自分を選んでください。",
+      "inTheWay": "これまで何が壁になっていましたか？",
+      "ledToQ": "それで今までどうなりましたか？",
+      "ledToStuck": "同じレベルで止まっている",
+      "ledToStopped": "やる気をなくしてやめてしまった",
+      "ledToCaught": "スパーリングで打たれすぎる",
+      "ledToNoProgress": "頑張っているのに上達が見えない",
+      "startBeginner": "ゼロからで大丈夫。最初のラウンドは短くシンプルで、練習するほど新しい機能が解放されます。",
+      "startExperienced": "ラウンドには慣れているので、コーチは不要な基礎を飛ばします。",
+      "payoffConfident": "毎回の練習に自信が持てる",
+      "payoffProgress": "毎週はっきり上達が見える",
+      "payoffReady": "スパーや試合の準備ができる",
+      "payoffEnjoy": "また練習が楽しくなる",
+      "notQuiteChange": "ちょっと違う？回答を変更",
+      "payoffQ": "それが変わったら、あなたにとって何を意味しますか？"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",
@@ -2656,7 +2675,8 @@
       "countInHint": "ガードを上げて。タップですぐ開始",
       "copyMissing": "このワークアウトのリンクはもう使えません。",
       "copyingTitle": "{{name}}のワークアウトをコピー中",
-      "copyingLine": "{{minutes}}分 × {{rounds}}ラウンド。同じ{{count}}個のコンボを、同じタイミングでコール。"
+      "copyingLine": "{{minutes}}分 × {{rounds}}ラウンド。同じ{{count}}個のコンボを、同じタイミングでコール。",
+      "voiceMissing": "コーチの声を読み込み中です。接続を確認して、もう一度試してください。"
     },
     "merchSheet": {
       "linkCopiedSendIt": "リンクをコピーしました：保護者に送ってください",
@@ -2874,7 +2894,30 @@
       "becomeReadyDays": "{{name}}があなたを{{destination}}にする{{days}}日間プランを用意しました",
       "becomeReady": "{{name}}があなたを{{destination}}にするプランを用意しました",
       "account": "アカウント",
-      "billedMonthly": "月額請求"
+      "billedMonthly": "月額請求",
+      "yearTotal": "年間の総投資額 {{total}}",
+      "benefitWatch": "{{coach}}が毎ラウンドあなたを見て（フォーカス：{{focus}}）、次に直すべきひとつを教えます",
+      "benefitSee": "毎ラウンド後に何が良くなったかがわかるので、今の位置がいつもわかります",
+      "benefitDrills": "弱点に合わせたドリルプランを毎日用意",
+      "benefitRemember": "一緒にやったすべてのラウンドを覚えているコーチ",
+      "cInvestQ": "初期投資は必要ですか？",
+      "cInvestA": "いいえ。最初の14日間は無料です。15日目まで何も請求されず、続ける場合のみです。",
+      "cFitQ": "合わなかったら？",
+      "cFitA": "15日目より前ならいつでも解約でき、支払いはゼロ。理由も聞きません。",
+      "cWorksQ": "効果はどうやってわかる？",
+      "cWorksA": "コーチが毎ラウンド動画で16のテクニックをチェックしてスコアを見せるので、今の位置が正確にわかります。",
+      "cSafeQ": "支払いは安全ですか？",
+      "cSafeA": "iPhoneアプリではApple、ウェブではStripeが処理します。カード情報を私たちが見ることはありません。",
+      "cWhyQ": "一人で練習すればいいのでは？",
+      "cWhyA": "一人だと、コンビネーションをコールしてくれる人も、繰り返すミスに気づいてくれる人もいません。それがコーチの役目です。",
+      "payoffLine": "すべてはひとつの目的のため：{{payoff}}。",
+      "concernsBefore": "決める前に、他に知りたいことはありますか？",
+      "stackTitle": "あなたのファイターズ・コーナー",
+      "stackFight": "{{name}}（ファイトコーチ）：コンビネーションをコールし毎ラウンド採点",
+      "stackSc": "{{name}}（S&Cコーチ）：ボクサーのためのサーキット",
+      "stackPromoter": "{{name}}（プロモーター）：名前を広めるポスターとクリップ",
+      "stackDrills": "弱点に合わせた毎日のドリルプラン",
+      "perWeekLine": "1週間あたり{{week}}"
     },
     "rankBoard": {
       "couldNotLoadRanks": "ランキングを読み込めませんでした。接続を確認してください。",
@@ -3739,7 +3782,9 @@
       "scoreTitle": "全ラウンドを採点",
       "chatTitle": "あなたを覚えているコーチ",
       "circuitTitle": "サーキットをライブで指示",
-      "posterTitle": "名前を売り込もう"
+      "posterTitle": "名前を売り込もう",
+      "promoterJobClips": "ポスター、クリップ、あなたの名前",
+      "posterLineTickets": "ポスターとチケットリンク"
     },
     "cornerLoader": {
       "label": "読み込み中",
@@ -3837,7 +3882,21 @@
       "step1BeginnerBecome": "{{partner}}と短くシンプルなラウンド。あなたの{{focus}}を見てくれるので迷いません。",
       "step1Become": "{{partner}}とあなたのレベルのラウンド。あなたの{{focus}}を見てくれるので迷いません。",
       "step2Become": "何が良くなったか、次に取り組むひとつのことがわかります。",
-      "step3Become": "当てるほどコンビネーションは難しくなり、ドリルはあなたの{{focus}}に合わせて変わります。毎週が{{destination}}への一歩です。"
+      "step3Become": "当てるほどコンビネーションは難しくなり、ドリルはあなたの{{focus}}に合わせて変わります。毎週が{{destination}}への一歩です。",
+      "reflectFull": "確認させてください。{{destination}}になりたくて、{{held}}が壁になっていて、その結果：{{ledTo}}。合っていますか？",
+      "planPromise": "ここにあるすべてはひとつの目的のため：{{payoff}}。",
+      "ledTo": {
+        "stuck": "同じレベルで止まっている",
+        "stopped": "やる気をなくしてやめてしまった",
+        "caught": "スパーリングで打たれすぎる",
+        "no_progress": "頑張っているのに上達が見えない"
+      },
+      "payoff": {
+        "confident": "毎回の練習に自信を持つこと",
+        "progress": "毎週はっきり上達を感じること",
+        "ready": "スパーや試合の準備を整えること",
+        "enjoy": "また練習を楽しむこと"
+      }
     },
     "tips": {
       "technique": "テクニック",
@@ -3876,7 +3935,9 @@
       "fighter": "そのボクサーの得意技を出すと、パートナーが教えてくれます。",
       "style": "これがパートナーの話し方です。いつでも変更できます。",
       "focusSpot": "最大2つ選んでください。{{spot}}から始めるのがおすすめです。",
-      "focus": "最大2つ選んでください。パートナーがまずここをチェックします。"
+      "focus": "最大2つ選んでください。パートナーがまずここをチェックします。",
+      "ledTo": "正直に答えることが解決への第一歩です。回答は他の誰にも見えません。",
+      "frustrationBecome": "いいですね。最初のラウンドはここを直接狙います。{{destination}}になるための一歩です。"
     },
     "trophy": {
       "gloves": {

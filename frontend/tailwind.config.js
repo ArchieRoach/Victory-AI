@@ -97,8 +97,8 @@ module.exports = {
           to: { transform: "translateY(0)", opacity: "1" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 0 0 rgba(232, 255, 71, 0.4)" },
-          "50%": { boxShadow: "0 0 20px 10px rgba(232, 255, 71, 0.2)" },
+          "0%, 100%": { boxShadow: "0 0 0 0 rgba(255, 205, 0, 0.4)" },
+          "50%": { boxShadow: "0 0 20px 10px rgba(255, 205, 0, 0.2)" },
         },
         "confetti": {
           "0%": { transform: "translateY(0) rotate(0deg)", opacity: "1" },

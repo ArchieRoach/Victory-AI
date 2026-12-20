@@ -33,3 +33,13 @@ test("verbal cues are steady for the same moment and come from the list", () => 
   expect(VERBAL_CUES).toContain(verbalCue("x"));
   expect(withCue("Does that sound right?", "s")).toMatch(/^(Right\.|Okay\.|Hmm\.|Ahh, okay\.|Interesting\.|Really\?) Does/);
 });
+
+test("SPIN: the reflection carries their challenge and what it led to, and the plan sums up their own benefit", () => {
+  const { labelLines: lab, planLines: plan } = require("./onboardingPitch");
+  const a = { primary_goal: "Improve my defence", biggest_frustration: "bad_habits", what_it_led_to: "stuck", what_it_would_mean: "ready" };
+  expect(lab(a).reflect).toBe("Let me see if I understand. You want to become the fighter who’s hard to hit, the same bad habits coming back has been getting in the way, and it’s left you stuck at the same level. Is that right?");
+  const p = plan(a, "Tank");
+  expect(p.promise).toBe("Everything here is aimed at one thing: helping you be ready to spar or fight.");
+  expect(p.steps.map((s) => s.what).join(" ")).not.toMatch(/your your/);
+  expect(plan({}, "Tank").promise).toBeNull();
+});
