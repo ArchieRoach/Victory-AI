@@ -2185,7 +2185,9 @@
       "photoSaved": "新しい写真を保存しました",
       "photoFailed": "写真をアップロードできませんでした。もう一度お試しください。",
       "dayStreak": "連続日数",
-      "viewProfile": "プロフィールを見る"
+      "viewProfile": "プロフィールを見る",
+      "coachCheckin": "コーチからの声かけ",
+      "coachCheckinDesc": "数日ごとにファイトコーチが、何に苦戦しているかを聞きます"
     },
     "rateRoundPage": {
       "goBack": "戻る",
@@ -2676,7 +2678,14 @@
       "copyMissing": "このワークアウトのリンクはもう使えません。",
       "copyingTitle": "{{name}}のワークアウトをコピー中",
       "copyingLine": "{{minutes}}分 × {{rounds}}ラウンド。同じ{{count}}個のコンボを、同じタイミングでコール。",
-      "voiceMissing": "コーチの声を読み込み中です。接続を確認して、もう一度試してください。"
+      "voiceMissing": "コーチの声を読み込み中です。接続を確認して、もう一度試してください。",
+      "workingOn": "取り組み中",
+      "workNone": "まだ選んでいません",
+      "workChange": "変更",
+      "workPick": "選ぶ",
+      "workLine": "毎ラウンド、コーチがこれ専用のコンビネーションをコールします。",
+      "workQ": "今いちばん苦戦していると感じるのは？",
+      "workOff": "今回はテーマなし"
     },
     "merchSheet": {
       "linkCopiedSendIt": "リンクをコピーしました：保護者に送ってください",
@@ -3253,7 +3262,14 @@
       "forgotten": "{{name}}はチャットの内容を忘れました。",
       "forgetFailed": "消去できませんでした。もう一度お試しください。",
       "typing": "{{name}}が入力中…",
-      "forget": "チャットを忘れる"
+      "forget": "チャットを忘れる",
+      "recordAdded": "戦績に追加しました。",
+      "recordFailed": "追加できませんでした。もう一度試してください。",
+      "offerDraw": "引き分けを戦績に追加しますか？",
+      "offerWin": "勝ち（{{method}}）を戦績に追加しますか？",
+      "offerLoss": "負け（{{method}}）を戦績に追加しますか？",
+      "offerAdd": "追加する",
+      "offerNo": "今はしない"
     },
     "trophyCelebration": {
       "newTrophy": "新しいトロフィー：{{name}}",
@@ -3738,7 +3754,8 @@
       "compareLine": "このラウンドをプロと並べて見る。",
       "saveFailed": "まだセッションを保存できません（電波が途切れました）。",
       "savingInline": "セッションを保存中…",
-      "identityAgain": "また{{name}}：これで{{count}}回目"
+      "identityAgain": "また{{name}}：これで{{count}}回目",
+      "workingOn": "取り組み中"
     },
     "team": {
       "scRole": "S&Cコーチ",
@@ -3808,6 +3825,69 @@
       "line": "{{name}}が打ったのと同じコンボを、同じタイミングでコール。ついてこれる？",
       "button": "僕のワークアウトをコピー",
       "copies": "{{count}}回コピーされました"
+    },
+    "focusRound": {
+      "sayStart": "第1ラウンド。ガードを上げて。いくぞ。",
+      "sayHalf": "半分。集中を切らすな。",
+      "sayEnd": "タイム。よくやった。",
+      "firstCall": "最初のコールがくるよ…",
+      "resume": "再開",
+      "pause": "一時停止",
+      "stop": "ラウンドを止める"
+    },
+    "socialNumbers": {
+      "connected": "Instagramをつなぎました。{{name}}があなたの数字を見られるようになりました。",
+      "failed": "Instagramにつなげませんでした。プロアカウント（クリエイターまたはビジネス）が必要です。",
+      "connectFailed": "Instagramを開けませんでした。もう一度試してください。",
+      "title": "あなたの数字",
+      "why": "Instagramをつなぐと、{{name}}がフォロワーや投稿の反応を追いかけ、実際の数字にもとづいてアドバイスします。読み取りのみで、投稿は一切しません。",
+      "connect": "Instagramをつなぐ",
+      "followers": "フォロワー",
+      "week": "今週",
+      "likes": "いいね（直近{{n}}件の投稿）",
+      "disconnect": "Instagramの接続を解除",
+      "loading": "最初の数字は1日以内に届きます。"
+    },
+    "strugglePicker": {
+      "somethingElse": "そのほか"
+    },
+    "tryRound": {
+      "yourCoach": "あなたのコーチ",
+      "title": "今すぐ1ラウンド試してみる？",
+      "why": "百聞は一見にしかず。{{coach}}がコンビネーションをコールし、あなたが打つ。90秒です。",
+      "spaceQ": "人目を気にせず動ける場所にいますか？",
+      "spaceYes": "はい、スペースがあります",
+      "spaceNo": "今は無理",
+      "spaceNote": "大丈夫。最初のラウンドはいつでも待っています。",
+      "kitBag": "じゃあサンドバッグで。バッグから腕1本分離れて立とう。",
+      "kitBagNoGloves": "グローブがない？今日はバッグの横でシャドーにしよう。拳を守れます。",
+      "kitShadow": "じゃあシャドーで。道具はいらない、動けるスペースだけ。",
+      "kitQ": "今、手元に何がありますか？",
+      "kitBagOpt": "サンドバッグ",
+      "kitGlovesOpt": "ボクシンググローブ",
+      "next": "次へ",
+      "justMe": "自分だけ、シャドーでいこう",
+      "focusQ": "今いちばん苦戦していると感じるのは？",
+      "focusSub": "{{coach}}があなたの答えに合わせてこのラウンドを組みます。",
+      "readyTitle": "ラウンドの準備ができました",
+      "readyBag": "バッグ打ち1ラウンド、90秒。",
+      "readyShadow": "シャドー1ラウンド、90秒。",
+      "readyCombos": "聞こえてくるコンビネーションの例：",
+      "readyTip": "音量を上げて、スマホを見える場所に立てよう。",
+      "start": "ラウンドを始める",
+      "later": "あとで試す",
+      "doneStopped": "こんな感じです",
+      "doneTitle": "第1ラウンド、完了",
+      "doneCalls": "{{n}}本のコンビネーション、すべて「{{struggle}}」が狙いです。",
+      "doneHow": "すべてのラウンドがこの流れです。{{coach}}に苦手を伝えれば、毎ラウンドそこを鍛えます。ラウンドを撮れば{{coach}}が採点もするので、上達が見えます。",
+      "keepGoing": "続ける"
+    },
+    "coachCheckin": {
+      "ask": "今いちばん苦戦していると感じるのは？",
+      "replyProgress": "了解。これからのラウンドはそこを狙います。{{progress}}",
+      "reply": "了解。これからのラウンドはそこを狙います。今1ラウンドやる？",
+      "train": "これでラウンドを始める",
+      "later": "あとで"
     }
   },
   "feedback": {
@@ -4005,6 +4085,23 @@
       "meetCoach": "ファイトコーチを紹介します。",
       "fightTabTitle": "次回はここでトレーニング。",
       "fightTabBody": "ファイトタブ：シャドー、サンドバッグ、スパーリング。S&Cコーチとプロモーターは隣のタブにいます。"
+    },
+    "struggles": {
+      "progressUp": "このテーマで決まったコール：初回{{first}}%、直近{{last}}%。",
+      "progressSame": "このテーマで決まったコール：初回{{first}}%、直近{{last}}%。この調子で。",
+      "progressFirst": "このテーマは今回が初めて。次を撮影すれば、コーチが上達を見せてくれます。",
+      "progressCount": "これまでこのテーマで{{sessions}}セッション、{{rounds}}ラウンド。",
+      "angles": "コンビネーション後のピボットと角度の切り替え",
+      "guard": "打ったあとにガードが下がる",
+      "hit_back": "自分のコンビネーションの後に打ち返される",
+      "head_movement": "頭を動かせていない",
+      "footwork": "相手の正面で止まってしまう",
+      "power": "パンチに力がない",
+      "body": "ボディを忘れる",
+      "flow": "コンビネーションが遅い・ぎこちない",
+      "jab": "ジャブを使えていない",
+      "counter": "カウンターを返せず固まる",
+      "gas": "ラウンド終盤までにバテる"
     }
   }
 }

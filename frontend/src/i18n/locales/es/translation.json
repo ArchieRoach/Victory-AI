@@ -2185,7 +2185,9 @@
       "photoSaved": "Foto nueva guardada",
       "photoFailed": "No se pudo subir esa foto. Inténtalo de nuevo.",
       "dayStreak": "Días seguidos",
-      "viewProfile": "Ver perfil"
+      "viewProfile": "Ver perfil",
+      "coachCheckin": "Preguntas del coach",
+      "coachCheckinDesc": "Cada pocos días tu Fight Coach te pregunta con qué te cuesta"
     },
     "rateRoundPage": {
       "goBack": "Volver",
@@ -2676,7 +2678,14 @@
       "copyMissing": "Ese enlace de entrenamiento ya no funciona.",
       "copyingTitle": "Copiando el entrenamiento de {{name}}",
       "copyingLine": "{{rounds}} asaltos de {{minutes}} min. Los mismos {{count}} combos, cantados en el mismo momento.",
-      "voiceMissing": "La voz de tu coach aún se está cargando. Revisa tu conexión e inténtalo de nuevo."
+      "voiceMissing": "La voz de tu coach aún se está cargando. Revisa tu conexión e inténtalo de nuevo.",
+      "workingOn": "Trabajando en",
+      "workNone": "Nada elegido todavía",
+      "workChange": "Cambiar",
+      "workPick": "Elegir",
+      "workLine": "Tu coach canta combos pensados para esto en cada asalto.",
+      "workQ": "¿Con qué sientes que te cuesta más?",
+      "workOff": "Sin enfoque esta vez"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Enlace copiado: envíaselo a un padre o madre",
@@ -3253,7 +3262,14 @@
       "forgotten": "{{name}} ha olvidado vuestras charlas.",
       "forgetFailed": "No se pudo borrar. Inténtalo de nuevo.",
       "typing": "{{name}} está escribiendo…",
-      "forget": "Olvidar nuestras charlas"
+      "forget": "Olvidar nuestras charlas",
+      "recordAdded": "Añadido a tu récord.",
+      "recordFailed": "No se pudo añadir. Inténtalo de nuevo.",
+      "offerDraw": "¿Añadir un empate a tu récord de peleas?",
+      "offerWin": "¿Añadir una victoria ({{method}}) a tu récord de peleas?",
+      "offerLoss": "¿Añadir una derrota ({{method}}) a tu récord de peleas?",
+      "offerAdd": "Añadir",
+      "offerNo": "Ahora no"
     },
     "trophyCelebration": {
       "newTrophy": "Nuevo trofeo: {{name}}",
@@ -3738,7 +3754,8 @@
       "compareLine": "Mira este asalto junto al de un profesional.",
       "saveFailed": "Aún no se pudo guardar tu sesión: se cortó la señal.",
       "savingInline": "Guardando tu sesión…",
-      "identityAgain": "{{name}} otra vez: ya van {{count}} veces"
+      "identityAgain": "{{name}} otra vez: ya van {{count}} veces",
+      "workingOn": "Trabajando en"
     },
     "team": {
       "scRole": "Preparador físico",
@@ -3808,6 +3825,69 @@
       "line": "Los combos exactos que lanzó {{name}}, cantados en el mismo momento. ¿Puedes seguirle el ritmo?",
       "button": "Copia mi entrenamiento",
       "copies": "Copiado {{count}} veces"
+    },
+    "focusRound": {
+      "sayStart": "Asalto uno. Manos arriba. Vamos.",
+      "sayHalf": "Mitad. Mantente atento.",
+      "sayEnd": "Tiempo. Buen trabajo.",
+      "firstCall": "Primera llamada en camino…",
+      "resume": "Seguir",
+      "pause": "Pausa",
+      "stop": "Parar el asalto"
+    },
+    "socialNumbers": {
+      "connected": "Instagram conectado. {{name}} ya puede ver tus números.",
+      "failed": "Instagram no se conectó. Necesita una cuenta profesional (creador o empresa).",
+      "connectFailed": "No se pudo abrir Instagram. Inténtalo de nuevo.",
+      "title": "Tus números",
+      "why": "Conecta Instagram y {{name}} sigue tus seguidores y lo que consiguen tus publicaciones, para que los consejos hablen de tus números reales. Solo lectura: nunca se publica nada.",
+      "connect": "Conectar Instagram",
+      "followers": "Seguidores",
+      "week": "Esta semana",
+      "likes": "Me gusta, últimas {{n}} publicaciones",
+      "disconnect": "Desconectar Instagram",
+      "loading": "Tus primeros números llegan en un día."
+    },
+    "strugglePicker": {
+      "somethingElse": "Otra cosa"
+    },
+    "tryRound": {
+      "yourCoach": "Tu coach",
+      "title": "¿Quieres probar un asalto ahora mismo?",
+      "why": "Ver para creer. {{coach}} canta los combos, tú los lanzas. Son 90 segundos.",
+      "spaceQ": "¿Estás en un sitio privado con espacio para moverte?",
+      "spaceYes": "Sí, tengo espacio",
+      "spaceNo": "Ahora no",
+      "spaceNote": "No pasa nada. Tu primer asalto te espera cuando quieras.",
+      "kitBag": "Saco entonces. Ponte a un brazo de distancia del saco.",
+      "kitBagNoGloves": "¿Sin guantes? Hoy haz sombra junto al saco. Tus manos lo agradecerán.",
+      "kitShadow": "Sombra entonces. No necesitas nada, solo espacio para moverte.",
+      "kitQ": "¿Qué tienes contigo ahora mismo?",
+      "kitBagOpt": "Un saco de boxeo",
+      "kitGlovesOpt": "Guantes de boxeo",
+      "next": "Siguiente",
+      "justMe": "Solo yo, vamos a hacer sombra",
+      "focusQ": "¿Con qué sientes que te cuesta más?",
+      "focusSub": "{{coach}} arma este asalto en torno a tu respuesta.",
+      "readyTitle": "Tu asalto está listo",
+      "readyBag": "1 asalto de saco, 90 segundos.",
+      "readyShadow": "1 asalto de sombra, 90 segundos.",
+      "readyCombos": "Combos que oirás, por ejemplo:",
+      "readyTip": "Sube el volumen y deja el móvil donde puedas verlo.",
+      "start": "Empezar el asalto",
+      "later": "Lo probaré luego",
+      "doneStopped": "Así se siente",
+      "doneTitle": "Asalto uno, hecho",
+      "doneCalls": "{{n}} combos, todos apuntando a: {{struggle}}.",
+      "doneHow": "Así funciona cada asalto. Le dices a {{coach}} lo que te cuesta y cada asalto va a por ello. Graba tus asaltos y {{coach}} también los puntúa, para que veas cómo mejora.",
+      "keepGoing": "Seguir"
+    },
+    "coachCheckin": {
+      "ask": "¿Con qué sientes que te cuesta más?",
+      "replyProgress": "Entendido. Desde ahora tus asaltos van a por eso. {{progress}}",
+      "reply": "Entendido. Desde ahora tus asaltos van a por eso. ¿Hacemos uno ahora?",
+      "train": "Empezar un asalto con esto",
+      "later": "Luego"
     }
   },
   "feedback": {
@@ -4005,6 +4085,23 @@
       "meetCoach": "Conoce a tu Fight Coach.",
       "fightTabTitle": "La próxima vez, entrena aquí.",
       "fightTabBody": "La pestaña Fight: sombra, saco y sparring. Tu coach de S&C y tu promotor tienen sus pestañas al lado."
+    },
+    "struggles": {
+      "progressUp": "Llamadas acertadas en esto: {{first}}% en tu primera sesión, {{last}}% en la última.",
+      "progressSame": "Llamadas acertadas en esto: {{first}}% en tu primera sesión, {{last}}% en la última. Sigue así.",
+      "progressFirst": "Primera sesión trabajando esto. Graba la siguiente y tu coach podrá enseñarte cómo mejora.",
+      "progressCount": "{{sessions}} sesiones y {{rounds}} asaltos en esto hasta ahora.",
+      "angles": "Pivotar y cambiar de ángulo tras un combo",
+      "guard": "Bajar las manos después de golpear",
+      "hit_back": "Recibir golpes después de mis combos",
+      "head_movement": "No mover la cabeza",
+      "footwork": "Quedarme parado frente al rival",
+      "power": "Golpes con poca potencia",
+      "body": "Olvidarme de ir al cuerpo",
+      "flow": "Los combos salen lentos o torpes",
+      "jab": "No usar lo suficiente el jab",
+      "counter": "Quedarme congelado en vez de contraatacar",
+      "gas": "Quedarme sin aire antes de que acabe el asalto"
     }
   }
 }

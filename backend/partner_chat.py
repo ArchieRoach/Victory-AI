@@ -50,6 +50,14 @@ def facts(user: dict, sessions: List[dict]) -> List[str]:
         lines.append(f"Their goal: {user['primary_goal']}")
     if user.get("stance"):
         lines.append(f"Stance: {user['stance']}")
+    rec = [int(user.get(f"amateur_{k}") or 0) for k in ("wins", "losses", "draws")]
+    if any(rec):
+        lines.append("Fight record (wins-losses-draws): {}-{}-{}".format(*rec))
+    import struggles
+    picked = [struggles.STRUGGLES[h["id"]].lower() for h in (user.get("struggles") or [])[:3]
+              if isinstance(h, dict) and struggles.valid(h.get("id"))]
+    if picked:
+        lines.append("What they told you they're struggling with (newest first): " + "; ".join(dict.fromkeys(picked)))
     if sessions and sessions[0].get("date"):
         lines.append(f"Last session: {sessions[0]['date']}")
 
@@ -145,6 +153,28 @@ def parse_reply(raw: str) -> tuple:
     return out, notes, goal
 
 
+# The Fight Coach keeps the fight record up to date from the chat: when they say how a real bout went,
+# the coach offers to add it and the fighter confirms with one tap (nothing is added on a guess).
+FIGHT_FORMAT = """
+- "fight": only if in their LAST message they clearly say they had a real bout (not sparring) and how it ended:
+  {"outcome": "win" | "loss" | "draw", "method": "KO" | "TKO" | "UD" | "SD" | "MD" | "DQ" | ""}. Otherwise null.
+  If they won or lost but didn't say how, ask them how it ended and set "method" to ""."""
+FIGHT_METHODS = ("KO", "TKO", "UD", "SD", "MD", "DQ")
+
+
+def parse_fight(raw: str) -> Optional[dict]:
+    import json
+    raw = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", raw or "")
+    try:
+        fight = (json.loads(raw) or {}).get("fight")
+    except (ValueError, TypeError, AttributeError):
+        return None
+    if not isinstance(fight, dict) or fight.get("outcome") not in ("win", "loss", "draw"):
+        return None
+    method = str(fight.get("method") or "").upper()
+    return {"outcome": fight["outcome"], "method": method if method in FIGHT_METHODS and fight["outcome"] != "draw" else None}
+
+
 def opener_prompt(partner: dict, fact_lines: List[str], notes: List[str], goal: Optional[str], role: str, first: str) -> str:
     base = system_prompt(partner, fact_lines, role=role, notes=notes, goal=goal)
     return base + f"""
@@ -190,7 +220,8 @@ How to answer:
 
 
 def chat_prompt(partner: dict, fact_lines: List[str], deeper: bool, role: str, notes: List[str], goal: Optional[str]) -> str:
-    return system_prompt(partner, fact_lines, deeper=deeper, role=role, notes=notes, goal=goal) + "\n" + REPLY_FORMAT
+    fmt = REPLY_FORMAT.replace('"goal": "..."}', '"goal": "...", "fight": null}') + FIGHT_FORMAT if role == "fight" else REPLY_FORMAT
+    return system_prompt(partner, fact_lines, deeper=deeper, role=role, notes=notes, goal=goal) + "\n" + fmt
 
 
 def bubbles(reply: str) -> List[str]:

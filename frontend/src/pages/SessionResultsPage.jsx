@@ -16,6 +16,7 @@ import { normaliseGoal, goalLabel } from "@/lib/goals";
 import { ScoreComing } from "@/components/ScoreComing";
 import { getScoringProgress, subscribeScoringProgress } from "@/lib/scoringProgress";
 import { saveSession, pendingSave } from "@/lib/sessionSave";
+import { isStruggle, progressLine, struggleLabel } from "@/lib/struggles";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { dark as SHARE_CARD } from "@/theme/theme";
@@ -577,6 +578,15 @@ export default function SessionResultsPage() {
             </div>
           )}
         </section>
+
+        {/* What they told the coach they're struggling with: honest progress on it (lib/struggles.js). */}
+        {session?.work && isStruggle(session.work) && (
+          <section className="victory-card p-4 space-y-1" data-testid="work-progress">
+            <p className="section-label">{tx("ui.results.workingOn", "Working on")}</p>
+            <p className="text-victory-text font-semibold">{struggleLabel(session.work)}</p>
+            {progressLine(session.work_progress) && <p className="text-victory-muted text-sm">{progressLine(session.work_progress)}</p>}
+          </section>
+        )}
 
         {/* The AI breakdown in three chunks (Miller's law) rather than sixteen rows. */}
         {isScored && (

@@ -25,7 +25,7 @@ CHANNEL_TYPES = ("founder", "faceless", "founding_fighter", "paid_creator", "inf
                  "tiktok_ad", "chatgpt_ad", "gym_partner", "search", "other")
 SITE_EVENTS = ("landing_viewed", "waitlist_signup_started", "app_store_click", "testflight_click")
 APP_EVENTS = ("app_open", "onboarding_started", "onboarding_completed", "paywall_viewed", "trial_started",
-              "purchase_completed", "subscription_renewed", "subscription_cancelled")
+              "purchase_completed", "subscription_renewed", "subscription_cancelled", "try_round_done", "try_round_skipped")
 BENCHMARK_PER_1K = 5.0
 PAYWALL_RATE_BENCHMARK = 0.75
 PAYWALL_CONVERSION_BENCHMARK = 0.10

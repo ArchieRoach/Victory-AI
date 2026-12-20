@@ -2643,7 +2643,9 @@
       "photoSaved": "New photo saved",
       "photoFailed": "Couldn’t upload that photo. Try again.",
       "dayStreak": "Day streak",
-      "viewProfile": "View profile"
+      "viewProfile": "View profile",
+      "coachCheckin": "Coach check-ins",
+      "coachCheckinDesc": "Every few days your Fight Coach asks what you’re struggling with"
     },
     "publicProfilePage": {
       "couldnTUnfollowTry": "Couldn’t unfollow. Try again.",
@@ -3073,7 +3075,14 @@
       "copyMissing": "That workout link doesn’t work any more.",
       "copyingTitle": "Copying {{name}}’s workout",
       "copyingLine": "{{rounds}} rounds of {{minutes}} min. The same {{count}} combos, called at the same moments.",
-      "voiceMissing": "Your coach’s voice is still loading. Check your connection and try again."
+      "voiceMissing": "Your coach’s voice is still loading. Check your connection and try again.",
+      "workingOn": "Working on",
+      "workNone": "Nothing picked yet",
+      "workChange": "Change",
+      "workPick": "Pick",
+      "workLine": "Your coach calls combos built for this, every round.",
+      "workQ": "What do you feel like you’re struggling with?",
+      "workOff": "No focus this time"
     },
     "trendingClipsPage": {
       "viral": "VIRAL",
@@ -3269,7 +3278,14 @@
       "forgotten": "{{name}} has forgotten your chats.",
       "forgetFailed": "Couldn’t clear that. Try again.",
       "typing": "{{name}} is typing…",
-      "forget": "Forget our chats"
+      "forget": "Forget our chats",
+      "recordAdded": "Added to your record.",
+      "recordFailed": "Couldn't add that. Try again.",
+      "offerDraw": "Add a draw to your fight record?",
+      "offerWin": "Add a win ({{method}}) to your fight record?",
+      "offerLoss": "Add a loss ({{method}}) to your fight record?",
+      "offerAdd": "Add it",
+      "offerNo": "Not now"
     },
     "trophyCelebration": {
       "newTrophy": "New trophy: {{name}}",
@@ -3754,7 +3770,8 @@
       "compareLine": "Watch this round next to a pro’s.",
       "saveFailed": "Couldn’t save your session yet: the signal dropped.",
       "savingInline": "Saving your session…",
-      "identityAgain": "{{name}} again: {{count}} times now"
+      "identityAgain": "{{name}} again: {{count}} times now",
+      "workingOn": "Working on"
     },
     "team": {
       "scRole": "S&C Coach",
@@ -3824,6 +3841,69 @@
       "line": "The exact combos {{name}} threw, called out at the same moments. Can you keep up?",
       "button": "Copy my workout",
       "copies": "Copied {{count}} times"
+    },
+    "focusRound": {
+      "sayStart": "Round one. Hands up. Here we go.",
+      "sayHalf": "Halfway. Stay sharp.",
+      "sayEnd": "Time. Good work.",
+      "firstCall": "First call coming…",
+      "resume": "Resume",
+      "pause": "Pause",
+      "stop": "Stop the round"
+    },
+    "socialNumbers": {
+      "connected": "Instagram connected. {{name}} can see your numbers now.",
+      "failed": "Instagram didn’t connect. It needs a professional (creator or business) account.",
+      "connectFailed": "Couldn’t open Instagram. Try again.",
+      "title": "Your numbers",
+      "why": "Connect Instagram and {{name}} tracks your followers and what your posts get, so the advice is about your real numbers. Read only: nothing is ever posted.",
+      "connect": "Connect Instagram",
+      "followers": "Followers",
+      "week": "This week",
+      "likes": "Likes, last {{n}} posts",
+      "disconnect": "Disconnect Instagram",
+      "loading": "Your first numbers arrive within a day."
+    },
+    "strugglePicker": {
+      "somethingElse": "Something else"
+    },
+    "tryRound": {
+      "yourCoach": "Your coach",
+      "title": "Want to try a round right now?",
+      "why": "Seeing is believing. {{coach}} calls the combos, you throw them. It takes 90 seconds.",
+      "spaceQ": "Are you somewhere private with room to move?",
+      "spaceYes": "Yes, I’ve got space",
+      "spaceNo": "Not right now",
+      "spaceNote": "No problem if not. Your first round will be waiting when you are.",
+      "kitBag": "Bag work it is. Stand an arm’s length from the bag.",
+      "kitBagNoGloves": "No gloves? Shadowbox next to the bag today. It’s kinder on your hands.",
+      "kitShadow": "Shadowboxing it is. Nothing needed, just room to move.",
+      "kitQ": "What have you got with you right now?",
+      "kitBagOpt": "A boxing bag",
+      "kitGlovesOpt": "Boxing gloves",
+      "next": "Next",
+      "justMe": "Just me, let’s shadowbox",
+      "focusQ": "What do you feel like you’re struggling with?",
+      "focusSub": "{{coach}} builds this round around your answer.",
+      "readyTitle": "Your round is ready",
+      "readyBag": "1 round of bag work, 90 seconds.",
+      "readyShadow": "1 round of shadowboxing, 90 seconds.",
+      "readyCombos": "Combos you’ll hear, like:",
+      "readyTip": "Turn your sound up and stand the phone where you can see it.",
+      "start": "Start the round",
+      "later": "I’ll try it later",
+      "doneStopped": "That’s how it feels",
+      "doneTitle": "Round one, done",
+      "doneCalls": "{{n}} combos, every one aimed at {{struggle}}.",
+      "doneHow": "That’s how every round works. You tell {{coach}} what’s hard, and every round goes after it. Film your rounds and {{coach}} scores them too, so you can see it getting better.",
+      "keepGoing": "Keep going"
+    },
+    "coachCheckin": {
+      "ask": "What do you feel like you’re struggling with?",
+      "replyProgress": "Got it. Your rounds go after that from now on. {{progress}}",
+      "reply": "Got it. Your rounds go after that from now on. Want to do one now?",
+      "train": "Start a round on it",
+      "later": "Later"
     }
   },
   "lib": {
@@ -4005,6 +4085,23 @@
       "meetCoach": "Meet your Fight Coach.",
       "fightTabTitle": "Train here next time.",
       "fightTabBody": "The Fight tab: shadowboxing, bag work and sparring. Your S&C Coach and Promoter have their own tabs next to it."
+    },
+    "struggles": {
+      "progressUp": "Calls landed on this: {{first}}% in your first session, {{last}}% in your latest.",
+      "progressSame": "Calls landed on this: {{first}}% in your first session, {{last}}% in your latest. Keep at it.",
+      "progressFirst": "First session working on this. Film your next one and your coach can show you it improving.",
+      "progressCount": "{{sessions}} sessions and {{rounds}} rounds on this so far.",
+      "angles": "Pivoting and switching angles after a combo",
+      "guard": "Dropping my hands after I punch",
+      "hit_back": "Getting hit back after my combos",
+      "head_movement": "Not moving my head",
+      "footwork": "Getting stuck in front of my opponent",
+      "power": "Punches without much power",
+      "body": "Forgetting to go to the body",
+      "flow": "Combos feel slow or clumsy",
+      "jab": "Not using my jab enough",
+      "counter": "Freezing instead of countering",
+      "gas": "Gassing out before the round ends"
     }
   }
 }

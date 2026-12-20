@@ -2185,7 +2185,9 @@
       "photoSaved": "新照片已保存",
       "photoFailed": "无法上传这张照片，请重试。",
       "dayStreak": "连续天数",
-      "viewProfile": "查看主页"
+      "viewProfile": "查看主页",
+      "coachCheckin": "教练问候",
+      "coachCheckinDesc": "每隔几天，你的格斗教练会问你最近哪里吃力"
     },
     "rateRoundPage": {
       "goBack": "返回",
@@ -2676,7 +2678,14 @@
       "copyMissing": "这个训练链接已失效。",
       "copyingTitle": "正在复刻 {{name}} 的训练",
       "copyingLine": "{{rounds}} 回合，每回合 {{minutes}} 分钟。同样的 {{count}} 个组合拳，在同样的时刻喊出。",
-      "voiceMissing": "教练的声音还在加载。请检查网络后重试。"
+      "voiceMissing": "教练的声音还在加载。请检查网络后重试。",
+      "workingOn": "正在练",
+      "workNone": "还没有选择",
+      "workChange": "更换",
+      "workPick": "选择",
+      "workLine": "每个回合，教练都会喊专门为此设计的组合拳。",
+      "workQ": "你觉得自己现在最吃力的是什么？",
+      "workOff": "这次不设重点"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",
@@ -3253,7 +3262,14 @@
       "forgotten": "{{name}}已忘记你们的聊天。",
       "forgetFailed": "无法清除，请重试。",
       "typing": "{{name}}正在输入…",
-      "forget": "忘记我们的聊天"
+      "forget": "忘记我们的聊天",
+      "recordAdded": "已加入你的战绩。",
+      "recordFailed": "添加失败，请再试一次。",
+      "offerDraw": "把一场平局加入你的战绩？",
+      "offerWin": "把一场胜利（{{method}}）加入你的战绩？",
+      "offerLoss": "把一场失利（{{method}}）加入你的战绩？",
+      "offerAdd": "添加",
+      "offerNo": "暂不"
     },
     "trophyCelebration": {
       "newTrophy": "新奖杯：{{name}}",
@@ -3738,7 +3754,8 @@
       "compareLine": "把这一回合和职业选手的放在一起看。",
       "saveFailed": "训练还没能保存：信号断了。",
       "savingInline": "正在保存训练…",
-      "identityAgain": "又是{{name}}：已经{{count}}次了"
+      "identityAgain": "又是{{name}}：已经{{count}}次了",
+      "workingOn": "正在练"
     },
     "team": {
       "scRole": "体能教练",
@@ -3808,6 +3825,69 @@
       "line": "{{name}} 打出的同样组合拳，在同样的时刻喊出。你能跟上吗？",
       "button": "复刻我的训练",
       "copies": "已被复刻 {{count}} 次"
+    },
+    "focusRound": {
+      "sayStart": "第一回合。手举起来。开始。",
+      "sayHalf": "过半了。保持专注。",
+      "sayEnd": "时间到。干得好。",
+      "firstCall": "第一个口令马上来…",
+      "resume": "继续",
+      "pause": "暂停",
+      "stop": "结束回合"
+    },
+    "socialNumbers": {
+      "connected": "Instagram 已连接。{{name}} 现在能看到你的数据了。",
+      "failed": "Instagram 没有连接成功。需要专业账号（创作者或商家）。",
+      "connectFailed": "无法打开 Instagram，请再试一次。",
+      "title": "你的数据",
+      "why": "连接 Instagram 后，{{name}} 会跟踪你的粉丝和帖子表现，让建议基于你的真实数据。只读取：绝不会替你发帖。",
+      "connect": "连接 Instagram",
+      "followers": "粉丝",
+      "week": "本周",
+      "likes": "点赞，最近 {{n}} 条帖子",
+      "disconnect": "断开 Instagram",
+      "loading": "你的第一批数据会在一天内到达。"
+    },
+    "strugglePicker": {
+      "somethingElse": "其他"
+    },
+    "tryRound": {
+      "yourCoach": "你的教练",
+      "title": "想现在就试一个回合吗？",
+      "why": "眼见为实。{{coach}} 喊组合拳，你打出来。只要 90 秒。",
+      "spaceQ": "你现在在一个私密、能活动开的地方吗？",
+      "spaceYes": "是的，有空间",
+      "spaceNo": "现在不方便",
+      "spaceNote": "没关系。你的第一回合随时等你。",
+      "kitBag": "那就打沙袋。站在离沙袋一臂远的位置。",
+      "kitBagNoGloves": "没戴拳套？今天就在沙袋旁边打空击，对手更友好。",
+      "kitShadow": "那就打空击。什么都不需要，只要能活动的空间。",
+      "kitQ": "你现在手边有什么？",
+      "kitBagOpt": "沙袋",
+      "kitGlovesOpt": "拳击手套",
+      "next": "下一步",
+      "justMe": "只有我，来打空击",
+      "focusQ": "你觉得自己现在最吃力的是什么？",
+      "focusSub": "{{coach}} 会围绕你的回答来安排这个回合。",
+      "readyTitle": "你的回合准备好了",
+      "readyBag": "1 回合沙袋，90 秒。",
+      "readyShadow": "1 回合空击，90 秒。",
+      "readyCombos": "你会听到的组合，比如：",
+      "readyTip": "把声音调大，把手机放在你看得到的地方。",
+      "start": "开始回合",
+      "later": "以后再试",
+      "doneStopped": "就是这种感觉",
+      "doneTitle": "第一回合，完成",
+      "doneCalls": "{{n}} 组组合拳，每一组都针对：{{struggle}}。",
+      "doneHow": "每个回合都是这样：你告诉 {{coach}} 哪里难，每个回合就专攻那里。录下你的回合，{{coach}} 还会打分，让你看到进步。",
+      "keepGoing": "继续"
+    },
+    "coachCheckin": {
+      "ask": "你觉得自己现在最吃力的是什么？",
+      "replyProgress": "明白了。从现在起你的回合都专攻这个。{{progress}}",
+      "reply": "明白了。从现在起你的回合都专攻这个。现在来一个吗？",
+      "train": "就练这个，开始回合",
+      "later": "稍后"
     }
   },
   "feedback": {
@@ -4005,6 +4085,23 @@
       "meetCoach": "认识你的格斗教练。",
       "fightTabTitle": "下次在这里训练。",
       "fightTabBody": "格斗标签页：空击、沙袋和实战。体能教练和推广经理在旁边各有标签页。"
+    },
+    "struggles": {
+      "progressUp": "这一项的口令完成率：第一次 {{first}}%，最近一次 {{last}}%。",
+      "progressSame": "这一项的口令完成率：第一次 {{first}}%，最近一次 {{last}}%。坚持下去。",
+      "progressFirst": "第一次练这一项。下次录下来，教练就能给你看进步。",
+      "progressCount": "到目前为止在这一项上练了 {{sessions}} 次、{{rounds}} 个回合。",
+      "angles": "打完组合后转身换角度",
+      "guard": "出拳后手放下来",
+      "hit_back": "打完组合后被反击",
+      "head_movement": "头部不动",
+      "footwork": "站在对手正前方不动",
+      "power": "出拳没什么力量",
+      "body": "忘了打身体",
+      "flow": "组合拳又慢又别扭",
+      "jab": "刺拳用得不够",
+      "counter": "被打时僵住，不会反击",
+      "gas": "回合没结束就没气了"
     }
   }
 }

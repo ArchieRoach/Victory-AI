@@ -41,6 +41,7 @@
   "CreditCard",
   "Crown",
   "Delete",
+  "DoorClosed",
   "Download",
   "Dumbbell",
   "Edit",
@@ -60,6 +61,7 @@
   "GraduationCap",
   "GripVertical",
   "Hammer",
+  "Hand",
   "Handshake",
   "Hash",
   "Headphones",
@@ -214,6 +216,10 @@
   "lucide-delete": [
    -6,
    0
+  ],
+  "lucide-door-closed": [
+   0,
+   -4.9
   ],
   "lucide-download": [
    0,

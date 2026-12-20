@@ -62,7 +62,8 @@ export const LEVEL_KEY = "victory_caller_level";
 
 // Only numbered moves are punches the camera can count; "slip" or "pivot" in a combo aren't.
 // "3b" is the same punch to the body (a left hook to the body for an orthodox fighter).
-export const punchCount = (combo) => Math.max(1, combo.split("-").filter((m) => /^[1-6]b?$/.test(m)).length);
+// "ch" is a check hook: the lead hook thrown while pivoting off the line. It counts as a punch.
+export const punchCount = (combo) => Math.max(1, combo.split("-").filter((m) => /^([1-6]b?|ch)$/.test(m)).length);
 // Your weekly combo (from the combo builder) is called every third time.
 export const WEEKLY_EVERY = 3;
 export const landWindowMs = (n) => 1000 + n * 350;
@@ -76,7 +77,8 @@ export function nextLevel(level, results, floor = 0) {
   return level;
 }
 
-export function createComboCaller({ level = 0, floor = 0, gapScale = 1, pick = Math.random, weekly = null } = {}) {
+// `combos`: a fixed list to call instead of the level's (a round aimed at one struggle, lib/struggles.js).
+export function createComboCaller({ level = 0, floor = 0, gapScale = 1, pick = Math.random, weekly = null, combos = null } = {}) {
   let lvl = Math.max(0, Math.min(CALL_LEVELS.length - 1, level));
   let results = [];
   let pending = null;
@@ -106,7 +108,8 @@ export function createComboCaller({ level = 0, floor = 0, gapScale = 1, pick = M
       if (pending && now > pending.deadline) settle(adaptive);
       if (nextAt == null) nextAt = now + 1000;
       if (pending || now < nextAt) return null;
-      const options = CALL_LEVELS[lvl].combos.filter((c) => c !== last);
+      const pool = combos && combos.length ? combos : CALL_LEVELS[lvl].combos;
+      const options = pool.length > 1 ? pool.filter((c) => c !== last) : pool;
       const useWeekly = weekly && weekly !== last && (stats.calls + 1) % WEEKLY_EVERY === 0;
       const combo = useWeekly ? weekly : options[Math.floor(pick() * options.length) % options.length];
       const n = punchCount(combo);
@@ -187,6 +190,8 @@ export function punchName(n, stance) {
   return { 1: "Jab", 2: "Cross", 3: `${side.lead} hook`, 4: `${side.rear} hook`, 5: `${side.lead} uppercut`, 6: `${side.rear} uppercut` }[n];
 }
 
+const checkHook = (stance) => { const s = SIDES[String(stance || "").toLowerCase()]; return s ? `${s.lead} check hook` : "Check hook"; };
+
 // The cheat sheet for learning the numbers.
 export const numberLegend = (stance) => [1, 2, 3, 4, 5, 6].map((n) => [n, punchName(n, stance)]);
 
@@ -194,6 +199,7 @@ export function comboWords(combo, stance) {
   const words = [];
   let prev = null;
   for (const m of String(combo).split("-")) {
+    if (m === "ch") { words.push(checkHook(stance)); prev = m; continue; }
     const body = /^[1-6]b$/.test(m);
     const name = punchName(Number(body ? m.slice(0, -1) : m), stance);
     let w = MOVE_WORDS[m] || (name && body ? `${name} body` : name) || m;
@@ -213,6 +219,7 @@ const MOVE_SHORT = { slip: "Slip", roll: "Roll", bob: "Bob", pull: "Pull", in: "
 export function comboTokens(combo, stance) {
   let prev = null;
   return String(combo).split("-").map((m, i) => {
+    if (m === "ch") { prev = m; return { key: `${i}-${m}`, label: "3", name: checkHook(stance), punch: true, body: false, hand: "lead" }; }
     const body = /^[1-6]b$/.test(m);
     const n = Number(body ? m.slice(0, -1) : m);
     const punch = n >= 1 && n <= 6;
@@ -253,7 +260,7 @@ export function setCallsNumbers(on) {
 export function comboSpeech(combo, stance, numbers = callsNumbers()) {
   if (!numbers) return comboWords(combo, stance).join(", ");
   const moves = combo.split("-");
-  return moves.map((m, i) => MOVE_WORDS[m] || (/^[1-6]b$/.test(m) ? `${m.slice(0, -1)} body` : moves[i - 1] === `${m}b` ? `${m} head` : m)).join(", ");
+  return moves.map((m, i) => (m === "ch" ? "check hook" : null) || MOVE_WORDS[m] || (/^[1-6]b$/.test(m) ? `${m.slice(0, -1)} body` : moves[i - 1] === `${m}b` ? `${m} head` : m)).join(", ");
 }
 
 export function sayCombo(combo, stance) {

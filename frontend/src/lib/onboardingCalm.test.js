@@ -19,3 +19,10 @@ test("onboarding makes no result promises", () => {
 test("onboarding never shows the advanced features", () => {
   expect(src).not.toMatch(/Boss Round|Golden Gloves|combo calls|Go live/i);
 });
+
+test("the try-a-round step can always be skipped and never scores what it didn't see", () => {
+  const tryRound = fs.readFileSync(path.join(__dirname, "../components/TryRound.jsx"), "utf8");
+  expect(tryRound).toMatch(/testid="space-no"/);
+  expect(tryRound).toMatch(/data-testid="try-later"/);
+  expect(tryRound).not.toMatch(/score\s*[:=]|overall_score|\/training\/start/);
+});

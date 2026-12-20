@@ -57,10 +57,11 @@ export default function ProfilePage() {
   });
   const [weeklyReminder, setWeeklyReminder] = useState(null);
   const [teasers, setTeasers] = useState(null);
+  const [coachCheckin, setCoachCheckin] = useState(null);
   useEffect(() => {
     axios.get(`${API}/users/me/notification-prefs`)
-      .then((r) => { setTeasers(r.data.teasers); setWeeklyReminder(r.data.weekly_reminder); })
-      .catch(() => { setTeasers(true); setWeeklyReminder(true); });
+      .then((r) => { setTeasers(r.data.teasers); setWeeklyReminder(r.data.weekly_reminder); setCoachCheckin(r.data.coach_checkin !== false); })
+      .catch(() => { setTeasers(true); setWeeklyReminder(true); setCoachCheckin(true); });
   }, []);
 
   const savePref = async (key, on, setter) => {
@@ -794,6 +795,18 @@ export default function ProfilePage() {
               disabled={weeklyReminder === null}
               onCheckedChange={(on) => savePref("weekly_reminder", on, setWeeklyReminder)}
               data-testid="reminder-toggle"
+            />
+          </div>
+          <div className="flex items-center justify-between mt-4">
+            <div>
+              <p className="text-victory-text">{tx("ui.profilePage.coachCheckin", "Coach check-ins")}</p>
+              <p className="text-victory-muted text-sm">{tx("ui.profilePage.coachCheckinDesc", "Every few days your Fight Coach asks what you’re struggling with")}</p>
+            </div>
+            <Switch
+              checked={!!coachCheckin}
+              disabled={coachCheckin === null}
+              onCheckedChange={(on) => savePref("coach_checkin", on, setCoachCheckin)}
+              data-testid="coach-checkin-toggle"
             />
           </div>
 
