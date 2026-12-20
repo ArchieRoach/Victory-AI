@@ -2685,7 +2685,8 @@
       "workPick": "Choisir",
       "workLine": "Ton coach annonce des enchaînements faits pour ça, à chaque round.",
       "workQ": "Sur quoi as-tu l’impression de bloquer ?",
-      "workOff": "Pas de priorité cette fois"
+      "workOff": "Pas de priorité cette fois",
+      "workWatch": "Voir comment"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Lien copié : envoie-le à un parent",
@@ -3417,7 +3418,9 @@
       "compare": "À côté d'un pro",
       "compareLine": "Regarde ton round à côté de celui d'un pro.",
       "timer": "Juste le chrono",
-      "timerLine": "Cloche et repos pour les pattes d'ours ou le sac, caméra allumée."
+      "timerLine": "Cloche et repos pour les pattes d'ours ou le sac, caméra allumée.",
+      "tutorials": "Vidéos tutos",
+      "tutorialsLine": "Des mouvements plus simples à voir qu’à expliquer."
     },
     "promoterHub": {
       "goLive": "Passer en direct",
@@ -3445,7 +3448,9 @@
       "rotationalLine": "La rotation derrière chaque crochet et chaque direct. Un circuit de 4 exercices adapté à ton matériel et ton niveau.",
       "generate": "Générer mon programme rotationnel",
       "library": "Bibliothèque d'exercices",
-      "libraryLine": "Chaque exercice, avec comment le faire et d'où il vient."
+      "libraryLine": "Chaque exercice, avec comment le faire et d'où il vient.",
+      "tutorials": "Vidéos tutos",
+      "tutorialsLine": "Regarde chaque exercice bien exécuté avant de commencer."
     },
     "pinnedBrand": {
       "makeTitle": "Crée ton logo et ton affiche de combat",
@@ -3887,7 +3892,32 @@
       "replyProgress": "Compris. Tes rounds s’y attaquent à partir de maintenant. {{progress}}",
       "reply": "Compris. Tes rounds s’y attaquent à partir de maintenant. On en fait un tout de suite ?",
       "train": "Lancer un round là-dessus",
-      "later": "Plus tard"
+      "later": "Plus tard",
+      "watch": "Regarde d’abord comment faire"
+    },
+    "tutorials": {
+      "technique": "Technique",
+      "exercises": "Exercices",
+      "needVideo": "Ajoute une vidéo et un titre",
+      "added": "Vidéo ajoutée",
+      "addFailed": "Impossible d’ajouter la vidéo. Réessaie.",
+      "addTitle": "Ajouter une vidéo tuto",
+      "titlePh": "Titre, ex. Le check hook",
+      "fixes": "Ce que ça aide",
+      "cuePh": "Repère {{n}}, ex. Pivote sur le pied avant",
+      "uploading": "Envoi {{pct}} %",
+      "save": "Ajouter la vidéo",
+      "copied": "Légende copiée",
+      "title": "Vidéos tutos",
+      "by": "Par l’équipe Victory",
+      "for": "Pour : {{struggle}}",
+      "empty": "De nouvelles vidéos arrivent.",
+      "seconds": "{{n}} s",
+      "draft": "Masquée",
+      "try": "Essaie-le en round",
+      "copyCaption": "Copier la légende",
+      "saveVideo": "Enregistrer la vidéo",
+      "delete": "Supprimer"
     }
   },
   "feedback": {

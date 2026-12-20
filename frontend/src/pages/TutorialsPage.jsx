@@ -1,0 +1,199 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import axios from "axios";
+import { toast } from "sonner";
+import { ChevronLeft, Copy, Download, Play, Trash2 } from "lucide-react";
+import { API } from "@/App";
+import { tx } from "@/i18n/tx";
+import { BottomNav } from "@/components/BottomNav";
+import { isStruggle, STRUGGLE_IDS, struggleLabel } from "@/lib/struggles";
+import { uploadMedia } from "@/lib/upload";
+
+// Goal: moves that are easier to see than read get shown, and each clip doubles as a social post.
+// Psychology: show, don't tell; one clear demo with three cues fits working memory. Honest
+//   bootstrapping: these are made by the Victory team and say so, never passed off as other fighters.
+// Design: a short list (technique or exercises), tap to play inline with three cues and one next
+//   step ("Try it in a round" for a struggle). Admins add videos here and copy a ready caption.
+const KIND_LABEL = {
+  technique: () => tx("ui.tutorials.technique", "Technique"),
+  exercise: () => tx("ui.tutorials.exercises", "Exercises"),
+};
+
+function AddTutorial({ onAdded }) {
+  const [file, setFile] = useState(null);
+  const [title, setTitle] = useState("");
+  const [kind, setKind] = useState("technique");
+  const [topics, setTopics] = useState([]);
+  const [cues, setCues] = useState(["", "", ""]);
+  const [busy, setBusy] = useState(null);
+  const toggle = (id) => setTopics((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id].slice(0, 5)));
+  const save = async () => {
+    if (!file || title.trim().length < 3) { toast.error(tx("ui.tutorials.needVideo", "Add a video and a title")); return; }
+    try {
+      setBusy(0);
+      const seconds = await new Promise((res) => {
+        const v = document.createElement("video");
+        v.preload = "metadata";
+        v.onloadedmetadata = () => res(Math.round(v.duration || 0));
+        v.onerror = () => res(0);
+        v.src = URL.createObjectURL(file);
+      });
+      const { url } = await uploadMedia(axios, API, file, { kind: "video", folder: "victory_tutorials", onProgress: setBusy });
+      const r = await axios.post(`${API}/admin/tutorials`, { title, kind, topics, video_url: url, seconds: Math.min(600, seconds), cues });
+      onAdded(r.data);
+      setFile(null); setTitle(""); setTopics([]); setCues(["", "", ""]);
+      toast.success(tx("ui.tutorials.added", "Video added"));
+    } catch (e) {
+      toast.error(e?.response?.data?.detail || tx("ui.tutorials.addFailed", "Couldn’t add that video. Try again."));
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <section className="victory-card p-4 space-y-3" data-testid="tutorial-add">
+      <p className="font-heading font-bold text-victory-text">{tx("ui.tutorials.addTitle", "Add a how-to video")}</p>
+      <input type="file" accept="video/*" onChange={(e) => setFile(e.target.files?.[0] || null)} className="text-sm text-victory-muted" data-testid="tutorial-file" />
+      <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={tx("ui.tutorials.titlePh", "Title, e.g. The check hook")}
+        className="victory-input w-full" data-testid="tutorial-title" />
+      <div className="flex gap-2" role="radiogroup">
+        {Object.keys(KIND_LABEL).map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)}
+            className={`flex-1 min-h-[40px] rounded-full text-sm font-semibold ${kind === k ? "bg-victory-card-highlight text-victory-lime" : "text-victory-muted border border-victory-border"}`}>
+            {KIND_LABEL[k]()}
+          </button>
+        ))}
+      </div>
+      <p className="text-victory-muted text-xs">{tx("ui.tutorials.fixes", "What it helps with")}</p>
+      <div className="flex flex-wrap gap-2">
+        {STRUGGLE_IDS.map((id) => (
+          <button key={id} type="button" onClick={() => toggle(id)} aria-pressed={topics.includes(id)}
+            className={`rounded-full px-3 min-h-[34px] text-xs ${topics.includes(id) ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+            {struggleLabel(id)}
+          </button>
+        ))}
+      </div>
+      {cues.map((c, i) => (
+        <input key={i} value={c} maxLength={90} onChange={(e) => setCues((cs) => cs.map((x, j) => (j === i ? e.target.value : x)))}
+          placeholder={tx("ui.tutorials.cuePh", "Cue {{n}}, e.g. Pivot on your lead foot", { n: i + 1 })} className="victory-input w-full" />
+      ))}
+      <button type="button" onClick={save} disabled={busy !== null} className="victory-btn-secondary w-full" data-testid="tutorial-save">
+        {busy !== null ? tx("ui.tutorials.uploading", "Uploading {{pct}}%", { pct: busy }) : tx("ui.tutorials.save", "Add video")}
+      </button>
+    </section>
+  );
+}
+
+export default function TutorialsPage() {
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const topic = params.get("topic");
+  const [kind, setKind] = useState(params.get("kind") || "technique");
+  const [list, setList] = useState(null);
+  const [canEdit, setCanEdit] = useState(false);
+  const [open, setOpen] = useState(null);
+  const [adding, setAdding] = useState(false);
+
+  useEffect(() => {
+    axios.get(`${API}/tutorials`).then((r) => { setList(r.data.tutorials || []); setCanEdit(!!r.data.can_edit); })
+      .catch(() => setList([]));
+  }, []);
+
+  const shown = (list || []).filter((t) => t.kind === kind && (!topic || t.topics?.includes(topic)));
+  const play = (t) => {
+    setOpen(open === t.tutorial_id ? null : t.tutorial_id);
+    if (open !== t.tutorial_id) axios.post(`${API}/tutorials/${t.tutorial_id}/view`).catch(() => {});
+  };
+  const copy = async (t) => {
+    try { await navigator.clipboard.writeText(t.caption); toast.success(tx("ui.tutorials.copied", "Caption copied")); } catch {}
+  };
+  const remove = async (t) => {
+    await axios.delete(`${API}/admin/tutorials/${t.tutorial_id}`).catch(() => {});
+    setList((l) => l.filter((x) => x.tutorial_id !== t.tutorial_id));
+  };
+
+  return (
+    <div className="min-h-screen bg-victory-bg pb-nav" data-testid="tutorials-page">
+      <main className="max-w-md mx-auto p-4 pt-6 space-y-4">
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => navigate(-1)} aria-label={tx("common.back", "Back")} className="touch-target -ml-2 text-victory-muted">
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <div>
+            <h1 className="text-2xl font-heading font-extrabold text-victory-text">{tx("ui.tutorials.title", "How-to videos")}</h1>
+            <p className="text-victory-muted text-xs">{tx("ui.tutorials.by", "From the Victory team")}</p>
+          </div>
+        </div>
+        {topic && isStruggle(topic) && <p className="text-victory-text text-sm">{tx("ui.tutorials.for", "For: {{struggle}}", { struggle: struggleLabel(topic) })}</p>}
+        <div className="flex gap-2" role="tablist">
+          {Object.keys(KIND_LABEL).map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)}
+              className={`flex-1 min-h-[40px] rounded-full text-sm font-semibold ${kind === k ? "bg-victory-card-highlight text-victory-text" : "text-victory-muted"}`}>
+              {KIND_LABEL[k]()}
+            </button>
+          ))}
+        </div>
+        {canEdit && !adding && (
+          <button type="button" onClick={() => setAdding(true)} className="w-full min-h-[44px] rounded-full border border-dashed border-victory-border text-victory-text text-sm" data-testid="tutorial-add-open">
+            {tx("ui.tutorials.addTitle", "Add a how-to video")}
+          </button>
+        )}
+        {canEdit && adding && <AddTutorial onAdded={(t) => { setList((l) => [t, ...(l || [])]); setAdding(false); }} />}
+        {list === null && <div className="skeleton-shimmer h-32 rounded-lg" />}
+        {list !== null && !shown.length && (
+          <p className="text-victory-muted text-sm text-center py-8" data-testid="tutorials-empty">{tx("ui.tutorials.empty", "New videos are on the way.")}</p>
+        )}
+        <ul className="space-y-3">
+          {shown.map((t) => {
+            const fix = (t.topics || []).find(isStruggle);
+            return (
+              <li key={t.tutorial_id} className="victory-card overflow-hidden" data-testid="tutorial">
+                {open === t.tutorial_id ? (
+                  <video src={t.video_url} poster={t.poster_url || undefined} controls autoPlay playsInline className="w-full bg-black max-h-[60vh]" />
+                ) : null}
+                <button type="button" onClick={() => play(t)} className="w-full p-4 flex items-center gap-3 text-left">
+                  <span className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
+                    <Play className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-victory-text font-heading font-bold">{t.title}</span>
+                    <span className="block text-victory-muted text-xs">
+                      {t.seconds ? tx("ui.tutorials.seconds", "{{n}} sec", { n: t.seconds }) : ""}{fix ? ` · ${struggleLabel(fix)}` : ""}{!t.published ? ` · ${tx("ui.tutorials.draft", "Hidden")}` : ""}
+                    </span>
+                  </span>
+                </button>
+                {open === t.tutorial_id && (
+                  <div className="px-4 pb-4 space-y-3">
+                    {t.cues?.length > 0 && (
+                      <ol className="space-y-1">
+                        {t.cues.map((c, i) => <li key={i} className="text-victory-text text-sm"><span className="text-victory-lime font-mono mr-2">{i + 1}</span>{c}</li>)}
+                      </ol>
+                    )}
+                    {fix && (
+                      <button type="button" onClick={() => navigate(`/train?work=${fix}`)} className="victory-btn-primary w-full" data-testid="tutorial-try">
+                        {tx("ui.tutorials.try", "Try it in a round")}
+                      </button>
+                    )}
+                    {canEdit && (
+                      <div className="flex gap-2">
+                        <button type="button" onClick={() => copy(t)} className="flex-1 min-h-[40px] rounded-full border border-victory-border text-victory-text text-xs flex items-center justify-center gap-1">
+                          <Copy className="w-4 h-4" /> {tx("ui.tutorials.copyCaption", "Copy caption")}
+                        </button>
+                        <a href={t.video_url} download className="flex-1 min-h-[40px] rounded-full border border-victory-border text-victory-text text-xs flex items-center justify-center gap-1">
+                          <Download className="w-4 h-4" /> {tx("ui.tutorials.saveVideo", "Save video")}
+                        </a>
+                        <button type="button" onClick={() => remove(t)} aria-label={tx("ui.tutorials.delete", "Delete")} className="w-10 min-h-[40px] rounded-full border border-victory-border text-victory-danger flex items-center justify-center">
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </main>
+      <BottomNav />
+    </div>
+  );
+}

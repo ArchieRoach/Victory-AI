@@ -2685,7 +2685,8 @@
       "workPick": "Elegir",
       "workLine": "Tu coach canta combos pensados para esto en cada asalto.",
       "workQ": "¿Con qué sientes que te cuesta más?",
-      "workOff": "Sin enfoque esta vez"
+      "workOff": "Sin enfoque esta vez",
+      "workWatch": "Ver cómo"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Enlace copiado: envíaselo a un padre o madre",
@@ -3417,7 +3418,9 @@
       "compare": "Junto a un profesional",
       "compareLine": "Mira tu asalto al lado del de un pro.",
       "timer": "Solo el temporizador",
-      "timerLine": "Campana y descanso para manoplas o saco, con la cámara."
+      "timerLine": "Campana y descanso para manoplas o saco, con la cámara.",
+      "tutorials": "Vídeos de técnica",
+      "tutorialsLine": "Movimientos que se entienden mejor viéndolos."
     },
     "promoterHub": {
       "goLive": "Emitir en directo",
@@ -3445,7 +3448,9 @@
       "rotationalLine": "El giro detrás de cada gancho y cada cruzado. Un circuito de 4 ejercicios para tu material y nivel.",
       "generate": "Generar mi programa rotacional",
       "library": "Biblioteca de ejercicios",
-      "libraryLine": "Cada ejercicio, con cómo hacerlo y de dónde viene."
+      "libraryLine": "Cada ejercicio, con cómo hacerlo y de dónde viene.",
+      "tutorials": "Vídeos de técnica",
+      "tutorialsLine": "Mira cada ejercicio bien hecho antes de empezar."
     },
     "pinnedBrand": {
       "makeTitle": "Crea tu logo y tu cartel de pelea",
@@ -3887,7 +3892,32 @@
       "replyProgress": "Entendido. Desde ahora tus asaltos van a por eso. {{progress}}",
       "reply": "Entendido. Desde ahora tus asaltos van a por eso. ¿Hacemos uno ahora?",
       "train": "Empezar un asalto con esto",
-      "later": "Luego"
+      "later": "Luego",
+      "watch": "Mira primero cómo se hace"
+    },
+    "tutorials": {
+      "technique": "Técnica",
+      "exercises": "Ejercicios",
+      "needVideo": "Añade un vídeo y un título",
+      "added": "Vídeo añadido",
+      "addFailed": "No se pudo añadir el vídeo. Inténtalo de nuevo.",
+      "addTitle": "Añadir un vídeo de técnica",
+      "titlePh": "Título, p. ej. El gancho de chequeo",
+      "fixes": "En qué ayuda",
+      "cuePh": "Clave {{n}}, p. ej. Pivota sobre el pie adelantado",
+      "uploading": "Subiendo {{pct}}%",
+      "save": "Añadir vídeo",
+      "copied": "Texto copiado",
+      "title": "Vídeos de técnica",
+      "by": "Del equipo de Victory",
+      "for": "Para: {{struggle}}",
+      "empty": "Hay vídeos nuevos en camino.",
+      "seconds": "{{n}} s",
+      "draft": "Oculto",
+      "try": "Pruébalo en un asalto",
+      "copyCaption": "Copiar texto",
+      "saveVideo": "Guardar vídeo",
+      "delete": "Eliminar"
     }
   },
   "feedback": {

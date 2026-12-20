@@ -2685,7 +2685,8 @@
       "workPick": "Wybierz",
       "workLine": "Twój trener w każdej rundzie wywołuje kombinacje ułożone pod to.",
       "workQ": "Z czym czujesz, że masz największy problem?",
-      "workOff": "Tym razem bez celu"
+      "workOff": "Tym razem bez celu",
+      "workWatch": "Zobacz jak"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link skopiowany: wyślij go rodzicowi",
@@ -3417,7 +3418,9 @@
       "compare": "Obok zawodowca",
       "compareLine": "Zobacz swoją rundę obok rundy zawodowca.",
       "timer": "Tylko timer rund",
-      "timerLine": "Gong i przerwa na tarcze lub worek, z kamerą."
+      "timerLine": "Gong i przerwa na tarcze lub worek, z kamerą.",
+      "tutorials": "Filmy instruktażowe",
+      "tutorialsLine": "Ruchy, które łatwiej zobaczyć niż opisać."
     },
     "promoterHub": {
       "goLive": "Na żywo",
@@ -3445,7 +3448,9 @@
       "rotationalLine": "Skręt za każdym sierpowym i prostym. Obwód z 4 ćwiczeń pod twój sprzęt i poziom.",
       "generate": "Wygeneruj mój program rotacyjny",
       "library": "Biblioteka ćwiczeń",
-      "libraryLine": "Każde ćwiczenie, z instrukcją i źródłem."
+      "libraryLine": "Każde ćwiczenie, z instrukcją i źródłem.",
+      "tutorials": "Filmy instruktażowe",
+      "tutorialsLine": "Zobacz każde ćwiczenie wykonane poprawnie, zanim zaczniesz."
     },
     "pinnedBrand": {
       "makeTitle": "Stwórz logo i plakat walki",
@@ -3887,7 +3892,32 @@
       "replyProgress": "Jasne. Od teraz twoje rundy biorą to na cel. {{progress}}",
       "reply": "Jasne. Od teraz twoje rundy biorą to na cel. Robimy jedną teraz?",
       "train": "Zacznij rundę nad tym",
-      "later": "Później"
+      "later": "Później",
+      "watch": "Najpierw zobacz, jak to zrobić"
+    },
+    "tutorials": {
+      "technique": "Technika",
+      "exercises": "Ćwiczenia",
+      "needVideo": "Dodaj film i tytuł",
+      "added": "Film dodany",
+      "addFailed": "Nie udało się dodać filmu. Spróbuj ponownie.",
+      "addTitle": "Dodaj film instruktażowy",
+      "titlePh": "Tytuł, np. Check hook",
+      "fixes": "W czym pomaga",
+      "cuePh": "Wskazówka {{n}}, np. Obróć się na przedniej stopie",
+      "uploading": "Wysyłanie {{pct}}%",
+      "save": "Dodaj film",
+      "copied": "Opis skopiowany",
+      "title": "Filmy instruktażowe",
+      "by": "Od zespołu Victory",
+      "for": "Dla: {{struggle}}",
+      "empty": "Nowe filmy są w drodze.",
+      "seconds": "{{n}} s",
+      "draft": "Ukryty",
+      "try": "Wypróbuj w rundzie",
+      "copyCaption": "Kopiuj opis",
+      "saveVideo": "Zapisz film",
+      "delete": "Usuń"
     }
   },
   "feedback": {

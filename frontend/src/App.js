@@ -48,6 +48,7 @@ const StyleQuizPage = lazyPage(() => import("@/pages/StyleQuizPage"));
 const FightStoryPage = lazyPage(() => import("@/pages/FightStoryPage"));
 const CheckinPage = lazyPage(() => import("@/pages/CheckinPage"));
 const CoachCheckinPage = lazyPage(() => import("@/pages/CoachCheckinPage"));
+const TutorialsPage = lazyPage(() => import("@/pages/TutorialsPage"));
 const SeasonWrappedPage = lazyPage(() => import("@/pages/SeasonWrappedPage"));
 const GymPosterPage = lazyPage(() => import("@/pages/GymPosterPage"));
 const RunClubPage = lazyPage(() => import("@/pages/RunClubPage"));
@@ -608,6 +609,7 @@ const AppRouter = () => {
         <Route path="/compare" element={<ProtectedRoute><ComparePage /></ProtectedRoute>} />
         <Route path="/checkin/:code" element={<ProtectedRoute><CheckinPage /></ProtectedRoute>} />
         <Route path="/coach-checkin" element={<ProtectedRoute><CoachCheckinPage /></ProtectedRoute>} />
+        <Route path="/tutorials" element={<ProtectedRoute><TutorialsPage /></ProtectedRoute>} />
         <Route path="/wrapped" element={<ProtectedRoute><SeasonWrappedPage /></ProtectedRoute>} />
         <Route path="/compete" element={<ProtectedRoute><CompetitionsPage /></ProtectedRoute>} />
         <Route path="/compete/:compId" element={<ProtectedRoute><CompetitionDetailPage /></ProtectedRoute>} />

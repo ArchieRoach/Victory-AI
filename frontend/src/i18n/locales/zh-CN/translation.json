@@ -2685,7 +2685,8 @@
       "workPick": "选择",
       "workLine": "每个回合，教练都会喊专门为此设计的组合拳。",
       "workQ": "你觉得自己现在最吃力的是什么？",
-      "workOff": "这次不设重点"
+      "workOff": "这次不设重点",
+      "workWatch": "看怎么做"
     },
     "merchSheet": {
       "linkCopiedSendIt": "链接已复制：发给家长",
@@ -3417,7 +3418,9 @@
       "compare": "和职业选手并排对比",
       "compareLine": "把你的回合放在职业选手旁边看。",
       "timer": "只用回合计时器",
-      "timerLine": "手靶或沙袋的铃声和休息，开着摄像头。"
+      "timerLine": "手靶或沙袋的铃声和休息，开着摄像头。",
+      "tutorials": "教学视频",
+      "tutorialsLine": "比起讲解，看一眼更明白的动作。"
     },
     "promoterHub": {
       "goLive": "开始直播",
@@ -3445,7 +3448,9 @@
       "rotationalLine": "每一记勾拳和直拳背后的转体力量。按你的器材和水平安排的 4 动作循环。",
       "generate": "生成我的旋转训练计划",
       "library": "动作库",
-      "libraryLine": "每个动作的做法和出处。"
+      "libraryLine": "每个动作的做法和出处。",
+      "tutorials": "教学视频",
+      "tutorialsLine": "开始前，先看每个动作的标准示范。"
     },
     "pinnedBrand": {
       "makeTitle": "制作你的标志和比赛海报",
@@ -3887,7 +3892,32 @@
       "replyProgress": "明白了。从现在起你的回合都专攻这个。{{progress}}",
       "reply": "明白了。从现在起你的回合都专攻这个。现在来一个吗？",
       "train": "就练这个，开始回合",
-      "later": "稍后"
+      "later": "稍后",
+      "watch": "先看看怎么做"
+    },
+    "tutorials": {
+      "technique": "技术",
+      "exercises": "训练动作",
+      "needVideo": "请添加视频和标题",
+      "added": "视频已添加",
+      "addFailed": "无法添加视频，请再试一次。",
+      "addTitle": "添加教学视频",
+      "titlePh": "标题，例如：转身勾拳",
+      "fixes": "能帮助解决",
+      "cuePh": "要点 {{n}}，例如：以前脚为轴转身",
+      "uploading": "上传中 {{pct}}%",
+      "save": "添加视频",
+      "copied": "文案已复制",
+      "title": "教学视频",
+      "by": "来自 Victory 团队",
+      "for": "适用于：{{struggle}}",
+      "empty": "新视频即将上线。",
+      "seconds": "{{n}} 秒",
+      "draft": "已隐藏",
+      "try": "在回合中试试",
+      "copyCaption": "复制文案",
+      "saveVideo": "保存视频",
+      "delete": "删除"
     }
   },
   "feedback": {

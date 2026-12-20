@@ -2685,7 +2685,8 @@
       "workPick": "Escolher",
       "workLine": "Seu coach chama combos feitos para isso em todo round.",
       "workQ": "Com o que você sente que está tendo mais dificuldade?",
-      "workOff": "Sem foco desta vez"
+      "workOff": "Sem foco desta vez",
+      "workWatch": "Ver como"
     },
     "merchSheet": {
       "linkCopiedSendIt": "Link copiado: envie para um responsável",
@@ -3417,7 +3418,9 @@
       "compare": "Lado a lado com um pro",
       "compareLine": "Veja seu round ao lado do de um pro.",
       "timer": "Só o timer de rounds",
-      "timerLine": "Gongo e descanso para manopla ou saco, com a câmera."
+      "timerLine": "Gongo e descanso para manopla ou saco, com a câmera.",
+      "tutorials": "Vídeos de como fazer",
+      "tutorialsLine": "Movimentos que é mais fácil ver do que explicar."
     },
     "promoterHub": {
       "goLive": "Entrar ao vivo",
@@ -3445,7 +3448,9 @@
       "rotationalLine": "O giro por trás de cada gancho e cada direto. Um circuito de 4 exercícios para seu equipamento e nível.",
       "generate": "Gerar meu programa rotacional",
       "library": "Biblioteca de exercícios",
-      "libraryLine": "Cada exercício, com como fazer e de onde veio."
+      "libraryLine": "Cada exercício, com como fazer e de onde veio.",
+      "tutorials": "Vídeos de como fazer",
+      "tutorialsLine": "Veja cada exercício bem feito antes de começar."
     },
     "pinnedBrand": {
       "makeTitle": "Crie seu logo e seu pôster de luta",
@@ -3887,7 +3892,32 @@
       "replyProgress": "Entendi. A partir de agora seus rounds vão atrás disso. {{progress}}",
       "reply": "Entendi. A partir de agora seus rounds vão atrás disso. Quer fazer um agora?",
       "train": "Começar um round nisso",
-      "later": "Depois"
+      "later": "Depois",
+      "watch": "Veja primeiro como se faz"
+    },
+    "tutorials": {
+      "technique": "Técnica",
+      "exercises": "Exercícios",
+      "needVideo": "Adicione um vídeo e um título",
+      "added": "Vídeo adicionado",
+      "addFailed": "Não deu para adicionar o vídeo. Tente de novo.",
+      "addTitle": "Adicionar um vídeo de como fazer",
+      "titlePh": "Título, ex.: O check hook",
+      "fixes": "No que ajuda",
+      "cuePh": "Dica {{n}}, ex.: Gire no pé da frente",
+      "uploading": "Enviando {{pct}}%",
+      "save": "Adicionar vídeo",
+      "copied": "Legenda copiada",
+      "title": "Vídeos de como fazer",
+      "by": "Da equipe Victory",
+      "for": "Para: {{struggle}}",
+      "empty": "Vídeos novos estão chegando.",
+      "seconds": "{{n}} s",
+      "draft": "Oculto",
+      "try": "Teste num round",
+      "copyCaption": "Copiar legenda",
+      "saveVideo": "Salvar vídeo",
+      "delete": "Excluir"
     }
   },
   "feedback": {
