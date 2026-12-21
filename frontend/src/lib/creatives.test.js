@@ -1,4 +1,4 @@
-import { activeIndex, bodySvg, comboToMoves, levelIndex, levelsOf, MOVE_KEYS, MUSCLE_KEYS, poseSvg, stripWindow } from "@/lib/creatives";
+import { activeIndex, bodySvg, comboToMoves, comboView, levelIndex, levelsOf, MOVE_KEYS, MUSCLE_KEYS, poseSvg, stripWindow } from "@/lib/creatives";
 
 test("combo notation turns into moves, the same way the coach calls it", () => {
   expect(comboToMoves("1-2-slip-2-3b")).toEqual(["jab", "cross", "slip", "cross", "bhook"]);
@@ -30,4 +30,11 @@ test("exercise levels follow the clock, and old one-level creatives still work",
   expect(levelIndex(levels, 12)).toBe(1);
   expect(levelIndex(levels, 99)).toBe(1);
   expect(levelsOf({ type: "sc", sets: 4, reps: "12" })).toEqual([{ name: "", sets: 4, reps: "12", t: 0 }]);
+});
+
+test("a repeated combo starts the strip over each rep", () => {
+  const moves = ["jab", "cross", "roll", "jab", "cross", "roll"].map((m, i) => ({ m, t: i }));
+  expect(comboView({ moves, rep: 3 }, 1.5)).toEqual({ moves: moves.slice(0, 3), act: 1 });
+  expect(comboView({ moves, rep: 3 }, 3.2)).toEqual({ moves: moves.slice(3, 6), act: 0 });
+  expect(comboView({ moves }, 4).act).toBe(4);
 });

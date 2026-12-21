@@ -4015,8 +4015,6 @@
     "creative": {
       "comboPh": "组合，例如 1-2-slip-2-3",
       "comboHelp": "1 刺拳、2 后手直拳、3 勾拳、4 后手勾拳、5 和 6 上勾拳，加 b 表示打身体 (3b)。动作：slip、roll、bob、pull、in、back、pivot、angle、ch (截击勾拳)。",
-      "markHelp": "播放视频，在每个动作打出的瞬间点“标记”。",
-      "allMarked": "全部已标记",
       "mark": "标记 {{move}}",
       "reset": "重来",
       "sets": "组",
@@ -4071,7 +4069,11 @@
       "remove": "删除",
       "addLevel": "添加更难的级别",
       "levelOf": "第 {{n}} 级 / 共 {{total}} 级",
-      "levels": "级别"
+      "levels": "级别",
+      "facingLeft": "我在视频里面朝左",
+      "markHelp2": "播放视频，在每个动作打出的瞬间点“标记”。视频里重复这个组合？继续点：每一遍图形都会重新开始。",
+      "repsMarked": "已标记遍数：{{n}}",
+      "markRep": "标记 {{move}}（第 {{n}} 遍）"
     }
   },
   "feedback": {

@@ -4031,8 +4031,6 @@
     "creative": {
       "comboPh": "Combo, e.g. 1-2-slip-2-3",
       "comboHelp": "1 jab, 2 cross, 3 hook, 4 rear hook, 5 and 6 uppercuts, add b for body (3b). Moves: slip, roll, bob, pull, in, back, pivot, angle, ch (check hook).",
-      "markHelp": "Play the video and tap Mark the moment each move lands.",
-      "allMarked": "All marked",
       "mark": "Mark {{move}}",
       "reset": "Redo",
       "sets": "Sets",
@@ -4087,7 +4085,11 @@
       "remove": "Remove",
       "addLevel": "Add a harder level",
       "levelOf": "LEVEL {{n}} OF {{total}}",
-      "levels": "Levels"
+      "levels": "Levels",
+      "facingLeft": "I face left in the video",
+      "markHelp2": "Play the video and tap Mark the moment each move lands. Repeat the combo in the clip? Keep tapping: each rep starts the graphic over.",
+      "repsMarked": "Reps marked: {{n}}",
+      "markRep": "Mark {{move}} (rep {{n}})"
     }
   },
   "lib": {

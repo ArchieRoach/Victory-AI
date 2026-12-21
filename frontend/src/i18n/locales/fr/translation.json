@@ -4015,8 +4015,6 @@
     "creative": {
       "comboPh": "Combo, ex. 1-2-slip-2-3",
       "comboHelp": "1 jab, 2 direct, 3 crochet, 4 crochet arrière, 5 et 6 uppercuts, ajoute b pour le corps (3b). Mouvements : slip, roll, bob, pull, in, back, pivot, angle, ch (check hook).",
-      "markHelp": "Lance la vidéo et touche Marquer au moment où chaque mouvement passe.",
-      "allMarked": "Tout est marqué",
       "mark": "Marquer {{move}}",
       "reset": "Refaire",
       "sets": "Séries",
@@ -4071,7 +4069,11 @@
       "remove": "Retirer",
       "addLevel": "Ajouter un niveau plus dur",
       "levelOf": "NIVEAU {{n}} SUR {{total}}",
-      "levels": "Niveaux"
+      "levels": "Niveaux",
+      "facingLeft": "Je regarde vers la gauche dans la vidéo",
+      "markHelp2": "Lance la vidéo et touche Marquer au moment où chaque mouvement passe. Tu répètes le combo dans le clip ? Continue de toucher : chaque répétition relance le visuel.",
+      "repsMarked": "Répétitions marquées : {{n}}",
+      "markRep": "Marquer {{move}} (rép. {{n}})"
     }
   },
   "feedback": {
