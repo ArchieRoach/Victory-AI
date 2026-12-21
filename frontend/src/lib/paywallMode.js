@@ -8,7 +8,7 @@ export const HARD_PAYWALL = true;
 // requires both to stay reachable), blocked accounts, and the founders' admin pages (the server checks
 // admin rights itself). The paywall, legal pages and payment
 // screens sit outside the lock already.
-export const OPEN_WITHOUT_PLAN = ["/profile", "/blocked-accounts", "/admin/waitlist", "/admin/growth"];
+export const OPEN_WITHOUT_PLAN = ["/profile", "/blocked-accounts", "/admin/waitlist", "/admin/growth", "/admin/network"];
 
 export const needsPlan = (user, path) => HARD_PAYWALL && !!user?.onboarding_completed && !user?.has_subscription
   && !OPEN_WITHOUT_PLAN.includes(path);

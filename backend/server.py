@@ -773,7 +773,10 @@ async def _enter_demo(request: Request, real_user: dict) -> dict:
 
 
 async def get_current_user_with_subscription(request: Request) -> dict:
-    user = await get_current_user(request)
+    return await get_current_user_with_subscription_for(await get_current_user(request))
+
+
+async def get_current_user_with_subscription_for(user: dict) -> dict:
     await grant_review_access(user)
     subscription = await db.subscriptions.find_one({"user_id": user["user_id"], "status": {"$in": ["active", "trialing"]}}, {"_id": 0})
     user["has_subscription"] = subscription is not None
@@ -9283,6 +9286,42 @@ async def revenuecat_webhook(request: Request):
     return {"received": True}
 
 
+# Owner tool: why is this account on the paywall? Shows every plan row and re-reads the App Store
+# (RevenueCat) live, so a sandbox purchase that Apple has ended shows as exactly that.
+@api_router.get("/admin/plan-check")
+async def admin_plan_check(q: str = Query(..., min_length=3, max_length=120), user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    q = q.strip()
+    target = await db.users.find_one({"$or": [{"user_id": q}, {"email": q.lower()}]},
+                                     {"_id": 0, "user_id": 1, "name": 1, "display_name": 1, "onboarding_completed": 1, "clerk_id": 1})
+    if not target:
+        raise HTTPException(404, "No account with that email or ID")
+    live = None
+    if REVENUECAT_SECRET_API_KEY:
+        try:
+            sub = await _revenuecat_subscriber(target.get("clerk_id") or target["user_id"])
+            ent = ((sub or {}).get("entitlements") or {}).get(REVENUECAT_ENTITLEMENT)
+            live = {"entitlement": bool(ent), "expires": (ent or {}).get("expires_date"),
+                    "product": (ent or {}).get("product_identifier"), "sandbox": None}
+            if ent:
+                product = ((sub or {}).get("subscriptions") or {}).get(ent.get("product_identifier") or "") or {}
+                live["sandbox"] = product.get("is_sandbox")
+                live["period_type"] = product.get("period_type")
+            await sync_revenuecat(target["user_id"])
+        except Exception as e:
+            live = {"error": type(e).__name__}
+    rows = await db.subscriptions.find({"user_id": target["user_id"]},
+                                       {"_id": 0, "source": 1, "status": 1, "plan_id": 1, "current_period_end": 1,
+                                        "expires_at": 1, "updated_at": 1}).to_list(20)
+    active = any(r.get("status") in ("active", "trialing") for r in rows)
+    fresh = await db.subscriptions.find({"user_id": target["user_id"]}, {"_id": 0, "status": 1}).to_list(20)
+    return {"user_id": target["user_id"], "name": target.get("display_name") or target.get("name"),
+            "onboarding_completed": bool(target.get("onboarding_completed")),
+            "has_plan_now": any(r.get("status") in ("active", "trialing") for r in fresh), "had_plan_before_check": active,
+            "plans": rows, "app_store_live": live}
+
+
 @api_router.post("/subscription/revenuecat/sync")
 async def revenuecat_sync_me(user: dict = Depends(get_current_user)):
     """The app calls this right after a purchase or restore, so Pro unlocks without waiting
@@ -9311,12 +9350,22 @@ async def grant_review_access(user: dict) -> bool:
     # The promo filming accounts (demo_mode.py) are always Pro too, so a filming day never stops on
     # a free-plan limit. Their subscription row lives in the demo database only.
     demo = demo_mode.active() and (demo_mode.is_demo_id(user.get("user_id")) or demo_mode.is_demo_email(email))
-    if not demo and (not email or email not in APP_REVIEW_EMAILS):
+    # The owner's accounts (ADMIN_EMAIL) always have Pro: testing the app can't depend on a sandbox
+    # purchase, which Apple ends within the hour on TestFlight.
+    staff = not demo and bool(email) and email in ADMIN_LOGINS
+    if not demo and not staff and (not email or email not in APP_REVIEW_EMAILS):
+        if user.get("staff_pro"):
+            await db.subscriptions.update_many({"user_id": user["user_id"], "source": "staff"},
+                                               {"$set": {"status": "expired", "subscription_active": False}})
+            await db.users.update_one({"user_id": user["user_id"]}, {"$unset": {"staff_pro": ""}})
         return False
+    if staff and not user.get("staff_pro"):
+        await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"staff_pro": True}})
+    kind = "demo" if demo else "staff" if staff else "app_review"
     await db.subscriptions.update_one(
-        {"user_id": user["user_id"], "source": "demo" if demo else "app_review"},
-        {"$set": {"subscription_id": f"{'demo' if demo else 'review'}_{user['user_id']}", "status": "active",
-                  "subscription_active": True, "plan_id": "pro_demo" if demo else "pro_review"},
+        {"user_id": user["user_id"], "source": kind},
+        {"$set": {"subscription_id": f"{'review' if kind == 'app_review' else kind}_{user['user_id']}", "status": "active",
+                  "subscription_active": True, "plan_id": {"demo": "pro_demo", "staff": "pro_staff"}.get(kind, "pro_review")},
          "$setOnInsert": {"created_at": datetime.now(timezone.utc).isoformat()}},
         upsert=True,
     )
