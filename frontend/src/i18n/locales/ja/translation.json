@@ -3884,7 +3884,10 @@
       "week": "今週",
       "likes": "いいね（直近{{n}}件の投稿）",
       "disconnect": "Instagramの接続を解除",
-      "loading": "最初の数字は1日以内に届きます。"
+      "loading": "最初の数字は1日以内に届きます。",
+      "noAccount": "Instagramアカウントが共有されませんでした。もう一度つなぎ、Metaに聞かれたらInstagramアカウントにチェックを入れてください。",
+      "expired": "Instagramから数字が届かなくなりました。最新の状態に保つには再接続してください。",
+      "reconnect": "Instagramに再接続"
     },
     "strugglePicker": {
       "somethingElse": "そのほか"

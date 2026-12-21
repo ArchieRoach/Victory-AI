@@ -3884,7 +3884,10 @@
       "week": "Diese Woche",
       "likes": "Likes, letzte {{n}} Posts",
       "disconnect": "Instagram trennen",
-      "loading": "Deine ersten Zahlen kommen innerhalb eines Tages."
+      "loading": "Deine ersten Zahlen kommen innerhalb eines Tages.",
+      "noAccount": "Es wurde kein Instagram-Konto geteilt. Verbinde dich erneut und wähle dein Instagram-Konto aus, wenn Meta fragt.",
+      "expired": "Instagram teilt deine Zahlen nicht mehr. Verbinde dich neu, damit sie aktuell bleiben.",
+      "reconnect": "Instagram neu verbinden"
     },
     "strugglePicker": {
       "somethingElse": "Etwas anderes"

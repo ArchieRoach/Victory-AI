@@ -9,17 +9,21 @@ from urllib.parse import urlencode
 #   the way a money app reads your bank emails to track your savings.
 # Psychology: advice built on your own numbers feels personal and true; a follower count going up
 #   week on week is progress you can see.
-# Design: the fighter connects their own Instagram (professional account, Instagram Login). We read
-#   only counts: followers, posts and likes/comments on recent posts, once a day. Nothing is posted.
-#   Tokens are sealed at rest (promoter.seal). Disconnecting deletes the token and the history.
-#   Off until INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET are set (needs a Meta app).
-AUTHORIZE_URL = "https://www.instagram.com/oauth/authorize"
-TOKEN_URL = "https://api.instagram.com/oauth/access_token"
-GRAPH = "https://graph.instagram.com"
-SCOPES = "instagram_business_basic"
+# Design: the fighter connects their own Instagram (professional account) with Meta's "Unified login"
+#   (newer Meta apps can't use Instagram-only login). We read only counts: followers, posts and
+#   likes/comments on recent posts, once a day. Nothing is posted. Tokens are sealed at rest
+#   (promoter.seal). Disconnecting deletes the token and the history. Off until META_APP_ID,
+#   META_APP_SECRET and META_LOGIN_CONFIG_ID are set.
+# Unified login: the login dialog takes the configuration ID (its permissions live in the
+#   configuration, so no scope here); the code becomes a business system-user token whose lifetime is
+#   set in the configuration; the Instagram account comes from /me/assigned_instagram_accounts.
+GRAPH_VERSION = "v27.0"
+AUTHORIZE_URL = "https://www.facebook.com/dialog/oauth"
+GRAPH = f"https://graph.facebook.com/{GRAPH_VERSION}"
+TOKEN_URL = f"{GRAPH}/oauth/access_token"
 STATE_TTL = 900
-REFRESH_WITHIN = timedelta(days=10)
 SNAPSHOT_EVERY = timedelta(hours=23)
+EXPIRED_CODES = {190, 102}  # Meta's "token expired or revoked": ask the fighter to reconnect
 
 
 def sign_state(user_id: str, secret: str, now: Optional[float] = None) -> str:
@@ -38,9 +42,19 @@ def read_state(state: str, secret: str, now: Optional[float] = None) -> Optional
     return user_id if hmac.compare_digest(mac, good) and 0 <= age <= STATE_TTL else None
 
 
-def authorize_url(app_id: str, redirect_uri: str, state: str) -> str:
-    return AUTHORIZE_URL + "?" + urlencode({"client_id": app_id, "redirect_uri": redirect_uri, "response_type": "code",
-                                            "scope": SCOPES, "state": state})
+def authorize_url(app_id: str, config_id: str, redirect_uri: str, state: str) -> str:
+    return AUTHORIZE_URL + "?" + urlencode({"client_id": app_id, "config_id": config_id, "redirect_uri": redirect_uri,
+                                            "response_type": "code", "state": state})
+
+
+def pick_account(accounts: List[dict]) -> Optional[dict]:
+    """The first Instagram professional account the fighter shared with us."""
+    return next((a for a in accounts or [] if isinstance(a, dict) and a.get("id")), None)
+
+
+def token_dead(status: int, body: dict) -> bool:
+    err = (body or {}).get("error") or {}
+    return status in (400, 401) and err.get("code") in EXPIRED_CODES
 
 
 def snapshot(profile: dict, media: List[dict], at: datetime) -> dict:

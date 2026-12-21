@@ -3884,7 +3884,10 @@
       "week": "本周",
       "likes": "点赞，最近 {{n}} 条帖子",
       "disconnect": "断开 Instagram",
-      "loading": "你的第一批数据会在一天内到达。"
+      "loading": "你的第一批数据会在一天内到达。",
+      "noAccount": "没有共享任何 Instagram 账号。请重新连接，并在 Meta 询问时勾选你的 Instagram 账号。",
+      "expired": "Instagram 已停止共享你的数据。重新连接以保持更新。",
+      "reconnect": "重新连接 Instagram"
     },
     "strugglePicker": {
       "somethingElse": "其他"
