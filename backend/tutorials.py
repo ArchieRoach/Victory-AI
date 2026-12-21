@@ -30,6 +30,46 @@ def clean_cues(cues: List[str]) -> List[str]:
     return [re.sub(r"\s+", " ", str(c)).strip()[:90] for c in (cues or []) if str(c or "").strip()][:MAX_CUES]
 
 
+# The on-screen creative (frontend lib/creatives.js): a move strip timed to the clip, or a body map
+# with sets × reps. Anything that doesn't fit is dropped rather than shown half-broken.
+MOVES = {"guard", "jab", "cross", "hook", "rhook", "upper", "rupper", "bjab", "bcross", "bhook", "brhook",
+         "check", "slip", "roll", "bob", "pull", "in", "back", "pivot", "angle"}
+MUSCLES = {"neck", "shoulders", "chest", "biceps", "triceps", "forearms", "wrists", "abs", "obliques",
+           "upper_back", "lower_back", "glutes", "quads", "hamstrings", "calves"}
+MAX_MOVES = 16
+MAX_MUSCLES = 6
+
+
+def clean_creative(c) -> Optional[dict]:
+    if not isinstance(c, dict):
+        return None
+    if c.get("type") == "combo":
+        moves = []
+        for m in (c.get("moves") or [])[:MAX_MOVES]:
+            if not isinstance(m, dict) or m.get("m") not in MOVES:
+                return None
+            try:
+                t = round(float(m.get("t")), 2)
+            except (TypeError, ValueError):
+                return None
+            if not 0 <= t <= 600:
+                return None
+            moves.append({"m": m["m"], "t": t})
+        return {"type": "combo", "moves": sorted(moves, key=lambda m: m["t"])} if moves else None
+    if c.get("type") == "sc":
+        name = re.sub(r"\s+", " ", str(c.get("name") or "")).strip()[:40]
+        reps = re.sub(r"\s+", " ", str(c.get("reps") or "")).strip()[:10]
+        muscles = [m for m in dict.fromkeys(c.get("muscles") or []) if m in MUSCLES][:MAX_MUSCLES]
+        try:
+            sets = int(c.get("sets"))
+        except (TypeError, ValueError):
+            return None
+        if len(name) < 2 or not reps or not muscles or not 1 <= sets <= 20:
+            return None
+        return {"type": "sc", "name": name, "sets": sets, "reps": reps, "muscles": muscles}
+    return None
+
+
 def caption(t: dict) -> str:
     """A ready-to-paste caption for Instagram/TikTok: the title, the cues, where to train it."""
     lines = [t["title"]]
@@ -42,7 +82,7 @@ def caption(t: dict) -> str:
 
 
 def public(t: dict) -> dict:
-    keep = ("tutorial_id", "title", "kind", "topics", "video_url", "poster_url", "seconds", "cues", "published", "views", "created_at")
+    keep = ("tutorial_id", "title", "kind", "topics", "video_url", "poster_url", "seconds", "cues", "creative", "published", "views", "created_at")
     out = {k: t.get(k) for k in keep}
     out["by"] = "The Victory team"
     out["caption"] = caption(t)

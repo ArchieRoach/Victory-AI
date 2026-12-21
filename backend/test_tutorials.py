@@ -84,6 +84,22 @@ def test_caption_without_a_struggle_still_points_to_the_app():
     assert c.startswith("Skipping basics\n1. Light feet") and "@victory.ai.boxing" in c
 
 
+def test_creatives_are_kept_only_when_they_make_sense():
+    combo = {"type": "combo", "moves": [{"m": "cross", "t": 1.6}, {"m": "jab", "t": 1.2}, {"m": "slip", "t": "2"}]}
+    assert tut.clean_creative(combo)["moves"] == [{"m": "jab", "t": 1.2}, {"m": "cross", "t": 1.6}, {"m": "slip", "t": 2.0}]
+    assert tut.clean_creative({"type": "combo", "moves": [{"m": "jab"}]}) is None
+    assert tut.clean_creative({"type": "combo", "moves": [{"m": "spin", "t": 1}]}) is None
+    assert tut.clean_creative({"type": "combo", "moves": []}) is None
+    sc = {"type": "sc", "name": " Wrist  curls ", "sets": "3", "reps": "10", "muscles": ["forearms", "wrists", "forearms", "tail"]}
+    assert tut.clean_creative(sc) == {"type": "sc", "name": "Wrist curls", "sets": 3, "reps": "10", "muscles": ["forearms", "wrists"]}
+    assert tut.clean_creative({**sc, "sets": 0}) is None and tut.clean_creative({**sc, "muscles": []}) is None
+    assert tut.clean_creative("nope") is None and tut.clean_creative(None) is None
+
+    current["user"] = ADMIN
+    r = client.post("/api/admin/tutorials", json={"title": "Wrist curls", "kind": "exercise", "video_url": VIDEO, "creative": sc})
+    assert r.status_code == 200 and r.json()["creative"]["muscles"] == ["forearms", "wrists"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

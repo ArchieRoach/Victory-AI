@@ -1,0 +1,25 @@
+import { activeIndex, bodySvg, comboToMoves, MOVE_KEYS, MUSCLE_KEYS, poseSvg, stripWindow } from "@/lib/creatives";
+
+test("combo notation turns into moves, the same way the coach calls it", () => {
+  expect(comboToMoves("1-2-slip-2-3b")).toEqual(["jab", "cross", "slip", "cross", "bhook"]);
+  expect(comboToMoves("1, 2 ch pivot nonsense")).toEqual(["jab", "cross", "check", "pivot"]);
+  expect(comboToMoves("1-".repeat(30))).toHaveLength(16);
+});
+
+test("the lit move follows the video clock", () => {
+  const moves = [{ m: "jab", t: 1 }, { m: "cross", t: 1.5 }, { m: "slip" }];
+  expect(activeIndex(moves, 0.5)).toBe(-1);
+  expect(activeIndex(moves, 1.2)).toBe(0);
+  expect(activeIndex(moves, 9)).toBe(1);
+});
+
+test("long combos show a window that follows the active move", () => {
+  expect(stripWindow(4, 2)).toEqual([0, 4]);
+  expect(stripWindow(10, 0)).toEqual([0, 6]);
+  expect(stripWindow(10, 6)).toEqual([4, 10]);
+});
+
+test("every move and muscle draws", () => {
+  MOVE_KEYS.forEach((k) => ["past", "active", "next"].forEach((s) => expect(poseSvg(k, s)).toMatch(/^<svg[\s\S]*<\/svg>$/)));
+  expect(bodySvg(MUSCLE_KEYS).match(/<g /g).length).toBe(MUSCLE_KEYS.length + 1);
+});

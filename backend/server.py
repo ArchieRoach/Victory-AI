@@ -8768,6 +8768,7 @@ class TutorialIn(BaseModel):
     poster_url: Optional[str] = Field(None, max_length=500)
     seconds: int = Field(0, ge=0, le=600)
     cues: List[str] = Field(default_factory=list, max_length=10)  # trimmed to tut.MAX_CUES
+    creative: Optional[dict] = None  # checked by tut.clean_creative
     published: bool = True
 
 
@@ -8776,7 +8777,8 @@ def _tutorial_doc(data: TutorialIn) -> dict:
         raise HTTPException(400, "Upload the video in the app first")
     return {"title": data.title.strip(), "kind": data.kind, "topics": tut.clean_topics(data.topics),
             "video_url": data.video_url, "poster_url": data.poster_url, "seconds": data.seconds,
-            "cues": tut.clean_cues(data.cues), "published": data.published}
+            "cues": tut.clean_cues(data.cues), "creative": tut.clean_creative(data.creative),
+            "published": data.published}
 
 
 @api_router.get("/tutorials")
