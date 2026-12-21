@@ -91,13 +91,24 @@ def test_creatives_are_kept_only_when_they_make_sense():
     assert tut.clean_creative({"type": "combo", "moves": [{"m": "spin", "t": 1}]}) is None
     assert tut.clean_creative({"type": "combo", "moves": []}) is None
     sc = {"type": "sc", "name": " Wrist  curls ", "sets": "3", "reps": "10", "muscles": ["forearms", "wrists", "forearms", "tail"]}
-    assert tut.clean_creative(sc) == {"type": "sc", "name": "Wrist curls", "sets": 3, "reps": "10", "muscles": ["forearms", "wrists"]}
+    assert tut.clean_creative(sc) == {"type": "sc", "name": "Wrist curls", "muscles": ["forearms", "wrists"],
+                                      "levels": [{"name": "", "sets": 3, "reps": "10", "t": 0.0}]}
+    ladder = {"type": "sc", "name": "Neck bridges", "muscles": ["neck"], "levels": [
+        {"name": "Hand resistance", "sets": 2, "reps": "10", "t": 5}, {"name": "Wall bridge", "sets": 2, "reps": "8", "t": 12.5},
+        {"name": "Full bridge", "sets": 3, "reps": "20s", "t": "30"}]}
+    got = tut.clean_creative(ladder)["levels"]
+    assert [lv["t"] for lv in got] == [0.0, 12.5, 30.0] and got[2]["reps"] == "20s"
+    assert tut.clean_creative({**ladder, "levels": ladder["levels"][:2] + [{**ladder["levels"][2], "t": 10}]}) is None
+    assert tut.clean_creative({**ladder, "levels": [{**ladder["levels"][0], "name": ""}] + ladder["levels"][1:]}) is None
+    assert tut.clean_creative({**ladder, "levels": [ladder["levels"][1]] * 7}) is None
     assert tut.clean_creative({**sc, "sets": 0}) is None and tut.clean_creative({**sc, "muscles": []}) is None
     assert tut.clean_creative("nope") is None and tut.clean_creative(None) is None
 
     current["user"] = ADMIN
     r = client.post("/api/admin/tutorials", json={"title": "Wrist curls", "kind": "exercise", "video_url": VIDEO, "creative": sc})
     assert r.status_code == 200 and r.json()["creative"]["muscles"] == ["forearms", "wrists"]
+    r = client.post("/api/admin/tutorials", json={"title": "Neck bridge levels", "kind": "exercise", "video_url": VIDEO, "creative": ladder})
+    assert len(r.json()["creative"]["levels"]) == 3
 
 
 if __name__ == "__main__":

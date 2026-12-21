@@ -4019,7 +4019,6 @@
       "allMarked": "全部已标记",
       "mark": "标记 {{move}}",
       "reset": "重来",
-      "namePh": "练习，例如 腕弯举",
       "sets": "组",
       "reps": "次",
       "repsHelp": "次数，或时间如 30s",
@@ -4062,7 +4061,17 @@
       "exportFailed": "这里无法生成视频。试试 Safari 或 Chrome。",
       "title": "画面图形",
       "exporting": "正在生成视频 {{pct}}%",
-      "export": "保存到社交平台（带图形）"
+      "export": "保存到社交平台（带图形）",
+      "exercisePh": "练习，例如 颈桥",
+      "levelsHelp": "动作难？在一个视频里分级展示：先拍最简单的，再拍更难的。每级开始时点“标记开始”。",
+      "level": "第 {{n}} 级",
+      "levelPh": "例如 靠墙颈桥",
+      "startsAt": "从 {{time}} 开始",
+      "markStart": "标记开始",
+      "remove": "删除",
+      "addLevel": "添加更难的级别",
+      "levelOf": "第 {{n}} 级 / 共 {{total}} 级",
+      "levels": "级别"
     }
   },
   "feedback": {

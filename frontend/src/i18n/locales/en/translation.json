@@ -4035,7 +4035,6 @@
       "allMarked": "All marked",
       "mark": "Mark {{move}}",
       "reset": "Redo",
-      "namePh": "Exercise, e.g. Wrist curls",
       "sets": "Sets",
       "reps": "Reps",
       "repsHelp": "Reps, or a time like 30s",
@@ -4078,7 +4077,17 @@
       "exportFailed": "Couldn’t make that video here. Try Safari or Chrome.",
       "title": "On-screen creative",
       "exporting": "Making your video {{pct}}%",
-      "export": "Save for socials, with the creative"
+      "export": "Save for socials, with the creative",
+      "exercisePh": "Exercise, e.g. Neck bridges",
+      "levelsHelp": "Hard exercise? Show it as levels in one video: film the easiest first, then each harder one. Tap Mark start as each level begins.",
+      "level": "Level {{n}}",
+      "levelPh": "e.g. Wall bridge",
+      "startsAt": "Starts {{time}}",
+      "markStart": "Mark start",
+      "remove": "Remove",
+      "addLevel": "Add a harder level",
+      "levelOf": "LEVEL {{n}} OF {{total}}",
+      "levels": "Levels"
     }
   },
   "lib": {

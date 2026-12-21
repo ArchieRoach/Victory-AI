@@ -4019,7 +4019,6 @@
       "allMarked": "Tudo marcado",
       "mark": "Marcar {{move}}",
       "reset": "Refazer",
-      "namePh": "Exercício, ex. Rosca de punho",
       "sets": "Séries",
       "reps": "Reps",
       "repsHelp": "Repetições, ou um tempo como 30s",
@@ -4062,7 +4061,17 @@
       "exportFailed": "Não deu para criar o vídeo aqui. Tente Safari ou Chrome.",
       "title": "Arte na tela",
       "exporting": "Criando seu vídeo {{pct}}%",
-      "export": "Salvar para as redes, com a arte"
+      "export": "Salvar para as redes, com a arte",
+      "exercisePh": "Exercício, ex. Ponte de pescoço",
+      "levelsHelp": "Exercício difícil? Mostre em níveis num vídeo só: grave o mais fácil primeiro, depois cada um mais difícil. Toque em Marcar início quando cada nível começar.",
+      "level": "Nível {{n}}",
+      "levelPh": "ex. Ponte na parede",
+      "startsAt": "Começa {{time}}",
+      "markStart": "Marcar início",
+      "remove": "Remover",
+      "addLevel": "Adicionar nível mais difícil",
+      "levelOf": "NÍVEL {{n}} DE {{total}}",
+      "levels": "Níveis"
     }
   },
   "feedback": {

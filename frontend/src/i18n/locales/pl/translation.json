@@ -4019,7 +4019,6 @@
       "allMarked": "Wszystko zaznaczone",
       "mark": "Zaznacz {{move}}",
       "reset": "Od nowa",
-      "namePh": "Ćwiczenie, np. Uginanie nadgarstków",
       "sets": "Serie",
       "reps": "Powt.",
       "repsHelp": "Powtórzenia albo czas, np. 30s",
@@ -4062,7 +4061,17 @@
       "exportFailed": "Nie udało się tu zrobić wideo. Spróbuj Safari lub Chrome.",
       "title": "Grafika na ekranie",
       "exporting": "Tworzę twoje wideo {{pct}}%",
-      "export": "Zapisz do social mediów, z grafiką"
+      "export": "Zapisz do social mediów, z grafiką",
+      "exercisePh": "Ćwiczenie, np. Mostki na szyję",
+      "levelsHelp": "Trudne ćwiczenie? Pokaż je w poziomach w jednym wideo: najpierw nagraj najłatwiejszy, potem każdy trudniejszy. Stuknij Zaznacz start, gdy zaczyna się poziom.",
+      "level": "Poziom {{n}}",
+      "levelPh": "np. Mostek przy ścianie",
+      "startsAt": "Od {{time}}",
+      "markStart": "Zaznacz start",
+      "remove": "Usuń",
+      "addLevel": "Dodaj trudniejszy poziom",
+      "levelOf": "POZIOM {{n}} Z {{total}}",
+      "levels": "Poziomy"
     }
   },
   "feedback": {

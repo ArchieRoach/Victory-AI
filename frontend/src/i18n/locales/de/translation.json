@@ -4019,7 +4019,6 @@
       "allMarked": "Alles markiert",
       "mark": "{{move}} markieren",
       "reset": "Neu",
-      "namePh": "Übung, z. B. Handgelenk-Curls",
       "sets": "Sätze",
       "reps": "Wdh.",
       "repsHelp": "Wiederholungen oder eine Zeit wie 30s",
@@ -4062,7 +4061,17 @@
       "exportFailed": "Das Video ging hier nicht. Probier Safari oder Chrome.",
       "title": "Grafik im Video",
       "exporting": "Dein Video wird erstellt {{pct}}%",
-      "export": "Für Social Media speichern, mit Grafik"
+      "export": "Für Social Media speichern, mit Grafik",
+      "exercisePh": "Übung, z. B. Nackenbrücken",
+      "levelsHelp": "Schwere Übung? Zeig sie in Stufen in einem Video: erst die leichteste filmen, dann jede schwerere. Tippe auf Start markieren, wenn eine Stufe beginnt.",
+      "level": "Stufe {{n}}",
+      "levelPh": "z. B. Wandbrücke",
+      "startsAt": "Ab {{time}}",
+      "markStart": "Start markieren",
+      "remove": "Entfernen",
+      "addLevel": "Schwerere Stufe hinzufügen",
+      "levelOf": "STUFE {{n}} VON {{total}}",
+      "levels": "Stufen"
     }
   },
   "feedback": {

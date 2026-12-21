@@ -38,6 +38,8 @@ MUSCLES = {"neck", "shoulders", "chest", "biceps", "triceps", "forearms", "wrist
            "upper_back", "lower_back", "glutes", "quads", "hamstrings", "calves"}
 MAX_MOVES = 16
 MAX_MUSCLES = 6
+# Hard exercises come as a ladder of levels (easiest first) in one clip, e.g. neck bridges.
+MAX_LEVELS = 6
 
 
 def clean_creative(c) -> Optional[dict]:
@@ -57,17 +59,31 @@ def clean_creative(c) -> Optional[dict]:
             moves.append({"m": m["m"], "t": t})
         return {"type": "combo", "moves": sorted(moves, key=lambda m: m["t"])} if moves else None
     if c.get("type") == "sc":
-        name = re.sub(r"\s+", " ", str(c.get("name") or "")).strip()[:40]
-        reps = re.sub(r"\s+", " ", str(c.get("reps") or "")).strip()[:10]
+        name = _text(c.get("name"), 40)
         muscles = [m for m in dict.fromkeys(c.get("muscles") or []) if m in MUSCLES][:MAX_MUSCLES]
-        try:
-            sets = int(c.get("sets"))
-        except (TypeError, ValueError):
+        raw = c.get("levels") or [{"name": "", "sets": c.get("sets"), "reps": c.get("reps"), "t": 0}]
+        if len(name) < 2 or not muscles or not isinstance(raw, list) or len(raw) > MAX_LEVELS:
             return None
-        if len(name) < 2 or not reps or not muscles or not 1 <= sets <= 20:
+        levels = []
+        for i, lv in enumerate(raw):
+            if not isinstance(lv, dict):
+                return None
+            try:
+                sets, t = int(lv.get("sets")), (0.0 if i == 0 else round(float(lv.get("t")), 2))
+            except (TypeError, ValueError):
+                return None
+            lv_name, reps = _text(lv.get("name"), 40), _text(lv.get("reps"), 10)
+            if not reps or not 1 <= sets <= 20 or not 0 <= t <= 600 or (len(raw) > 1 and len(lv_name) < 2):
+                return None
+            levels.append({"name": lv_name, "sets": sets, "reps": reps, "t": t})
+        if any(b["t"] <= a["t"] for a, b in zip(levels, levels[1:])):
             return None
-        return {"type": "sc", "name": name, "sets": sets, "reps": reps, "muscles": muscles}
+        return {"type": "sc", "name": name, "muscles": muscles, "levels": levels}
     return None
+
+
+def _text(v, n: int) -> str:
+    return re.sub(r"\s+", " ", str(v or "")).strip()[:n]
 
 
 def caption(t: dict) -> str:

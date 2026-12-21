@@ -4019,7 +4019,6 @@
       "allMarked": "Todo marcado",
       "mark": "Marcar {{move}}",
       "reset": "Rehacer",
-      "namePh": "Ejercicio, p. ej. Curl de muñeca",
       "sets": "Series",
       "reps": "Reps",
       "repsHelp": "Repeticiones, o un tiempo como 30s",
@@ -4062,7 +4061,17 @@
       "exportFailed": "No se pudo crear el vídeo aquí. Prueba Safari o Chrome.",
       "title": "Gráfico en pantalla",
       "exporting": "Creando tu vídeo {{pct}}%",
-      "export": "Guardar para redes, con el gráfico"
+      "export": "Guardar para redes, con el gráfico",
+      "exercisePh": "Ejercicio, p. ej. Puentes de cuello",
+      "levelsHelp": "¿Ejercicio difícil? Muéstralo por niveles en un vídeo: graba primero el más fácil y luego cada uno más duro. Toca Marcar inicio cuando empiece cada nivel.",
+      "level": "Nivel {{n}}",
+      "levelPh": "p. ej. Puente en pared",
+      "startsAt": "Empieza {{time}}",
+      "markStart": "Marcar inicio",
+      "remove": "Quitar",
+      "addLevel": "Añadir un nivel más duro",
+      "levelOf": "NIVEL {{n}} DE {{total}}",
+      "levels": "Niveles"
     }
   },
   "feedback": {
