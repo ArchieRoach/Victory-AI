@@ -111,6 +111,40 @@ function Experiments() {
   );
 }
 
+function PlanCheck() {
+  const [q, setQ] = useState("");
+  const [res, setRes] = useState(null);
+  const check = async () => {
+    setRes("busy");
+    try { setRes((await axios.get(`${API}/admin/plan-check`, { params: { q } })).data); }
+    catch (e) { setRes({ error: e?.response?.data?.detail || "Couldn't check that" }); }
+  };
+  const live = res?.app_store_live;
+  return (
+    <section className="victory-card p-4 space-y-3" data-testid="admin-plan-check">
+      <p className="font-heading font-bold text-victory-text">Why is this account on the paywall?</p>
+      <p className="text-victory-muted text-xs">Type an email or user ID. It re-reads the App Store too, so the answer is live.</p>
+      <div className="flex gap-2">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Email or user ID" className="victory-input flex-1" />
+        <button type="button" disabled={q.trim().length < 3 || res === "busy"} onClick={check} className="victory-btn-secondary px-4">Check</button>
+      </div>
+      {res && res !== "busy" && (res.error ? <p className="text-victory-danger text-sm">{res.error}</p> : (
+        <div className="text-sm space-y-1" data-testid="plan-check-result">
+          <p className="text-victory-text"><b>{res.name || res.user_id}</b>: {res.has_plan_now ? "has Pro now ✓" : "no active plan, so the paywall shows"}</p>
+          {res.plans.length === 0 && <p className="text-victory-muted">No plan has ever been saved for this account.</p>}
+          {res.plans.map((p, i) => (
+            <p key={i} className="text-victory-muted font-mono text-xs">{p.source} · {p.status} · {p.plan_id || "?"}{p.current_period_end ? ` · ends ${p.current_period_end.slice(0, 16)}` : ""}</p>
+          ))}
+          {live && !live.error && (
+            <p className="text-victory-muted text-xs">App Store now: {live.entitlement ? `Pro until ${live.expires || "forever"}` : "no Pro"}{live.sandbox ? " (test purchase: Apple ends these within about an hour)" : ""}</p>
+          )}
+          {live?.error && <p className="text-victory-muted text-xs">Couldn't reach the App Store service ({live.error}).</p>}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export default function AdminNetworkPage() {
   const navigate = useNavigate();
   return (
@@ -120,6 +154,7 @@ export default function AdminNetworkPage() {
         <h1 className="font-heading font-extrabold text-victory-text text-lg">Network</h1>
       </header>
       <main className="px-4 space-y-4 max-w-2xl mx-auto">
+        <PlanCheck />
         <FirstRounds />
         <Founding />
         <Cohorts />
