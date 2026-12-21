@@ -1173,7 +1173,8 @@
       "exp5to10": "5〜10年",
       "exp10plus": "10年以上",
       "focusSc": "筋力・コンディショニング",
-      "inTheWaySub": "まずはチームがここに取り組みます。"
+      "inTheWaySub": "まずはチームがここに取り組みます。",
+      "focusCounter": "カウンター"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",

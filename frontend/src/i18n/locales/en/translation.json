@@ -2429,7 +2429,8 @@
       "exp5to10": "5–10 years",
       "exp10plus": "10+ years",
       "focusSc": "Strength & conditioning",
-      "inTheWaySub": "Your team goes after this first."
+      "inTheWaySub": "Your team goes after this first.",
+      "focusCounter": "Counter punching"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",

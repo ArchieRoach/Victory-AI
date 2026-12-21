@@ -337,7 +337,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
       multiSelect: true,
       maxSelect: 2,
       options: [
-        { value: "Guard Position", label: t("onboarding.focus_areas.Guard Position"), icon: Shield },
+        { value: "Counter Punching", get label() { return tx("ui.onboardingFlow.focusCounter", "Counter punching"); }, icon: Swords },
         { value: "Head Movement", label: t("onboarding.focus_areas.Head Movement"), icon: MoveHorizontal },
         { value: "Footwork", label: t("onboarding.focus_areas.Footwork"), icon: Footprints },
         { value: "Combination Flow", label: t("onboarding.focus_areas.Combination Flow"), icon: Zap },
