@@ -2418,7 +2418,18 @@
       "payoffReady": "I’d be ready to spar or fight",
       "payoffEnjoy": "I’d actually enjoy training again",
       "notQuiteChange": "Not quite? Change my answers",
-      "payoffQ": "If that changed, what would it mean for you?"
+      "payoffQ": "If that changed, what would it mean for you?",
+      "whoBecomeQ": "Who do you want to become?",
+      "pickClosest": "Pick the one that sounds most like you.",
+      "painGas": "I gas out and can’t go more rounds",
+      "painTime": "I can’t fit training around work or school",
+      "painPartner": "I’ve got no one to train or spar with",
+      "painUnseen": "Nobody sees the work I put in",
+      "exp3to5": "3–5 years",
+      "exp5to10": "5–10 years",
+      "exp10plus": "10+ years",
+      "focusSc": "Strength & conditioning",
+      "inTheWaySub": "Your team goes after this first."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",
@@ -4025,15 +4036,20 @@
         "Improve_my_defence": "tighten up your defence",
         "Sharpen_my_attack": "sharpen your attack",
         "Get_ready_to_spar": "get ready to spar",
-        "Compete_in_fights": "get ready to compete",
-        "Just_for_fun": "enjoy your boxing more"
+        "Compete_in_fights": "build your fight record",
+        "Just_for_fun": "enjoy your boxing more",
+        "Build_my_name": "build your name"
       },
       "held": {
         "no_feedback": "nobody telling you what you’re doing wrong",
         "bad_habits": "the same bad habits coming back",
         "defense_weak": "a defence that lets too much through",
         "no_power": "punches without the power you want",
-        "footwork": "footwork that gets sloppy"
+        "footwork": "footwork that gets sloppy",
+        "gas_out": "gassing out before the last round",
+        "no_time": "fitting training around everything else",
+        "no_partner": "having no one to train or spar with",
+        "unseen": "nobody seeing the work you put in"
       },
       "focus": {
         "no_feedback": "technique",
@@ -4041,7 +4057,11 @@
         "defense_weak": "defence",
         "no_power": "power",
         "footwork": "footwork",
-        "default": "technique"
+        "default": "technique",
+        "gas_out": "fitness",
+        "no_time": "short sessions",
+        "no_partner": "sparring work",
+        "unseen": "best rounds"
       },
       "reflectHeld": "So it sounds like you want to {{goal}}, and {{held}} has been getting in the way. Does that sound about right?",
       "reflect": "So it sounds like you want to {{goal}}. Does that sound about right?",
@@ -4058,13 +4078,14 @@
       "step3": "Combos get harder as you land them, and your homework drills follow your {{focus}}.",
       "destination": {
         "default": "the fighter you want to be",
-        "Get_fitter": "a fighter with the engine to go every round",
+        "Get_fitter": "fitter and stronger, with the engine to go every round",
         "Get_better_overall": "a sharper, smarter boxer",
         "Improve_my_defence": "the fighter who’s hard to hit",
         "Sharpen_my_attack": "a fighter with fast, clean combinations",
         "Get_ready_to_spar": "a fighter who walks into sparring ready",
-        "Compete_in_fights": "a fighter ready for fight night",
-        "Just_for_fun": "someone who loves training like a fighter"
+        "Compete_in_fights": "a fighter building a winning record, amateur or pro",
+        "Just_for_fun": "someone who boxes with their gym for fun, in their spare time",
+        "Build_my_name": "a fighter with a following, from your gym to your fans"
       },
       "reflectBecomeHeld": "So you want to become {{destination}}, and {{held}} has been getting in the way. Does that sound about right?",
       "reflectBecome": "So you want to become {{destination}}. Does that sound about right?",
@@ -4087,6 +4108,23 @@
         "progress": "see real progress every week",
         "ready": "be ready to spar or fight",
         "enjoy": "actually enjoy training again"
+      },
+      "lead": {
+        "fight_promoter": "Your Fight Coach and Promoter lead this",
+        "fight_sc": "Your Fight Coach and S&C Coach lead this",
+        "sc": "Your S&C Coach leads this",
+        "promoter": "Your Promoter leads this",
+        "all": "All three of your team",
+        "fight": "Your Fight Coach leads this"
+      },
+      "team": {
+        "scGas": "Builds your gas tank, so you can go more rounds.",
+        "scTime": "Fits short, hard sessions around your week.",
+        "scFitter": "Makes you fitter and stronger, built for boxing.",
+        "scFocus": "Your strength and conditioning, planned around your boxing.",
+        "promoterRecord": "Tracks your record and gets your fights seen.",
+        "promoterName": "Gets the work you put in seen, by your gym and your fans.",
+        "promoterSquad": "Shares your best rounds with your squad and gym."
       }
     },
     "why": {
@@ -4095,7 +4133,11 @@
         "bad_habits": "bad habits",
         "defense_weak": "defence",
         "no_power": "power",
-        "footwork": "footwork"
+        "footwork": "footwork",
+        "gas_out": "your gas tank",
+        "no_time": "your time",
+        "no_partner": "training partners",
+        "unseen": "getting seen"
       },
       "goal": "Your plan is built around this. You can change it any time.",
       "frustrationGoal": "Good. Your first rounds go straight at this, on the way to \"{{goal}}\".",
@@ -4175,7 +4217,8 @@
       "Sharpen_my_attack": "Sharpen my attack",
       "Get_ready_to_spar": "Get ready to spar",
       "Compete_in_fights": "Compete in fights",
-      "Just_for_fun": "Just for fun"
+      "Just_for_fun": "Just for fun",
+      "Build_my_name": "Build my name"
     },
     "walkthrough": {
       "firstLabel": "First",

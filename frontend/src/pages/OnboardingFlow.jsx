@@ -3,17 +3,18 @@ import { useNavigate } from "react-router-dom";
 import { whyWeAsk } from "@/lib/onboardingWhy";
 import { previousStep } from "@/lib/onboardingBack";
 import { GOALS } from "@/lib/goals";
-import { labelLines, planLines, destinationOf, destinationLabel, PAYOFF_IDS } from "@/lib/onboardingPitch";
+import { labelLines, planLines, destinationOf, destinationLabel, leadLine, teamLines, PAYOFF_IDS } from "@/lib/onboardingPitch";
 import { sayCombo, comboSpeech } from "@/lib/comboCaller";
 import { unlockSpeech, primeVoice } from "@/lib/speech";
 import { appEvent, whoSentMe } from "@/lib/growthEvents";
 import { withCue } from "@/lib/verbalCues";
 
-const GOAL_ICONS = [Activity, TrendingUp, Shield, Zap, Swords, Trophy, Smile];
+const GOAL_ICONS = { "Compete in fights": Trophy, "Get better overall": TrendingUp, "Improve my defence": Shield, "Sharpen my attack": Zap,
+  "Get ready to spar": Swords, "Get fitter": Activity, "Build my name": Megaphone, "Just for fun": Smile };
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { toast } from "sonner";
-import { ChevronLeft, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile } from "lucide-react";
+import { ChevronLeft, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile, Megaphone, Timer, Users, EyeOff, Wind, Crown } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
@@ -161,20 +162,26 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
   const questions = [
     {
       id: "primary_goal",
-      get question() { return tx("ui.onboardingFlow.whatBringsToday", "What brings you here today?"); },
-      get subtitle() { return tx("ui.onboardingFlow.pickWhoBecome", "Pick who you want to become."); },
-      options: GOALS.map((g, i) => ({ value: g, label: destinationLabel(g), icon: GOAL_ICONS[i] })),
+      get question() { return tx("ui.onboardingFlow.whoBecomeQ", "Who do you want to become?"); },
+      get subtitle() { return tx("ui.onboardingFlow.pickClosest", "Pick the one that sounds most like you."); },
+      // Each answer names who on the team leads it, so the team at the end is already theirs.
+      options: GOALS.map((g) => ({ value: g, label: destinationLabel(g), hint: leadLine(g), icon: GOAL_ICONS[g] || TrendingUp })),
     },
     {
       id: "biggest_frustration",
       get question() { return tx("ui.onboardingFlow.inTheWay", "What’s been getting in the way?"); },
-      subtitle: t("onboarding.biggest_frustration.subtitle"),
+      get subtitle() { return tx("ui.onboardingFlow.inTheWaySub", "Your team goes after this first."); },
       options: [
         { value: "no_feedback", label: t("onboarding.biggest_frustration.no_feedback"), icon: HelpCircle },
         { value: "bad_habits", label: t("onboarding.biggest_frustration.bad_habits"), icon: Repeat },
         { value: "defense_weak", label: t("onboarding.biggest_frustration.defense_weak"), icon: Shield },
         { value: "no_power", label: t("onboarding.biggest_frustration.no_power"), icon: Dumbbell },
         { value: "footwork", label: t("onboarding.biggest_frustration.footwork"), icon: Footprints },
+        // The most common things boxers say stop them (gas tank, time, no partner, no one noticing).
+        { value: "gas_out", get label() { return tx("ui.onboardingFlow.painGas", "I gas out and can’t go more rounds"); }, icon: Wind },
+        { value: "no_time", get label() { return tx("ui.onboardingFlow.painTime", "I can’t fit training around work or school"); }, icon: Timer },
+        { value: "no_partner", get label() { return tx("ui.onboardingFlow.painPartner", "I’ve got no one to train or spar with"); }, icon: Users },
+        { value: "unseen", get label() { return tx("ui.onboardingFlow.painUnseen", "Nobody sees the work I put in"); }, icon: EyeOff },
       ],
     },
     // SPIN implication: grow the challenge into a reason to act, in their own words.
@@ -196,7 +203,9 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         { value: "under_6_months", label: t("onboarding.experience_level.under_6_months"), icon: CalendarDays },
         { value: "6_18_months", label: t("onboarding.experience_level.6_18_months"), icon: Dumbbell },
         { value: "1_3_years", label: t("onboarding.experience_level.1_3_years"), icon: Swords },
-        { value: "3_plus_years", label: t("onboarding.experience_level.3_plus_years"), icon: Trophy },
+        { value: "3_5_years", get label() { return tx("ui.onboardingFlow.exp3to5", "3–5 years"); }, icon: Trophy },
+        { value: "5_10_years", get label() { return tx("ui.onboardingFlow.exp5to10", "5–10 years"); }, icon: Medal },
+        { value: "10_plus_years", get label() { return tx("ui.onboardingFlow.exp10plus", "10+ years"); }, icon: Crown },
       ],
     },
   ];
@@ -231,7 +240,10 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
             data-testid={`option-${option.value}`}
           >
             {option.icon && <OptionIcon icon={option.icon} />}
-            <span className="text-victory-text font-medium">{option.label}</span>
+            <span className="min-w-0">
+              <span className="block text-victory-text font-medium">{option.label}</span>
+              {option.hint && <span className="block text-victory-muted text-xs mt-0.5">{option.hint}</span>}
+            </span>
           </button>
         ))}
       </div>
@@ -331,6 +343,8 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
         { value: "Combination Flow", label: t("onboarding.focus_areas.Combination Flow"), icon: Zap },
         { value: "Punch Accuracy", label: t("onboarding.focus_areas.Punch Accuracy"), icon: Target },
         { value: "Defense overall", label: t("onboarding.focus_areas.Defense overall"), icon: ShieldCheck },
+        // The S&C Coach's job: picking it here puts strength and conditioning in their plan.
+        { value: "Strength & Conditioning", get label() { return tx("ui.onboardingFlow.focusSc", "Strength & conditioning"); }, icon: Dumbbell },
       ],
     },
   ];
@@ -415,7 +429,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
 //   people. Defaults for the S&C Coach and Promoter keep it to one quick decision (never swamped).
 // Design: "Meet your team" replaces the old naming step, so onboarding is no longer. The Fight
 //   Coach needs a name and a face; the other two come ready-picked and can be changed. backend/team.py.
-export const TeamSetupPhase = ({ partnerData, styles, onComplete, goal }) => {
+export const TeamSetupPhase = ({ partnerData, styles, onComplete, goal, answers = {} }) => {
   const { t } = useTranslation();
   const [faces, setFaces] = useState(null);
   const [team, setTeam] = useState({
@@ -454,6 +468,8 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete, goal }) => {
   const introLine = styles?.[partnerData.training_partner_style]?.intro_line
     || styles?.[partnerData.training_partner_style]?.personality || "";
 
+  // Each coach's line says what they'll do about the fighter's own goal and challenge.
+  const roles = teamLines(answers, partnerData.focus_areas);
   const finish = async () => {
     if (!team.fight.name.trim()) { toast.error(t("onboarding.naming.errorName")); return; }
     setLoading(true);
@@ -475,9 +491,9 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete, goal }) => {
           ? tx("ui.onboardingFlow.matchedCoach", "Picked to suit your {{style}} style. Tap another face to change.", { style: styleName })
           : introLine ? `${styleName}: "${introLine}"` : tx("ui.onboardingFlow.fightLine", "Trains your boxing, round by round.")} />
       <CoachPicker role="sc" value={team.sc} faces={facesReady ? faces.sc : (faces ? null : undefined)} names={namesFor("sc", SC_NAMES)} onChange={set("sc")}
-        line={tx("ui.onboardingFlow.scLine", "Gets you fitter, faster and stronger.")} />
+        line={roles.sc} />
       <CoachPicker role="promoter" value={team.promoter} faces={facesReady ? faces.promoter : (faces ? null : undefined)} names={namesFor("promoter", PROMOTER_NAMES)} onChange={set("promoter")}
-        line={tx("ui.onboardingFlow.promoterLine", "Helps you build your name.")} />
+        line={roles.promoter} />
       {loading && <SavingSteps done={doneSteps} name={team.fight.name.trim()} />}
       <button onClick={finish} disabled={!ready || loading} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="complete-partner">
         {loading ? <span className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
@@ -962,6 +978,7 @@ export default function OnboardingFlow() {
             styles={partnerStyles}
             onComplete={handlePartnerComplete}
             goal={answers.primary_goal}
+            answers={answers}
           />
         )}
 

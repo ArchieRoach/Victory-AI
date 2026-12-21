@@ -44,6 +44,10 @@ const FROM_FRUSTRATION = {
   footwork: ["angles", "footwork", "hit_back"],
   bad_habits: ["guard", "flow", "jab"],
   no_feedback: ["flow", "guard", "angles"],
+  gas_out: ["gas", "flow", "footwork"],
+  no_time: ["flow", "gas", "guard"],
+  no_partner: ["counter", "hit_back", "head_movement"],
+  unseen: ["flow", "power", "angles"],
 };
 const COMMON = ["guard", "angles", "flow", "head_movement", "power"];
 

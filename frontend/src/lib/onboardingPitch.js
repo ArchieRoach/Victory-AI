@@ -13,7 +13,8 @@ const GOAL_PHRASE = {
   "Improve my defence": "tighten up your defence",
   "Sharpen my attack": "sharpen your attack",
   "Get ready to spar": "get ready to spar",
-  "Compete in fights": "get ready to compete",
+  "Compete in fights": "build your fight record",
+  "Build my name": "build your name",
   "Just for fun": "enjoy your boxing more",
 };
 
@@ -21,14 +22,38 @@ const GOAL_PHRASE = {
 // aspirations they chose, never results we promise (CLAUDE.md onboarding rule). The same words
 // run through the question, their plan and the paywall, so the promise never changes (funnel congruency).
 const DESTINATION = {
-  "Get fitter": "a fighter with the engine to go every round",
+  "Get fitter": "fitter and stronger, with the engine to go every round",
   "Get better overall": "a sharper, smarter boxer",
   "Improve my defence": "the fighter who’s hard to hit",
   "Sharpen my attack": "a fighter with fast, clean combinations",
   "Get ready to spar": "a fighter who walks into sparring ready",
-  "Compete in fights": "a fighter ready for fight night",
-  "Just for fun": "someone who loves training like a fighter",
+  "Compete in fights": "a fighter building a winning record, amateur or pro",
+  "Build my name": "a fighter with a following, from your gym to your fans",
+  "Just for fun": "someone who boxes with their gym for fun, in their spare time",
 };
+
+// Who on the team leads each goal, so the question already points at the three people they meet at
+// the end (the team is what gets them there).
+export const GOAL_LEAD = {
+  "Compete in fights": "fight_promoter",
+  "Get better overall": "fight",
+  "Improve my defence": "fight",
+  "Sharpen my attack": "fight",
+  "Get ready to spar": "fight_sc",
+  "Get fitter": "sc",
+  "Build my name": "promoter",
+  "Just for fun": "all",
+};
+export function leadLine(goal) {
+  switch (GOAL_LEAD[normaliseGoal(goal)]) {
+    case "fight_promoter": return tx("lib.pitch.lead.fight_promoter", "Your Fight Coach and Promoter lead this");
+    case "fight_sc": return tx("lib.pitch.lead.fight_sc", "Your Fight Coach and S&C Coach lead this");
+    case "sc": return tx("lib.pitch.lead.sc", "Your S&C Coach leads this");
+    case "promoter": return tx("lib.pitch.lead.promoter", "Your Promoter leads this");
+    case "all": return tx("lib.pitch.lead.all", "All three of your team");
+    default: return tx("lib.pitch.lead.fight", "Your Fight Coach leads this");
+  }
+}
 
 const HELD_BACK = {
   no_feedback: "nobody telling you what you're doing wrong",
@@ -36,6 +61,10 @@ const HELD_BACK = {
   defense_weak: "a defence that lets too much through",
   no_power: "punches without the power you want",
   footwork: "footwork that gets sloppy",
+  gas_out: "gassing out before the last round",
+  no_time: "fitting training around everything else",
+  no_partner: "having no one to train or spar with",
+  unseen: "nobody seeing the work you put in",
 };
 
 const FOCUS = {
@@ -44,6 +73,10 @@ const FOCUS = {
   defense_weak: "defence",
   no_power: "power",
   footwork: "footwork",
+  gas_out: "fitness",
+  no_time: "short sessions",
+  no_partner: "sparring work",
+  unseen: "best rounds",
 };
 
 // SPIN implication: what the challenge has led to, in their words.
@@ -109,4 +142,21 @@ export function planLines(answers = {}, partner = tx("lib.pitch.yourFightCoach",
       { when: tx("lib.pitch.weekByWeek", "Week by week"), what: tx("lib.pitch.step3Become", "Combos get harder as you land them, and your drills follow your {{focus}}. Each week is a step towards {{destination}}.", { focus, destination }) },
     ],
   };
+}
+
+// The three coaches, each tied to what they said: the role that answers their goal or challenge
+// comes first in their words, so meeting the team feels like meeting the people who fix it.
+export function teamLines(answers = {}, focusAreas = []) {
+  const goal = normaliseGoal(answers.primary_goal);
+  const pain = answers.biggest_frustration;
+  const sc = pain === "gas_out" ? tx("lib.pitch.team.scGas", "Builds your gas tank, so you can go more rounds.")
+    : pain === "no_time" ? tx("lib.pitch.team.scTime", "Fits short, hard sessions around your week.")
+    : goal === "Get fitter" ? tx("lib.pitch.team.scFitter", "Makes you fitter and stronger, built for boxing.")
+    : (focusAreas || []).includes("Strength & Conditioning") ? tx("lib.pitch.team.scFocus", "Your strength and conditioning, planned around your boxing.")
+    : tx("ui.onboardingFlow.scLine", "Gets you fitter, faster and stronger.");
+  const promoter = goal === "Compete in fights" ? tx("lib.pitch.team.promoterRecord", "Tracks your record and gets your fights seen.")
+    : goal === "Build my name" || pain === "unseen" ? tx("lib.pitch.team.promoterName", "Gets the work you put in seen, by your gym and your fans.")
+    : goal === "Just for fun" || pain === "no_partner" ? tx("lib.pitch.team.promoterSquad", "Shares your best rounds with your squad and gym.")
+    : tx("ui.onboardingFlow.promoterLine", "Helps you build your name.");
+  return { sc, promoter };
 }
