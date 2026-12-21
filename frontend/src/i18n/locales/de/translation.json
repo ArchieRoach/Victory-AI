@@ -1173,7 +1173,8 @@
       "exp5to10": "5–10 Jahre",
       "exp10plus": "10+ Jahre",
       "focusSc": "Kraft & Kondition",
-      "inTheWaySub": "Dein Team geht das als Erstes an."
+      "inTheWaySub": "Dein Team geht das als Erstes an.",
+      "focusCounter": "Konterschläge"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",

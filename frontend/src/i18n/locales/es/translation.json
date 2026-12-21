@@ -1173,7 +1173,8 @@
       "exp5to10": "5–10 años",
       "exp10plus": "10+ años",
       "focusSc": "Fuerza y acondicionamiento",
-      "inTheWaySub": "Tu equipo va primero a por esto."
+      "inTheWaySub": "Tu equipo va primero a por esto.",
+      "focusCounter": "Contragolpe"
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",
