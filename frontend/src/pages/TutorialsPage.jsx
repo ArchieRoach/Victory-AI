@@ -1,13 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
-import { ChevronLeft, Copy, Download, Play, Trash2 } from "lucide-react";
+import { ChevronLeft, Copy, Download, Film, Play, Trash2 } from "lucide-react";
 import { API } from "@/App";
 import { tx } from "@/i18n/tx";
 import { BottomNav } from "@/components/BottomNav";
 import { isStruggle, STRUGGLE_IDS, struggleLabel } from "@/lib/struggles";
 import { uploadMedia } from "@/lib/upload";
+import { fetchVideoFile, shareVideoFile } from "@/lib/shareVideo";
+import { canExport, exportWithCreative } from "@/lib/creativeRender";
+import CreativeOverlay from "@/components/creative/CreativeOverlay";
+import CreativeEditor, { creativeReady, emptyCreative } from "@/components/creative/CreativeEditor";
 
 // Goal: moves that are easier to see than read get shown, and each clip doubles as a social post.
 // Psychology: show, don't tell; one clear demo with three cues fits working memory. Honest
@@ -19,10 +23,36 @@ const KIND_LABEL = {
   exercise: () => tx("ui.tutorials.exercises", "Exercises"),
 };
 
+// Burns the creative into the clip and hands it to the share sheet (or saves it) for socials.
+async function exportClip(source, creative, setPct) {
+  try {
+    setPct(0);
+    const src = typeof source === "string" ? await fetchVideoFile(source) : source;
+    const out = await exportWithCreative(src, creative, { onProgress: setPct });
+    await shareVideoFile(out, { title: "Victory AI" });
+  } catch {
+    toast.error(tx("ui.creative.exportFailed", "Couldn’t make that video here. Try Safari or Chrome."));
+  } finally {
+    setPct(null);
+  }
+}
+
 function AddTutorial({ onAdded }) {
   const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
   const [title, setTitle] = useState("");
-  const [kind, setKind] = useState("technique");
+  const [kind, setKindRaw] = useState("technique");
+  const [creative, setCreative] = useState(emptyCreative("technique"));
+  const [exporting, setExporting] = useState(null);
+  const videoRef = useRef(null);
+  const setKind = (k) => { setKindRaw(k); setCreative(emptyCreative(k)); };
+  useEffect(() => {
+    if (!file) { setPreview(null); return undefined; }
+    const u = URL.createObjectURL(file);
+    setPreview(u);
+    return () => URL.revokeObjectURL(u);
+  }, [file]);
+  const ready = creativeReady(creative);
   const [topics, setTopics] = useState([]);
   const [cues, setCues] = useState(["", "", ""]);
   const [busy, setBusy] = useState(null);
@@ -39,9 +69,9 @@ function AddTutorial({ onAdded }) {
         v.src = URL.createObjectURL(file);
       });
       const { url } = await uploadMedia(axios, API, file, { kind: "video", folder: "victory_tutorials", onProgress: setBusy });
-      const r = await axios.post(`${API}/admin/tutorials`, { title, kind, topics, video_url: url, seconds: Math.min(600, seconds), cues });
+      const r = await axios.post(`${API}/admin/tutorials`, { title, kind, topics, video_url: url, seconds: Math.min(600, seconds), cues, creative: ready ? creative : null });
       onAdded(r.data);
-      setFile(null); setTitle(""); setTopics([]); setCues(["", "", ""]);
+      setFile(null); setTitle(""); setTopics([]); setCues(["", "", ""]); setCreative(emptyCreative(kind));
       toast.success(tx("ui.tutorials.added", "Video added"));
     } catch (e) {
       toast.error(e?.response?.data?.detail || tx("ui.tutorials.addFailed", "Couldn’t add that video. Try again."));
@@ -53,6 +83,12 @@ function AddTutorial({ onAdded }) {
     <section className="victory-card p-4 space-y-3" data-testid="tutorial-add">
       <p className="font-heading font-bold text-victory-text">{tx("ui.tutorials.addTitle", "Add a how-to video")}</p>
       <input type="file" accept="video/*" onChange={(e) => setFile(e.target.files?.[0] || null)} className="text-sm text-victory-muted" data-testid="tutorial-file" />
+      {preview && (
+        <div className="relative rounded-lg overflow-hidden bg-black">
+          <video ref={videoRef} src={preview} controls playsInline className="w-full max-h-[55vh] object-contain" data-testid="tutorial-preview" />
+          <CreativeOverlay videoRef={videoRef} creative={ready || creative.type === "sc" ? creative : { ...creative, moves: creative.moves.filter((m) => typeof m.t === "number") }} />
+        </div>
+      )}
       <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={tx("ui.tutorials.titlePh", "Title, e.g. The check hook")}
         className="victory-input w-full" data-testid="tutorial-title" />
       <div className="flex gap-2" role="radiogroup">
@@ -72,14 +108,33 @@ function AddTutorial({ onAdded }) {
           </button>
         ))}
       </div>
+      <p className="font-heading font-bold text-victory-text text-sm pt-1">{tx("ui.creative.title", "On-screen creative")}</p>
+      <CreativeEditor value={creative} onChange={setCreative} videoRef={videoRef} />
       {cues.map((c, i) => (
         <input key={i} value={c} maxLength={90} onChange={(e) => setCues((cs) => cs.map((x, j) => (j === i ? e.target.value : x)))}
           placeholder={tx("ui.tutorials.cuePh", "Cue {{n}}, e.g. Pivot on your lead foot", { n: i + 1 })} className="victory-input w-full" />
       ))}
+      {file && ready && canExport() && (
+        <button type="button" onClick={() => exportClip(file, creative, setExporting)} disabled={exporting !== null}
+          className="w-full min-h-[44px] rounded-full border border-victory-border text-victory-text text-sm flex items-center justify-center gap-2" data-testid="creative-export">
+          <Film className="w-4 h-4" aria-hidden="true" />
+          {exporting !== null ? tx("ui.creative.exporting", "Making your video {{pct}}%", { pct: exporting }) : tx("ui.creative.export", "Save for socials, with the creative")}
+        </button>
+      )}
       <button type="button" onClick={save} disabled={busy !== null} className="victory-btn-secondary w-full" data-testid="tutorial-save">
         {busy !== null ? tx("ui.tutorials.uploading", "Uploading {{pct}}%", { pct: busy }) : tx("ui.tutorials.save", "Add video")}
       </button>
     </section>
+  );
+}
+
+function TutorialVideo({ t }) {
+  const ref = useRef(null);
+  return (
+    <div className="relative bg-black">
+      <video ref={ref} src={t.video_url} poster={t.poster_url || undefined} controls autoPlay playsInline className="w-full max-h-[60vh] object-contain" />
+      <CreativeOverlay videoRef={ref} creative={t.creative} />
+    </div>
   );
 }
 
@@ -92,6 +147,7 @@ export default function TutorialsPage() {
   const [canEdit, setCanEdit] = useState(false);
   const [open, setOpen] = useState(null);
   const [adding, setAdding] = useState(false);
+  const [exporting, setExporting] = useState(null);
 
   useEffect(() => {
     axios.get(`${API}/tutorials`).then((r) => { setList(r.data.tutorials || []); setCanEdit(!!r.data.can_edit); })
@@ -147,9 +203,7 @@ export default function TutorialsPage() {
             const fix = (t.topics || []).find(isStruggle);
             return (
               <li key={t.tutorial_id} className="victory-card overflow-hidden" data-testid="tutorial">
-                {open === t.tutorial_id ? (
-                  <video src={t.video_url} poster={t.poster_url || undefined} controls autoPlay playsInline className="w-full bg-black max-h-[60vh]" />
-                ) : null}
+                {open === t.tutorial_id ? <TutorialVideo t={t} /> : null}
                 <button type="button" onClick={() => play(t)} className="w-full p-4 flex items-center gap-3 text-left">
                   <span className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
                     <Play className="w-5 h-5 text-victory-lime" aria-hidden="true" />
@@ -178,6 +232,13 @@ export default function TutorialsPage() {
                         <button type="button" onClick={() => copy(t)} className="flex-1 min-h-[40px] rounded-full border border-victory-border text-victory-text text-xs flex items-center justify-center gap-1">
                           <Copy className="w-4 h-4" /> {tx("ui.tutorials.copyCaption", "Copy caption")}
                         </button>
+                        {t.creative && canExport() && (
+                          <button type="button" onClick={() => exportClip(t.video_url, t.creative, setExporting)} disabled={exporting !== null}
+                            aria-label={tx("ui.creative.export", "Save for socials, with the creative")}
+                            className="w-10 min-h-[40px] rounded-full border border-victory-border text-victory-text text-xs flex items-center justify-center">
+                            {exporting !== null ? `${exporting}%` : <Film className="w-4 h-4" />}
+                          </button>
+                        )}
                         <a href={t.video_url} download className="flex-1 min-h-[40px] rounded-full border border-victory-border text-victory-text text-xs flex items-center justify-center gap-1">
                           <Download className="w-4 h-4" /> {tx("ui.tutorials.saveVideo", "Save video")}
                         </a>
