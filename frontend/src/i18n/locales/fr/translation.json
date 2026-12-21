@@ -4019,7 +4019,6 @@
       "allMarked": "Tout est marqué",
       "mark": "Marquer {{move}}",
       "reset": "Refaire",
-      "namePh": "Exercice, ex. Curl poignets",
       "sets": "Séries",
       "reps": "Rép.",
       "repsHelp": "Répétitions, ou une durée comme 30s",
@@ -4062,7 +4061,17 @@
       "exportFailed": "Impossible de créer la vidéo ici. Essaie Safari ou Chrome.",
       "title": "Visuel à l’écran",
       "exporting": "Création de ta vidéo {{pct}} %",
-      "export": "Enregistrer pour les réseaux, avec le visuel"
+      "export": "Enregistrer pour les réseaux, avec le visuel",
+      "exercisePh": "Exercice, ex. Ponts de nuque",
+      "levelsHelp": "Exercice difficile ? Montre-le en niveaux dans une vidéo : filme d’abord le plus facile, puis chaque niveau plus dur. Touche Marquer le début quand chaque niveau commence.",
+      "level": "Niveau {{n}}",
+      "levelPh": "ex. Pont contre le mur",
+      "startsAt": "Début {{time}}",
+      "markStart": "Marquer le début",
+      "remove": "Retirer",
+      "addLevel": "Ajouter un niveau plus dur",
+      "levelOf": "NIVEAU {{n}} SUR {{total}}",
+      "levels": "Niveaux"
     }
   },
   "feedback": {

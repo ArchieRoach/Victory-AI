@@ -150,6 +150,20 @@ export const MUSCLES = {
 };
 export const MUSCLE_KEYS = Object.keys(MUSCLES);
 export const MAX_MUSCLES = 6;
+export const MAX_LEVELS = 6;
+
+// Hard exercises come as a ladder (e.g. neck bridges: wall, knees, full). One clip shows every
+// level in turn; each level starts at its own time. Older creatives had one sets × reps: one level.
+export function levelsOf(c) {
+  if (c?.levels?.length) return c.levels;
+  return [{ name: "", sets: c?.sets ?? 3, reps: c?.reps ?? "10", t: 0 }];
+}
+
+export function levelIndex(levels, t) {
+  let i = 0;
+  levels.forEach((l, j) => { if (j > 0 && typeof l.t === "number" && l.t <= t) i = j; });
+  return i;
+}
 
 const e = (cx, cy, rx, ry, r = 0) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${r ? ` transform="rotate(${r} ${cx} ${cy})"` : ""}/>`;
 const pair = (f, cx, dx, ...rest) => f(cx - dx, ...rest) + f(cx + dx, ...rest);
@@ -295,6 +309,9 @@ export function drawCreative(ctx, creative, t, rect, { english = false } = {}) {
     return;
   }
   if (creative.type === "sc") {
+    const levels = levelsOf(creative);
+    const li = levelIndex(levels, t);
+    const lv = levels[li];
     const cardW = w - pad * 2;
     const mapW = cardW * 0.46;
     const mapH = mapW * 0.91;
@@ -308,23 +325,49 @@ export function drawCreative(ctx, creative, t, rect, { english = false } = {}) {
     if (img) ctx.drawImage(img, cx + pad * 0.5, cy + pad * 0.6, mapW, mapH);
     const tx0 = cx + mapW + pad;
     const textW = cardW - mapW - pad * 1.6;
+    let ty = cy + pad * 0.7;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillStyle = C.lime;
     ctx.font = `800 ${Math.max(7, w * 0.022)}px ${FONT}`;
-    ctx.fillText(mark, tx0, cy + pad * 0.7);
+    ctx.fillText(mark, tx0, ty);
+    ty += w * 0.04;
     const name = String(creative.name || "");
     const ns = fit(ctx, name, w * 0.052, 800, textW);
     ctx.fillStyle = C.text;
     ctx.font = `800 ${ns}px ${FONT}`;
-    ctx.fillText(name, tx0, cy + pad * 0.7 + w * 0.04);
-    ctx.font = `600 ${w * 0.032}px ${FONT}`;
+    ctx.fillText(name, tx0, ty);
+    ty += ns * 1.35;
+    if (levels.length > 1) {
+      const step = english ? `LEVEL ${li + 1} OF ${levels.length}` : tx("ui.creative.levelOf", "LEVEL {{n}} OF {{total}}", { n: li + 1, total: levels.length });
+      ctx.fillStyle = C.lime;
+      ctx.font = `800 ${fit(ctx, step, w * 0.03, 800, textW)}px ${FONT}`;
+      ctx.fillText(step, tx0, ty);
+      ty += w * 0.042;
+      const dot = w * 0.011;
+      levels.forEach((_, i) => {
+        ctx.beginPath();
+        ctx.arc(tx0 + dot + i * dot * 3.2, ty + dot, dot, 0, Math.PI * 2);
+        ctx.fillStyle = i <= li ? C.lime : rgba(C.text, 0.22);
+        ctx.fill();
+      });
+      ty += dot * 3.4;
+      if (lv.name) {
+        const ls = fit(ctx, lv.name, w * 0.038, 700, textW);
+        ctx.fillStyle = C.text;
+        ctx.font = `700 ${ls}px ${FONT}`;
+        ctx.fillText(lv.name, tx0, ty);
+        ty += ls * 1.4;
+      }
+    }
+    ctx.font = `600 ${w * 0.03}px ${FONT}`;
     ctx.fillStyle = C.muted;
-    (creative.muscles || []).slice(0, MAX_MUSCLES).forEach((k, i) => {
+    const room = Math.max(1, Math.floor((cy + cardH - pad * 0.5 - ty) / (w * 0.04)));
+    (creative.muscles || []).slice(0, Math.min(MAX_MUSCLES, room)).forEach((k, i) => {
       const label = english ? MUSCLE_EN[k] : MUSCLES[k]?.();
-      ctx.fillText(label || "", tx0, cy + pad * 0.7 + w * 0.04 + ns * 1.35 + i * w * 0.042);
+      ctx.fillText(label || "", tx0, ty + i * w * 0.04);
     });
-    const big = `${creative.sets}×${creative.reps}`;
+    const big = `${lv.sets}×${lv.reps}`;
     const bs = fit(ctx, big, w * 0.2, 900, w * 0.8);
     ctx.font = `900 ${bs}px ${FONT}`;
     ctx.textAlign = "center";

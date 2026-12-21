@@ -4019,7 +4019,6 @@
       "allMarked": "全部マーク済み",
       "mark": "{{move}} をマーク",
       "reset": "やり直す",
-      "namePh": "種目 例: リストカール",
       "sets": "セット",
       "reps": "回数",
       "repsHelp": "回数、または 30s のような時間",
@@ -4062,7 +4061,17 @@
       "exportFailed": "ここでは動画を作れませんでした。Safari か Chrome で試してください。",
       "title": "画面のグラフィック",
       "exporting": "動画を作成中 {{pct}}%",
-      "export": "SNS用に保存 (グラフィック付き)"
+      "export": "SNS用に保存 (グラフィック付き)",
+      "exercisePh": "種目 例: ネックブリッジ",
+      "levelsHelp": "難しい種目？ 1本の動画でレベル別に見せよう。いちばん簡単なものから撮り、だんだん難しく。各レベルの始まりで「開始をマーク」をタップ。",
+      "level": "レベル{{n}}",
+      "levelPh": "例: 壁ブリッジ",
+      "startsAt": "{{time}}から",
+      "markStart": "開始をマーク",
+      "remove": "削除",
+      "addLevel": "難しいレベルを追加",
+      "levelOf": "レベル {{n}}/{{total}}",
+      "levels": "レベル"
     }
   },
   "feedback": {

@@ -1,4 +1,4 @@
-import { activeIndex, bodySvg, comboToMoves, MOVE_KEYS, MUSCLE_KEYS, poseSvg, stripWindow } from "@/lib/creatives";
+import { activeIndex, bodySvg, comboToMoves, levelIndex, levelsOf, MOVE_KEYS, MUSCLE_KEYS, poseSvg, stripWindow } from "@/lib/creatives";
 
 test("combo notation turns into moves, the same way the coach calls it", () => {
   expect(comboToMoves("1-2-slip-2-3b")).toEqual(["jab", "cross", "slip", "cross", "bhook"]);
@@ -22,4 +22,12 @@ test("long combos show a window that follows the active move", () => {
 test("every move and muscle draws", () => {
   MOVE_KEYS.forEach((k) => ["past", "active", "next"].forEach((s) => expect(poseSvg(k, s)).toMatch(/^<svg[\s\S]*<\/svg>$/)));
   expect(bodySvg(MUSCLE_KEYS).match(/<g /g).length).toBe(MUSCLE_KEYS.length + 1);
+});
+
+test("exercise levels follow the clock, and old one-level creatives still work", () => {
+  const levels = [{ name: "Wall", t: 0 }, { name: "Knees", t: 10 }, { name: "Full" }];
+  expect(levelIndex(levels, 3)).toBe(0);
+  expect(levelIndex(levels, 12)).toBe(1);
+  expect(levelIndex(levels, 99)).toBe(1);
+  expect(levelsOf({ type: "sc", sets: 4, reps: "12" })).toEqual([{ name: "", sets: 4, reps: "12", t: 0 }]);
 });

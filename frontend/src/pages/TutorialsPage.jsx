@@ -11,6 +11,7 @@ import { uploadMedia } from "@/lib/upload";
 import { fetchVideoFile, shareVideoFile } from "@/lib/shareVideo";
 import { canExport, exportWithCreative } from "@/lib/creativeRender";
 import CreativeOverlay from "@/components/creative/CreativeOverlay";
+import { levelIndex, levelsOf } from "@/lib/creatives";
 import CreativeEditor, { creativeReady, emptyCreative } from "@/components/creative/CreativeEditor";
 
 // Goal: moves that are easier to see than read get shown, and each clip doubles as a social post.
@@ -37,12 +38,12 @@ async function exportClip(source, creative, setPct) {
   }
 }
 
-function AddTutorial({ onAdded }) {
+function AddTutorial({ onAdded, initialKind = "technique" }) {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [title, setTitle] = useState("");
-  const [kind, setKindRaw] = useState("technique");
-  const [creative, setCreative] = useState(emptyCreative("technique"));
+  const [kind, setKindRaw] = useState(initialKind);
+  const [creative, setCreative] = useState(emptyCreative(initialKind));
   const [exporting, setExporting] = useState(null);
   const videoRef = useRef(null);
   const setKind = (k) => { setKindRaw(k); setCreative(emptyCreative(k)); };
@@ -130,11 +131,29 @@ function AddTutorial({ onAdded }) {
 
 function TutorialVideo({ t }) {
   const ref = useRef(null);
+  const [now, setNow] = useState(0);
+  const levels = t.creative?.type === "sc" ? levelsOf(t.creative) : [];
+  const at = levelIndex(levels, now);
+  const jump = (l) => { const v = ref.current; if (v) { v.currentTime = l.t || 0; v.play?.().catch(() => {}); } };
   return (
-    <div className="relative bg-black">
-      <video ref={ref} src={t.video_url} poster={t.poster_url || undefined} controls autoPlay playsInline className="w-full max-h-[60vh] object-contain" />
-      <CreativeOverlay videoRef={ref} creative={t.creative} />
-    </div>
+    <>
+      <div className="relative bg-black">
+        <video ref={ref} src={t.video_url} poster={t.poster_url || undefined} controls autoPlay playsInline
+          onTimeUpdate={levels.length > 1 ? (e) => setNow(e.currentTarget.currentTime) : undefined}
+          className="w-full max-h-[60vh] object-contain" />
+        <CreativeOverlay videoRef={ref} creative={t.creative} />
+      </div>
+      {levels.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto px-4 pt-3" role="tablist" aria-label={tx("ui.creative.levels", "Levels")} data-testid="tutorial-levels">
+          {levels.map((l, i) => (
+            <button key={i} type="button" role="tab" aria-selected={i === at} onClick={() => jump(l)}
+              className={`flex-shrink-0 rounded-full px-3 min-h-[36px] text-xs font-semibold ${i === at ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+              {tx("ui.creative.level", "Level {{n}}", { n: i + 1 })}{l.name ? ` · ${l.name}` : ""}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -193,7 +212,7 @@ export default function TutorialsPage() {
             {tx("ui.tutorials.addTitle", "Add a how-to video")}
           </button>
         )}
-        {canEdit && adding && <AddTutorial onAdded={(t) => { setList((l) => [t, ...(l || [])]); setAdding(false); }} />}
+        {canEdit && adding && <AddTutorial initialKind={kind} onAdded={(t) => { setList((l) => [t, ...(l || [])]); setAdding(false); }} />}
         {list === null && <div className="skeleton-shimmer h-32 rounded-lg" />}
         {list !== null && !shown.length && (
           <p className="text-victory-muted text-sm text-center py-8" data-testid="tutorials-empty">{tx("ui.tutorials.empty", "New videos are on the way.")}</p>

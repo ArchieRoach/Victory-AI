@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { tx } from "@/i18n/tx";
-import { comboToMoves, MAX_MUSCLES, MOVES, MUSCLE_KEYS, MUSCLES } from "@/lib/creatives";
+import { comboToMoves, MAX_LEVELS, MAX_MUSCLES, MOVES, MUSCLE_KEYS, MUSCLES } from "@/lib/creatives";
 
 export const emptyCreative = (kind) => (kind === "exercise"
-  ? { type: "sc", name: "", sets: 3, reps: "10", muscles: [] }
+  ? { type: "sc", name: "", muscles: [], levels: [{ name: "", sets: 3, reps: "10", t: 0 }] }
   : { type: "combo", moves: [] });
 
 export const creativeReady = (c) => (c?.type === "combo"
   ? c.moves.length > 0 && c.moves.every((m) => typeof m.t === "number")
-  : c?.type === "sc" && c.name.trim().length > 1 && c.muscles.length > 0 && String(c.reps).trim().length > 0);
+  : c?.type === "sc" && c.name.trim().length > 1 && c.muscles.length > 0 && c.levels.length > 0
+    && c.levels.every((l) => String(l.reps).trim() && typeof l.t === "number" && (c.levels.length === 1 || l.name.trim().length > 1)));
 
 const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 
@@ -54,18 +55,51 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
   }
   const set = (patch) => onChange({ ...value, ...patch });
   const toggle = (k) => set({ muscles: value.muscles.includes(k) ? value.muscles.filter((x) => x !== k) : [...value.muscles, k].slice(0, MAX_MUSCLES) });
+  const setLevel = (i, patch) => set({ levels: value.levels.map((l, j) => (j === i ? { ...l, ...patch } : l)) });
+  const now = () => Math.round((videoRef.current?.currentTime || 0) * 10) / 10;
+  const many = value.levels.length > 1;
   return (
     <div className="space-y-2" data-testid="creative-editor">
       <input value={value.name} maxLength={40} onChange={(e) => set({ name: e.target.value })}
-        placeholder={tx("ui.creative.namePh", "Exercise, e.g. Wrist curls")} className="victory-input w-full" data-testid="creative-name" />
-      <div className="flex items-center gap-2">
-        <input type="number" min={1} max={20} value={value.sets} onChange={(e) => set({ sets: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })}
-          aria-label={tx("ui.creative.sets", "Sets")} className="victory-input w-20 text-center" data-testid="creative-sets" />
-        <span className="text-victory-muted">×</span>
-        <input value={value.reps} maxLength={10} onChange={(e) => set({ reps: e.target.value })}
-          aria-label={tx("ui.creative.reps", "Reps")} placeholder="10" className="victory-input w-28 text-center" data-testid="creative-reps" />
-        <span className="text-victory-muted text-xs">{tx("ui.creative.repsHelp", "Reps, or a time like 30s")}</span>
-      </div>
+        placeholder={tx("ui.creative.exercisePh", "Exercise, e.g. Neck bridges")} className="victory-input w-full" data-testid="creative-name" />
+      <p className="text-victory-muted text-xs">{tx("ui.creative.levelsHelp", "Hard exercise? Show it as levels in one video: film the easiest first, then each harder one. Tap Mark start as each level begins.")}</p>
+      <ol className="space-y-2">
+        {value.levels.map((l, i) => (
+          <li key={i} className="rounded-lg border border-victory-border p-2 space-y-2" data-testid="creative-level">
+            {many && (
+              <div className="flex items-center gap-2">
+                <span className="text-victory-lime text-xs font-bold w-14 flex-shrink-0">{tx("ui.creative.level", "Level {{n}}", { n: i + 1 })}</span>
+                <input value={l.name} maxLength={40} onChange={(e) => setLevel(i, { name: e.target.value })}
+                  placeholder={tx("ui.creative.levelPh", "e.g. Wall bridge")} className="victory-input flex-1 min-w-0" data-testid="creative-level-name" />
+              </div>
+            )}
+            <div className="flex items-center gap-2 flex-wrap">
+              <input type="number" min={1} max={20} value={l.sets} onChange={(e) => setLevel(i, { sets: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })}
+                aria-label={tx("ui.creative.sets", "Sets")} className="victory-input w-16 text-center" data-testid="creative-sets" />
+              <span className="text-victory-muted">×</span>
+              <input value={l.reps} maxLength={10} onChange={(e) => setLevel(i, { reps: e.target.value })}
+                aria-label={tx("ui.creative.reps", "Reps")} placeholder="10" className="victory-input w-20 text-center" data-testid="creative-reps" />
+              {i > 0 && (
+                <button type="button" onClick={() => setLevel(i, { t: now() })} data-testid="creative-level-mark"
+                  className={`min-h-[40px] px-3 rounded-full text-xs font-semibold ${typeof l.t === "number" ? "border border-victory-border text-victory-text" : "bg-victory-card-highlight text-victory-lime"}`}>
+                  {typeof l.t === "number" ? tx("ui.creative.startsAt", "Starts {{time}}", { time: fmt(l.t) }) : tx("ui.creative.markStart", "Mark start")}
+                </button>
+              )}
+              {many && (
+                <button type="button" onClick={() => set({ levels: value.levels.filter((_, j) => j !== i).map((x, j) => (j === 0 ? { ...x, t: 0 } : x)) })}
+                  className="min-h-[40px] px-2 text-victory-muted text-xs ml-auto">{tx("ui.creative.remove", "Remove")}</button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {value.levels.length < MAX_LEVELS && (
+        <button type="button" onClick={() => set({ levels: [...value.levels, { name: "", sets: 3, reps: "8" }] })}
+          className="w-full min-h-[40px] rounded-full border border-dashed border-victory-border text-victory-text text-xs" data-testid="creative-add-level">
+          {tx("ui.creative.addLevel", "Add a harder level")}
+        </button>
+      )}
+      <p className="text-victory-muted text-xs">{tx("ui.creative.repsHelp", "Reps, or a time like 30s")}</p>
       <p className="text-victory-muted text-xs">{tx("ui.creative.muscles", "What it works (up to {{n}})", { n: MAX_MUSCLES })}</p>
       <div className="flex flex-wrap gap-1.5">
         {MUSCLE_KEYS.map((k) => (
