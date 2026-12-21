@@ -4015,8 +4015,6 @@
     "creative": {
       "comboPh": "コンビ 例: 1-2-slip-2-3",
       "comboHelp": "1 ジャブ、2 ストレート、3 フック、4 リアフック、5と6 アッパー、ボディは b を付ける (3b)。動き: slip, roll, bob, pull, in, back, pivot, angle, ch (チェックフック)。",
-      "markHelp": "動画を再生して、各動きが決まった瞬間に「マーク」をタップ。",
-      "allMarked": "全部マーク済み",
       "mark": "{{move}} をマーク",
       "reset": "やり直す",
       "sets": "セット",
@@ -4071,7 +4069,11 @@
       "remove": "削除",
       "addLevel": "難しいレベルを追加",
       "levelOf": "レベル {{n}}/{{total}}",
-      "levels": "レベル"
+      "levels": "レベル",
+      "facingLeft": "動画の中で左を向いている",
+      "markHelp2": "動画を再生して、各動きが決まった瞬間に「マーク」をタップ。クリップでコンビを繰り返す？ そのままタップを続けて。回ごとにグラフィックが最初から始まります。",
+      "repsMarked": "マーク済みの回数: {{n}}",
+      "markRep": "{{move}} をマーク ({{n}}回目)"
     }
   },
   "feedback": {

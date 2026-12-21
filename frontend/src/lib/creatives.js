@@ -49,6 +49,17 @@ export function comboToMoves(notation) {
   return String(notation || "").toLowerCase().split(/[\s,\-–]+/).map((x) => TOKEN[x]).filter(Boolean).slice(0, MAX_MOVES);
 }
 
+// A clip can repeat the combo (rep = moves per rep, marked again on every rep). The strip shows one
+// rep and starts over each time, the way a coach counts a drill.
+export function comboView(creative, t) {
+  const moves = creative?.moves || [];
+  const rep = creative?.rep > 0 && creative.rep < moves.length ? creative.rep : moves.length;
+  const act = activeIndex(moves, t);
+  if (act < 0) return { moves: moves.slice(0, rep), act: -1 };
+  const start = act - (act % rep);
+  return { moves: moves.slice(start, start + rep), act: act % rep };
+}
+
 export function activeIndex(moves, t) {
   let i = -1;
   (moves || []).forEach((m, j) => { if (typeof m.t === "number" && m.t <= t) i = j; });
@@ -264,9 +275,8 @@ export function drawCreative(ctx, creative, t, rect, { english = false } = {}) {
   const pad = w * 0.035;
   const mark = "VICTORY AI";
   if (creative.type === "combo") {
-    const moves = creative.moves || [];
+    const { moves, act } = comboView(creative, t);
     if (!moves.length) return;
-    const act = activeIndex(moves, t);
     const [a, b] = stripWindow(moves.length, act);
     const n = b - a;
     const cardW = w - pad * 2;
@@ -291,7 +301,13 @@ export function drawCreative(ctx, creative, t, rect, { english = false } = {}) {
       const mx = left + (i - a) * cell + cell / 2;
       const img = image(poseSvg(m.m, state));
       const top = cy + pad * 0.3 + figW * 0.16;
-      if (img) ctx.drawImage(img, mx - figW / 2, top, figW, figH);
+      if (img && creative.flip) {
+        ctx.save();
+        ctx.translate(mx, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(img, -figW / 2, top, figW, figH);
+        ctx.restore();
+      } else if (img) ctx.drawImage(img, mx - figW / 2, top, figW, figH);
       if (i <= act) {
         const label = english ? MOVES[m.m]?.en : MOVES[m.m]?.label();
         const size = fit(ctx, label || "", figW * 0.22, 800, cell * 0.94);

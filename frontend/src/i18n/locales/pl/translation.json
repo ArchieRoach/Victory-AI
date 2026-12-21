@@ -4015,8 +4015,6 @@
     "creative": {
       "comboPh": "Kombinacja, np. 1-2-slip-2-3",
       "comboHelp": "1 prosty, 2 prosty tylny, 3 sierp, 4 sierp tylny, 5 i 6 podbródkowe, dodaj b na korpus (3b). Ruchy: slip, roll, bob, pull, in, back, pivot, angle, ch (check hook).",
-      "markHelp": "Puść wideo i stuknij Zaznacz w chwili, gdy wchodzi każdy ruch.",
-      "allMarked": "Wszystko zaznaczone",
       "mark": "Zaznacz {{move}}",
       "reset": "Od nowa",
       "sets": "Serie",
@@ -4071,7 +4069,11 @@
       "remove": "Usuń",
       "addLevel": "Dodaj trudniejszy poziom",
       "levelOf": "POZIOM {{n}} Z {{total}}",
-      "levels": "Poziomy"
+      "levels": "Poziomy",
+      "facingLeft": "W wideo patrzę w lewo",
+      "markHelp2": "Puść wideo i stuknij Zaznacz w chwili, gdy wchodzi każdy ruch. Powtarzasz kombinację w klipie? Stukaj dalej: każde powtórzenie zaczyna grafikę od nowa.",
+      "repsMarked": "Zaznaczone powtórzenia: {{n}}",
+      "markRep": "Zaznacz {{move}} (powt. {{n}})"
     }
   },
   "feedback": {

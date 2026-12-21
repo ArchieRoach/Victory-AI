@@ -4015,8 +4015,6 @@
     "creative": {
       "comboPh": "Combo, p. ej. 1-2-slip-2-3",
       "comboHelp": "1 jab, 2 directo, 3 gancho, 4 gancho trasero, 5 y 6 uppercuts, añade b para cuerpo (3b). Movimientos: slip, roll, bob, pull, in, back, pivot, angle, ch (gancho de control).",
-      "markHelp": "Reproduce el vídeo y toca Marcar justo cuando entra cada movimiento.",
-      "allMarked": "Todo marcado",
       "mark": "Marcar {{move}}",
       "reset": "Rehacer",
       "sets": "Series",
@@ -4071,7 +4069,11 @@
       "remove": "Quitar",
       "addLevel": "Añadir un nivel más duro",
       "levelOf": "NIVEL {{n}} DE {{total}}",
-      "levels": "Niveles"
+      "levels": "Niveles",
+      "facingLeft": "Miro a la izquierda en el vídeo",
+      "markHelp2": "Reproduce el vídeo y toca Marcar justo cuando entra cada movimiento. ¿Repites el combo en el clip? Sigue tocando: cada repetición reinicia el gráfico.",
+      "repsMarked": "Repeticiones marcadas: {{n}}",
+      "markRep": "Marcar {{move}} (rep. {{n}})"
     }
   },
   "feedback": {

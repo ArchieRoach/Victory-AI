@@ -88,6 +88,10 @@ def test_creatives_are_kept_only_when_they_make_sense():
     combo = {"type": "combo", "moves": [{"m": "cross", "t": 1.6}, {"m": "jab", "t": 1.2}, {"m": "slip", "t": "2"}]}
     assert tut.clean_creative(combo)["moves"] == [{"m": "jab", "t": 1.2}, {"m": "cross", "t": 1.6}, {"m": "slip", "t": 2.0}]
     assert tut.clean_creative({"type": "combo", "moves": [{"m": "jab"}]}) is None
+    reps = {"type": "combo", "rep": 2, "flip": True, "moves": [{"m": "jab", "t": 0.2}, {"m": "cross", "t": 0.4}, {"m": "jab", "t": 2.5}, {"m": "cross", "t": 2.7}]}
+    assert tut.clean_creative(reps) == {**reps, "moves": reps["moves"]}
+    assert tut.clean_creative({**reps, "moves": reps["moves"][:3] + [{"m": "hook", "t": 3}]}) is None
+    assert tut.clean_creative({**reps, "moves": [{"m": "jab", "t": i} for i in range(65)], "rep": 1}) is None
     assert tut.clean_creative({"type": "combo", "moves": [{"m": "spin", "t": 1}]}) is None
     assert tut.clean_creative({"type": "combo", "moves": []}) is None
     sc = {"type": "sc", "name": " Wrist  curls ", "sets": "3", "reps": "10", "muscles": ["forearms", "wrists", "forearms", "tail"]}

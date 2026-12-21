@@ -36,7 +36,9 @@ MOVES = {"guard", "jab", "cross", "hook", "rhook", "upper", "rupper", "bjab", "b
          "check", "slip", "roll", "bob", "pull", "in", "back", "pivot", "angle"}
 MUSCLES = {"neck", "shoulders", "chest", "biceps", "triceps", "forearms", "wrists", "abs", "obliques",
            "upper_back", "lower_back", "glutes", "quads", "hamstrings", "calves"}
-MAX_MOVES = 16
+MAX_MOVES = 16  # in one rep of the combo
+# A clip can repeat the combo; every rep is marked so the strip starts over each time.
+MAX_MARKS = 64
 MAX_MUSCLES = 6
 # Hard exercises come as a ladder of levels (easiest first) in one clip, e.g. neck bridges.
 MAX_LEVELS = 6
@@ -46,8 +48,12 @@ def clean_creative(c) -> Optional[dict]:
     if not isinstance(c, dict):
         return None
     if c.get("type") == "combo":
+        raw = c.get("moves") or []
+        rep = c.get("rep") if isinstance(c.get("rep"), int) and 0 < c.get("rep") < len(raw) else len(raw)
+        if rep > MAX_MOVES or len(raw) > MAX_MARKS:
+            return None
         moves = []
-        for m in (c.get("moves") or [])[:MAX_MOVES]:
+        for m in raw:
             if not isinstance(m, dict) or m.get("m") not in MOVES:
                 return None
             try:
@@ -57,7 +63,15 @@ def clean_creative(c) -> Optional[dict]:
             if not 0 <= t <= 600:
                 return None
             moves.append({"m": m["m"], "t": t})
-        return {"type": "combo", "moves": sorted(moves, key=lambda m: m["t"])} if moves else None
+        moves.sort(key=lambda m: m["t"])
+        if not moves or any(m["m"] != moves[i % rep]["m"] for i, m in enumerate(moves)):
+            return None
+        out = {"type": "combo", "moves": moves}
+        if rep < len(moves):
+            out["rep"] = rep
+        if c.get("flip") is True:
+            out["flip"] = True
+        return out
     if c.get("type") == "sc":
         name = _text(c.get("name"), 40)
         muscles = [m for m in dict.fromkeys(c.get("muscles") or []) if m in MUSCLES][:MAX_MUSCLES]
