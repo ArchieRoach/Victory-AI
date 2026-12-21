@@ -8821,9 +8821,20 @@ async def delete_tutorial(tutorial_id: str, user: dict = Depends(get_current_use
 
 # ── The Promoter reads the fighter's Instagram numbers (social.py) ───────────
 
-INSTAGRAM_APP_ID = os.environ.get("INSTAGRAM_APP_ID", "")
-INSTAGRAM_APP_SECRET = os.environ.get("INSTAGRAM_APP_SECRET", "")
+# Meta "Unified login": the Meta app's own ID and secret (App settings > Basic) plus the login
+# configuration ID (Use cases > Instagram > API setup with Unified login).
+META_APP_ID = os.environ.get("META_APP_ID", "")
+META_APP_SECRET = os.environ.get("META_APP_SECRET", "")
+META_LOGIN_CONFIG_ID = os.environ.get("META_LOGIN_CONFIG_ID", "")
 IG_REDIRECT = f"{BACKEND_PUBLIC_URL}/api/promoter/instagram/callback"
+
+
+def _ig_ready() -> bool:
+    return bool(META_APP_ID and META_APP_SECRET and META_LOGIN_CONFIG_ID)
+
+
+class InstagramTokenDead(Exception):
+    pass
 
 
 async def _ig_summary(user_id: str) -> Optional[dict]:
@@ -8832,65 +8843,83 @@ async def _ig_summary(user_id: str) -> Optional[dict]:
     return social.summary(snaps, datetime.now(timezone.utc))
 
 
-async def _ig_fetch(token: str) -> tuple:
+async def _graph_get(client, path: str, token: str, **params) -> dict:
+    r = await client.get(f"{social.GRAPH}{path}", params={**params, "access_token": token})
+    body = {}
+    try:
+        body = r.json()
+    except ValueError:
+        pass
+    if social.token_dead(r.status_code, body):
+        raise InstagramTokenDead()
+    r.raise_for_status()
+    return body
+
+
+async def _ig_fetch(token: str, ig_id: str) -> tuple:
     async with httpx.AsyncClient(timeout=20) as client:
-        p = await client.get(f"{social.GRAPH}/me", params={"fields": "user_id,username,followers_count,media_count", "access_token": token})
-        p.raise_for_status()
-        m = await client.get(f"{social.GRAPH}/me/media", params={"fields": "id,like_count,comments_count,timestamp", "limit": 10, "access_token": token})
-        media = m.json().get("data", []) if m.status_code == 200 else []
-    return p.json(), media
+        profile = await _graph_get(client, f"/{ig_id}", token, fields="id,username,followers_count,media_count")
+        try:
+            media = (await _graph_get(client, f"/{ig_id}/media", token, fields="id,like_count,comments_count,timestamp",
+                                      limit=10)).get("data", [])
+        except InstagramTokenDead:
+            raise
+        except Exception:
+            media = []
+    return profile, media
 
 
 async def _ig_snapshot(user_id: str, link: dict, now: datetime) -> None:
     token = prm.unseal(link.get("token") or "")
-    if not token:
+    if not token or not link.get("ig_id"):
         return
-    profile, media = await _ig_fetch(token)
+    try:
+        profile, media = await _ig_fetch(token, link["ig_id"])
+    except InstagramTokenDead:
+        # The fighter removed the app or the token's set lifetime ran out: ask them to reconnect.
+        await db.users.update_one({"user_id": user_id}, {"$set": {"social.instagram.needs_reconnect": True}})
+        return
     await db.social_snapshots.insert_one({"user_id": user_id, "platform": "instagram", **social.snapshot(profile, media, now)})
-    update = {"social.instagram.username": profile.get("username"), "social.instagram.last_snapshot_at": now.isoformat()}
-    expires = link.get("expires_at")
-    if expires and datetime.fromisoformat(expires) - now < social.REFRESH_WITHIN:
-        async with httpx.AsyncClient(timeout=20) as client:
-            r = await client.get(f"{social.GRAPH}/refresh_access_token", params={"grant_type": "ig_refresh_token", "access_token": token})
-        if r.status_code == 200:
-            update["social.instagram.token"] = prm.seal(r.json()["access_token"])
-            update["social.instagram.expires_at"] = (now + timedelta(seconds=int(r.json().get("expires_in") or 5184000))).isoformat()
-    await db.users.update_one({"user_id": user_id}, {"$set": update})
+    await db.users.update_one({"user_id": user_id}, {"$set": {
+        "social.instagram.username": profile.get("username"), "social.instagram.last_snapshot_at": now.isoformat(),
+        "social.instagram.needs_reconnect": False}})
 
 
 @api_router.get("/promoter/social")
 async def promoter_social(user: dict = Depends(get_current_user)):
     link = ((user.get("social") or {}).get("instagram")) or {}
-    return {"available": bool(INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET), "connected": bool(link.get("token")),
+    return {"available": _ig_ready(), "connected": bool(link.get("token")),
+            "needs_reconnect": bool(link.get("needs_reconnect")),
             "instagram": await _ig_summary(user["user_id"]) if link.get("token") else None}
 
 
 @api_router.get("/promoter/instagram/connect")
 async def instagram_connect(user: dict = Depends(get_current_user)):
-    if not (INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET):
+    if not _ig_ready():
         raise HTTPException(503, "Instagram connection isn't switched on yet")
-    return {"url": social.authorize_url(INSTAGRAM_APP_ID, IG_REDIRECT, social.sign_state(user["user_id"], JWT_SECRET))}
+    return {"url": social.authorize_url(META_APP_ID, META_LOGIN_CONFIG_ID, IG_REDIRECT,
+                                        social.sign_state(user["user_id"], JWT_SECRET))}
 
 
 @api_router.get("/promoter/instagram/callback")
 async def instagram_callback(state: str = "", code: str = "", error: str = ""):
     back = f"{FRONTEND_URL}/promoter"
     user_id = social.read_state(state, JWT_SECRET)
-    if error or not code or not user_id or not INSTAGRAM_APP_SECRET:
+    if error or not code or not user_id or not _ig_ready():
         return RedirectResponse(f"{back}?ig=failed", status_code=302)
     try:
         async with httpx.AsyncClient(timeout=20) as client:
-            r = await client.post(social.TOKEN_URL, data={"client_id": INSTAGRAM_APP_ID, "client_secret": INSTAGRAM_APP_SECRET,
-                                                          "grant_type": "authorization_code", "redirect_uri": IG_REDIRECT, "code": code})
+            r = await client.get(social.TOKEN_URL, params={"client_id": META_APP_ID, "client_secret": META_APP_SECRET,
+                                                           "redirect_uri": IG_REDIRECT, "code": code})
             r.raise_for_status()
-            short = r.json()["access_token"]
-            r = await client.get(f"{social.GRAPH}/access_token", params={"grant_type": "ig_exchange_token",
-                                                                       "client_secret": INSTAGRAM_APP_SECRET, "access_token": short})
-            r.raise_for_status()
-            long = r.json()
+            token = r.json()["access_token"]
+            accounts = (await _graph_get(client, "/me/assigned_instagram_accounts", token, fields="id,username")).get("data", [])
+        account = social.pick_account(accounts)
+        if not account:
+            return RedirectResponse(f"{back}?ig=no_account", status_code=302)
         now = datetime.now(timezone.utc)
-        link = {"token": prm.seal(long["access_token"]), "connected_at": now.isoformat(),
-                "expires_at": (now + timedelta(seconds=int(long.get("expires_in") or 5184000))).isoformat()}
+        link = {"token": prm.seal(token), "ig_id": str(account["id"]), "username": account.get("username"),
+                "connected_at": now.isoformat()}
         await db.users.update_one({"user_id": user_id}, {"$set": {"social.instagram": link}})
         await _ig_snapshot(user_id, link, now)
     except Exception as e:
@@ -8907,10 +8936,10 @@ async def instagram_disconnect(user: dict = Depends(get_current_user)):
 
 
 async def _refresh_social(now: datetime) -> int:
-    if not INSTAGRAM_APP_SECRET:
+    if not _ig_ready():
         return 0
     cutoff = (now - social.SNAPSHOT_EVERY).isoformat()
-    users = await db.users.find({"social.instagram.token": {"$exists": True},
+    users = await db.users.find({"social.instagram.token": {"$exists": True}, "social.instagram.needs_reconnect": {"$ne": True},
                                  "$or": [{"social.instagram.last_snapshot_at": {"$exists": False}},
                                          {"social.instagram.last_snapshot_at": {"$lt": cutoff}}]},
                                 {"_id": 0, "user_id": 1, "social": 1}).to_list(2000)

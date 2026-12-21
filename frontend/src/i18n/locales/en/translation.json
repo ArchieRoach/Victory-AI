@@ -3900,7 +3900,10 @@
       "week": "This week",
       "likes": "Likes, last {{n}} posts",
       "disconnect": "Disconnect Instagram",
-      "loading": "Your first numbers arrive within a day."
+      "loading": "Your first numbers arrive within a day.",
+      "noAccount": "No Instagram account was shared. Connect again and tick your Instagram account when Meta asks.",
+      "expired": "Instagram stopped sharing your numbers. Reconnect to keep them up to date.",
+      "reconnect": "Reconnect Instagram"
     },
     "strugglePicker": {
       "somethingElse": "Something else"

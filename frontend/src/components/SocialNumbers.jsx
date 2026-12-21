@@ -19,6 +19,7 @@ export function SocialNumbers({ promoterName }) {
     const ig = params.get("ig");
     if (!ig) return;
     if (ig === "connected") toast.success(tx("ui.socialNumbers.connected", "Instagram connected. {{name}} can see your numbers now.", { name }));
+    else if (ig === "no_account") toast.error(tx("ui.socialNumbers.noAccount", "No Instagram account was shared. Connect again and tick your Instagram account when Meta asks."));
     else toast.error(tx("ui.socialNumbers.failed", "Instagram didn’t connect. It needs a professional (creator or business) account."));
     params.delete("ig");
     setParams(params, { replace: true });
@@ -46,6 +47,12 @@ export function SocialNumbers({ promoterName }) {
         <Instagram className="w-5 h-5 text-victory-lime" aria-hidden="true" />
         <p className="font-heading font-bold text-victory-text">{tx("ui.socialNumbers.title", "Your numbers")}</p>
       </div>
+      {data.connected && data.needs_reconnect && (
+        <div className="space-y-2" data-testid="ig-reconnect">
+          <p className="text-victory-muted text-sm">{tx("ui.socialNumbers.expired", "Instagram stopped sharing your numbers. Reconnect to keep them up to date.")}</p>
+          <button type="button" onClick={connect} className="victory-btn-secondary w-full">{tx("ui.socialNumbers.reconnect", "Reconnect Instagram")}</button>
+        </div>
+      )}
       {!data.connected ? (
         <>
           <p className="text-victory-muted text-sm">{tx("ui.socialNumbers.why", "Connect Instagram and {{name}} tracks your followers and what your posts get, so the advice is about your real numbers. Read only: nothing is ever posted.", { name })}</p>

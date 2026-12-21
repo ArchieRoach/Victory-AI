@@ -3884,7 +3884,10 @@
       "week": "Ten tydzień",
       "likes": "Polubienia, ostatnie {{n}} postów",
       "disconnect": "Odłącz Instagram",
-      "loading": "Pierwsze liczby pojawią się w ciągu doby."
+      "loading": "Pierwsze liczby pojawią się w ciągu doby.",
+      "noAccount": "Nie udostępniono żadnego konta Instagram. Połącz ponownie i zaznacz swoje konto Instagram, gdy Meta zapyta.",
+      "expired": "Instagram przestał udostępniać twoje liczby. Połącz ponownie, żeby były aktualne.",
+      "reconnect": "Połącz Instagram ponownie"
     },
     "strugglePicker": {
       "somethingElse": "Coś innego"

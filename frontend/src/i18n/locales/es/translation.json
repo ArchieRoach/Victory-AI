@@ -3884,7 +3884,10 @@
       "week": "Esta semana",
       "likes": "Me gusta, últimas {{n}} publicaciones",
       "disconnect": "Desconectar Instagram",
-      "loading": "Tus primeros números llegan en un día."
+      "loading": "Tus primeros números llegan en un día.",
+      "noAccount": "No se compartió ninguna cuenta de Instagram. Conéctate de nuevo y marca tu cuenta de Instagram cuando Meta lo pida.",
+      "expired": "Instagram dejó de compartir tus números. Vuelve a conectar para mantenerlos al día.",
+      "reconnect": "Volver a conectar Instagram"
     },
     "strugglePicker": {
       "somethingElse": "Otra cosa"
