@@ -1162,7 +1162,18 @@
       "payoffReady": "Estaría listo para hacer sparring o pelear",
       "payoffEnjoy": "Volvería a disfrutar de entrenar",
       "notQuiteChange": "¿No del todo? Cambiar mis respuestas",
-      "payoffQ": "Si eso cambiara, ¿qué significaría para ti?"
+      "payoffQ": "Si eso cambiara, ¿qué significaría para ti?",
+      "whoBecomeQ": "¿En quién te quieres convertir?",
+      "pickClosest": "Elige la que más se parezca a ti.",
+      "painGas": "Me quedo sin aire y no aguanto más asaltos",
+      "painTime": "No me da la vida para entrenar con el trabajo o los estudios",
+      "painPartner": "No tengo con quién entrenar ni hacer sparring",
+      "painUnseen": "Nadie ve todo lo que trabajo",
+      "exp3to5": "3–5 años",
+      "exp5to10": "5–10 años",
+      "exp10plus": "10+ años",
+      "focusSc": "Fuerza y acondicionamiento",
+      "inTheWaySub": "Tu equipo va primero a por esto."
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",
@@ -4026,15 +4037,20 @@
         "Improve_my_defence": "cerrar mejor tu defensa",
         "Sharpen_my_attack": "afilar tu ataque",
         "Get_ready_to_spar": "prepararte para el sparring",
-        "Compete_in_fights": "prepararte para competir",
-        "Just_for_fun": "disfrutar más tu boxeo"
+        "Compete_in_fights": "construir tu récord de peleas",
+        "Just_for_fun": "disfrutar más tu boxeo",
+        "Build_my_name": "hacerte un nombre"
       },
       "held": {
         "no_feedback": "que nadie te diga qué haces mal",
         "bad_habits": "los mismos vicios que vuelven",
         "defense_weak": "una defensa que deja pasar demasiado",
         "no_power": "golpes sin la potencia que quieres",
-        "footwork": "un juego de piernas que se descuida"
+        "footwork": "un juego de piernas que se descuida",
+        "gas_out": "quedarte sin aire antes del último asalto",
+        "no_time": "encajar el entrenamiento con todo lo demás",
+        "no_partner": "no tener con quién entrenar ni hacer sparring",
+        "unseen": "que nadie vea todo lo que trabajas"
       },
       "focus": {
         "no_feedback": "técnica",
@@ -4042,7 +4058,11 @@
         "bad_habits": "hábitos",
         "defense_weak": "defensa",
         "no_power": "potencia",
-        "footwork": "juego de piernas"
+        "footwork": "juego de piernas",
+        "gas_out": "fondo",
+        "no_time": "sesiones cortas",
+        "no_partner": "sparring",
+        "unseen": "mejores asaltos"
       },
       "reflectHeld": "Entonces parece que quieres {{goal}}, y {{held}} te ha estado frenando. ¿Es así?",
       "reflect": "Entonces parece que quieres {{goal}}. ¿Es así?",
@@ -4057,14 +4077,15 @@
       "weekByWeek": "Semana a semana",
       "step3": "Los combos se vuelven más difíciles a medida que los aciertas, y tus deberes siguen tu {{focus}}.",
       "destination": {
-        "Get_fitter": "un peleador con fondo para cada asalto",
+        "Get_fitter": "en mejor forma y más fuerte, con fondo para cada asalto",
         "Get_better_overall": "un boxeador más afilado e inteligente",
         "Improve_my_defence": "el peleador al que cuesta golpear",
         "Sharpen_my_attack": "un peleador con combinaciones rápidas y limpias",
         "Get_ready_to_spar": "un peleador que llega listo al sparring",
-        "Compete_in_fights": "un peleador listo para la noche de pelea",
-        "Just_for_fun": "alguien a quien le encanta entrenar como un peleador",
-        "default": "el peleador que quieres ser"
+        "Compete_in_fights": "un peleador con un récord ganador, amateur o profesional",
+        "Just_for_fun": "alguien que boxea por diversión con su gimnasio en su tiempo libre",
+        "default": "el peleador que quieres ser",
+        "Build_my_name": "un peleador con seguidores, desde tu gimnasio hasta tus fans"
       },
       "reflectBecomeHeld": "Así que quieres convertirte en {{destination}}, y {{held}} se ha interpuesto. ¿Es así?",
       "reflectBecome": "Así que quieres convertirte en {{destination}}. ¿Es así?",
@@ -4087,6 +4108,23 @@
         "progress": "ver progreso real cada semana",
         "ready": "estar listo para hacer sparring o pelear",
         "enjoy": "volver a disfrutar de entrenar"
+      },
+      "lead": {
+        "fight_promoter": "Tu Fight Coach y tu promotor lideran esto",
+        "fight_sc": "Tu Fight Coach y tu coach de S&C lideran esto",
+        "sc": "Tu coach de S&C lidera esto",
+        "promoter": "Tu promotor lidera esto",
+        "all": "Todo tu equipo de tres",
+        "fight": "Tu Fight Coach lidera esto"
+      },
+      "team": {
+        "scGas": "Te construye el fondo para aguantar más asaltos.",
+        "scTime": "Encaja sesiones cortas e intensas en tu semana.",
+        "scFitter": "Te hace más fuerte y en mejor forma, pensado para el boxeo.",
+        "scFocus": "Tu fuerza y acondicionamiento, planeados en torno a tu boxeo.",
+        "promoterRecord": "Lleva tu récord y hace que tus peleas se vean.",
+        "promoterName": "Hace que se vea todo tu trabajo, en tu gimnasio y entre tus fans.",
+        "promoterSquad": "Comparte tus mejores asaltos con tu squad y tu gimnasio."
       }
     },
     "tips": {
@@ -4114,7 +4152,11 @@
         "no_power": "potencia",
         "footwork": "juego de piernas",
         "no_feedback": "una corrección real",
-        "bad_habits": "los malos hábitos"
+        "bad_habits": "los malos hábitos",
+        "gas_out": "tu fondo",
+        "no_time": "tu tiempo",
+        "no_partner": "compañeros de entrenamiento",
+        "unseen": "que te vean"
       },
       "goal": "Tu plan se construye alrededor de esto. Puedes cambiarlo cuando quieras.",
       "frustrationGoal": "Bien. Tus primeros asaltos van directos a esto, camino de \"{{goal}}\".",
@@ -4175,7 +4217,8 @@
       "Sharpen_my_attack": "Afilar mi ataque",
       "Get_ready_to_spar": "Prepararme para el sparring",
       "Compete_in_fights": "Competir en combates",
-      "Just_for_fun": "Solo por diversión"
+      "Just_for_fun": "Solo por diversión",
+      "Build_my_name": "Hacerme un nombre"
     },
     "walkthrough": {
       "firstLabel": "Primero",

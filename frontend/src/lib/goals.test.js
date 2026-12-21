@@ -1,8 +1,8 @@
 import { GOALS, normaliseGoal, recordInput, recordNumber } from "./goals";
 
-test("a short goal list everyone can pick from, with Get fitter first", () => {
-  expect(GOALS.length).toBeLessThanOrEqual(7);
-  expect(GOALS[0]).toBe("Get fitter");
+test("a short goal list covering each kind of boxer: record, skills, fitness, name and fun", () => {
+  expect(GOALS.length).toBeLessThanOrEqual(8);
+  for (const g of ["Compete in fights", "Get fitter", "Build my name", "Just for fun"]) expect(GOALS).toContain(g);
 });
 
 test("old goals move to the nearest new one", () => {

@@ -30,6 +30,10 @@ FROM_FRUSTRATION = {
     "footwork": ["angles", "footwork", "hit_back"],
     "bad_habits": ["guard", "flow", "jab"],
     "no_feedback": ["flow", "guard", "angles"],
+    "gas_out": ["gas", "flow", "footwork"],
+    "no_time": ["flow", "gas", "guard"],
+    "no_partner": ["counter", "hit_back", "head_movement"],
+    "unseen": ["flow", "power", "angles"],
 }
 FROM_GOAL = {
     "Improve_my_defence": ["head_movement", "guard", "counter"],
@@ -39,6 +43,7 @@ FROM_GOAL = {
     "Compete_in_fights": ["angles", "body", "gas"],
     "Get_better_overall": ["flow", "angles", "guard"],
     "Just_for_fun": ["flow", "jab", "angles"],
+    "Build_my_name": ["flow", "power", "angles"],
 }
 COMMON = ["guard", "angles", "flow", "head_movement", "power"]
 HISTORY_MAX = 20

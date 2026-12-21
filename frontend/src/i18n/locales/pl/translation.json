@@ -1162,7 +1162,18 @@
       "payoffReady": "Byłbym gotowy na sparing albo walkę",
       "payoffEnjoy": "Znowu cieszyłbym się treningiem",
       "notQuiteChange": "Nie do końca? Zmień moje odpowiedzi",
-      "payoffQ": "Gdyby to się zmieniło, co by to dla ciebie znaczyło?"
+      "payoffQ": "Gdyby to się zmieniło, co by to dla ciebie znaczyło?",
+      "whoBecomeQ": "Kim chcesz się stać?",
+      "pickClosest": "Wybierz to, co najbardziej do ciebie pasuje.",
+      "painGas": "Brakuje mi tchu i nie wytrzymuję więcej rund",
+      "painTime": "Nie umiem pogodzić treningu z pracą lub szkołą",
+      "painPartner": "Nie mam z kim trenować ani sparować",
+      "painUnseen": "Nikt nie widzi pracy, którą wkładam",
+      "exp3to5": "3–5 lat",
+      "exp5to10": "5–10 lat",
+      "exp10plus": "10+ lat",
+      "focusSc": "Przygotowanie siłowe i kondycyjne",
+      "inTheWaySub": "Twój zespół zajmie się tym najpierw."
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
@@ -4026,15 +4037,20 @@
         "Improve_my_defence": "uszczelnić obronę",
         "Sharpen_my_attack": "wyostrzyć atak",
         "Get_ready_to_spar": "przygotować się do sparingów",
-        "Compete_in_fights": "przygotować się do walk",
-        "Just_for_fun": "mieć więcej frajdy z boksu"
+        "Compete_in_fights": "budować swój rekord walk",
+        "Just_for_fun": "mieć więcej frajdy z boksu",
+        "Build_my_name": "zbudować swoje nazwisko"
       },
       "held": {
         "no_feedback": "brak kogoś, kto powie ci, co robisz źle",
         "bad_habits": "te same złe nawyki, które wracają",
         "defense_weak": "obrona, która przepuszcza za dużo",
         "no_power": "ciosy bez siły, jakiej chcesz",
-        "footwork": "praca nóg, która robi się niedbała"
+        "footwork": "praca nóg, która robi się niedbała",
+        "gas_out": "brak tchu przed ostatnią rundą",
+        "no_time": "pogodzenie treningu ze wszystkim innym",
+        "no_partner": "brak kogoś do treningu lub sparingu",
+        "unseen": "to, że nikt nie widzi twojej pracy"
       },
       "focus": {
         "no_feedback": "technika",
@@ -4042,7 +4058,11 @@
         "bad_habits": "nawyki",
         "defense_weak": "obrona",
         "no_power": "siła",
-        "footwork": "praca nóg"
+        "footwork": "praca nóg",
+        "gas_out": "kondycja",
+        "no_time": "krótkie treningi",
+        "no_partner": "sparingi",
+        "unseen": "najlepsze rundy"
       },
       "reflectHeld": "Brzmi to tak, jakbyś chciał {{goal}}, a przeszkadza ci {{held}}. Zgadza się?",
       "reflect": "Brzmi to tak, jakbyś chciał {{goal}}. Zgadza się?",
@@ -4057,14 +4077,15 @@
       "weekByWeek": "Tydzień po tygodniu",
       "step3": "Kombinacje stają się trudniejsze, gdy je trafiasz, a ćwiczenia domowe idą za tym, co wybrałeś: {{focus}}.",
       "destination": {
-        "Get_fitter": "zawodnikiem z kondycją na każdą rundę",
+        "Get_fitter": "sprawniejszym i silniejszym, z kondycją na każdą rundę",
         "Get_better_overall": "ostrzejszym, mądrzejszym bokserem",
         "Improve_my_defence": "zawodnikiem, którego trudno trafić",
         "Sharpen_my_attack": "zawodnikiem z szybkimi, czystymi kombinacjami",
         "Get_ready_to_spar": "zawodnikiem, który wchodzi na sparing gotowy",
-        "Compete_in_fights": "zawodnikiem gotowym na wieczór walki",
-        "Just_for_fun": "kimś, kto kocha trenować jak zawodnik",
-        "default": "zawodnikiem, którym chcesz być"
+        "Compete_in_fights": "zawodnikiem budującym zwycięski rekord, amatorskim lub zawodowym",
+        "Just_for_fun": "kimś, kto w wolnym czasie boksuje dla zabawy ze swoją siłownią",
+        "default": "zawodnikiem, którym chcesz być",
+        "Build_my_name": "zawodnikiem z fanami, od siłowni po internet"
       },
       "reflectBecomeHeld": "Czyli chcesz stać się {{destination}}, a {{held}} stało ci na drodze. Zgadza się?",
       "reflectBecome": "Czyli chcesz stać się {{destination}}. Zgadza się?",
@@ -4087,6 +4108,23 @@
         "progress": "prawdziwe postępy co tydzień",
         "ready": "gotowość na sparing albo walkę",
         "enjoy": "znowu radość z treningu"
+      },
+      "lead": {
+        "fight_promoter": "Prowadzą to twój Fight Coach i promotor",
+        "fight_sc": "Prowadzą to twój Fight Coach i trener S&C",
+        "sc": "Prowadzi to twój trener S&C",
+        "promoter": "Prowadzi to twój promotor",
+        "all": "Cały twój trzyosobowy zespół",
+        "fight": "Prowadzi to twój Fight Coach"
+      },
+      "team": {
+        "scGas": "Buduje twoją kondycję, żebyś wytrzymał więcej rund.",
+        "scTime": "Wplata krótkie, mocne treningi w twój tydzień.",
+        "scFitter": "Sprawia, że jesteś sprawniejszy i silniejszy, pod boks.",
+        "scFocus": "Twoje przygotowanie siłowe i kondycyjne, zaplanowane wokół boksu.",
+        "promoterRecord": "Śledzi twój rekord i sprawia, że twoje walki są widoczne.",
+        "promoterName": "Sprawia, że twoja praca jest widoczna dla siłowni i fanów.",
+        "promoterSquad": "Udostępnia twoje najlepsze rundy squadowi i siłowni."
       }
     },
     "tips": {
@@ -4114,7 +4152,11 @@
         "no_power": "siłę",
         "footwork": "pracę nóg",
         "no_feedback": "prawdziwe uwagi",
-        "bad_habits": "złe nawyki"
+        "bad_habits": "złe nawyki",
+        "gas_out": "twoja kondycja",
+        "no_time": "twój czas",
+        "no_partner": "partnerzy treningowi",
+        "unseen": "bycie zauważonym"
       },
       "goal": "Twój plan jest zbudowany wokół tego. Możesz to zmienić w każdej chwili.",
       "frustrationGoal": "Dobrze. Twoje pierwsze rundy celują prosto w to, w drodze do „{{goal}}”.",
@@ -4175,7 +4217,8 @@
       "Sharpen_my_attack": "Wyostrzyć atak",
       "Get_ready_to_spar": "Przygotować się do sparingów",
       "Compete_in_fights": "Startować w walkach",
-      "Just_for_fun": "Dla zabawy"
+      "Just_for_fun": "Dla zabawy",
+      "Build_my_name": "Zbudować swoje nazwisko"
     },
     "walkthrough": {
       "firstLabel": "Najpierw",

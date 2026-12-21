@@ -1162,7 +1162,18 @@
       "payoffReady": "スパーや試合の準備ができる",
       "payoffEnjoy": "また練習が楽しくなる",
       "notQuiteChange": "ちょっと違う？回答を変更",
-      "payoffQ": "それが変わったら、あなたにとって何を意味しますか？"
+      "payoffQ": "それが変わったら、あなたにとって何を意味しますか？",
+      "whoBecomeQ": "どんな自分になりたい？",
+      "pickClosest": "いちばん自分に近いものを選んでください。",
+      "painGas": "バテてしまい、ラウンドを重ねられない",
+      "painTime": "仕事や学校と練習を両立できない",
+      "painPartner": "一緒に練習やスパーをする相手がいない",
+      "painUnseen": "自分の努力を誰も見てくれない",
+      "exp3to5": "3〜5年",
+      "exp5to10": "5〜10年",
+      "exp10plus": "10年以上",
+      "focusSc": "筋力・コンディショニング",
+      "inTheWaySub": "まずはチームがここに取り組みます。"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",
@@ -4026,15 +4037,20 @@
         "Improve_my_defence": "ディフェンスを固めたい",
         "Sharpen_my_attack": "攻撃を磨きたい",
         "Get_ready_to_spar": "スパーの準備をしたい",
-        "Compete_in_fights": "試合に向けて準備したい",
-        "Just_for_fun": "ボクシングをもっと楽しみたい"
+        "Compete_in_fights": "戦績を積み上げる",
+        "Just_for_fun": "ボクシングをもっと楽しみたい",
+        "Build_my_name": "名前を広める"
       },
       "held": {
         "no_feedback": "何が間違っているか誰も教えてくれないこと",
         "bad_habits": "同じ悪い癖が戻ってくること",
         "defense_weak": "もらいすぎるディフェンス",
         "no_power": "思うようなパワーが出ないパンチ",
-        "footwork": "雑になるフットワーク"
+        "footwork": "雑になるフットワーク",
+        "gas_out": "最終ラウンド前にバテること",
+        "no_time": "練習とほかのすべての両立",
+        "no_partner": "練習やスパーの相手がいないこと",
+        "unseen": "努力を誰も見てくれないこと"
       },
       "focus": {
         "no_feedback": "テクニック",
@@ -4042,7 +4058,11 @@
         "bad_habits": "癖",
         "defense_weak": "ディフェンス",
         "no_power": "パワー",
-        "footwork": "フットワーク"
+        "footwork": "フットワーク",
+        "gas_out": "スタミナ",
+        "no_time": "短いセッション",
+        "no_partner": "スパー",
+        "unseen": "ベストラウンド"
       },
       "reflectHeld": "つまり「{{goal}}」と思っていて、{{held}}が邪魔をしてきた、ということですね。合っていますか？",
       "reflect": "つまり「{{goal}}」と思っている、ということですね。合っていますか？",
@@ -4057,14 +4077,15 @@
       "weekByWeek": "週ごとに",
       "step3": "当てるほどコンボは難しくなり、宿題のドリルはあなたの{{focus}}に合わせて出ます。",
       "destination": {
-        "Get_fitter": "全ラウンド戦い抜けるスタミナのあるファイター",
+        "Get_fitter": "全ラウンド戦えるスタミナのある、より強く引き締まった自分",
         "Get_better_overall": "よりシャープで賢いボクサー",
         "Improve_my_defence": "打たれにくいファイター",
         "Sharpen_my_attack": "速くてきれいなコンビネーションのファイター",
         "Get_ready_to_spar": "準備万端でスパーリングに臨むファイター",
-        "Compete_in_fights": "試合の夜に備えたファイター",
-        "Just_for_fun": "ファイターのように練習するのが大好きな人",
-        "default": "なりたい自分のファイター"
+        "Compete_in_fights": "勝ち星を重ねるファイター（アマでもプロでも）",
+        "Just_for_fun": "空いた時間にジムの仲間と楽しくボクシングする人",
+        "default": "なりたい自分のファイター",
+        "Build_my_name": "ジムからファンまで、応援されるファイター"
       },
       "reflectBecomeHeld": "つまり{{destination}}になりたくて、{{held}}が壁になってきた。合ってる？",
       "reflectBecome": "つまり{{destination}}になりたい。合ってる？",
@@ -4087,6 +4108,23 @@
         "progress": "毎週はっきり上達を感じること",
         "ready": "スパーや試合の準備を整えること",
         "enjoy": "また練習を楽しむこと"
+      },
+      "lead": {
+        "fight_promoter": "ファイトコーチとプロモーターが担当",
+        "fight_sc": "ファイトコーチとS&Cコーチが担当",
+        "sc": "S&Cコーチが担当",
+        "promoter": "プロモーターが担当",
+        "all": "3人のチーム全員",
+        "fight": "ファイトコーチが担当"
+      },
+      "team": {
+        "scGas": "スタミナをつけて、もっとラウンドをこなせるようにします。",
+        "scTime": "短くハードなセッションを1週間に組み込みます。",
+        "scFitter": "ボクシング向けに、体力と筋力を高めます。",
+        "scFocus": "ボクシングに合わせた筋力・コンディショニング。",
+        "promoterRecord": "戦績を記録し、あなたの試合を見てもらえるようにします。",
+        "promoterName": "あなたの努力を、ジムとファンに見てもらえるようにします。",
+        "promoterSquad": "ベストラウンドをスクワッドとジムに共有します。"
       }
     },
     "tips": {
@@ -4114,7 +4152,11 @@
         "no_power": "パワー",
         "footwork": "フットワーク",
         "no_feedback": "本当のフィードバック",
-        "bad_habits": "悪い癖"
+        "bad_habits": "悪い癖",
+        "gas_out": "スタミナ",
+        "no_time": "時間",
+        "no_partner": "練習相手",
+        "unseen": "見てもらうこと"
       },
       "goal": "プランはこれを中心に組まれます。いつでも変更できます。",
       "frustrationGoal": "いいですね。最初のラウンドはここを集中的に。「{{goal}}」への道です。",
@@ -4175,7 +4217,8 @@
       "Sharpen_my_attack": "攻撃を磨きたい",
       "Get_ready_to_spar": "スパーの準備をしたい",
       "Compete_in_fights": "試合に出たい",
-      "Just_for_fun": "楽しみたいだけ"
+      "Just_for_fun": "楽しみたいだけ",
+      "Build_my_name": "名前を広める"
     },
     "walkthrough": {
       "firstLabel": "まずは",

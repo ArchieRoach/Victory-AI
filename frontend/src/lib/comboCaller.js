@@ -43,7 +43,9 @@ const EXPERIENCE_START = [
   [/under_6|under 6/i, 1, 0],
   [/6_18|6.18 months|intermediate/i, 2, 1],
   [/1_3|1.3 years/i, 3, 2],
-  [/3_plus|3.5 years|5.10|10\+|professional|pro\b|advanced|3\+/i, 4, 3],
+  [/10_plus|10\+/i, 5, 4],
+  [/5_10|5.10|professional|pro\b/i, 5, 3],
+  [/3_plus|3_5|3.5 years|advanced|3\+/i, 4, 3],
 ];
 
 export function levelRange(experience) {

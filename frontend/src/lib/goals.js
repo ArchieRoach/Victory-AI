@@ -5,13 +5,17 @@ import { tx } from "@/i18n/tx";
 //   choice harder and told most fighters this app isn't for them. A short list everyone
 //   recognises gets an answer, and "Get fitter" names the most common reason people box.
 // Design: seven goals for every level. Old, longer goals map to the nearest new one.
+// Grouped by who people are (psychographics): competitors building a record, fighters improving
+// their boxing, people getting fitter and stronger, fighters building a following, and people who
+// box with their gym for fun. Each one is led by someone on the three-person team (onboardingPitch.js).
 export const GOALS = [
-  "Get fitter",
+  "Compete in fights",
   "Get better overall",
   "Improve my defence",
   "Sharpen my attack",
   "Get ready to spar",
-  "Compete in fights",
+  "Get fitter",
+  "Build my name",
   "Just for fun",
 ];
 

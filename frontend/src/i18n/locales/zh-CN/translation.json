@@ -1162,7 +1162,18 @@
       "payoffReady": "我会准备好去实战或比赛",
       "payoffEnjoy": "我会重新享受训练",
       "notQuiteChange": "不太对？修改我的回答",
-      "payoffQ": "如果这些改变了，对你意味着什么？"
+      "payoffQ": "如果这些改变了，对你意味着什么？",
+      "whoBecomeQ": "你想成为谁？",
+      "pickClosest": "选最像你的那一个。",
+      "painGas": "我体能跟不上，打不了更多回合",
+      "painTime": "我没法在工作或学习之余安排训练",
+      "painPartner": "我没有人一起训练或实战",
+      "painUnseen": "没人看到我付出的努力",
+      "exp3to5": "3–5 年",
+      "exp5to10": "5–10 年",
+      "exp10plus": "10 年以上",
+      "focusSc": "力量与体能",
+      "inTheWaySub": "你的团队会先解决这个。"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -4026,15 +4037,20 @@
         "Improve_my_defence": "加强防守",
         "Sharpen_my_attack": "磨利进攻",
         "Get_ready_to_spar": "为实战对练做准备",
-        "Compete_in_fights": "为比赛做准备",
-        "Just_for_fun": "更享受拳击"
+        "Compete_in_fights": "积累你的战绩",
+        "Just_for_fun": "更享受拳击",
+        "Build_my_name": "打响名气"
       },
       "held": {
         "no_feedback": "没人告诉你哪里做错了",
         "bad_habits": "同样的坏习惯反复出现",
         "defense_weak": "防守漏洞太多",
         "no_power": "出拳没有你想要的力量",
-        "footwork": "步法变得松散"
+        "footwork": "步法变得松散",
+        "gas_out": "最后一回合前就没了体能",
+        "no_time": "在其他事情之外挤出训练时间",
+        "no_partner": "没有人一起训练或实战",
+        "unseen": "没人看到你的付出"
       },
       "focus": {
         "no_feedback": "技术",
@@ -4042,7 +4058,11 @@
         "bad_habits": "你的习惯",
         "defense_weak": "防守",
         "no_power": "力量",
-        "footwork": "步法"
+        "footwork": "步法",
+        "gas_out": "体能",
+        "no_time": "短时训练",
+        "no_partner": "实战",
+        "unseen": "最佳回合"
       },
       "reflectHeld": "听起来你想{{goal}}，而{{held}}一直在拖你后腿。是这样吗？",
       "reflect": "听起来你想{{goal}}。是这样吗？",
@@ -4057,14 +4077,15 @@
       "weekByWeek": "一周又一周",
       "step3": "你打中后组合拳会越来越难，课后训练也会围绕你的{{focus}}。",
       "destination": {
-        "Get_fitter": "每个回合都撑得住的拳手",
+        "Get_fitter": "更健壮更有力量、每个回合都撑得住的人",
         "Get_better_overall": "更敏锐、更聪明的拳手",
         "Improve_my_defence": "很难被打中的拳手",
         "Sharpen_my_attack": "组合拳又快又干净的拳手",
         "Get_ready_to_spar": "有备而来去实战的拳手",
-        "Compete_in_fights": "为比赛之夜做好准备的拳手",
-        "Just_for_fun": "热爱像拳手一样训练的人",
-        "default": "你想成为的拳手"
+        "Compete_in_fights": "正在积累胜绩的拳手，业余或职业",
+        "Just_for_fun": "业余时间和拳馆伙伴一起享受拳击的人",
+        "default": "你想成为的拳手",
+        "Build_my_name": "有粉丝追随的拳手，从拳馆到网上"
       },
       "reflectBecomeHeld": "所以你想成为{{destination}}，而{{held}}一直在拖后腿。对吗？",
       "reflectBecome": "所以你想成为{{destination}}。对吗？",
@@ -4087,6 +4108,23 @@
         "progress": "每周都看到真正的进步",
         "ready": "准备好去实战或比赛",
         "enjoy": "重新享受训练"
+      },
+      "lead": {
+        "fight_promoter": "由你的格斗教练和推广经理负责",
+        "fight_sc": "由你的格斗教练和体能教练负责",
+        "sc": "由你的体能教练负责",
+        "promoter": "由你的推广经理负责",
+        "all": "你的三人团队一起",
+        "fight": "由你的格斗教练负责"
+      },
+      "team": {
+        "scGas": "帮你练出体能，能打更多回合。",
+        "scTime": "把短而狠的训练塞进你的一周。",
+        "scFitter": "让你更健壮更有力量，专为拳击打造。",
+        "scFocus": "你的力量与体能训练，围绕拳击来安排。",
+        "promoterRecord": "记录你的战绩，让你的比赛被看到。",
+        "promoterName": "让你的付出被看到，从拳馆到粉丝。",
+        "promoterSquad": "把你最好的回合分享给你的 squad 和拳馆。"
       }
     },
     "tips": {
@@ -4114,7 +4152,11 @@
         "no_power": "力量",
         "footwork": "步法",
         "no_feedback": "真正的反馈",
-        "bad_habits": "坏习惯"
+        "bad_habits": "坏习惯",
+        "gas_out": "你的体能",
+        "no_time": "你的时间",
+        "no_partner": "训练伙伴",
+        "unseen": "被看到"
       },
       "goal": "你的计划会围绕这一点制定。随时可以更改。",
       "frustrationGoal": "很好。你的前几个回合会直接针对这一点，朝着“{{goal}}”前进。",
@@ -4175,7 +4217,8 @@
       "Sharpen_my_attack": "磨利我的进攻",
       "Get_ready_to_spar": "为实战对练做准备",
       "Compete_in_fights": "参加比赛",
-      "Just_for_fun": "只是为了好玩"
+      "Just_for_fun": "只是为了好玩",
+      "Build_my_name": "打响名气"
     },
     "walkthrough": {
       "firstLabel": "第一步",

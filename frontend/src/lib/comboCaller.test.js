@@ -66,6 +66,9 @@ test("calls start at your experience level and an advanced fighter never drops t
   expect(levelRange("3_plus_years")).toEqual({ start: 4, floor: 3 });
   expect(levelRange("Professional boxer").floor).toBe(3);
   expect(levelRange("complete_beginner")).toEqual({ start: 0, floor: 0 });
+  expect(levelRange("3_5_years")).toEqual({ start: 4, floor: 3 });
+  expect(levelRange("5_10_years")).toEqual({ start: 5, floor: 3 });
+  expect(levelRange("10_plus_years")).toEqual({ start: 5, floor: 4 });
   expect(levelRange("6–18 months").start).toBe(2);
   expect(startingLevel("3_plus_years", null)).toBe(4);
   expect(startingLevel("3_plus_years", 0)).toBe(3);

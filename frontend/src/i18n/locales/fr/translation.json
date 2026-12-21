@@ -1162,7 +1162,18 @@
       "payoffReady": "Je serais prêt pour le sparring ou le combat",
       "payoffEnjoy": "J’aimerais de nouveau m’entraîner",
       "notQuiteChange": "Pas tout à fait ? Modifier mes réponses",
-      "payoffQ": "Si ça changeait, qu’est-ce que ça représenterait pour toi ?"
+      "payoffQ": "Si ça changeait, qu’est-ce que ça représenterait pour toi ?",
+      "whoBecomeQ": "Qui veux-tu devenir ?",
+      "pickClosest": "Choisis celle qui te ressemble le plus.",
+      "painGas": "Je suis à bout de souffle et je ne tiens pas plus de rounds",
+      "painTime": "Je n’arrive pas à caser l’entraînement avec le travail ou les cours",
+      "painPartner": "Je n’ai personne avec qui m’entraîner ou faire du sparring",
+      "painUnseen": "Personne ne voit le travail que je fournis",
+      "exp3to5": "3–5 ans",
+      "exp5to10": "5–10 ans",
+      "exp10plus": "10+ ans",
+      "focusSc": "Force & préparation physique",
+      "inTheWaySub": "Ton équipe s’attaque d’abord à ça."
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",
@@ -4026,15 +4037,20 @@
         "Improve_my_defence": "resserrer ta défense",
         "Sharpen_my_attack": "affûter ton attaque",
         "Get_ready_to_spar": "te préparer au sparring",
-        "Compete_in_fights": "te préparer à combattre",
-        "Just_for_fun": "prendre plus de plaisir à boxer"
+        "Compete_in_fights": "construire ton palmarès",
+        "Just_for_fun": "prendre plus de plaisir à boxer",
+        "Build_my_name": "te faire un nom"
       },
       "held": {
         "no_feedback": "personne pour te dire ce que tu fais de travers",
         "bad_habits": "les mêmes mauvaises habitudes qui reviennent",
         "defense_weak": "une défense qui laisse trop passer",
         "no_power": "des coups sans la puissance que tu veux",
-        "footwork": "un jeu de jambes qui se relâche"
+        "footwork": "un jeu de jambes qui se relâche",
+        "gas_out": "être à bout de souffle avant le dernier round",
+        "no_time": "caser l’entraînement avec tout le reste",
+        "no_partner": "n’avoir personne avec qui t’entraîner ou faire du sparring",
+        "unseen": "que personne ne voie le travail que tu fournis"
       },
       "focus": {
         "no_feedback": "technique",
@@ -4042,7 +4058,11 @@
         "bad_habits": "habitudes",
         "defense_weak": "défense",
         "no_power": "puissance",
-        "footwork": "jeu de jambes"
+        "footwork": "jeu de jambes",
+        "gas_out": "cardio",
+        "no_time": "séances courtes",
+        "no_partner": "travail de sparring",
+        "unseen": "meilleurs rounds"
       },
       "reflectHeld": "Si je comprends bien, tu veux {{goal}}, et {{held}} te freine. C'est bien ça ?",
       "reflect": "Si je comprends bien, tu veux {{goal}}. C'est bien ça ?",
@@ -4057,14 +4077,15 @@
       "weekByWeek": "Semaine après semaine",
       "step3": "Les combos se corsent à mesure que tu les places, et tes exercices à la maison suivent {{focus}}.",
       "destination": {
-        "Get_fitter": "un combattant qui tient chaque round",
+        "Get_fitter": "plus en forme et plus fort, avec le cardio pour tenir chaque round",
         "Get_better_overall": "un boxeur plus vif et plus malin",
         "Improve_my_defence": "le combattant qu’on a du mal à toucher",
         "Sharpen_my_attack": "un combattant aux enchaînements rapides et propres",
         "Get_ready_to_spar": "un combattant qui arrive prêt au sparring",
-        "Compete_in_fights": "un combattant prêt pour le soir du combat",
-        "Just_for_fun": "quelqu’un qui aime s’entraîner comme un combattant",
-        "default": "le combattant que tu veux être"
+        "Compete_in_fights": "un combattant qui se construit un palmarès gagnant, amateur ou pro",
+        "Just_for_fun": "quelqu’un qui boxe pour le plaisir avec sa salle, sur son temps libre",
+        "default": "le combattant que tu veux être",
+        "Build_my_name": "un combattant suivi, de ta salle jusqu’à tes fans"
       },
       "reflectBecomeHeld": "Donc tu veux devenir {{destination}}, et {{held}} t’en a empêché. C’est bien ça ?",
       "reflectBecome": "Donc tu veux devenir {{destination}}. C’est bien ça ?",
@@ -4087,6 +4108,23 @@
         "progress": "voir de vrais progrès chaque semaine",
         "ready": "être prêt pour le sparring ou le combat",
         "enjoy": "aimer de nouveau t’entraîner"
+      },
+      "lead": {
+        "fight_promoter": "Ton Fight Coach et ton promoteur s’en chargent",
+        "fight_sc": "Ton Fight Coach et ton coach S&C s’en chargent",
+        "sc": "Ton coach S&C s’en charge",
+        "promoter": "Ton promoteur s’en charge",
+        "all": "Toute ton équipe de trois",
+        "fight": "Ton Fight Coach s’en charge"
+      },
+      "team": {
+        "scGas": "Développe ton cardio pour tenir plus de rounds.",
+        "scTime": "Glisse des séances courtes et intenses dans ta semaine.",
+        "scFitter": "Te rend plus en forme et plus fort, pensé pour la boxe.",
+        "scFocus": "Ta force et ta préparation physique, planifiées autour de ta boxe.",
+        "promoterRecord": "Suit ton palmarès et fait voir tes combats.",
+        "promoterName": "Fait voir le travail que tu fournis, à ta salle et à tes fans.",
+        "promoterSquad": "Partage tes meilleurs rounds avec ta squad et ta salle."
       }
     },
     "tips": {
@@ -4114,7 +4152,11 @@
         "no_power": "ta puissance",
         "footwork": "ton jeu de jambes",
         "no_feedback": "un vrai retour",
-        "bad_habits": "les mauvaises habitudes"
+        "bad_habits": "les mauvaises habitudes",
+        "gas_out": "ton cardio",
+        "no_time": "ton temps",
+        "no_partner": "partenaires d’entraînement",
+        "unseen": "être vu"
       },
       "goal": "Ton plan est construit autour de ça. Tu peux le changer quand tu veux.",
       "frustrationGoal": "Bien. Tes premiers rounds s'attaquent directement à ça, sur la route de « {{goal}} ».",
@@ -4175,7 +4217,8 @@
       "Sharpen_my_attack": "Affûter mon attaque",
       "Get_ready_to_spar": "Me préparer au sparring",
       "Compete_in_fights": "Combattre en compétition",
-      "Just_for_fun": "Juste pour le plaisir"
+      "Just_for_fun": "Juste pour le plaisir",
+      "Build_my_name": "Me faire un nom"
     },
     "walkthrough": {
       "firstLabel": "D'abord",

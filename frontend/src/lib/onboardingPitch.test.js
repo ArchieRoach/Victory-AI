@@ -1,14 +1,14 @@
-import { labelLines, planLines, goalPhrase, destinationOf, destinationLabel } from "./onboardingPitch";
+import { GOAL_LEAD, leadLine, teamLines, labelLines, planLines, goalPhrase, destinationOf, destinationLabel } from "./onboardingPitch";
 import { verbalCue, withCue, VERBAL_CUES } from "./verbalCues";
 
 test("label reflects their own goal and what held them back, as a question", () => {
   const l = labelLines({ primary_goal: "Get fitter", biggest_frustration: "footwork" });
-  expect(l.reflect).toBe("So you want to become a fighter with the engine to go every round, and footwork that gets sloppy has been getting in the way. Does that sound about right?");
+  expect(l.reflect).toBe("So you want to become fitter and stronger, with the engine to go every round, and footwork that gets sloppy has been getting in the way. Does that sound about right?");
   expect(l.notYourFault).toMatch(/^That’s not on you/);
 });
 
 test("old or missing goals still read naturally", () => {
-  expect(goalPhrase("Win a world title")).toBe("get ready to compete");
+  expect(goalPhrase("Win a world title")).toBe("build your fight record");
   expect(goalPhrase(undefined)).toBe("get better at boxing");
 });
 
@@ -24,7 +24,7 @@ test("the plan sells the destination using only things the app really does", () 
 
 test("every goal has a destination, and the question shows it as an answer", () => {
   expect(destinationOf("Improve my defence")).toBe("the fighter who’s hard to hit");
-  expect(destinationLabel("Compete in fights")).toBe("A fighter ready for fight night");
+  expect(destinationLabel("Compete in fights")).toBe("A fighter building a winning record, amateur or pro");
   expect(destinationOf(undefined)).toBe("a sharper, smarter boxer");
 });
 
@@ -42,4 +42,15 @@ test("SPIN: the reflection carries their challenge and what it led to, and the p
   expect(p.promise).toBe("Everything here is aimed at one thing: helping you be ready to spar or fight.");
   expect(p.steps.map((s) => s.what).join(" ")).not.toMatch(/your your/);
   expect(plan({}, "Tank").promise).toBeNull();
+});
+
+test("every goal names who on the team leads it, and the team lines answer their own goal and challenge", () => {
+  const { GOALS } = require("./goals");
+  for (const g of GOALS) expect(GOAL_LEAD[g]).toBeTruthy();
+  expect(leadLine("Build my name")).toBe("Your Promoter leads this");
+  expect(leadLine("Get fitter")).toBe("Your S&C Coach leads this");
+  expect(teamLines({ biggest_frustration: "gas_out" }).sc).toMatch(/more rounds/);
+  expect(teamLines({ primary_goal: "Compete in fights" }).promoter).toMatch(/record/);
+  expect(teamLines({}, ["Strength & Conditioning"]).sc).toMatch(/strength and conditioning/);
+  expect(teamLines({}).promoter).toBe("Helps you build your name.");
 });

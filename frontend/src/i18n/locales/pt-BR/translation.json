@@ -1162,7 +1162,18 @@
       "payoffReady": "Eu estaria pronto para fazer sparring ou lutar",
       "payoffEnjoy": "Eu voltaria a curtir treinar",
       "notQuiteChange": "Não é bem isso? Mudar minhas respostas",
-      "payoffQ": "Se isso mudasse, o que significaria pra você?"
+      "payoffQ": "Se isso mudasse, o que significaria pra você?",
+      "whoBecomeQ": "Quem você quer se tornar?",
+      "pickClosest": "Escolha a que mais tem a ver com você.",
+      "painGas": "Fico sem fôlego e não aguento mais rounds",
+      "painTime": "Não consigo encaixar o treino com trabalho ou escola",
+      "painPartner": "Não tenho com quem treinar ou fazer sparring",
+      "painUnseen": "Ninguém vê o esforço que eu faço",
+      "exp3to5": "3–5 anos",
+      "exp5to10": "5–10 anos",
+      "exp10plus": "10+ anos",
+      "focusSc": "Força e condicionamento",
+      "inTheWaySub": "Seu time ataca isso primeiro."
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",
@@ -4026,15 +4037,20 @@
         "Improve_my_defence": "fechar melhor sua defesa",
         "Sharpen_my_attack": "afiar seu ataque",
         "Get_ready_to_spar": "se preparar para o sparring",
-        "Compete_in_fights": "se preparar para competir",
-        "Just_for_fun": "curtir mais seu boxe"
+        "Compete_in_fights": "construir seu cartel",
+        "Just_for_fun": "curtir mais seu boxe",
+        "Build_my_name": "construir seu nome"
       },
       "held": {
         "no_feedback": "ninguém te dizendo o que você está fazendo errado",
         "bad_habits": "os mesmos vícios voltando",
         "defense_weak": "uma defesa que deixa passar demais",
         "no_power": "socos sem a força que você quer",
-        "footwork": "um jogo de pernas que fica desleixado"
+        "footwork": "um jogo de pernas que fica desleixado",
+        "gas_out": "ficar sem fôlego antes do último round",
+        "no_time": "encaixar o treino com todo o resto",
+        "no_partner": "não ter com quem treinar ou fazer sparring",
+        "unseen": "ninguém ver o esforço que você faz"
       },
       "focus": {
         "no_feedback": "técnica",
@@ -4042,7 +4058,11 @@
         "bad_habits": "hábitos",
         "defense_weak": "defesa",
         "no_power": "força",
-        "footwork": "jogo de pernas"
+        "footwork": "jogo de pernas",
+        "gas_out": "fôlego",
+        "no_time": "treinos curtos",
+        "no_partner": "sparring",
+        "unseen": "melhores rounds"
       },
       "reflectHeld": "Então parece que você quer {{goal}}, e {{held}} tem atrapalhado. É isso mesmo?",
       "reflect": "Então parece que você quer {{goal}}. É isso mesmo?",
@@ -4057,14 +4077,15 @@
       "weekByWeek": "Semana a semana",
       "step3": "Os combos ficam mais difíceis conforme você acerta, e seus exercícios de casa seguem sua {{focus}}.",
       "destination": {
-        "Get_fitter": "um lutador com fôlego para todos os rounds",
+        "Get_fitter": "mais em forma e mais forte, com fôlego para todos os rounds",
         "Get_better_overall": "um boxeador mais afiado e inteligente",
         "Improve_my_defence": "o lutador difícil de acertar",
         "Sharpen_my_attack": "um lutador com combinações rápidas e limpas",
         "Get_ready_to_spar": "um lutador que chega pronto para o sparring",
-        "Compete_in_fights": "um lutador pronto para a noite da luta",
-        "Just_for_fun": "alguém que adora treinar como lutador",
-        "default": "o lutador que você quer ser"
+        "Compete_in_fights": "um lutador construindo um cartel vencedor, amador ou profissional",
+        "Just_for_fun": "alguém que luta boxe por diversão com a academia, no tempo livre",
+        "default": "o lutador que você quer ser",
+        "Build_my_name": "um lutador com seguidores, da academia aos fãs"
       },
       "reflectBecomeHeld": "Então você quer se tornar {{destination}}, e {{held}} tem atrapalhado. É isso mesmo?",
       "reflectBecome": "Então você quer se tornar {{destination}}. É isso mesmo?",
@@ -4087,6 +4108,23 @@
         "progress": "ver progresso real toda semana",
         "ready": "estar pronto para fazer sparring ou lutar",
         "enjoy": "voltar a curtir treinar"
+      },
+      "lead": {
+        "fight_promoter": "Seu Fight Coach e seu promoter lideram isso",
+        "fight_sc": "Seu Fight Coach e seu coach de S&C lideram isso",
+        "sc": "Seu coach de S&C lidera isso",
+        "promoter": "Seu promoter lidera isso",
+        "all": "Todo o seu time de três",
+        "fight": "Seu Fight Coach lidera isso"
+      },
+      "team": {
+        "scGas": "Constrói seu fôlego para você aguentar mais rounds.",
+        "scTime": "Encaixa treinos curtos e intensos na sua semana.",
+        "scFitter": "Deixa você mais em forma e mais forte, feito para o boxe.",
+        "scFocus": "Sua força e condicionamento, planejados em volta do seu boxe.",
+        "promoterRecord": "Acompanha seu cartel e faz suas lutas serem vistas.",
+        "promoterName": "Faz o seu esforço ser visto, pela sua academia e pelos seus fãs.",
+        "promoterSquad": "Compartilha seus melhores rounds com seu squad e sua academia."
       }
     },
     "tips": {
@@ -4114,7 +4152,11 @@
         "no_power": "força",
         "footwork": "jogo de pernas",
         "no_feedback": "feedback de verdade",
-        "bad_habits": "maus hábitos"
+        "bad_habits": "maus hábitos",
+        "gas_out": "seu fôlego",
+        "no_time": "seu tempo",
+        "no_partner": "parceiros de treino",
+        "unseen": "ser visto"
       },
       "goal": "Seu plano é montado em torno disso. Você pode mudar quando quiser.",
       "frustrationGoal": "Boa. Seus primeiros rounds vão direto nisso, a caminho de \"{{goal}}\".",
@@ -4175,7 +4217,8 @@
       "Sharpen_my_attack": "Afiar meu ataque",
       "Get_ready_to_spar": "Me preparar para o sparring",
       "Compete_in_fights": "Competir em lutas",
-      "Just_for_fun": "Só por diversão"
+      "Just_for_fun": "Só por diversão",
+      "Build_my_name": "Construir meu nome"
     },
     "walkthrough": {
       "firstLabel": "Primeiro",
