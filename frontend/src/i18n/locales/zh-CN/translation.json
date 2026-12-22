@@ -4201,6 +4201,16 @@
         "promoterRecord": "记录你的战绩，让你的比赛被看到。",
         "promoterName": "让你的付出被看到，从拳馆到粉丝。",
         "promoterSquad": "把你最好的回合分享给你的 squad 和拳馆。"
+      },
+      "short": {
+        "win": "赢得比赛",
+        "smarter": "打得更聪明",
+        "hardToHit": "让人难以击中",
+        "combos": "更快的组合拳",
+        "spar": "自信地实战",
+        "fitter": "更健壮更有体能",
+        "following": "积累粉丝",
+        "fun": "为乐趣而打拳"
       }
     },
     "tips": {

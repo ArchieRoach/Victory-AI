@@ -4201,6 +4201,16 @@
         "promoterRecord": "Śledzi twój rekord i sprawia, że twoje walki są widoczne.",
         "promoterName": "Sprawia, że twoja praca jest widoczna dla siłowni i fanów.",
         "promoterSquad": "Udostępnia twoje najlepsze rundy squadowi i siłowni."
+      },
+      "short": {
+        "win": "Wygrywać walki",
+        "smarter": "Boksować mądrzej",
+        "hardToHit": "Być trudnym do trafienia",
+        "combos": "Szybsze kombinacje",
+        "spar": "Sparować pewnie",
+        "fitter": "Lepsza forma i siła",
+        "following": "Zbudować publiczność",
+        "fun": "Boks dla frajdy"
       }
     },
     "tips": {

@@ -4201,6 +4201,16 @@
         "promoterRecord": "Lleva tu récord y hace que tus peleas se vean.",
         "promoterName": "Hace que se vea todo tu trabajo, en tu gimnasio y entre tus fans.",
         "promoterSquad": "Comparte tus mejores asaltos con tu squad y tu gimnasio."
+      },
+      "short": {
+        "win": "Ganar peleas",
+        "smarter": "Boxear con más cabeza",
+        "hardToHit": "Ser difícil de golpear",
+        "combos": "Combos más rápidos",
+        "spar": "Hacer sparring con confianza",
+        "fitter": "Más en forma y fuerte",
+        "following": "Crear seguidores",
+        "fun": "Boxear por diversión"
       }
     },
     "tips": {

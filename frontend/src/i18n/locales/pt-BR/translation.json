@@ -4201,6 +4201,16 @@
         "promoterRecord": "Acompanha seu cartel e faz suas lutas serem vistas.",
         "promoterName": "Faz o seu esforço ser visto, pela sua academia e pelos seus fãs.",
         "promoterSquad": "Compartilha seus melhores rounds com seu squad e sua academia."
+      },
+      "short": {
+        "win": "Vencer lutas",
+        "smarter": "Lutar com mais inteligência",
+        "hardToHit": "Ser difícil de acertar",
+        "combos": "Combos mais rápidos",
+        "spar": "Fazer sparring com confiança",
+        "fitter": "Mais em forma e forte",
+        "following": "Ganhar seguidores",
+        "fun": "Boxe por diversão"
       }
     },
     "tips": {

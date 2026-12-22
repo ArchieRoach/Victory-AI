@@ -4201,6 +4201,16 @@
         "promoterRecord": "Suit ton palmarès et fait voir tes combats.",
         "promoterName": "Fait voir le travail que tu fournis, à ta salle et à tes fans.",
         "promoterSquad": "Partage tes meilleurs rounds avec ta squad et ta salle."
+      },
+      "short": {
+        "win": "Gagner des combats",
+        "smarter": "Boxer plus malin",
+        "hardToHit": "Être dur à toucher",
+        "combos": "Des combos plus rapides",
+        "spar": "Sparrer en confiance",
+        "fitter": "Plus en forme et plus fort",
+        "following": "Me faire une communauté",
+        "fun": "Boxer pour le plaisir"
       }
     },
     "tips": {
