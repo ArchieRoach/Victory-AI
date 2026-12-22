@@ -1174,7 +1174,8 @@
       "exp10plus": "10年以上",
       "focusSc": "筋力・コンディショニング",
       "inTheWaySub": "まずはチームがここに取り組みます。",
-      "focusCounter": "カウンター"
+      "focusCounter": "カウンター",
+      "birthHint": "タップして生年月日を選ぶ"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",

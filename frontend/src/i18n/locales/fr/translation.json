@@ -1174,7 +1174,8 @@
       "exp10plus": "10+ ans",
       "focusSc": "Force & préparation physique",
       "inTheWaySub": "Ton équipe s’attaque d’abord à ça.",
-      "focusCounter": "Contre-attaque"
+      "focusCounter": "Contre-attaque",
+      "birthHint": "Touche pour choisir ta date de naissance"
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",

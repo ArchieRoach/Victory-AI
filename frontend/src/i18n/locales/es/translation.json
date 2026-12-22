@@ -1174,7 +1174,8 @@
       "exp10plus": "10+ años",
       "focusSc": "Fuerza y acondicionamiento",
       "inTheWaySub": "Tu equipo va primero a por esto.",
-      "focusCounter": "Contragolpe"
+      "focusCounter": "Contragolpe",
+      "birthHint": "Toca para elegir tu fecha de nacimiento"
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",

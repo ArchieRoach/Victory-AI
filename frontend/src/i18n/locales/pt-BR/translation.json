@@ -1174,7 +1174,8 @@
       "exp10plus": "10+ anos",
       "focusSc": "Força e condicionamento",
       "inTheWaySub": "Seu time ataca isso primeiro.",
-      "focusCounter": "Contra-ataque"
+      "focusCounter": "Contra-ataque",
+      "birthHint": "Toque para escolher sua data de nascimento"
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",

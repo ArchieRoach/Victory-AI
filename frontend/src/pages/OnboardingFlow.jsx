@@ -49,29 +49,41 @@ const BirthDatePhase = ({ onNext }) => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="mb-6">
-        <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{t("onboarding.birth_date.question")}</h1>
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-2xl font-heading font-extrabold text-victory-text">{t("onboarding.birth_date.question")}</h1>
         <p className="text-victory-muted text-sm">{t("onboarding.birth_date.subtitle")}</p>
       </div>
-      <input
-        type="date"
-        value={birthDate}
-        onChange={(e) => setBirthDate(e.target.value)}
-        max={new Date().toISOString().split("T")[0]}
-        className="victory-input"
-        data-testid="birth-date-input"
-      />
-      <button onClick={handleContinue} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="birth-date-continue">
-        {t("onboarding.birth_date.cta")}
-      </button>
-      <p className="text-victory-muted text-xs text-center leading-relaxed">
+      <div className="space-y-3">
+        {/* iOS draws an empty date field as a blank box and lets it run off the screen; a
+            visible hint and a field that can shrink keep it inside the margins and obvious to tap. */}
+        <label className="relative block w-full">
+          <input
+            type="date"
+            value={birthDate}
+            onChange={(e) => setBirthDate(e.target.value)}
+            max={new Date().toISOString().split("T")[0]}
+            aria-label={t("onboarding.birth_date.question")}
+            className={`victory-input block w-full min-w-0 max-w-full appearance-none text-left min-h-[56px] text-base ${birthDate ? "" : "text-transparent"}`}
+            data-testid="birth-date-input"
+          />
+          {!birthDate && (
+            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-victory-muted text-base">
+              {tx("ui.onboardingFlow.birthHint", "Tap to pick your date of birth")}
+            </span>
+          )}
+        </label>
+        <button onClick={handleContinue} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="birth-date-continue">
+          {t("onboarding.birth_date.cta")}
+        </button>
+      </div>
+      <p className="text-victory-muted text-xs text-center leading-relaxed px-4">
         {t("onboarding.birth_date.legalPrefix")}{" "}
-        <button onClick={() => navigate("/terms")} className="text-victory-lime underline touch-target">
+        <button onClick={() => navigate("/terms")} className="text-victory-lime underline py-2 -my-2">
           {t("profile.termsOfService")}
         </button>{" "}
         {t("common.and")}{" "}
-        <button onClick={() => navigate("/privacy")} className="text-victory-lime underline touch-target">
+        <button onClick={() => navigate("/privacy")} className="text-victory-lime underline py-2 -my-2">
           {t("profile.privacyPolicy")}
         </button>.
       </p>
