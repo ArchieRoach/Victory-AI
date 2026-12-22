@@ -4201,6 +4201,16 @@
         "promoterRecord": "Verfolgt deinen Kampfrekord und sorgt dafür, dass deine Kämpfe gesehen werden.",
         "promoterName": "Sorgt dafür, dass deine Arbeit gesehen wird, von deinem Gym und deinen Fans.",
         "promoterSquad": "Teilt deine besten Runden mit deiner Squad und deinem Gym."
+      },
+      "short": {
+        "win": "Kämpfe gewinnen",
+        "smarter": "Klüger boxen",
+        "hardToHit": "Schwer zu treffen sein",
+        "combos": "Schnellere Kombis",
+        "spar": "Selbstbewusst sparren",
+        "fitter": "Fitter und stärker werden",
+        "following": "Eine Fangemeinde aufbauen",
+        "fun": "Boxen zum Spaß"
       }
     },
     "tips": {

@@ -32,6 +32,27 @@ const DESTINATION = {
   "Just for fun": "someone who boxes with their gym for fun, in their spare time",
 };
 
+// Law of Prägnanz: the choice itself is a few words; the full destination comes back later, in their
+// plan and on the paywall, once they've picked it.
+const SHORT = {
+  "Compete in fights": "Win fights",
+  "Get better overall": "Box smarter",
+  "Improve my defence": "Be hard to hit",
+  "Sharpen my attack": "Throw faster combos",
+  "Get ready to spar": "Spar with confidence",
+  "Get fitter": "Get fitter and stronger",
+  "Build my name": "Build a following",
+  "Just for fun": "Box for fun",
+};
+const SHORT_KEY = {
+  "Compete in fights": "win", "Get better overall": "smarter", "Improve my defence": "hardToHit", "Sharpen my attack": "combos",
+  "Get ready to spar": "spar", "Get fitter": "fitter", "Build my name": "following", "Just for fun": "fun",
+};
+export function destinationShort(goal) {
+  const g = normaliseGoal(goal);
+  return SHORT[g] ? tx(`lib.pitch.short.${SHORT_KEY[g]}`, SHORT[g]) : destinationLabel(goal);
+}
+
 // Who on the team leads each goal, so the question already points at the three people they meet at
 // the end (the team is what gets them there).
 export const GOAL_LEAD = {

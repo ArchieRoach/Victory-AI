@@ -1,4 +1,4 @@
-import { GOAL_LEAD, leadLine, teamLines, labelLines, planLines, goalPhrase, destinationOf, destinationLabel } from "./onboardingPitch";
+import { GOAL_LEAD, leadLine, teamLines, labelLines, planLines, goalPhrase, destinationOf, destinationLabel, destinationShort } from "./onboardingPitch";
 import { verbalCue, withCue, VERBAL_CUES } from "./verbalCues";
 
 test("label reflects their own goal and what held them back, as a question", () => {
@@ -53,4 +53,10 @@ test("every goal names who on the team leads it, and the team lines answer their
   expect(teamLines({ primary_goal: "Compete in fights" }).promoter).toMatch(/record/);
   expect(teamLines({}, ["Strength & Conditioning"]).sc).toMatch(/strength and conditioning/);
   expect(teamLines({}).promoter).toBe("Helps you build your name.");
+});
+
+test("each goal has a few-word answer for the first question", () => {
+  expect(destinationShort("Compete in fights")).toBe("Win fights");
+  expect(destinationShort("Improve my defence")).toBe("Be hard to hit");
+  for (const g of Object.keys(GOAL_LEAD)) expect(destinationShort(g).split(" ").length).toBeLessThanOrEqual(4);
 });

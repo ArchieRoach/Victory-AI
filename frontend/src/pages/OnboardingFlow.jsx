@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { whyWeAsk } from "@/lib/onboardingWhy";
 import { previousStep } from "@/lib/onboardingBack";
 import { GOALS } from "@/lib/goals";
-import { labelLines, planLines, destinationOf, destinationLabel, leadLine, teamLines, PAYOFF_IDS } from "@/lib/onboardingPitch";
+import { labelLines, planLines, destinationOf, destinationShort, teamLines, PAYOFF_IDS } from "@/lib/onboardingPitch";
 import { sayCombo, comboSpeech } from "@/lib/comboCaller";
 import { unlockSpeech, primeVoice } from "@/lib/speech";
 import { appEvent, whoSentMe } from "@/lib/growthEvents";
@@ -175,14 +175,12 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
     {
       id: "primary_goal",
       get question() { return tx("ui.onboardingFlow.whoBecomeQ", "Who do you want to become?"); },
-      get subtitle() { return tx("ui.onboardingFlow.pickClosest", "Pick the one that sounds most like you."); },
-      // Each answer names who on the team leads it, so the team at the end is already theirs.
-      options: GOALS.map((g) => ({ value: g, label: destinationLabel(g), hint: leadLine(g), icon: GOAL_ICONS[g] || TrendingUp })),
+      // Law of Prägnanz: a few words per answer, one tap, on to the next win.
+      options: GOALS.map((g) => ({ value: g, label: destinationShort(g), icon: GOAL_ICONS[g] || TrendingUp })),
     },
     {
       id: "biggest_frustration",
       get question() { return tx("ui.onboardingFlow.inTheWay", "What’s been getting in the way?"); },
-      get subtitle() { return tx("ui.onboardingFlow.inTheWaySub", "Your team goes after this first."); },
       options: [
         { value: "no_feedback", label: t("onboarding.biggest_frustration.no_feedback"), icon: HelpCircle },
         { value: "bad_habits", label: t("onboarding.biggest_frustration.bad_habits"), icon: Repeat },
@@ -238,8 +236,6 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
             : t("onboarding.questionOf", { current: currentQuestion + 1, total: questions.length })}
         </p>
         <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{q.question}</h1>
-        {q.subtitle && <p className="text-victory-muted text-sm">{q.subtitle}</p>}
-        <WhyLine text={whyWeAsk(q.id, answers)} />
       </div>
 
       <div className="space-y-3 stagger-rows">
@@ -384,7 +380,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
       <div className="mb-6">
         <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{step.question}</h1>
         {step.subtitle && <p className="text-victory-muted text-sm">{step.subtitle}</p>}
-        <WhyLine text={whyWeAsk(step.id, answers)} />
+        {step.multiSelect && <WhyLine text={whyWeAsk(step.id, answers)} />}
       </div>
 
       <div className="space-y-3 stagger-rows">
