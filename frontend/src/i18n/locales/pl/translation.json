@@ -4073,7 +4073,18 @@
       "facingLeft": "W wideo patrzę w lewo",
       "markHelp2": "Puść wideo i stuknij Zaznacz w chwili, gdy wchodzi każdy ruch. Powtarzasz kombinację w klipie? Stukaj dalej: każde powtórzenie zaczyna grafikę od nowa.",
       "repsMarked": "Zaznaczone powtórzenia: {{n}}",
-      "markRep": "Zaznacz {{move}} (powt. {{n}})"
+      "markRep": "Zaznacz {{move}} (powt. {{n}})",
+      "cardStyle": "Biała karta z rysunkiem każdej pozycji",
+      "position": "Rysunek pozycji",
+      "noPosition": "Mapa ciała (bez rysunku)",
+      "pPalm": "Płaskie dłonie",
+      "pKnuckle": "Pięści",
+      "pFingertip": "Opuszki palców",
+      "pBackWrist": "Grzbiety nadgarstków",
+      "pNeckCurl": "Unoszenie głowy w leżeniu",
+      "pFrontHands": "Mostek przodem, ręce na ziemi",
+      "pFront": "Mostek przodem, bez rąk",
+      "pBack": "Mostek tyłem"
     }
   },
   "feedback": {

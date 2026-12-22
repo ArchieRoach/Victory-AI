@@ -217,6 +217,59 @@ export function bodySvg(muscles = []) {
   ].join("");
 }
 
+// ---- Position pictures for exercise levels -----------------------------------------------------
+// Hard bodyweight work changes by where the load sits (knuckles vs fingertips, hands down vs no
+// hands). A small picture of that one position says it faster than a sentence.
+const L = getPalette("light");
+export const POSITIONS = {
+  palm: () => tx("ui.creative.pPalm", "Flat hands"),
+  knuckle: () => tx("ui.creative.pKnuckle", "Knuckles"),
+  fingertip: () => tx("ui.creative.pFingertip", "Fingertips"),
+  back_wrist: () => tx("ui.creative.pBackWrist", "Back of wrists"),
+  neck_curl: () => tx("ui.creative.pNeckCurl", "Lying neck curl"),
+  front_bridge_hands: () => tx("ui.creative.pFrontHands", "Front bridge, hands down"),
+  front_bridge: () => tx("ui.creative.pFront", "Front bridge, no hands"),
+  back_bridge: () => tx("ui.creative.pBack", "Back bridge"),
+};
+export const POSITION_KEYS = Object.keys(POSITIONS);
+
+const line = (d, w = 7, color = L.text) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hot = (d, w = 9) => line(d, w, C.lime) + line(d, 2, L.text);
+const floor = `<path d="M8 108 L192 108" stroke="${L.muted}" stroke-width="3" stroke-linecap="round"/>`;
+const dot = (x, y, r = 9, fill = L.text) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const skin = `fill="${L["card-highlight"]}" stroke="${L.text}" stroke-width="4" stroke-linejoin="round"`;
+const arm = `<rect x="80" y="-6" width="40" height="44" rx="6" ${skin}/>`;
+const HAND = {
+  // Front views of one hand on the floor; the part taking the weight is yellow.
+  palm: [floor, arm, `<path d="M72 36 L128 36 L150 100 Q100 110 50 100 Z" ${skin}/>`,
+    `<path d="M56 100 Q100 108 144 100 L138 84 Q100 90 62 84 Z" fill="${C.lime}" stroke="${L.text}" stroke-width="3"/>`],
+  knuckle: [floor, arm, `<rect x="66" y="34" width="68" height="70" rx="14" ${skin}/>`,
+    line("M70 56 L130 56", 3), line("M70 74 L130 74", 3), `<path d="M72 46 Q92 40 104 62" fill="none" stroke="${L.text}" stroke-width="4" stroke-linecap="round"/>`,
+    `<rect x="68" y="90" width="64" height="16" rx="7" fill="${C.lime}" stroke="${L.text}" stroke-width="3"/>`],
+  fingertip: [floor, arm, `<path d="M74 34 L126 34 L132 64 L68 64 Z" ${skin}/>`,
+    ...[[74, 46], [88, 74], [100, 100], [112, 126], [126, 154]].map(([x0, x1]) => line(`M${x0} 60 L${x1} 102`, 11, L.text) + line(`M${x0} 60 L${x1} 102`, 5, L["card-highlight"])),
+    ...[46, 74, 100, 126, 154].map((x1) => dot(x1, 103, 7, C.lime) + `<circle cx="${x1}" cy="103" r="7" fill="none" stroke="${L.text}" stroke-width="2.5"/>`)],
+  back_wrist: [floor, arm, `<path d="M80 34 Q78 66 92 78 L120 78 Q122 62 120 34 Z" ${skin}/>`,
+    `<path d="M58 80 L142 80 Q150 104 100 106 Q50 104 58 80 Z" ${skin}/>`, line("M64 92 L136 92", 3),
+    `<ellipse cx="100" cy="80" rx="24" ry="9" fill="${C.lime}" stroke="${L.text}" stroke-width="3"/>`],
+};
+const NECK = {
+  // Side-on figures; the neck is the yellow part.
+  neck_curl: [floor, line("M150 104 L60 104", 14), line("M150 104 L170 80 L186 104", 9), hot("M60 104 L44 92", 7), dot(36, 86, 12)],
+  front_bridge_hands: [floor, line("M150 104 L150 74", 9), line("M150 74 L84 70", 14), hot("M84 70 L66 92", 7), dot(62, 98, 11),
+    line("M96 74 L92 104", 7)],
+  front_bridge: [floor, line("M160 104 L140 60", 9), line("M140 60 L88 64", 14), hot("M88 64 L70 92", 7), dot(64, 98, 11),
+    line("M118 62 L132 44 L104 40", 6)],
+  back_bridge: [floor, line("M168 104 L150 66 L120 58", 9), line("M120 58 Q90 44 70 70", 14), hot("M70 70 L56 92", 7), dot(50, 98, 11),
+    line("M86 52 L78 80 L92 104", 6)],
+};
+
+export function positionSvg(key) {
+  const parts = HAND[key] || NECK[key];
+  if (!parts) return "";
+  return [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 116" width="200" height="116">`, ...parts, `</svg>`].join("");
+}
+
 export const svgUrl = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
 // ---- One drawing for both the live overlay and the exported video --------------------------------
@@ -232,7 +285,7 @@ function image(svg) {
 }
 
 export function preload(creative) {
-  const svgs = creative?.type === "sc" ? [bodySvg(creative.muscles)]
+  const svgs = creative?.type === "sc" ? [bodySvg(creative.muscles), ...levelsOf(creative).map((l) => positionSvg(l.icon)).filter(Boolean)]
     : (creative?.moves || []).flatMap((m) => ["past", "active", "next"].map((s) => poseSvg(m.m, s)));
   return Promise.all(svgs.filter((s) => !image(s)).map((s) => new Promise((res) => {
     const img = new Image();
@@ -324,6 +377,10 @@ export function drawCreative(ctx, creative, t, rect, { english = false } = {}) {
     }
     return;
   }
+  if (creative.type === "sc" && creative.style === "card") {
+    drawCard(ctx, creative, t, rect, english);
+    return;
+  }
   if (creative.type === "sc") {
     const levels = levelsOf(creative);
     const li = levelIndex(levels, t);
@@ -395,6 +452,77 @@ export function drawCreative(ctx, creative, t, rect, { english = false } = {}) {
     ctx.fillStyle = C.lime;
     ctx.fillText(big, x + w / 2, y + h * 0.58);
   }
+}
+
+// The light "card" look: a white card with the position picture for this level, and the sets × reps
+// big in the middle of the clip. Built for ladders like neck bridges and hand-position push-ups.
+function drawCard(ctx, creative, t, { x, y, w, h }, english) {
+  const levels = levelsOf(creative);
+  const li = levelIndex(levels, t);
+  const lv = levels[li];
+  const pad = w * 0.04;
+  const cardW = w - pad * 2;
+  const cardH = cardW * 0.4;
+  const cx = x + pad;
+  const cy = y + pad * 1.4;
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.25)";
+  ctx.shadowBlur = w * 0.02;
+  roundRect(ctx, cx, cy, cardW, cardH, cardW * 0.05);
+  ctx.fillStyle = L.card;
+  ctx.fill();
+  ctx.restore();
+  const picW = cardW * 0.46;
+  const picH = picW * 0.58;
+  const img = lv.icon ? image(positionSvg(lv.icon)) : image(bodySvg(creative.muscles));
+  if (img) ctx.drawImage(img, cx + pad * 0.6, cy + (cardH - picH) / 2, picW, picH);
+  const tx0 = cx + picW + pad * 1.2;
+  const textW = cardW - picW - pad * 1.8;
+  let ty = cy + pad * 0.9;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = L.lime;
+  ctx.font = `800 ${w * 0.024}px ${FONT}`;
+  ctx.fillText("VICTORY AI", tx0, ty);
+  ty += w * 0.045;
+  const title = String(lv.name || creative.name || "");
+  const ts = fit(ctx, title, w * 0.05, 800, textW);
+  ctx.fillStyle = L.text;
+  ctx.font = `800 ${ts}px ${FONT}`;
+  ctx.fillText(title, tx0, ty);
+  ty += ts * 1.3;
+  if (levels.length > 1) {
+    const step = english ? `LEVEL ${li + 1} OF ${levels.length}` : tx("ui.creative.levelOf", "LEVEL {{n}} OF {{total}}", { n: li + 1, total: levels.length });
+    ctx.fillStyle = L.muted;
+    ctx.font = `700 ${fit(ctx, step, w * 0.028, 700, textW)}px ${FONT}`;
+    ctx.fillText(step, tx0, ty);
+    ty += w * 0.042;
+    const dot = w * 0.012;
+    levels.forEach((_, i) => {
+      ctx.beginPath();
+      ctx.arc(tx0 + dot + i * dot * 3.2, ty + dot, dot, 0, Math.PI * 2);
+      ctx.fillStyle = i <= li ? C.lime : L["card-highlight"];
+      ctx.fill();
+      if (i <= li) { ctx.lineWidth = 1; ctx.strokeStyle = L.text; ctx.stroke(); }
+    });
+    ty += dot * 3.6;
+  }
+  if (lv.name && creative.name) {
+    ctx.fillStyle = L.muted;
+    ctx.font = `600 ${fit(ctx, creative.name, w * 0.028, 600, textW)}px ${FONT}`;
+    ctx.fillText(creative.name, tx0, Math.min(ty, cy + cardH - pad - w * 0.03));
+  }
+  const big = `${lv.sets} × ${lv.reps}`;
+  const bs = fit(ctx, big, w * 0.15, 900, w * 0.8);
+  ctx.font = `900 ${bs}px ${FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = bs * 0.12;
+  ctx.strokeStyle = "rgba(0,0,0,0.55)";
+  ctx.strokeText(big, x + w / 2, y + h * 0.62);
+  ctx.fillStyle = L.card;
+  ctx.fillText(big, x + w / 2, y + h * 0.62);
 }
 
 const MUSCLE_EN = {

@@ -4073,7 +4073,18 @@
       "facingLeft": "動画の中で左を向いている",
       "markHelp2": "動画を再生して、各動きが決まった瞬間に「マーク」をタップ。クリップでコンビを繰り返す？ そのままタップを続けて。回ごとにグラフィックが最初から始まります。",
       "repsMarked": "マーク済みの回数: {{n}}",
-      "markRep": "{{move}} をマーク ({{n}}回目)"
+      "markRep": "{{move}} をマーク ({{n}}回目)",
+      "cardStyle": "各ポジションの絵が入った白いカード",
+      "position": "ポジションの絵",
+      "noPosition": "体のマップ（絵なし）",
+      "pPalm": "手のひら",
+      "pKnuckle": "拳",
+      "pFingertip": "指先",
+      "pBackWrist": "手の甲",
+      "pNeckCurl": "寝たままのネックカール",
+      "pFrontHands": "前ブリッジ（手をつく）",
+      "pFront": "前ブリッジ（手なし）",
+      "pBack": "後ろブリッジ"
     }
   },
   "feedback": {

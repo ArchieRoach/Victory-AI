@@ -40,6 +40,7 @@ MAX_MOVES = 16  # in one rep of the combo
 # A clip can repeat the combo; every rep is marked so the strip starts over each time.
 MAX_MARKS = 64
 MAX_MUSCLES = 6
+POSITIONS = {"palm", "knuckle", "fingertip", "back_wrist", "neck_curl", "front_bridge_hands", "front_bridge", "back_bridge"}
 # Hard exercises come as a ladder of levels (easiest first) in one clip, e.g. neck bridges.
 MAX_LEVELS = 6
 
@@ -89,10 +90,16 @@ def clean_creative(c) -> Optional[dict]:
             lv_name, reps = _text(lv.get("name"), 40), _text(lv.get("reps"), 10)
             if not reps or not 1 <= sets <= 20 or not 0 <= t <= 600 or (len(raw) > 1 and len(lv_name) < 2):
                 return None
-            levels.append({"name": lv_name, "sets": sets, "reps": reps, "t": t})
+            level = {"name": lv_name, "sets": sets, "reps": reps, "t": t}
+            if lv.get("icon") in POSITIONS:
+                level["icon"] = lv["icon"]
+            levels.append(level)
         if any(b["t"] <= a["t"] for a, b in zip(levels, levels[1:])):
             return None
-        return {"type": "sc", "name": name, "muscles": muscles, "levels": levels}
+        out = {"type": "sc", "name": name, "muscles": muscles, "levels": levels}
+        if c.get("style") == "card":
+            out["style"] = "card"
+        return out
     return None
 
 

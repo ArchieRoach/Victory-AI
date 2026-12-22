@@ -1,4 +1,4 @@
-import { activeIndex, bodySvg, comboToMoves, comboView, levelIndex, levelsOf, MOVE_KEYS, MUSCLE_KEYS, poseSvg, stripWindow } from "@/lib/creatives";
+import { activeIndex, bodySvg, comboToMoves, comboView, POSITION_KEYS, positionSvg, levelIndex, levelsOf, MOVE_KEYS, MUSCLE_KEYS, poseSvg, stripWindow } from "@/lib/creatives";
 
 test("combo notation turns into moves, the same way the coach calls it", () => {
   expect(comboToMoves("1-2-slip-2-3b")).toEqual(["jab", "cross", "slip", "cross", "bhook"]);
@@ -37,4 +37,9 @@ test("a repeated combo starts the strip over each rep", () => {
   expect(comboView({ moves, rep: 3 }, 1.5)).toEqual({ moves: moves.slice(0, 3), act: 1 });
   expect(comboView({ moves, rep: 3 }, 3.2)).toEqual({ moves: moves.slice(3, 6), act: 0 });
   expect(comboView({ moves }, 4).act).toBe(4);
+});
+
+test("every position picture draws", () => {
+  POSITION_KEYS.forEach((k) => expect(positionSvg(k)).toMatch(/^<svg[\s\S]*<\/svg>$/));
+  expect(positionSvg("nope")).toBe("");
 });
