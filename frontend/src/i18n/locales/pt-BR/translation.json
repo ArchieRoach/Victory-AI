@@ -1175,7 +1175,8 @@
       "focusSc": "Força e condicionamento",
       "inTheWaySub": "Seu time ataca isso primeiro.",
       "focusCounter": "Contra-ataque",
-      "birthHint": "Toque para escolher sua data de nascimento"
+      "birthHint": "Toque para escolher sua data de nascimento",
+      "ownName": "O seu"
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",

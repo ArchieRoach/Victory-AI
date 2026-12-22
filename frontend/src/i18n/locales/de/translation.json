@@ -1175,7 +1175,8 @@
       "focusSc": "Kraft & Kondition",
       "inTheWaySub": "Dein Team geht das als Erstes an.",
       "focusCounter": "Konterschläge",
-      "birthHint": "Tippe, um dein Geburtsdatum zu wählen"
+      "birthHint": "Tippe, um dein Geburtsdatum zu wählen",
+      "ownName": "Eigener"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",

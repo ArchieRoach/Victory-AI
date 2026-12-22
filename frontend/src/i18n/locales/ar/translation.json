@@ -1175,7 +1175,8 @@
       "focusSc": "القوة واللياقة",
       "inTheWaySub": "فريقك يبدأ بهذا أولًا.",
       "focusCounter": "اللكمات المضادة",
-      "birthHint": "اضغط لاختيار تاريخ ميلادك"
+      "birthHint": "اضغط لاختيار تاريخ ميلادك",
+      "ownName": "اسمك أنت"
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",
