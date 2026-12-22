@@ -2430,7 +2430,8 @@
       "exp10plus": "10+ years",
       "focusSc": "Strength & conditioning",
       "inTheWaySub": "Your team goes after this first.",
-      "focusCounter": "Counter punching"
+      "focusCounter": "Counter punching",
+      "birthHint": "Tap to pick your date of birth"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",

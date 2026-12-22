@@ -101,6 +101,12 @@ export default function PaywallPage() {
   const [selectedPlan, setSelectedPlan] = useState("annual");
   const [loading, setLoading] = useState(false);
   const [restoring, setRestoring] = useState(false);
+  // Someone who already has Pro (a live plan, or an owner account) never sees the sales page: the
+  // end of onboarding and old links both land here, so check fresh and send them on.
+  useEffect(() => {
+    if (user?.has_subscription) { navigate("/home", { replace: true }); return; }
+    refreshUser?.();
+  }, [user?.has_subscription]); // eslint-disable-line react-hooks/exhaustive-deps
   // Personalisation: an offer built on what they've already done reads as advice, not a pitch,
   // and reminds them what they'd keep growing. Only real numbers; hidden for brand-new users.
   const [mine, setMine] = useState(null);

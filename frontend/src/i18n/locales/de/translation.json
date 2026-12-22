@@ -1174,7 +1174,8 @@
       "exp10plus": "10+ Jahre",
       "focusSc": "Kraft & Kondition",
       "inTheWaySub": "Dein Team geht das als Erstes an.",
-      "focusCounter": "Konterschläge"
+      "focusCounter": "Konterschläge",
+      "birthHint": "Tippe, um dein Geburtsdatum zu wählen"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",

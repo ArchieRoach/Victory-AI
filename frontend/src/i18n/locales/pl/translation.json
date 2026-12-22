@@ -1174,7 +1174,8 @@
       "exp10plus": "10+ lat",
       "focusSc": "Przygotowanie siłowe i kondycyjne",
       "inTheWaySub": "Twój zespół zajmie się tym najpierw.",
-      "focusCounter": "Kontrowanie"
+      "focusCounter": "Kontrowanie",
+      "birthHint": "Stuknij, aby wybrać datę urodzenia"
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",

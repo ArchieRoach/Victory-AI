@@ -649,3 +649,7 @@ p, blockquote, figcaption { hanging-punctuation: first allow-end; }
   .tilt { transform: none; transition: none; }
   .text-shimmer { animation: none; color: rgb(var(--victory-muted)); background: none; }
 }
+
+/* iOS gives date fields a fixed minimum width and centres the value; let them fit their box. */
+input[type="date"].victory-input { -webkit-appearance: none; min-width: 0; }
+input[type="date"].victory-input::-webkit-date-and-time-value { text-align: left; }

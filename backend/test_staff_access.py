@@ -49,6 +49,20 @@ def test_removed_owner_loses_staff_pro():
     assert run(server.get_current_user_with_subscription_for(me("u_owner")))["has_subscription"] is True
 
 
+def test_owner_signed_in_with_apple_relay_still_has_pro():
+    relay = {"user_id": "u_apple", "name": "Owner", "email": "abc@privaterelay.appleid.com", "onboarding_completed": True}
+    run(server.db.users.insert_one(dict(relay)))
+    real = server._clerk_verified_emails
+
+    async def verified(_cid):
+        return {"owner@example.com"}
+    server._clerk_verified_emails = verified
+    try:
+        assert run(server.get_current_user_with_subscription_for(me("u_apple")))["has_subscription"] is True
+    finally:
+        server._clerk_verified_emails = real
+
+
 def test_plan_check_explains_the_paywall():
     async def admin_only(user):
         return user["user_id"] == "u_owner"

@@ -9355,6 +9355,10 @@ async def grant_review_access(user: dict) -> bool:
     # The owner's accounts (ADMIN_EMAIL) always have Pro: testing the app can't depend on a sandbox
     # purchase, which Apple ends within the hour on TestFlight.
     staff = not demo and bool(email) and email in ADMIN_LOGINS
+    # Sign in with Apple can save a relay address (or none), so also check the account's verified
+    # emails, as is_admin does. Only for those accounts, to keep everyone else's sign-in fast.
+    if not demo and not staff and ADMIN_LOGINS and (not email or email.endswith("@privaterelay.appleid.com")):
+        staff = bool(await _clerk_verified_emails(clerk_id_of(user)) & ADMIN_LOGINS)
     if not demo and not staff and (not email or email not in APP_REVIEW_EMAILS):
         if user.get("staff_pro"):
             await db.subscriptions.update_many({"user_id": user["user_id"], "source": "staff"},

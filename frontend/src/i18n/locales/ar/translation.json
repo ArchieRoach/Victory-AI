@@ -1174,7 +1174,8 @@
       "exp10plus": "10+ سنوات",
       "focusSc": "القوة واللياقة",
       "inTheWaySub": "فريقك يبدأ بهذا أولًا.",
-      "focusCounter": "اللكمات المضادة"
+      "focusCounter": "اللكمات المضادة",
+      "birthHint": "اضغط لاختيار تاريخ ميلادك"
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",
