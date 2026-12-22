@@ -4089,7 +4089,18 @@
       "facingLeft": "I face left in the video",
       "markHelp2": "Play the video and tap Mark the moment each move lands. Repeat the combo in the clip? Keep tapping: each rep starts the graphic over.",
       "repsMarked": "Reps marked: {{n}}",
-      "markRep": "Mark {{move}} (rep {{n}})"
+      "markRep": "Mark {{move}} (rep {{n}})",
+      "cardStyle": "White card with a picture of each position",
+      "position": "Position picture",
+      "noPosition": "Body map (no position picture)",
+      "pPalm": "Flat hands",
+      "pKnuckle": "Knuckles",
+      "pFingertip": "Fingertips",
+      "pBackWrist": "Back of wrists",
+      "pNeckCurl": "Lying neck curl",
+      "pFrontHands": "Front bridge, hands down",
+      "pFront": "Front bridge, no hands",
+      "pBack": "Back bridge"
     }
   },
   "lib": {

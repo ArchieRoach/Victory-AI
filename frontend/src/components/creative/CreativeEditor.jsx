@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { tx } from "@/i18n/tx";
-import { comboToMoves, MAX_LEVELS, MAX_MUSCLES, MOVES, MUSCLE_KEYS, MUSCLES } from "@/lib/creatives";
+import { comboToMoves, MAX_LEVELS, MAX_MUSCLES, MOVES, MUSCLE_KEYS, MUSCLES, POSITION_KEYS, POSITIONS } from "@/lib/creatives";
 
 export const emptyCreative = (kind) => (kind === "exercise"
   ? { type: "sc", name: "", muscles: [], levels: [{ name: "", sets: 3, reps: "10", t: 0 }] }
@@ -83,6 +83,10 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
     <div className="space-y-2" data-testid="creative-editor">
       <input value={value.name} maxLength={40} onChange={(e) => set({ name: e.target.value })}
         placeholder={tx("ui.creative.exercisePh", "Exercise, e.g. Neck bridges")} className="victory-input w-full" data-testid="creative-name" />
+      <button type="button" onClick={() => set({ style: value.style === "card" ? undefined : "card" })} aria-pressed={value.style === "card"} data-testid="creative-card-style"
+        className={`rounded-full px-3 min-h-[36px] text-xs font-semibold ${value.style === "card" ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+        {tx("ui.creative.cardStyle", "White card with a picture of each position")}
+      </button>
       <p className="text-victory-muted text-xs">{tx("ui.creative.levelsHelp", "Hard exercise? Show it as levels in one video: film the easiest first, then each harder one. Tap Mark start as each level begins.")}</p>
       <ol className="space-y-2">
         {value.levels.map((l, i) => (
@@ -93,6 +97,13 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
                 <input value={l.name} maxLength={40} onChange={(e) => setLevel(i, { name: e.target.value })}
                   placeholder={tx("ui.creative.levelPh", "e.g. Wall bridge")} className="victory-input flex-1 min-w-0" data-testid="creative-level-name" />
               </div>
+            )}
+            {value.style === "card" && (
+              <select value={l.icon || ""} onChange={(e) => setLevel(i, { icon: e.target.value || undefined })} data-testid="creative-level-icon"
+                aria-label={tx("ui.creative.position", "Position picture")} className="victory-input w-full">
+                <option value="">{tx("ui.creative.noPosition", "Body map (no position picture)")}</option>
+                {POSITION_KEYS.map((k) => <option key={k} value={k}>{POSITIONS[k]()}</option>)}
+              </select>
             )}
             <div className="flex items-center gap-2 flex-wrap">
               <input type="number" min={1} max={20} value={l.sets} onChange={(e) => setLevel(i, { sets: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })}

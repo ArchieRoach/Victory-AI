@@ -105,6 +105,9 @@ def test_creatives_are_kept_only_when_they_make_sense():
     assert tut.clean_creative({**ladder, "levels": ladder["levels"][:2] + [{**ladder["levels"][2], "t": 10}]}) is None
     assert tut.clean_creative({**ladder, "levels": [{**ladder["levels"][0], "name": ""}] + ladder["levels"][1:]}) is None
     assert tut.clean_creative({**ladder, "levels": [ladder["levels"][1]] * 7}) is None
+    card = tut.clean_creative({**ladder, "style": "card", "levels": [{**ladder["levels"][0], "icon": "neck_curl"}, {**ladder["levels"][1], "icon": "rocket"}]})
+    assert card["style"] == "card" and card["levels"][0]["icon"] == "neck_curl" and "icon" not in card["levels"][1]
+    assert "style" not in tut.clean_creative({**ladder, "style": "neon"})
     assert tut.clean_creative({**sc, "sets": 0}) is None and tut.clean_creative({**sc, "muscles": []}) is None
     assert tut.clean_creative("nope") is None and tut.clean_creative(None) is None
 

@@ -4073,7 +4073,18 @@
       "facingLeft": "Ich schaue im Video nach links",
       "markHelp2": "Spiel das Video ab und tippe auf Markieren, sobald jede Bewegung sitzt. Wiederholst du die Kombi im Clip? Tipp einfach weiter: Jede Wiederholung startet die Grafik neu.",
       "repsMarked": "Markierte Wiederholungen: {{n}}",
-      "markRep": "{{move}} markieren (Wdh. {{n}})"
+      "markRep": "{{move}} markieren (Wdh. {{n}})",
+      "cardStyle": "Weiße Karte mit Bild jeder Position",
+      "position": "Positionsbild",
+      "noPosition": "Körperkarte (kein Positionsbild)",
+      "pPalm": "Flache Hände",
+      "pKnuckle": "Knöchel",
+      "pFingertip": "Fingerspitzen",
+      "pBackWrist": "Handrücken",
+      "pNeckCurl": "Nackencurl im Liegen",
+      "pFrontHands": "Vorderbrücke, Hände am Boden",
+      "pFront": "Vorderbrücke, ohne Hände",
+      "pBack": "Rückenbrücke"
     }
   },
   "feedback": {

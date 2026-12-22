@@ -4073,7 +4073,18 @@
       "facingLeft": "Miro a la izquierda en el vídeo",
       "markHelp2": "Reproduce el vídeo y toca Marcar justo cuando entra cada movimiento. ¿Repites el combo en el clip? Sigue tocando: cada repetición reinicia el gráfico.",
       "repsMarked": "Repeticiones marcadas: {{n}}",
-      "markRep": "Marcar {{move}} (rep. {{n}})"
+      "markRep": "Marcar {{move}} (rep. {{n}})",
+      "cardStyle": "Tarjeta blanca con dibujo de cada posición",
+      "position": "Dibujo de la posición",
+      "noPosition": "Mapa del cuerpo (sin dibujo)",
+      "pPalm": "Manos planas",
+      "pKnuckle": "Nudillos",
+      "pFingertip": "Yemas de los dedos",
+      "pBackWrist": "Dorso de las muñecas",
+      "pNeckCurl": "Curl de cuello tumbado",
+      "pFrontHands": "Puente frontal, manos en el suelo",
+      "pFront": "Puente frontal, sin manos",
+      "pBack": "Puente atrás"
     }
   },
   "feedback": {

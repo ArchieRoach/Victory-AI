@@ -4073,7 +4073,18 @@
       "facingLeft": "我在视频里面朝左",
       "markHelp2": "播放视频，在每个动作打出的瞬间点“标记”。视频里重复这个组合？继续点：每一遍图形都会重新开始。",
       "repsMarked": "已标记遍数：{{n}}",
-      "markRep": "标记 {{move}}（第 {{n}} 遍）"
+      "markRep": "标记 {{move}}（第 {{n}} 遍）",
+      "cardStyle": "带每个姿势图示的白色卡片",
+      "position": "姿势图示",
+      "noPosition": "身体图（无姿势图）",
+      "pPalm": "手掌",
+      "pKnuckle": "拳峰",
+      "pFingertip": "指尖",
+      "pBackWrist": "手背",
+      "pNeckCurl": "仰卧颈部卷曲",
+      "pFrontHands": "前颈桥（手撑地）",
+      "pFront": "前颈桥（不用手）",
+      "pBack": "后颈桥"
     }
   },
   "feedback": {

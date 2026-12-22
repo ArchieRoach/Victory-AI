@@ -4073,7 +4073,18 @@
       "facingLeft": "Estou virado para a esquerda no vídeo",
       "markHelp2": "Dê play no vídeo e toque em Marcar no momento em que cada movimento entra. Repete o combo no clipe? Continue tocando: cada repetição reinicia a arte.",
       "repsMarked": "Repetições marcadas: {{n}}",
-      "markRep": "Marcar {{move}} (rep. {{n}})"
+      "markRep": "Marcar {{move}} (rep. {{n}})",
+      "cardStyle": "Cartão branco com desenho de cada posição",
+      "position": "Desenho da posição",
+      "noPosition": "Mapa do corpo (sem desenho)",
+      "pPalm": "Mãos espalmadas",
+      "pKnuckle": "Punhos",
+      "pFingertip": "Pontas dos dedos",
+      "pBackWrist": "Costas dos punhos",
+      "pNeckCurl": "Flexão de pescoço deitado",
+      "pFrontHands": "Ponte frontal, mãos no chão",
+      "pFront": "Ponte frontal, sem mãos",
+      "pBack": "Ponte para trás"
     }
   },
   "feedback": {
