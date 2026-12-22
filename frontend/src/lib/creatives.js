@@ -520,9 +520,9 @@ function drawCard(ctx, creative, t, { x, y, w, h }, english) {
   ctx.lineJoin = "round";
   ctx.lineWidth = bs * 0.12;
   ctx.strokeStyle = "rgba(0,0,0,0.55)";
-  ctx.strokeText(big, x + w / 2, y + h * 0.62);
+  ctx.strokeText(big, x + w / 2, y + h * 0.46);
   ctx.fillStyle = L.card;
-  ctx.fillText(big, x + w / 2, y + h * 0.62);
+  ctx.fillText(big, x + w / 2, y + h * 0.46);
 }
 
 const MUSCLE_EN = {
