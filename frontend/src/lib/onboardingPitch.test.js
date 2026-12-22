@@ -3,7 +3,7 @@ import { verbalCue, withCue, VERBAL_CUES } from "./verbalCues";
 
 test("label reflects their own goal and what held them back, as a question", () => {
   const l = labelLines({ primary_goal: "Get fitter", biggest_frustration: "footwork" });
-  expect(l.reflect).toBe("So you want to become fitter and stronger, with the engine to go every round, and footwork that gets sloppy has been getting in the way. Does that sound about right?");
+  expect(l.reflect).toBe("You want to become fitter and stronger, with the engine to go every round, but footwork that gets sloppy keeps getting in the way. Right?");
   expect(l.notYourFault).toMatch(/^That’s not on you/);
 });
 
@@ -37,7 +37,7 @@ test("verbal cues are steady for the same moment and come from the list", () => 
 test("SPIN: the reflection carries their challenge and what it led to, and the plan sums up their own benefit", () => {
   const { labelLines: lab, planLines: plan } = require("./onboardingPitch");
   const a = { primary_goal: "Improve my defence", biggest_frustration: "bad_habits", what_it_led_to: "stuck", what_it_would_mean: "ready" };
-  expect(lab(a).reflect).toBe("Let me see if I understand. You want to become the fighter who’s hard to hit, the same bad habits coming back has been getting in the way, and it’s left you stuck at the same level. Is that right?");
+  expect(lab(a).reflect).toBe("You want to become the fighter who’s hard to hit. But the same bad habits coming back has left you stuck at the same level. Right?");
   const p = plan(a, "Tank");
   expect(p.promise).toBe("Everything here is aimed at one thing: helping you be ready to spar or fight.");
   expect(p.steps.map((s) => s.what).join(" ")).not.toMatch(/your your/);

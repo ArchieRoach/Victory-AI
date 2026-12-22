@@ -14,7 +14,7 @@ const GOAL_ICONS = { "Compete in fights": Trophy, "Get better overall": Trending
 import axios from "axios";
 import { API, useAuth } from "@/App";
 import { toast } from "sonner";
-import { ChevronLeft, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, MoveHorizontal, Repeat, Shield, ShieldCheck, Sprout, Swords, Target, Trophy, Zap, Activity, TrendingUp, Smile, Megaphone, Timer, Users, EyeOff, Wind, Crown } from "lucide-react";
+import { ChevronLeft, Brain, CalendarDays, Dumbbell, Flame, Footprints, Heart, HelpCircle, Medal, Repeat, Shield, ShieldCheck, Sprout, Swords, Trophy, Zap, Activity, TrendingUp, Smile, Megaphone, Wind, Crown } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "react-i18next";
 import { withMinDuration } from "@/utils/async";
@@ -182,16 +182,13 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
       id: "biggest_frustration",
       get question() { return tx("ui.onboardingFlow.inTheWay", "What’s been getting in the way?"); },
       options: [
-        { value: "no_feedback", label: t("onboarding.biggest_frustration.no_feedback"), icon: HelpCircle },
-        { value: "bad_habits", label: t("onboarding.biggest_frustration.bad_habits"), icon: Repeat },
-        { value: "defense_weak", label: t("onboarding.biggest_frustration.defense_weak"), icon: Shield },
-        { value: "no_power", label: t("onboarding.biggest_frustration.no_power"), icon: Dumbbell },
-        { value: "footwork", label: t("onboarding.biggest_frustration.footwork"), icon: Footprints },
-        // The most common things boxers say stop them (gas tank, time, no partner, no one noticing).
-        { value: "gas_out", get label() { return tx("ui.onboardingFlow.painGas", "I gas out and can’t go more rounds"); }, icon: Wind },
-        { value: "no_time", get label() { return tx("ui.onboardingFlow.painTime", "I can’t fit training around work or school"); }, icon: Timer },
-        { value: "no_partner", get label() { return tx("ui.onboardingFlow.painPartner", "I’ve got no one to train or spar with"); }, icon: Users },
-        { value: "unseen", get label() { return tx("ui.onboardingFlow.painUnseen", "Nobody sees the work I put in"); }, icon: EyeOff },
+        // Law of Prägnanz: the five things boxers say most, each in a few words (Hick's law: fewer
+        // choices, faster taps). The other answers stay valid for anyone who gave them before.
+        { value: "defense_weak", get label() { return tx("ui.onboardingFlow.pain5Hit", "I get hit too much"); }, icon: Shield },
+        { value: "gas_out", get label() { return tx("ui.onboardingFlow.pain5Gas", "I gas out"); }, icon: Wind },
+        { value: "no_power", get label() { return tx("ui.onboardingFlow.pain5Power", "My punches lack power"); }, icon: Dumbbell },
+        { value: "footwork", get label() { return tx("ui.onboardingFlow.pain5Feet", "My footwork is sloppy"); }, icon: Footprints },
+        { value: "no_feedback", get label() { return tx("ui.onboardingFlow.pain5Feedback", "No one corrects me"); }, icon: HelpCircle },
       ],
     },
     // SPIN implication: grow the challenge into a reason to act, in their own words.
@@ -199,22 +196,21 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
       id: "what_it_led_to",
       get question() { return tx("ui.onboardingFlow.ledToQ", "And what has that led to so far?"); },
       options: [
-        { value: "stuck", get label() { return tx("ui.onboardingFlow.ledToStuck", "I’ve stayed stuck at the same level"); }, icon: Repeat },
-        { value: "stopped", get label() { return tx("ui.onboardingFlow.ledToStopped", "I’ve lost motivation and stopped"); }, icon: CalendarDays },
-        { value: "caught", get label() { return tx("ui.onboardingFlow.ledToCaught", "I get caught too much in sparring"); }, icon: Shield },
-        { value: "no_progress", get label() { return tx("ui.onboardingFlow.ledToNoProgress", "I train hard but can’t see progress"); }, icon: TrendingUp },
+        { value: "stuck", get label() { return tx("ui.onboardingFlow.led5Stuck", "I’m stuck at the same level"); }, icon: Repeat },
+        { value: "no_progress", get label() { return tx("ui.onboardingFlow.led5Progress", "I can’t see my progress"); }, icon: TrendingUp },
+        { value: "stopped", get label() { return tx("ui.onboardingFlow.led5Stopped", "I lost motivation"); }, icon: CalendarDays },
+        { value: "caught", get label() { return tx("ui.onboardingFlow.led5Caught", "I get caught in sparring"); }, icon: Shield },
       ],
     },
     {
       id: "experience_level",
       question: t("onboarding.experience_level.question"),
       options: [
-        { value: "complete_beginner", label: t("onboarding.experience_level.complete_beginner"), icon: Sprout },
-        { value: "under_6_months", label: t("onboarding.experience_level.under_6_months"), icon: CalendarDays },
-        { value: "6_18_months", label: t("onboarding.experience_level.6_18_months"), icon: Dumbbell },
+        { value: "complete_beginner", get label() { return tx("ui.onboardingFlow.exp5New", "Brand new"); }, icon: Sprout },
+        { value: "under_6_months", get label() { return tx("ui.onboardingFlow.exp5Under1", "Under 1 year"); }, icon: CalendarDays },
         { value: "1_3_years", label: t("onboarding.experience_level.1_3_years"), icon: Swords },
-        { value: "3_5_years", get label() { return tx("ui.onboardingFlow.exp3to5", "3–5 years"); }, icon: Trophy },
-        { value: "5_10_years", get label() { return tx("ui.onboardingFlow.exp5to10", "5–10 years"); }, icon: Medal },
+        // 3_5_years starts them at level 4 with a floor of 3, right for anyone from 3 to 10 years in.
+        { value: "3_5_years", get label() { return tx("ui.onboardingFlow.exp5Mid", "3–10 years"); }, icon: Trophy },
         { value: "10_plus_years", get label() { return tx("ui.onboardingFlow.exp10plus", "10+ years"); }, icon: Crown },
       ],
     },
@@ -281,14 +277,11 @@ function WhyLine({ text }) {
 const PayoffIcon = { confident: Shield, progress: TrendingUp, ready: Swords, enjoy: Smile };
 const PersonalizedAffirmation = ({ answers, onPayoff, onEdit }) => {
   const label = labelLines(answers);
-  const start = answers.experience_level === "complete_beginner"
-    ? tx("ui.onboardingFlow.startBeginner", "Starting from zero is fine. Your first rounds are short and simple, and new tools unlock as you train.")
-    : tx("ui.onboardingFlow.startExperienced", "You already know your way around a round, so your coach skips the basics you don’t need.");
   const options = {
-    confident: tx("ui.onboardingFlow.payoffConfident", "I’d feel confident every time I train"),
-    progress: tx("ui.onboardingFlow.payoffProgress", "I’d see real progress every week"),
-    ready: tx("ui.onboardingFlow.payoffReady", "I’d be ready to spar or fight"),
-    enjoy: tx("ui.onboardingFlow.payoffEnjoy", "I’d actually enjoy training again"),
+    confident: tx("ui.onboardingFlow.payoff5Confident", "I’d feel confident"),
+    progress: tx("ui.onboardingFlow.payoff5Progress", "I’d see real progress"),
+    ready: tx("ui.onboardingFlow.payoff5Ready", "I’d be ready to fight"),
+    enjoy: tx("ui.onboardingFlow.payoff5Enjoy", "I’d enjoy training again"),
   };
   return (
     <div className="space-y-5">
@@ -296,13 +289,10 @@ const PersonalizedAffirmation = ({ answers, onPayoff, onEdit }) => {
         <p className="text-victory-text text-lg font-heading font-bold leading-snug">
           {withCue(label.reflect, `label:${answers.primary_goal}`)}
         </p>
+        <p className="text-victory-muted text-sm">{label.notYourFault}</p>
         <button type="button" onClick={onEdit} className="text-victory-muted text-xs underline min-h-[44px]" data-testid="label-not-quite">
           {tx("ui.onboardingFlow.notQuiteChange", "Not quite? Change my answers")}
         </button>
-      </div>
-      <div className="victory-card p-4 space-y-2">
-        <p className="text-victory-text text-sm">{label.notYourFault}</p>
-        <p className="text-victory-muted text-sm">{start}</p>
       </div>
       <div>
         <h2 className="text-xl font-heading font-extrabold text-victory-text mb-3">
@@ -341,16 +331,14 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
     {
       id: "focus_areas",
       question: t("onboarding.focus_areas.question"),
-      subtitle: t("onboarding.focus_areas.subtitle"),
       multiSelect: true,
       maxSelect: 2,
       options: [
-        { value: "Counter Punching", get label() { return tx("ui.onboardingFlow.focusCounter", "Counter punching"); }, icon: Swords },
-        { value: "Head Movement", label: t("onboarding.focus_areas.Head Movement"), icon: MoveHorizontal },
+        // Five, not seven: head movement sits inside defence, and accuracy inside combinations.
+        { value: "Defense overall", get label() { return tx("ui.onboardingFlow.focus5Defence", "Defence"); }, icon: ShieldCheck },
+        { value: "Combination Flow", get label() { return tx("ui.onboardingFlow.focus5Combos", "Combinations"); }, icon: Zap },
         { value: "Footwork", label: t("onboarding.focus_areas.Footwork"), icon: Footprints },
-        { value: "Combination Flow", label: t("onboarding.focus_areas.Combination Flow"), icon: Zap },
-        { value: "Punch Accuracy", label: t("onboarding.focus_areas.Punch Accuracy"), icon: Target },
-        { value: "Defense overall", label: t("onboarding.focus_areas.Defense overall"), icon: ShieldCheck },
+        { value: "Counter Punching", get label() { return tx("ui.onboardingFlow.focusCounter", "Counter punching"); }, icon: Swords },
         // The S&C Coach's job: picking it here puts strength and conditioning in their plan.
         { value: "Strength & Conditioning", get label() { return tx("ui.onboardingFlow.focusSc", "Strength & conditioning"); }, icon: Dumbbell },
       ],
@@ -490,13 +478,13 @@ export const TeamSetupPhase = ({ partnerData, styles, onComplete, goal, answers 
       <div className="text-center">
         {/* The team is the vehicle, not the destination: they're here to get you to who you said you want to be. */}
         <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.onboardingFlow.teamThere", "The team getting you there")}</h1>
-        <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.teamThereLine", "Three coaches, one job: making you {{destination}}. Pick a face and a name for each.", { destination: destinationOf(goal) })}</p>
+        <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.teamThereLine5", "Three coaches, one job: making you {{destination}}.", { destination: destinationOf(goal) })}</p>
       </div>
       <CoachPicker role="fight" value={team.fight} faces={facesReady ? faces.fight : (faces ? null : undefined)}
         names={namesFor("fight", FIGHT_NAMES)}
         onChange={set("fight")} nameTestId="partner-name-input"
         line={team.fight.portrait && team.fight.portrait === matchedId
-          ? tx("ui.onboardingFlow.matchedCoach", "Picked to suit your {{style}} style. Tap another face to change.", { style: styleName })
+          ? tx("ui.onboardingFlow.matchedCoach5", "Picked to suit your {{style}} style.", { style: styleName })
           : introLine ? `${styleName}: "${introLine}"` : tx("ui.onboardingFlow.fightLine", "Trains your boxing, round by round.")} />
       <CoachPicker role="sc" value={team.sc} faces={facesReady ? faces.sc : (faces ? null : undefined)} names={namesFor("sc", SC_NAMES)} onChange={set("sc")}
         line={roles.sc} />

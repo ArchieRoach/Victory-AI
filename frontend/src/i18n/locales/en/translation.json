@@ -2432,7 +2432,27 @@
       "inTheWaySub": "Your team goes after this first.",
       "focusCounter": "Counter punching",
       "birthHint": "Tap to pick your date of birth",
-      "ownName": "Your own"
+      "ownName": "Your own",
+      "pain5Hit": "I get hit too much",
+      "pain5Gas": "I gas out",
+      "pain5Power": "My punches lack power",
+      "pain5Feet": "My footwork is sloppy",
+      "pain5Feedback": "No one corrects me",
+      "led5Stuck": "I’m stuck at the same level",
+      "led5Progress": "I can’t see my progress",
+      "led5Stopped": "I lost motivation",
+      "led5Caught": "I get caught in sparring",
+      "exp5New": "Brand new",
+      "exp5Under1": "Under 1 year",
+      "exp5Mid": "3–10 years",
+      "payoff5Confident": "I’d feel confident",
+      "payoff5Progress": "I’d see real progress",
+      "payoff5Ready": "I’d be ready to fight",
+      "payoff5Enjoy": "I’d enjoy training again",
+      "focus5Defence": "Defence",
+      "focus5Combos": "Combinations",
+      "teamThereLine5": "Three coaches, one job: making you {{destination}}.",
+      "matchedCoach5": "Picked to suit your {{style}} style."
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",
@@ -3954,7 +3974,10 @@
       "keepGoing": "Keep going",
       "whySec": "Seeing is believing. {{coach}} calls the combos, you throw them. It takes {{seconds}} seconds.",
       "readyBagSec": "1 round of bag work, {{seconds}} seconds.",
-      "readyShadowSec": "1 round of shadowboxing, {{seconds}} seconds."
+      "readyShadowSec": "1 round of shadowboxing, {{seconds}} seconds.",
+      "whySec5": "{{coach}} calls the combos, you throw them. {{seconds}} seconds.",
+      "spaceQ5": "Got room to move?",
+      "doneHow5": "Every round with {{coach}} goes after what you find hard."
     },
     "coachCheckin": {
       "ask": "What do you feel like you’re struggling with?",
@@ -4202,7 +4225,12 @@
         "promoterRecord": "Tracks your record and gets your fights seen.",
         "promoterName": "Gets the work you put in seen, by your gym and your fans.",
         "promoterSquad": "Shares your best rounds with your squad and gym."
-      }
+      },
+      "reflect5Full": "You want to become {{destination}}. But {{held}} has left you {{ledTo}}. Right?",
+      "reflect5Held": "You want to become {{destination}}, but {{held}} keeps getting in the way. Right?",
+      "reflect5Become": "You want to become {{destination}}. Right?",
+      "notYourFault5a": "That’s not on you. Nobody’s been watching your technique.",
+      "notYourFault5b": "That’s not on you. Nobody’s been pointing it out."
     },
     "why": {
       "spot": {

@@ -1176,7 +1176,27 @@
       "inTheWaySub": "Ton équipe s’attaque d’abord à ça.",
       "focusCounter": "Contre-attaque",
       "birthHint": "Touche pour choisir ta date de naissance",
-      "ownName": "Le tien"
+      "ownName": "Le tien",
+      "pain5Hit": "Je prends trop de coups",
+      "pain5Gas": "Je manque de souffle",
+      "pain5Power": "Mes coups manquent de puissance",
+      "pain5Feet": "Mon jeu de jambes est brouillon",
+      "pain5Feedback": "Personne ne me corrige",
+      "led5Stuck": "Je stagne",
+      "led5Progress": "Je ne vois pas mes progrès",
+      "led5Stopped": "J’ai perdu la motivation",
+      "led5Caught": "Je me fais toucher en sparring",
+      "exp5New": "Débutant complet",
+      "exp5Under1": "Moins d’1 an",
+      "exp5Mid": "3–10 ans",
+      "payoff5Confident": "Je serais en confiance",
+      "payoff5Progress": "Je verrais de vrais progrès",
+      "payoff5Ready": "Je serais prêt à combattre",
+      "payoff5Enjoy": "J’aimerais à nouveau m’entraîner",
+      "focus5Defence": "Défense",
+      "focus5Combos": "Enchaînements",
+      "teamThereLine5": "Trois coachs, un seul but : faire de toi {{destination}}.",
+      "matchedCoach5": "Choisi pour ton style {{style}}."
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",
@@ -3938,7 +3958,10 @@
       "keepGoing": "Continuer",
       "whySec": "Voir, c’est croire. {{coach}} annonce les enchaînements, tu les envoies. Ça prend {{seconds}} secondes.",
       "readyBagSec": "1 round de sac, {{seconds}} secondes.",
-      "readyShadowSec": "1 round de shadow, {{seconds}} secondes."
+      "readyShadowSec": "1 round de shadow, {{seconds}} secondes.",
+      "whySec5": "{{coach}} annonce les enchaînements, tu les envoies. {{seconds}} secondes.",
+      "spaceQ5": "Tu as de la place pour bouger ?",
+      "doneHow5": "Chaque round avec {{coach}} s’attaque à ce qui te pose problème."
     },
     "coachCheckin": {
       "ask": "Sur quoi as-tu l’impression de bloquer ?",
@@ -4212,7 +4235,12 @@
         "fitter": "Plus en forme et plus fort",
         "following": "Me faire une communauté",
         "fun": "Boxer pour le plaisir"
-      }
+      },
+      "reflect5Full": "Tu veux devenir {{destination}}. Mais {{held}} t’a laissé {{ledTo}}. C’est bien ça ?",
+      "reflect5Held": "Tu veux devenir {{destination}}, mais {{held}} te freine. C’est bien ça ?",
+      "reflect5Become": "Tu veux devenir {{destination}}. C’est bien ça ?",
+      "notYourFault5a": "Ce n’est pas ta faute. Personne ne regardait ta technique.",
+      "notYourFault5b": "Ce n’est pas ta faute. Personne ne te l’a montré."
     },
     "tips": {
       "technique": "ta technique",

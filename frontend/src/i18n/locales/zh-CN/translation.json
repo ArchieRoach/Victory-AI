@@ -1176,7 +1176,27 @@
       "inTheWaySub": "你的团队会先解决这个。",
       "focusCounter": "反击",
       "birthHint": "点击选择你的出生日期",
-      "ownName": "自定义"
+      "ownName": "自定义",
+      "pain5Hit": "我挨打太多",
+      "pain5Gas": "我体能跟不上",
+      "pain5Power": "我的拳没力量",
+      "pain5Feet": "我的步法很乱",
+      "pain5Feedback": "没人纠正我",
+      "led5Stuck": "我停在原地",
+      "led5Progress": "我看不到进步",
+      "led5Stopped": "我失去了动力",
+      "led5Caught": "我在实战中挨打",
+      "exp5New": "完全新手",
+      "exp5Under1": "不到1年",
+      "exp5Mid": "3–10年",
+      "payoff5Confident": "我会更自信",
+      "payoff5Progress": "我会看到真正的进步",
+      "payoff5Ready": "我会准备好比赛",
+      "payoff5Enjoy": "我会重新享受训练",
+      "focus5Defence": "防守",
+      "focus5Combos": "组合拳",
+      "teamThereLine5": "三位教练，一个目标：让你成为{{destination}}。",
+      "matchedCoach5": "按你的{{style}}风格挑选。"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -3938,7 +3958,10 @@
       "keepGoing": "继续",
       "whySec": "眼见为实。{{coach}} 喊组合拳，你打出来。只要 {{seconds}} 秒。",
       "readyBagSec": "1 回合沙袋，{{seconds}} 秒。",
-      "readyShadowSec": "1 回合空击，{{seconds}} 秒。"
+      "readyShadowSec": "1 回合空击，{{seconds}} 秒。",
+      "whySec5": "{{coach}}喊组合，你来出拳。{{seconds}}秒。",
+      "spaceQ5": "有地方活动吗？",
+      "doneHow5": "和{{coach}}的每一回合都针对你觉得难的地方。"
     },
     "coachCheckin": {
       "ask": "你觉得自己现在最吃力的是什么？",
@@ -4212,7 +4235,12 @@
         "fitter": "更健壮更有体能",
         "following": "积累粉丝",
         "fun": "为乐趣而打拳"
-      }
+      },
+      "reflect5Full": "你想成为{{destination}}。但{{held}}让你{{ledTo}}。对吗？",
+      "reflect5Held": "你想成为{{destination}}，但{{held}}一直在拖后腿。对吗？",
+      "reflect5Become": "你想成为{{destination}}。对吗？",
+      "notYourFault5a": "这不怪你。一直没人看你的技术。",
+      "notYourFault5b": "这不怪你。一直没人指出来。"
     },
     "tips": {
       "technique": "技术",

@@ -1176,7 +1176,27 @@
       "inTheWaySub": "まずはチームがここに取り組みます。",
       "focusCounter": "カウンター",
       "birthHint": "タップして生年月日を選ぶ",
-      "ownName": "自分で"
+      "ownName": "自分で",
+      "pain5Hit": "打たれすぎる",
+      "pain5Gas": "スタミナが切れる",
+      "pain5Power": "パンチに威力がない",
+      "pain5Feet": "フットワークが雑",
+      "pain5Feedback": "誰も直してくれない",
+      "led5Stuck": "同じレベルで止まっている",
+      "led5Progress": "成長が見えない",
+      "led5Stopped": "やる気をなくした",
+      "led5Caught": "スパーで打たれる",
+      "exp5New": "まったくの初心者",
+      "exp5Under1": "1年未満",
+      "exp5Mid": "3〜10年",
+      "payoff5Confident": "自信が持てる",
+      "payoff5Progress": "本当の成長が見える",
+      "payoff5Ready": "試合の準備ができる",
+      "payoff5Enjoy": "また練習が楽しくなる",
+      "focus5Defence": "ディフェンス",
+      "focus5Combos": "コンビネーション",
+      "teamThereLine5": "3人のコーチ、目標はひとつ：あなたを{{destination}}にすること。",
+      "matchedCoach5": "あなたの{{style}}スタイルに合わせて選びました。"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",
@@ -3938,7 +3958,10 @@
       "keepGoing": "続ける",
       "whySec": "百聞は一見にしかず。{{coach}}がコンビネーションをコールし、あなたが打つ。{{seconds}}秒です。",
       "readyBagSec": "バッグ打ち1ラウンド、{{seconds}}秒。",
-      "readyShadowSec": "シャドー1ラウンド、{{seconds}}秒。"
+      "readyShadowSec": "シャドー1ラウンド、{{seconds}}秒。",
+      "whySec5": "{{coach}}がコンビをコール、あなたが打つ。{{seconds}}秒。",
+      "spaceQ5": "動けるスペースはある？",
+      "doneHow5": "{{coach}}とのラウンドは毎回、あなたの苦手を狙います。"
     },
     "coachCheckin": {
       "ask": "今いちばん苦戦していると感じるのは？",
@@ -4212,7 +4235,12 @@
         "fitter": "もっと強く健康に",
         "following": "ファンを増やす",
         "fun": "楽しくボクシング"
-      }
+      },
+      "reflect5Full": "{{destination}}になりたい。でも{{held}}のせいで{{ledTo}}。合ってる？",
+      "reflect5Held": "{{destination}}になりたいけど、{{held}}が邪魔をしている。合ってる？",
+      "reflect5Become": "{{destination}}になりたい。合ってる？",
+      "notYourFault5a": "あなたのせいじゃない。誰もフォームを見てくれていなかった。",
+      "notYourFault5b": "あなたのせいじゃない。誰も指摘してくれなかった。"
     },
     "tips": {
       "technique": "テクニック",

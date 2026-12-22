@@ -133,13 +133,13 @@ export function labelLines(answers = {}) {
   const held = say("held", HELD_BACK, answers.biggest_frustration);
   const ledTo = ledToOf(answers.what_it_led_to);
   const reflect = held && ledTo
-    ? tx("lib.pitch.reflectFull", "Let me see if I understand. You want to become {{destination}}, {{held}} has been getting in the way, and it’s left you {{ledTo}}. Is that right?", { destination, held, ledTo })
+    ? tx("lib.pitch.reflect5Full", "You want to become {{destination}}. But {{held}} has left you {{ledTo}}. Right?", { destination, held, ledTo })
     : held
-      ? tx("lib.pitch.reflectBecomeHeld", "So you want to become {{destination}}, and {{held}} has been getting in the way. Does that sound about right?", { destination, held })
-      : tx("lib.pitch.reflectBecome", "So you want to become {{destination}}. Does that sound about right?", { destination });
+      ? tx("lib.pitch.reflect5Held", "You want to become {{destination}}, but {{held}} keeps getting in the way. Right?", { destination, held })
+      : tx("lib.pitch.reflect5Become", "You want to become {{destination}}. Right?", { destination });
   const notYourFault = answers.biggest_frustration === "no_feedback" || !held
-    ? tx("lib.pitch.notYourFault1", "That's not on you. Most people train with nobody watching their technique. That's the missing piece.")
-    : tx("lib.pitch.notYourFault2", "That's not on you. It's hard to fix what nobody points out while you're doing it. That's the missing piece.");
+    ? tx("lib.pitch.notYourFault5a", "That’s not on you. Nobody’s been watching your technique.")
+    : tx("lib.pitch.notYourFault5b", "That’s not on you. Nobody’s been pointing it out.");
   return { reflect, notYourFault };
 }
 
