@@ -1175,7 +1175,8 @@
       "focusSc": "Fuerza y acondicionamiento",
       "inTheWaySub": "Tu equipo va primero a por esto.",
       "focusCounter": "Contragolpe",
-      "birthHint": "Toca para elegir tu fecha de nacimiento"
+      "birthHint": "Toca para elegir tu fecha de nacimiento",
+      "ownName": "El tuyo"
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",

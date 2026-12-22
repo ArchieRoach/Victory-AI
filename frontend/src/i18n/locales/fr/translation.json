@@ -1175,7 +1175,8 @@
       "focusSc": "Force & préparation physique",
       "inTheWaySub": "Ton équipe s’attaque d’abord à ça.",
       "focusCounter": "Contre-attaque",
-      "birthHint": "Touche pour choisir ta date de naissance"
+      "birthHint": "Touche pour choisir ta date de naissance",
+      "ownName": "Le tien"
     },
     "publicProfilePage": {
       "streamTitle": "Titre du direct",

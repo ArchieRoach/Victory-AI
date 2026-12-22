@@ -1175,7 +1175,8 @@
       "focusSc": "力量与体能",
       "inTheWaySub": "你的团队会先解决这个。",
       "focusCounter": "反击",
-      "birthHint": "点击选择你的出生日期"
+      "birthHint": "点击选择你的出生日期",
+      "ownName": "自定义"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",

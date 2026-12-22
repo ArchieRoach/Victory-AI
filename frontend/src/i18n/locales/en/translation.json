@@ -2431,7 +2431,8 @@
       "focusSc": "Strength & conditioning",
       "inTheWaySub": "Your team goes after this first.",
       "focusCounter": "Counter punching",
-      "birthHint": "Tap to pick your date of birth"
+      "birthHint": "Tap to pick your date of birth",
+      "ownName": "Your own"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",

@@ -1175,7 +1175,8 @@
       "focusSc": "筋力・コンディショニング",
       "inTheWaySub": "まずはチームがここに取り組みます。",
       "focusCounter": "カウンター",
-      "birthHint": "タップして生年月日を選ぶ"
+      "birthHint": "タップして生年月日を選ぶ",
+      "ownName": "自分で"
     },
     "publicProfilePage": {
       "streamTitle": "配信タイトル",

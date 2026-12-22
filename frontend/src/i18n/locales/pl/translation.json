@@ -1175,7 +1175,8 @@
       "focusSc": "Przygotowanie siłowe i kondycyjne",
       "inTheWaySub": "Twój zespół zajmie się tym najpierw.",
       "focusCounter": "Kontrowanie",
-      "birthHint": "Stuknij, aby wybrać datę urodzenia"
+      "birthHint": "Stuknij, aby wybrać datę urodzenia",
+      "ownName": "Własne"
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
