@@ -1176,7 +1176,27 @@
       "inTheWaySub": "Seu time ataca isso primeiro.",
       "focusCounter": "Contra-ataque",
       "birthHint": "Toque para escolher sua data de nascimento",
-      "ownName": "O seu"
+      "ownName": "O seu",
+      "pain5Hit": "Eu apanho demais",
+      "pain5Gas": "Eu perco o fôlego",
+      "pain5Power": "Meus golpes não têm força",
+      "pain5Feet": "Minha movimentação é desleixada",
+      "pain5Feedback": "Ninguém me corrige",
+      "led5Stuck": "Estou estagnado",
+      "led5Progress": "Não vejo meu progresso",
+      "led5Stopped": "Perdi a motivação",
+      "led5Caught": "Eu levo golpes no sparring",
+      "exp5New": "Totalmente novo",
+      "exp5Under1": "Menos de 1 ano",
+      "exp5Mid": "3–10 anos",
+      "payoff5Confident": "Eu me sentiria confiante",
+      "payoff5Progress": "Eu veria progresso real",
+      "payoff5Ready": "Eu estaria pronto para lutar",
+      "payoff5Enjoy": "Eu voltaria a curtir treinar",
+      "focus5Defence": "Defesa",
+      "focus5Combos": "Combinações",
+      "teamThereLine5": "Três coaches, um objetivo: fazer de você {{destination}}.",
+      "matchedCoach5": "Escolhido para o seu estilo {{style}}."
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",
@@ -3938,7 +3958,10 @@
       "keepGoing": "Continuar",
       "whySec": "Ver para crer. {{coach}} chama os combos, você solta. Leva {{seconds}} segundos.",
       "readyBagSec": "1 round de saco, {{seconds}} segundos.",
-      "readyShadowSec": "1 round de sombra, {{seconds}} segundos."
+      "readyShadowSec": "1 round de sombra, {{seconds}} segundos.",
+      "whySec5": "{{coach}} canta os combos, você solta. {{seconds}} segundos.",
+      "spaceQ5": "Tem espaço para se mexer?",
+      "doneHow5": "Cada round com {{coach}} ataca o que é difícil para você."
     },
     "coachCheckin": {
       "ask": "Com o que você sente que está tendo mais dificuldade?",
@@ -4212,7 +4235,12 @@
         "fitter": "Mais em forma e forte",
         "following": "Ganhar seguidores",
         "fun": "Boxe por diversão"
-      }
+      },
+      "reflect5Full": "Você quer se tornar {{destination}}. Mas {{held}} te deixou {{ledTo}}. Certo?",
+      "reflect5Held": "Você quer se tornar {{destination}}, mas {{held}} vive atrapalhando. Certo?",
+      "reflect5Become": "Você quer se tornar {{destination}}. Certo?",
+      "notYourFault5a": "Não é culpa sua. Ninguém estava olhando sua técnica.",
+      "notYourFault5b": "Não é culpa sua. Ninguém te mostrou isso."
     },
     "tips": {
       "technique": "técnica",

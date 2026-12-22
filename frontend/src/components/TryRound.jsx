@@ -61,14 +61,13 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
       <div className="space-y-5" data-testid="try-space">
         <div>
           <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.tryRound.title", "Want to try a round right now?")}</h1>
-          <p className="text-victory-muted text-sm">{tx("ui.tryRound.whySec", "Seeing is believing. {{coach}} calls the combos, you throw them. It takes {{seconds}} seconds.", { coach, seconds })}</p>
+          <p className="text-victory-muted text-sm">{tx("ui.tryRound.whySec5", "{{coach}} calls the combos, you throw them. {{seconds}} seconds.", { coach, seconds })}</p>
         </div>
-        <h2 className="text-victory-text font-heading font-bold">{tx("ui.tryRound.spaceQ", "Are you somewhere private with room to move?")}</h2>
+        <h2 className="text-victory-text font-heading font-bold">{tx("ui.tryRound.spaceQ5", "Got room to move?")}</h2>
         <div className="space-y-3 stagger-rows">
           <Option icon={DoorClosed} label={tx("ui.tryRound.spaceYes", "Yes, I’ve got space")} onClick={() => setStep("kit")} testid="space-yes" />
           <Option icon={Footprints} label={tx("ui.tryRound.spaceNo", "Not right now")} onClick={() => onFinish({ tried: false })} testid="space-no" />
         </div>
-        <p className="text-victory-muted text-xs">{tx("ui.tryRound.spaceNote", "No problem if not. Your first round will be waiting when you are.")}</p>
       </div>
     );
   }
@@ -98,7 +97,6 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
       <div className="space-y-5" data-testid="try-focus">
         <div>
           <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.tryRound.focusQ", "What do you feel like you’re struggling with?")}</h1>
-          <p className="text-victory-muted text-sm">{tx("ui.tryRound.focusSub", "{{coach}} builds this round around your answer.", { coach })}</p>
         </div>
         <StrugglePicker options={options} onPick={pickStruggle} />
       </div>
@@ -153,7 +151,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
         <p className="text-victory-text">{tx("ui.tryRound.doneCalls", "{{n}} combos, every one aimed at {{struggle}}.", { n: result.calls, struggle: struggleLabel(struggle).toLowerCase() })}</p>
       )}
       <p className="text-victory-muted text-sm">
-        {tx("ui.tryRound.doneHow", "That’s how every round works. You tell {{coach}} what’s hard, and every round goes after it. Film your rounds and {{coach}} scores them too, so you can see it getting better.", { coach })}
+        {tx("ui.tryRound.doneHow5", "Every round with {{coach}} goes after what you find hard.", { coach })}
       </p>
       <button type="button" onClick={() => onFinish({ tried: !result?.stopped, struggle, calls: result?.calls || 0 })}
         className="victory-btn-primary w-full" data-testid="try-continue">

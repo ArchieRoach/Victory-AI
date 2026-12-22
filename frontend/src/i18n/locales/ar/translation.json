@@ -1176,7 +1176,27 @@
       "inTheWaySub": "فريقك يبدأ بهذا أولًا.",
       "focusCounter": "اللكمات المضادة",
       "birthHint": "اضغط لاختيار تاريخ ميلادك",
-      "ownName": "اسمك أنت"
+      "ownName": "اسمك أنت",
+      "pain5Hit": "أتلقى ضربات كثيرة",
+      "pain5Gas": "ينقطع نفسي",
+      "pain5Power": "لكماتي تفتقر للقوة",
+      "pain5Feet": "حركة قدمي فوضوية",
+      "pain5Feedback": "لا أحد يصححني",
+      "led5Stuck": "أنا عالق في نفس المستوى",
+      "led5Progress": "لا أرى تقدمي",
+      "led5Stopped": "فقدت الحماس",
+      "led5Caught": "أُصاب في السبارينغ",
+      "exp5New": "جديد تمامًا",
+      "exp5Under1": "أقل من سنة",
+      "exp5Mid": "3–10 سنوات",
+      "payoff5Confident": "سأشعر بالثقة",
+      "payoff5Progress": "سأرى تقدمًا حقيقيًا",
+      "payoff5Ready": "سأكون جاهزًا للنزال",
+      "payoff5Enjoy": "سأستمتع بالتمرين مجددًا",
+      "focus5Defence": "الدفاع",
+      "focus5Combos": "الكومبوهات",
+      "teamThereLine5": "ثلاثة مدربين وهدف واحد: أن تصبح {{destination}}.",
+      "matchedCoach5": "اخترناه ليناسب أسلوب {{style}}."
     },
     "publicProfilePage": {
       "streamTitle": "عنوان البث",
@@ -3938,7 +3958,10 @@
       "keepGoing": "تابع",
       "whySec": "الرؤية تصنع اليقين. {{coach}} ينادي التركيبات وأنت تنفذها. تستغرق {{seconds}} ثانية.",
       "readyBagSec": "جولة واحدة على الكيس، {{seconds}} ثانية.",
-      "readyShadowSec": "جولة واحدة من الملاكمة الوهمية، {{seconds}} ثانية."
+      "readyShadowSec": "جولة واحدة من الملاكمة الوهمية، {{seconds}} ثانية.",
+      "whySec5": "{{coach}} ينادي الكومبوهات وأنت تلكمها. {{seconds}} ثانية.",
+      "spaceQ5": "لديك مساحة للحركة؟",
+      "doneHow5": "كل جولة مع {{coach}} تستهدف ما تجده صعبًا."
     },
     "coachCheckin": {
       "ask": "ما الذي تشعر أنك تعاني منه أكثر شيء؟",
@@ -4212,7 +4235,12 @@
         "fitter": "لياقة وقوة أكبر",
         "following": "بناء جمهور",
         "fun": "الملاكمة للمتعة"
-      }
+      },
+      "reflect5Full": "تريد أن تصبح {{destination}}. لكن {{held}} جعلك {{ledTo}}. صحيح؟",
+      "reflect5Held": "تريد أن تصبح {{destination}}، لكن {{held}} يقف في طريقك. صحيح؟",
+      "reflect5Become": "تريد أن تصبح {{destination}}. صحيح؟",
+      "notYourFault5a": "هذا ليس ذنبك. لم يكن أحد يراقب أسلوبك.",
+      "notYourFault5b": "هذا ليس ذنبك. لم ينبهك أحد."
     },
     "tips": {
       "technique": "التقنية",

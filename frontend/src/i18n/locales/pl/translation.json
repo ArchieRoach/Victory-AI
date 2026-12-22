@@ -1176,7 +1176,27 @@
       "inTheWaySub": "Twój zespół zajmie się tym najpierw.",
       "focusCounter": "Kontrowanie",
       "birthHint": "Stuknij, aby wybrać datę urodzenia",
-      "ownName": "Własne"
+      "ownName": "Własne",
+      "pain5Hit": "Za często obrywam",
+      "pain5Gas": "Brakuje mi tlenu",
+      "pain5Power": "Moim ciosom brakuje siły",
+      "pain5Feet": "Moja praca nóg jest niechlujna",
+      "pain5Feedback": "Nikt mnie nie poprawia",
+      "led5Stuck": "Stoję w miejscu",
+      "led5Progress": "Nie widzę postępów",
+      "led5Stopped": "Straciłem motywację",
+      "led5Caught": "Obrywam na sparingach",
+      "exp5New": "Zupełnie nowy",
+      "exp5Under1": "Poniżej roku",
+      "exp5Mid": "3–10 lat",
+      "payoff5Confident": "Czułbym się pewnie",
+      "payoff5Progress": "Widziałbym prawdziwy postęp",
+      "payoff5Ready": "Byłbym gotowy do walki",
+      "payoff5Enjoy": "Znów lubiłbym trening",
+      "focus5Defence": "Obrona",
+      "focus5Combos": "Kombinacje",
+      "teamThereLine5": "Trzech trenerów, jeden cel: {{destination}}.",
+      "matchedCoach5": "Dobrany do twojego stylu: {{style}}."
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
@@ -3938,7 +3958,10 @@
       "keepGoing": "Dalej",
       "whySec": "Zobaczyć znaczy uwierzyć. {{coach}} wywołuje kombinacje, ty je zadajesz. To {{seconds}} sekund.",
       "readyBagSec": "1 runda na worku, {{seconds}} sekund.",
-      "readyShadowSec": "1 runda walki z cieniem, {{seconds}} sekund."
+      "readyShadowSec": "1 runda walki z cieniem, {{seconds}} sekund.",
+      "whySec5": "{{coach}} podaje kombinacje, ty je bijesz. {{seconds}} sekund.",
+      "spaceQ5": "Masz miejsce, żeby się ruszać?",
+      "doneHow5": "Każda runda z {{coach}} bierze się za to, co sprawia ci trudność."
     },
     "coachCheckin": {
       "ask": "Z czym czujesz, że masz największy problem?",
@@ -4212,7 +4235,12 @@
         "fitter": "Lepsza forma i siła",
         "following": "Zbudować publiczność",
         "fun": "Boks dla frajdy"
-      }
+      },
+      "reflect5Full": "Chcesz zostać {{destination}}. Ale {{held}} sprawiło, że {{ledTo}}. Zgadza się?",
+      "reflect5Held": "Chcesz zostać {{destination}}, ale {{held}} ciągle przeszkadza. Zgadza się?",
+      "reflect5Become": "Chcesz zostać {{destination}}. Zgadza się?",
+      "notYourFault5a": "To nie twoja wina. Nikt nie patrzył na twoją technikę.",
+      "notYourFault5b": "To nie twoja wina. Nikt ci tego nie pokazał."
     },
     "tips": {
       "technique": "technikę",

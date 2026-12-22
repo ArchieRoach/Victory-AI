@@ -1176,7 +1176,27 @@
       "inTheWaySub": "Dein Team geht das als Erstes an.",
       "focusCounter": "Konterschläge",
       "birthHint": "Tippe, um dein Geburtsdatum zu wählen",
-      "ownName": "Eigener"
+      "ownName": "Eigener",
+      "pain5Hit": "Ich werde zu oft getroffen",
+      "pain5Gas": "Mir geht die Luft aus",
+      "pain5Power": "Meine Schläge haben zu wenig Wucht",
+      "pain5Feet": "Meine Beinarbeit ist schlampig",
+      "pain5Feedback": "Niemand korrigiert mich",
+      "led5Stuck": "Ich trete auf der Stelle",
+      "led5Progress": "Ich sehe keinen Fortschritt",
+      "led5Stopped": "Ich habe die Motivation verloren",
+      "led5Caught": "Ich werde im Sparring erwischt",
+      "exp5New": "Ganz neu",
+      "exp5Under1": "Unter 1 Jahr",
+      "exp5Mid": "3–10 Jahre",
+      "payoff5Confident": "Ich wäre selbstbewusst",
+      "payoff5Progress": "Ich sähe echten Fortschritt",
+      "payoff5Ready": "Ich wäre bereit zu kämpfen",
+      "payoff5Enjoy": "Training würde wieder Spaß machen",
+      "focus5Defence": "Deckung",
+      "focus5Combos": "Kombinationen",
+      "teamThereLine5": "Drei Coaches, ein Ziel: dich {{destination}} zu machen.",
+      "matchedCoach5": "Passend zu deinem Stil: {{style}}."
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",
@@ -3938,7 +3958,10 @@
       "keepGoing": "Weiter geht's",
       "whySec": "Sehen heißt glauben. {{coach}} sagt die Kombis an, du schlägst sie. Dauert {{seconds}} Sekunden.",
       "readyBagSec": "1 Runde Sandsackarbeit, {{seconds}} Sekunden.",
-      "readyShadowSec": "1 Runde Schattenboxen, {{seconds}} Sekunden."
+      "readyShadowSec": "1 Runde Schattenboxen, {{seconds}} Sekunden.",
+      "whySec5": "{{coach}} sagt die Kombis an, du schlägst sie. {{seconds}} Sekunden.",
+      "spaceQ5": "Hast du Platz zum Bewegen?",
+      "doneHow5": "Jede Runde mit {{coach}} geht genau das an, was dir schwerfällt."
     },
     "coachCheckin": {
       "ask": "Womit hast du gerade am meisten zu kämpfen?",
@@ -4212,7 +4235,12 @@
         "fitter": "Fitter und stärker werden",
         "following": "Eine Fangemeinde aufbauen",
         "fun": "Boxen zum Spaß"
-      }
+      },
+      "reflect5Full": "Du willst {{destination}} werden. Aber {{held}} hat dich {{ledTo}} gelassen. Stimmt’s?",
+      "reflect5Held": "Du willst {{destination}} werden, aber {{held}} steht dir im Weg. Stimmt’s?",
+      "reflect5Become": "Du willst {{destination}} werden. Stimmt’s?",
+      "notYourFault5a": "Das liegt nicht an dir. Niemand hat auf deine Technik geachtet.",
+      "notYourFault5b": "Das liegt nicht an dir. Niemand hat es dir gezeigt."
     },
     "tips": {
       "technique": "Technik",
