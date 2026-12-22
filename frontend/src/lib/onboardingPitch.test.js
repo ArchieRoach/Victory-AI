@@ -60,3 +60,9 @@ test("each goal has a few-word answer for the first question", () => {
   expect(destinationShort("Improve my defence")).toBe("Be hard to hit");
   for (const g of Object.keys(GOAL_LEAD)) expect(destinationShort(g).split(" ").length).toBeLessThanOrEqual(4);
 });
+
+test("a fighter who can't get noticed by promoters hears it back, and the Promoter takes it on", () => {
+  const a = { primary_goal: "Compete in fights", biggest_frustration: "no_promoter", what_it_led_to: "no_pro" };
+  expect(labelLines(a).reflect).toBe("You want to become a fighter building a winning record, amateur or pro. But not getting noticed by real promoters has left you unable to turn professional. Right?");
+  expect(teamLines(a).promoter).toMatch(/Fighter Card/);
+});

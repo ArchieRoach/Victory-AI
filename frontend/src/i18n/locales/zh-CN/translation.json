@@ -1196,7 +1196,9 @@
       "focus5Defence": "防守",
       "focus5Combos": "组合拳",
       "teamThereLine5": "三位教练，一个目标：让你成为{{destination}}。",
-      "matchedCoach5": "按你的{{style}}风格挑选。"
+      "matchedCoach5": "按你的{{style}}风格挑选。",
+      "painPromoter": "真正的推广人注意不到我",
+      "ledToNoPro": "我没法转为职业"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -4150,7 +4152,8 @@
         "gas_out": "最后一回合前就没了体能",
         "no_time": "在其他事情之外挤出训练时间",
         "no_partner": "没有人一起训练或实战",
-        "unseen": "没人看到你的付出"
+        "unseen": "没人看到你的付出",
+        "no_promoter": "真正的推广人注意不到你"
       },
       "focus": {
         "no_feedback": "技术",
@@ -4162,7 +4165,8 @@
         "gas_out": "体能",
         "no_time": "短时训练",
         "no_partner": "实战",
-        "unseen": "最佳回合"
+        "unseen": "最佳回合",
+        "no_promoter": "被人注意到"
       },
       "reflectHeld": "听起来你想{{goal}}，而{{held}}一直在拖你后腿。是这样吗？",
       "reflect": "听起来你想{{goal}}。是这样吗？",
@@ -4201,7 +4205,8 @@
         "stuck": "卡在同一个水平",
         "stopped": "失去动力停了下来",
         "caught": "实战中被打中太多",
-        "no_progress": "练得很努力却看不到进步"
+        "no_progress": "练得很努力却看不到进步",
+        "no_pro": "没法转为职业"
       },
       "payoff": {
         "confident": "每次训练都更有信心",
@@ -4224,7 +4229,8 @@
         "scFocus": "你的力量与体能训练，围绕拳击来安排。",
         "promoterRecord": "记录你的战绩，让你的比赛被看到。",
         "promoterName": "让你的付出被看到，从拳馆到粉丝。",
-        "promoterSquad": "把你最好的回合分享给你的 squad 和拳馆。"
+        "promoterSquad": "把你最好的回合分享给你的 squad 和拳馆。",
+        "promoterPro": "打造你的拳手卡，让你有真东西给推广人看。"
       },
       "short": {
         "win": "赢得比赛",
@@ -4271,7 +4277,8 @@
         "gas_out": "你的体能",
         "no_time": "你的时间",
         "no_partner": "训练伙伴",
-        "unseen": "被看到"
+        "unseen": "被看到",
+        "no_promoter": "被人注意到"
       },
       "goal": "你的计划会围绕这一点制定。随时可以更改。",
       "frustrationGoal": "很好。你的前几个回合会直接针对这一点，朝着“{{goal}}”前进。",

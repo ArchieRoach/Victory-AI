@@ -48,6 +48,7 @@ const FROM_FRUSTRATION = {
   no_time: ["flow", "gas", "guard"],
   no_partner: ["counter", "hit_back", "head_movement"],
   unseen: ["flow", "power", "angles"],
+  no_promoter: ["flow", "power", "angles"],
 };
 const COMMON = ["guard", "angles", "flow", "head_movement", "power"];
 
