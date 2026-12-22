@@ -2452,7 +2452,9 @@
       "focus5Defence": "Defence",
       "focus5Combos": "Combinations",
       "teamThereLine5": "Three coaches, one job: making you {{destination}}.",
-      "matchedCoach5": "Picked to suit your {{style}} style."
+      "matchedCoach5": "Picked to suit your {{style}} style.",
+      "painPromoter": "I can’t get noticed by real promoters",
+      "ledToNoPro": "I can’t turn professional"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",
@@ -4149,7 +4151,8 @@
         "gas_out": "gassing out before the last round",
         "no_time": "fitting training around everything else",
         "no_partner": "having no one to train or spar with",
-        "unseen": "nobody seeing the work you put in"
+        "unseen": "nobody seeing the work you put in",
+        "no_promoter": "not getting noticed by real promoters"
       },
       "focus": {
         "no_feedback": "technique",
@@ -4161,7 +4164,8 @@
         "gas_out": "fitness",
         "no_time": "short sessions",
         "no_partner": "sparring work",
-        "unseen": "best rounds"
+        "unseen": "best rounds",
+        "no_promoter": "getting noticed"
       },
       "reflectHeld": "So it sounds like you want to {{goal}}, and {{held}} has been getting in the way. Does that sound about right?",
       "reflect": "So it sounds like you want to {{goal}}. Does that sound about right?",
@@ -4201,7 +4205,8 @@
         "stuck": "stuck at the same level",
         "stopped": "out of motivation",
         "caught": "getting caught too much in sparring",
-        "no_progress": "training hard without seeing progress"
+        "no_progress": "training hard without seeing progress",
+        "no_pro": "unable to turn professional"
       },
       "payoff": {
         "confident": "feel confident every time you train",
@@ -4224,7 +4229,8 @@
         "scFocus": "Your strength and conditioning, planned around your boxing.",
         "promoterRecord": "Tracks your record and gets your fights seen.",
         "promoterName": "Gets the work you put in seen, by your gym and your fans.",
-        "promoterSquad": "Shares your best rounds with your squad and gym."
+        "promoterSquad": "Shares your best rounds with your squad and gym.",
+        "promoterPro": "Builds your Fighter Card, so you’ve got something real to show promoters."
       },
       "reflect5Full": "You want to become {{destination}}. But {{held}} has left you {{ledTo}}. Right?",
       "reflect5Held": "You want to become {{destination}}, but {{held}} keeps getting in the way. Right?",
@@ -4242,7 +4248,8 @@
         "gas_out": "your gas tank",
         "no_time": "your time",
         "no_partner": "training partners",
-        "unseen": "getting seen"
+        "unseen": "getting seen",
+        "no_promoter": "getting noticed"
       },
       "goal": "Your plan is built around this. You can change it any time.",
       "frustrationGoal": "Good. Your first rounds go straight at this, on the way to \"{{goal}}\".",

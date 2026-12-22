@@ -189,6 +189,8 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         { value: "no_power", get label() { return tx("ui.onboardingFlow.pain5Power", "My punches lack power"); }, icon: Dumbbell },
         { value: "footwork", get label() { return tx("ui.onboardingFlow.pain5Feet", "My footwork is sloppy"); }, icon: Footprints },
         { value: "no_feedback", get label() { return tx("ui.onboardingFlow.pain5Feedback", "No one corrects me"); }, icon: HelpCircle },
+        // For fighters chasing a pro career: the Promoter's job.
+        { value: "no_promoter", get label() { return tx("ui.onboardingFlow.painPromoter", "I can’t get noticed by real promoters"); }, icon: Megaphone },
       ],
     },
     // SPIN implication: grow the challenge into a reason to act, in their own words.
@@ -200,6 +202,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
         { value: "no_progress", get label() { return tx("ui.onboardingFlow.led5Progress", "I can’t see my progress"); }, icon: TrendingUp },
         { value: "stopped", get label() { return tx("ui.onboardingFlow.led5Stopped", "I lost motivation"); }, icon: CalendarDays },
         { value: "caught", get label() { return tx("ui.onboardingFlow.led5Caught", "I get caught in sparring"); }, icon: Shield },
+        { value: "no_pro", get label() { return tx("ui.onboardingFlow.ledToNoPro", "I can’t turn professional"); }, icon: Medal },
       ],
     },
     {

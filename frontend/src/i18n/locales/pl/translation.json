@@ -1196,7 +1196,9 @@
       "focus5Defence": "Obrona",
       "focus5Combos": "Kombinacje",
       "teamThereLine5": "Trzech trenerów, jeden cel: {{destination}}.",
-      "matchedCoach5": "Dobrany do twojego stylu: {{style}}."
+      "matchedCoach5": "Dobrany do twojego stylu: {{style}}.",
+      "painPromoter": "Prawdziwi promotorzy mnie nie zauważają",
+      "ledToNoPro": "Nie mogę przejść na zawodowstwo"
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
@@ -4150,7 +4152,8 @@
         "gas_out": "brak tchu przed ostatnią rundą",
         "no_time": "pogodzenie treningu ze wszystkim innym",
         "no_partner": "brak kogoś do treningu lub sparingu",
-        "unseen": "to, że nikt nie widzi twojej pracy"
+        "unseen": "to, że nikt nie widzi twojej pracy",
+        "no_promoter": "to, że prawdziwi promotorzy cię nie zauważają"
       },
       "focus": {
         "no_feedback": "technika",
@@ -4162,7 +4165,8 @@
         "gas_out": "kondycja",
         "no_time": "krótkie treningi",
         "no_partner": "sparingi",
-        "unseen": "najlepsze rundy"
+        "unseen": "najlepsze rundy",
+        "no_promoter": "zostanie zauważonym"
       },
       "reflectHeld": "Brzmi to tak, jakbyś chciał {{goal}}, a przeszkadza ci {{held}}. Zgadza się?",
       "reflect": "Brzmi to tak, jakbyś chciał {{goal}}. Zgadza się?",
@@ -4201,7 +4205,8 @@
         "stuck": "utknąłeś na tym samym poziomie",
         "stopped": "straciłeś motywację i przestałeś",
         "caught": "za często obrywasz na sparingach",
-        "no_progress": "trenujesz ciężko bez widocznych postępów"
+        "no_progress": "trenujesz ciężko bez widocznych postępów",
+        "no_pro": "bez szans na zawodowstwo"
       },
       "payoff": {
         "confident": "pewność siebie na każdym treningu",
@@ -4224,7 +4229,8 @@
         "scFocus": "Twoje przygotowanie siłowe i kondycyjne, zaplanowane wokół boksu.",
         "promoterRecord": "Śledzi twój rekord i sprawia, że twoje walki są widoczne.",
         "promoterName": "Sprawia, że twoja praca jest widoczna dla siłowni i fanów.",
-        "promoterSquad": "Udostępnia twoje najlepsze rundy squadowi i siłowni."
+        "promoterSquad": "Udostępnia twoje najlepsze rundy squadowi i siłowni.",
+        "promoterPro": "Tworzy twoją Fighter Card, żebyś miał co pokazać promotorom."
       },
       "short": {
         "win": "Wygrywać walki",
@@ -4271,7 +4277,8 @@
         "gas_out": "twoja kondycja",
         "no_time": "twój czas",
         "no_partner": "partnerzy treningowi",
-        "unseen": "bycie zauważonym"
+        "unseen": "bycie zauważonym",
+        "no_promoter": "zostanie zauważonym"
       },
       "goal": "Twój plan jest zbudowany wokół tego. Możesz to zmienić w każdej chwili.",
       "frustrationGoal": "Dobrze. Twoje pierwsze rundy celują prosto w to, w drodze do „{{goal}}”.",

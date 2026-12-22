@@ -86,6 +86,7 @@ const HELD_BACK = {
   no_time: "fitting training around everything else",
   no_partner: "having no one to train or spar with",
   unseen: "nobody seeing the work you put in",
+  no_promoter: "not getting noticed by real promoters",
 };
 
 const FOCUS = {
@@ -98,6 +99,7 @@ const FOCUS = {
   no_time: "short sessions",
   no_partner: "sparring work",
   unseen: "best rounds",
+  no_promoter: "getting noticed",
 };
 
 // SPIN implication: what the challenge has led to, in their words.
@@ -106,6 +108,7 @@ const LED_TO = {
   stopped: "out of motivation",
   caught: "getting caught too much in sparring",
   no_progress: "training hard without seeing progress",
+  no_pro: "unable to turn professional",
 };
 
 // SPIN need-payoff: what changing it would mean to them. They say the benefit, we don't.
@@ -175,7 +178,8 @@ export function teamLines(answers = {}, focusAreas = []) {
     : goal === "Get fitter" ? tx("lib.pitch.team.scFitter", "Makes you fitter and stronger, built for boxing.")
     : (focusAreas || []).includes("Strength & Conditioning") ? tx("lib.pitch.team.scFocus", "Your strength and conditioning, planned around your boxing.")
     : tx("ui.onboardingFlow.scLine", "Gets you fitter, faster and stronger.");
-  const promoter = goal === "Compete in fights" ? tx("lib.pitch.team.promoterRecord", "Tracks your record and gets your fights seen.")
+  const promoter = pain === "no_promoter" ? tx("lib.pitch.team.promoterPro", "Builds your Fighter Card, so you’ve got something real to show promoters.")
+    : goal === "Compete in fights" ? tx("lib.pitch.team.promoterRecord", "Tracks your record and gets your fights seen.")
     : goal === "Build my name" || pain === "unseen" ? tx("lib.pitch.team.promoterName", "Gets the work you put in seen, by your gym and your fans.")
     : goal === "Just for fun" || pain === "no_partner" ? tx("lib.pitch.team.promoterSquad", "Shares your best rounds with your squad and gym.")
     : tx("ui.onboardingFlow.promoterLine", "Helps you build your name.");

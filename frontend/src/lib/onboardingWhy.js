@@ -4,7 +4,7 @@ import { destinationOf } from "@/lib/onboardingPitch";
 // Personalised first-run explanations: one short line under each question saying why we ask,
 // using what they've already told us. Knowing why makes a question feel like coaching, not a form.
 const WEAK_SPOT = { no_feedback: "real feedback", bad_habits: "bad habits", defense_weak: "defence", no_power: "power", footwork: "footwork",
-  gas_out: "your gas tank", no_time: "your time", no_partner: "training partners", unseen: "getting seen" };
+  gas_out: "your gas tank", no_time: "your time", no_partner: "training partners", unseen: "getting seen", no_promoter: "getting noticed" };
 export function whyWeAsk(id, answers = {}) {
   const spot = WEAK_SPOT[answers.biggest_frustration] && tx(`lib.why.spot.${answers.biggest_frustration}`, WEAK_SPOT[answers.biggest_frustration]);
   switch (id) {

@@ -1196,7 +1196,9 @@
       "focus5Defence": "Defensa",
       "focus5Combos": "Combinaciones",
       "teamThereLine5": "Tres coaches, un objetivo: convertirte en {{destination}}.",
-      "matchedCoach5": "Elegido para tu estilo {{style}}."
+      "matchedCoach5": "Elegido para tu estilo {{style}}.",
+      "painPromoter": "No consigo que me vean promotores de verdad",
+      "ledToNoPro": "No consigo pasar a profesional"
     },
     "publicProfilePage": {
       "streamTitle": "Título de la emisión",
@@ -4150,7 +4152,8 @@
         "gas_out": "quedarte sin aire antes del último asalto",
         "no_time": "encajar el entrenamiento con todo lo demás",
         "no_partner": "no tener con quién entrenar ni hacer sparring",
-        "unseen": "que nadie vea todo lo que trabajas"
+        "unseen": "que nadie vea todo lo que trabajas",
+        "no_promoter": "que los promotores de verdad no te vean"
       },
       "focus": {
         "no_feedback": "técnica",
@@ -4162,7 +4165,8 @@
         "gas_out": "fondo",
         "no_time": "sesiones cortas",
         "no_partner": "sparring",
-        "unseen": "mejores asaltos"
+        "unseen": "mejores asaltos",
+        "no_promoter": "que te vean"
       },
       "reflectHeld": "Entonces parece que quieres {{goal}}, y {{held}} te ha estado frenando. ¿Es así?",
       "reflect": "Entonces parece que quieres {{goal}}. ¿Es así?",
@@ -4201,7 +4205,8 @@
         "stuck": "estancado en el mismo nivel",
         "stopped": "has perdido la motivación y lo has dejado",
         "caught": "te alcanzan demasiado en el sparring",
-        "no_progress": "entrenas duro sin ver progreso"
+        "no_progress": "entrenas duro sin ver progreso",
+        "no_pro": "sin poder pasar a profesional"
       },
       "payoff": {
         "confident": "sentirte seguro cada vez que entrenas",
@@ -4224,7 +4229,8 @@
         "scFocus": "Tu fuerza y acondicionamiento, planeados en torno a tu boxeo.",
         "promoterRecord": "Lleva tu récord y hace que tus peleas se vean.",
         "promoterName": "Hace que se vea todo tu trabajo, en tu gimnasio y entre tus fans.",
-        "promoterSquad": "Comparte tus mejores asaltos con tu squad y tu gimnasio."
+        "promoterSquad": "Comparte tus mejores asaltos con tu squad y tu gimnasio.",
+        "promoterPro": "Crea tu Fighter Card, para que tengas algo real que enseñar a los promotores."
       },
       "short": {
         "win": "Ganar peleas",
@@ -4271,7 +4277,8 @@
         "gas_out": "tu fondo",
         "no_time": "tu tiempo",
         "no_partner": "compañeros de entrenamiento",
-        "unseen": "que te vean"
+        "unseen": "que te vean",
+        "no_promoter": "que te vean"
       },
       "goal": "Tu plan se construye alrededor de esto. Puedes cambiarlo cuando quieras.",
       "frustrationGoal": "Bien. Tus primeros asaltos van directos a esto, camino de \"{{goal}}\".",

@@ -1196,7 +1196,9 @@
       "focus5Defence": "Defesa",
       "focus5Combos": "Combinações",
       "teamThereLine5": "Três coaches, um objetivo: fazer de você {{destination}}.",
-      "matchedCoach5": "Escolhido para o seu estilo {{style}}."
+      "matchedCoach5": "Escolhido para o seu estilo {{style}}.",
+      "painPromoter": "Não consigo ser notado por promotores de verdade",
+      "ledToNoPro": "Não consigo virar profissional"
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",
@@ -4150,7 +4152,8 @@
         "gas_out": "ficar sem fôlego antes do último round",
         "no_time": "encaixar o treino com todo o resto",
         "no_partner": "não ter com quem treinar ou fazer sparring",
-        "unseen": "ninguém ver o esforço que você faz"
+        "unseen": "ninguém ver o esforço que você faz",
+        "no_promoter": "não ser notado por promotores de verdade"
       },
       "focus": {
         "no_feedback": "técnica",
@@ -4162,7 +4165,8 @@
         "gas_out": "fôlego",
         "no_time": "treinos curtos",
         "no_partner": "sparring",
-        "unseen": "melhores rounds"
+        "unseen": "melhores rounds",
+        "no_promoter": "ser notado"
       },
       "reflectHeld": "Então parece que você quer {{goal}}, e {{held}} tem atrapalhado. É isso mesmo?",
       "reflect": "Então parece que você quer {{goal}}. É isso mesmo?",
@@ -4201,7 +4205,8 @@
         "stuck": "travado no mesmo nível",
         "stopped": "você perdeu a motivação e parou",
         "caught": "você é atingido demais no sparring",
-        "no_progress": "você treina pesado sem ver progresso"
+        "no_progress": "você treina pesado sem ver progresso",
+        "no_pro": "sem conseguir virar profissional"
       },
       "payoff": {
         "confident": "se sentir confiante em todo treino",
@@ -4224,7 +4229,8 @@
         "scFocus": "Sua força e condicionamento, planejados em volta do seu boxe.",
         "promoterRecord": "Acompanha seu cartel e faz suas lutas serem vistas.",
         "promoterName": "Faz o seu esforço ser visto, pela sua academia e pelos seus fãs.",
-        "promoterSquad": "Compartilha seus melhores rounds com seu squad e sua academia."
+        "promoterSquad": "Compartilha seus melhores rounds com seu squad e sua academia.",
+        "promoterPro": "Monta seu Fighter Card, para você ter algo real para mostrar aos promotores."
       },
       "short": {
         "win": "Vencer lutas",
@@ -4271,7 +4277,8 @@
         "gas_out": "seu fôlego",
         "no_time": "seu tempo",
         "no_partner": "parceiros de treino",
-        "unseen": "ser visto"
+        "unseen": "ser visto",
+        "no_promoter": "ser notado"
       },
       "goal": "Seu plano é montado em torno disso. Você pode mudar quando quiser.",
       "frustrationGoal": "Boa. Seus primeiros rounds vão direto nisso, a caminho de \"{{goal}}\".",

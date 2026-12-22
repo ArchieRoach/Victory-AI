@@ -1196,7 +1196,9 @@
       "focus5Defence": "Deckung",
       "focus5Combos": "Kombinationen",
       "teamThereLine5": "Drei Coaches, ein Ziel: dich {{destination}} zu machen.",
-      "matchedCoach5": "Passend zu deinem Stil: {{style}}."
+      "matchedCoach5": "Passend zu deinem Stil: {{style}}.",
+      "painPromoter": "Echte Promoter werden nicht auf mich aufmerksam",
+      "ledToNoPro": "Ich schaffe den Sprung zu den Profis nicht"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",
@@ -4150,7 +4152,8 @@
         "gas_out": "dass dir vor der letzten Runde die Luft ausgeht",
         "no_time": "das Training neben allem anderen unterzubringen",
         "no_partner": "niemanden zum Trainieren oder Sparren zu haben",
-        "unseen": "dass niemand sieht, was du investierst"
+        "unseen": "dass niemand sieht, was du investierst",
+        "no_promoter": "dass echte Promoter dich nicht bemerken"
       },
       "focus": {
         "no_feedback": "Technik",
@@ -4162,7 +4165,8 @@
         "gas_out": "Kondition",
         "no_time": "kurze Einheiten",
         "no_partner": "Sparringsarbeit",
-        "unseen": "beste Runden"
+        "unseen": "beste Runden",
+        "no_promoter": "bemerkt werden"
       },
       "reflectHeld": "Es klingt also, als willst du {{goal}}, und {{held}} stand dir dabei im Weg. Passt das so?",
       "reflect": "Es klingt also, als willst du {{goal}}. Passt das so?",
@@ -4201,7 +4205,8 @@
         "stuck": "du hängst auf demselben Level fest",
         "stopped": "du hast die Motivation verloren und aufgehört",
         "caught": "du wirst im Sparring zu oft getroffen",
-        "no_progress": "du trainierst hart, ohne Fortschritt zu sehen"
+        "no_progress": "du trainierst hart, ohne Fortschritt zu sehen",
+        "no_pro": "schaffst den Sprung zu den Profis nicht"
       },
       "payoff": {
         "confident": "dass du dich bei jedem Training sicher fühlst",
@@ -4224,7 +4229,8 @@
         "scFocus": "Dein Kraft- und Konditionstraining, geplant rund um dein Boxen.",
         "promoterRecord": "Verfolgt deinen Kampfrekord und sorgt dafür, dass deine Kämpfe gesehen werden.",
         "promoterName": "Sorgt dafür, dass deine Arbeit gesehen wird, von deinem Gym und deinen Fans.",
-        "promoterSquad": "Teilt deine besten Runden mit deiner Squad und deinem Gym."
+        "promoterSquad": "Teilt deine besten Runden mit deiner Squad und deinem Gym.",
+        "promoterPro": "Baut deine Fighter Card, damit du Promotern etwas Echtes zeigen kannst."
       },
       "short": {
         "win": "Kämpfe gewinnen",
@@ -4271,7 +4277,8 @@
         "gas_out": "deine Ausdauer",
         "no_time": "deine Zeit",
         "no_partner": "Trainingspartner",
-        "unseen": "gesehen werden"
+        "unseen": "gesehen werden",
+        "no_promoter": "bemerkt werden"
       },
       "goal": "Dein Plan baut darauf auf. Du kannst es jederzeit ändern.",
       "frustrationGoal": "Gut. Deine ersten Runden gehen genau das an, auf dem Weg zu \"{{goal}}\".",
