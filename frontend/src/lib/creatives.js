@@ -205,9 +205,10 @@ const FRAME = [
   mirror(50, 7, 151, 4.5, 14), mirror(50, 7, 172, 5, 3), mirror(150, 7, 172, 5, 3),
 ];
 
-export function bodySvg(muscles = []) {
+// light: drawn on the white card, so the unworked parts are dark grey instead of pale.
+export function bodySvg(muscles = [], light = false) {
   const on = new Set(muscles);
-  const dim = `fill="${C.text}" fill-opacity="0.16"`;
+  const dim = light ? `fill="${L.text}" fill-opacity="0.14"` : `fill="${C.text}" fill-opacity="0.16"`;
   const parts = Object.entries(SHAPES).map(([k, s]) => `<g ${on.has(k) ? `fill="${C.lime}"` : dim}>${s.join("")}</g>`);
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 182" width="200" height="182">`,
@@ -285,7 +286,7 @@ function image(svg) {
 }
 
 export function preload(creative) {
-  const svgs = creative?.type === "sc" ? [bodySvg(creative.muscles), ...levelsOf(creative).map((l) => positionSvg(l.icon)).filter(Boolean)]
+  const svgs = creative?.type === "sc" ? [bodySvg(creative.muscles, creative.style === "card"), ...levelsOf(creative).map((l) => positionSvg(l.icon)).filter(Boolean)]
     : (creative?.moves || []).flatMap((m) => ["past", "active", "next"].map((s) => poseSvg(m.m, s)));
   return Promise.all(svgs.filter((s) => !image(s)).map((s) => new Promise((res) => {
     const img = new Image();
@@ -474,7 +475,7 @@ function drawCard(ctx, creative, t, { x, y, w, h }, english) {
   ctx.restore();
   const picW = cardW * 0.46;
   const picH = picW * 0.58;
-  const img = lv.icon ? image(positionSvg(lv.icon)) : image(bodySvg(creative.muscles));
+  const img = lv.icon ? image(positionSvg(lv.icon)) : image(bodySvg(creative.muscles, true));
   if (img) ctx.drawImage(img, cx + pad * 0.6, cy + (cardH - picH) / 2, picW, picH);
   const tx0 = cx + picW + pad * 1.2;
   const textW = cardW - picW - pad * 1.8;
