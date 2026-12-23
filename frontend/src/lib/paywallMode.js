@@ -10,5 +10,19 @@ export const HARD_PAYWALL = true;
 // screens sit outside the lock already.
 export const OPEN_WITHOUT_PLAN = ["/profile", "/blocked-accounts", "/admin/waitlist", "/admin/growth", "/admin/network"];
 
+// Film Rooms stay open too: a friend joining to get their sparring clip is how new people find the
+// app, so getting your clip never waits on a plan (the invite rides on a real moment).
+export const OPEN_PREFIXES = ["/film-room"];
+
 export const needsPlan = (user, path) => HARD_PAYWALL && !!user?.onboarding_completed && !user?.has_subscription
-  && !OPEN_WITHOUT_PLAN.includes(path);
+  && !OPEN_WITHOUT_PLAN.includes(path) && !OPEN_PREFIXES.some((p) => (path || "").startsWith(p));
+
+// A Film Room link opened while signed out (or before onboarding) is remembered and opened once
+// they're in, so scanning the code always ends in the room.
+const AFTER_KEY = "victory_after_signin";
+export function rememberReturn(path) {
+  try { if (OPEN_PREFIXES.some((p) => path.startsWith(p))) localStorage.setItem(AFTER_KEY, path); } catch {}
+}
+export function takeReturn() {
+  try { const p = localStorage.getItem(AFTER_KEY); localStorage.removeItem(AFTER_KEY); return p; } catch { return null; }
+}

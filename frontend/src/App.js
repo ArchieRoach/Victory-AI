@@ -49,6 +49,7 @@ const FightStoryPage = lazyPage(() => import("@/pages/FightStoryPage"));
 const CheckinPage = lazyPage(() => import("@/pages/CheckinPage"));
 const CoachCheckinPage = lazyPage(() => import("@/pages/CoachCheckinPage"));
 const TutorialsPage = lazyPage(() => import("@/pages/TutorialsPage"));
+const FilmRoomPage = lazyPage(() => import("@/pages/FilmRoomPage"));
 const AdminNetworkPage = lazyPage(() => import("@/pages/AdminNetworkPage"));
 const CreatorGuidesPage = lazyPage(() => import("@/pages/CreatorGuidesPage"));
 const SeasonWrappedPage = lazyPage(() => import("@/pages/SeasonWrappedPage"));
@@ -110,7 +111,7 @@ const AdminWaitlistPage = lazyPage(() => import("@/pages/AdminWaitlistPage"));
 const ReferralLandingPage = lazyPage(() => import("@/pages/ReferralLandingPage"));
 const BillingPage = lazyPage(() => import("@/pages/BillingPage"));
 import { takePendingInvite, takePendingCopy } from "@/lib/pendingInvite";
-import { needsPlan } from "@/lib/paywallMode";
+import { needsPlan, rememberReturn, takeReturn } from "@/lib/paywallMode";
 import { appOpened } from "@/lib/growthEvents";
 import { setVoiceSource } from "@/lib/speech";
 import { takePendingReferral } from "@/lib/pendingReferral";
@@ -334,12 +335,17 @@ const ProtectedRoute = ({ children, requireSubscription = false }) => {
   const locked = !loading && isAuthenticated && needsPlan(user, pathname);
 
   useEffect(() => {
+    let pendingReturn = null;
     if (!loading && !isAuthenticated) {
+      rememberReturn(pathname);
       navigate("/login", { replace: true });
     } else if (!loading && isAuthenticated && !user?.onboarding_completed) {
       // A new account always starts with onboarding (and its paywall), wherever it landed. The
       // iPhone app opens /home directly, so the /login redirect alone let new people skip it.
+      rememberReturn(pathname);
       navigate("/onboarding", { replace: true });
+    } else if (!loading && isAuthenticated && (pendingReturn = takeReturn()) && pendingReturn !== pathname) {
+      navigate(pendingReturn, { replace: true });
     } else if (locked) {
       navigate("/paywall", { replace: true });
     } else if (!loading && isAuthenticated && requireSubscription) {
@@ -612,6 +618,9 @@ const AppRouter = () => {
         <Route path="/checkin/:code" element={<ProtectedRoute><CheckinPage /></ProtectedRoute>} />
         <Route path="/coach-checkin" element={<ProtectedRoute><CoachCheckinPage /></ProtectedRoute>} />
         <Route path="/tutorials" element={<ProtectedRoute><TutorialsPage /></ProtectedRoute>} />
+        <Route path="/film-room" element={<ProtectedRoute><FilmRoomPage /></ProtectedRoute>} />
+        <Route path="/film-room/join/:code" element={<ProtectedRoute><FilmRoomPage /></ProtectedRoute>} />
+        <Route path="/film-room/:roomId" element={<ProtectedRoute><FilmRoomPage /></ProtectedRoute>} />
         <Route path="/wrapped" element={<ProtectedRoute><SeasonWrappedPage /></ProtectedRoute>} />
         <Route path="/compete" element={<ProtectedRoute><CompetitionsPage /></ProtectedRoute>} />
         <Route path="/compete/:compId" element={<ProtectedRoute><CompetitionDetailPage /></ProtectedRoute>} />

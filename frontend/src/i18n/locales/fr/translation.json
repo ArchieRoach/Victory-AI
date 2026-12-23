@@ -3486,7 +3486,9 @@
       "timer": "Juste le chrono",
       "timerLine": "Cloche et repos pour les pattes d'ours ou le sac, caméra allumée.",
       "tutorials": "Vidéos tutos",
-      "tutorialsLine": "Des mouvements plus simples à voir qu’à expliquer."
+      "tutorialsLine": "Des mouvements plus simples à voir qu’à expliquer.",
+      "filmRoom": "Film Room",
+      "filmRoomLine": "Tout le monde a filmé le sparring ? Partagez tous les clips avec un code."
     },
     "promoterHub": {
       "goLive": "Passer en direct",
@@ -4112,6 +4114,36 @@
       "pFrontHands": "Pont avant, mains au sol",
       "pFront": "Pont avant, sans les mains",
       "pBack": "Pont arrière"
+    },
+    "filmRoom": {
+      "defaultTitle": "Sparring",
+      "openFailed": "Impossible d’ouvrir le Film Room. Réessaie.",
+      "joinFailed": "Impossible de rejoindre. Vérifie le code.",
+      "title": "Film Room",
+      "sub": "Tous les clips de sparring, au même endroit.",
+      "open": "Ouvrir un Film Room",
+      "haveCode": "Tu as un code ?",
+      "join": "Rejoindre",
+      "counts": "{{clips}} clips · {{people}} personnes",
+      "saveFailed": "Impossible d’enregistrer ce clip. Réessaie.",
+      "removeAsk": "Retirer ce clip pour tout le monde ?",
+      "takeOutAsk": "Tu es dans ce clip ? Il sera retiré pour tout le monde.",
+      "filmedBy": "Filmé par {{name}}",
+      "you": "toi",
+      "save": "Enregistrer",
+      "remove": "Retirer",
+      "takeOut": "J’y suis, retire-le",
+      "uploadFailed": "Un clip ne s’est pas envoyé. Réessaie.",
+      "closeAsk": "Fermer ce Film Room pour tout le monde ?",
+      "leaveAsk": "Quitter ce Film Room ?",
+      "gone": "Ce Film Room est fermé ou tu n’en fais pas partie.",
+      "people": "{{n}} personnes : {{names}}",
+      "scanOrType": "Scanne ou tape ce code",
+      "uploading": "Ajout du clip {{n}} sur {{of}} · {{pct}} %",
+      "add": "Ajoute tes clips",
+      "empty": "Pas encore de clips. Ajoute les tiens et tout le monde les verra ici.",
+      "close": "Fermer ce Film Room",
+      "leave": "Quitter ce Film Room"
     }
   },
   "feedback": {

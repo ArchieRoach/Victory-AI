@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Footprints, Target, Shield, Columns2, Timer, PlayCircle } from "lucide-react";
+import { Footprints, Target, Shield, Columns2, Timer, PlayCircle, Film } from "lucide-react";
 import { useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
@@ -26,6 +26,9 @@ export default function FightHubPage() {
         <CoachOption icon={Shield} testId="fight-sparring" onClick={() => navigate("/train?style=sparring")}
           title={tx("ui.fightHub.sparring", "Sparring")}
           line={tx("ui.fightHub.sparringLine", "No calls, just the clock. Film it and your coach scores what happened.")} />
+        <CoachOption icon={Film} tone="teal" testId="fight-filmroom" onClick={() => navigate("/film-room")}
+          title={tx("ui.fightHub.filmRoom", "Film Room")}
+          line={tx("ui.fightHub.filmRoomLine", "Everyone filmed the spar? Share all the clips with one code.")} />
         {(videos.count > 0 || videos.canEdit) && <CoachOption icon={PlayCircle} tone="teal" testId="fight-tutorials" onClick={() => navigate("/tutorials?kind=technique")}
           title={tx("ui.fightHub.tutorials", "How-to videos")}
           line={tx("ui.fightHub.tutorialsLine", "Moves that are easier to see than explain.")} />}

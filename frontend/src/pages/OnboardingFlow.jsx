@@ -26,6 +26,7 @@ import { CoachPicker } from "@/components/CoachPicker";
 import { suggestedFightCoach } from "@/lib/coachMatch";
 import { DrawCheck } from "@/components/DrawCheck";
 import { TryRound } from "@/components/TryRound";
+import { takeReturn } from "@/lib/paywallMode";
 
 
 // One icon set across the app (no emoji as icons): a lime line icon on the lighter surface.
@@ -993,7 +994,8 @@ export default function OnboardingFlow() {
           <TryRound answers={answers} coachName={createdPartnerName} stance={user?.stance}
             onFinish={({ tried }) => {
               appEvent(tried ? "try_round_done" : "try_round_skipped");
-              navigate("/paywall", { replace: true });
+              // Came in through a Film Room code: their clip comes first, the paywall after.
+              navigate(takeReturn() || "/paywall", { replace: true });
             }} />
         )}
 

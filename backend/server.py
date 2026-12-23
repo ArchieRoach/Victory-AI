@@ -81,6 +81,7 @@ import reactivation
 import social
 import struggles as stg
 import tutorials as tut
+import filmroom as frm
 import team
 from cache import cache
 from concurrent.futures import ThreadPoolExecutor
@@ -16016,6 +16017,129 @@ async def stamp_crew_moment(event_id: str, data: FeedStamp, user: dict = Depends
                               tag=f"stamp-{event_id[:20]}"))
     return {"ok": True}
 
+
+# ── Film Room: share sparring clips with everyone who was there (filmroom.py) ────────────────
+class FilmRoomIn(BaseModel):
+    title: str = Field("", max_length=60)
+
+
+class FilmRoomJoinIn(BaseModel):
+    code: str = Field(..., max_length=12)
+
+
+class FilmClipIn(BaseModel):
+    video_url: str = Field(..., max_length=500)
+    seconds: int = Field(0, ge=0, le=1800)
+    label: str = Field("", max_length=60)
+
+
+async def _film_room_for(room_id: str, user: dict) -> dict:
+    room = await db.film_rooms.find_one({"room_id": room_id[:20]}, {"_id": 0})
+    if not room or user["user_id"] not in room["members"] or frm.expired(room, datetime.now(timezone.utc)):
+        raise HTTPException(404, "Film Room not found")
+    return room
+
+
+async def _film_room_view(room: dict, user: dict) -> dict:
+    ids = set(room["members"]) | {c.get("by") for c in room.get("clips") or []}
+    rows = await db.users.find({"user_id": {"$in": list(ids)}}, {"_id": 0, "user_id": 1, "display_name": 1, "name": 1}).to_list(100)
+    names = {u["user_id"]: (u.get("display_name") or u.get("name") or "Fighter").split()[0] for u in rows}
+    return frm.public_room(room, user["user_id"], names, datetime.now(timezone.utc))
+
+
+@api_router.get("/film-rooms")
+async def my_film_rooms(user: dict = Depends(get_current_user)):
+    now = datetime.now(timezone.utc)
+    rows = await db.film_rooms.find({"members": user["user_id"], "expires_at": {"$gt": now.isoformat()}},
+                                    {"_id": 0}).sort("created_at", -1).to_list(20)
+    return {"rooms": [{"room_id": r["room_id"], "title": r["title"], "clip_count": len(r.get("clips") or []),
+                       "member_count": len(r["members"]), "joining_open": frm.joining_open(r, now)} for r in rows]}
+
+
+@api_router.post("/film-rooms")
+async def open_film_room(data: FilmRoomIn, user: dict = Depends(get_current_user)):
+    now = datetime.now(timezone.utc)
+    if await db.film_rooms.count_documents({"owner_id": user["user_id"], "expires_at": {"$gt": now.isoformat()}}) >= frm.MAX_ROOMS_OPEN:
+        raise HTTPException(400, f"You've got {frm.MAX_ROOMS_OPEN} Film Rooms open already")
+    if _rate_limited(f"film_room_open:{user['user_id']}", 10, 86400):
+        raise HTTPException(429, "Too many Film Rooms today — try again tomorrow")
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "birth_date": 1}) or {}
+    room = frm.new_room(user["user_id"], data.title, _age_group(fresh), now)
+    while await db.film_rooms.find_one({"code": room["code"], "expires_at": {"$gt": now.isoformat()}}, {"_id": 1}):
+        room["code"] = frm.new_code()
+    await db.film_rooms.insert_one(dict(room))
+    return await _film_room_view(room, user)
+
+
+@api_router.post("/film-rooms/join")
+async def join_film_room(data: FilmRoomJoinIn, user: dict = Depends(get_current_user)):
+    if _rate_limited(f"film_room_join:{user['user_id']}", 20, 3600):
+        raise HTTPException(429, "Too many tries — wait a few minutes")
+    code = frm.clean_code(data.code)
+    now = datetime.now(timezone.utc)
+    room = code and await db.film_rooms.find_one({"code": code, "expires_at": {"$gt": now.isoformat()}}, {"_id": 0})
+    if not room:
+        raise HTTPException(404, "No Film Room with that code")
+    if user["user_id"] in room["members"]:
+        return await _film_room_view(room, user)
+    fresh = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "birth_date": 1}) or {}
+    if _age_group(fresh) != room["age_group"]:
+        raise HTTPException(403, "This Film Room is for a different age group")
+    if not frm.joining_open(room, now):
+        raise HTTPException(400, "Joining has closed for this Film Room")
+    res = await db.film_rooms.update_one(
+        {"room_id": room["room_id"], f"members.{frm.MAX_MEMBERS - 1}": {"$exists": False}},
+        {"$addToSet": {"members": user["user_id"]}})
+    if not res.modified_count:
+        raise HTTPException(400, "This Film Room is full")
+    room["members"].append(user["user_id"])
+    return await _film_room_view(room, user)
+
+
+@api_router.get("/film-rooms/{room_id}")
+async def get_film_room(room_id: str, user: dict = Depends(get_current_user)):
+    return await _film_room_view(await _film_room_for(room_id, user), user)
+
+
+@api_router.post("/film-rooms/{room_id}/clips")
+async def add_film_clip(room_id: str, data: FilmClipIn, user: dict = Depends(get_current_user)):
+    room = await _film_room_for(room_id, user)
+    if not media.is_our_media(data.video_url) or f"/victory_filmroom/{user['user_id']}/" not in data.video_url:
+        raise HTTPException(400, "Upload the clip in the app first")
+    clip = {"clip_id": f"fc_{uuid.uuid4().hex[:10]}", "by": user["user_id"], "video_url": data.video_url,
+            "seconds": data.seconds, "label": frm.clean_label(data.label),
+            "created_at": datetime.now(timezone.utc).isoformat()}
+    res = await db.film_rooms.update_one(
+        {"room_id": room["room_id"], f"clips.{frm.MAX_CLIPS - 1}": {"$exists": False}}, {"$push": {"clips": clip}})
+    if not res.modified_count:
+        raise HTTPException(400, "This Film Room is full of clips")
+    if not _rate_limited(f"film_room_ping:{room['room_id']}", 1, 600):
+        name = (user.get("display_name") or user.get("name") or "Someone").split()[0]
+        for member in room["members"]:
+            if member != user["user_id"]:
+                _spawn(_send_push(member, title=f"New clip in {room['title']}", body=f"{name} added sparring footage.",
+                                  url=f"/film-room/{room['room_id']}", tag=f"filmroom-{room['room_id']}"))
+    room["clips"] = (room.get("clips") or []) + [clip]
+    return await _film_room_view(room, user)
+
+
+@api_router.delete("/film-rooms/{room_id}/clips/{clip_id}")
+async def remove_film_clip(room_id: str, clip_id: str, user: dict = Depends(get_current_user)):
+    # Any member can take a clip down: whoever's in the footage must be able to get out of it.
+    room = await _film_room_for(room_id, user)
+    await db.film_rooms.update_one({"room_id": room["room_id"]}, {"$pull": {"clips": {"clip_id": clip_id[:20]}}})
+    room["clips"] = [c for c in room.get("clips") or [] if c.get("clip_id") != clip_id[:20]]
+    return await _film_room_view(room, user)
+
+
+@api_router.post("/film-rooms/{room_id}/leave")
+async def leave_film_room(room_id: str, user: dict = Depends(get_current_user)):
+    room = await _film_room_for(room_id, user)
+    if room["owner_id"] == user["user_id"]:
+        await db.film_rooms.delete_one({"room_id": room["room_id"]})
+    else:
+        await db.film_rooms.update_one({"room_id": room["room_id"]}, {"$pull": {"members": user["user_id"]}})
+    return {"ok": True}
 
 
 app.include_router(api_router)
