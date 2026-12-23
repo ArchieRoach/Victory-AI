@@ -43,3 +43,7 @@ test("every position picture draws", () => {
   POSITION_KEYS.forEach((k) => expect(positionSvg(k)).toMatch(/^<svg[\s\S]*<\/svg>$/));
   expect(positionSvg("nope")).toBe("");
 });
+
+test("the body map on the white card shades the unworked parts dark", () => {
+  expect(bodySvg(["abs"], true)).not.toEqual(bodySvg(["abs"]));
+});
