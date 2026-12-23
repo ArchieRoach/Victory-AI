@@ -3486,7 +3486,9 @@
       "timer": "Nur der Rundentimer",
       "timerLine": "Glocke und Pause für Pratzen oder Sandsack, mit Kamera.",
       "tutorials": "Anleitungsvideos",
-      "tutorialsLine": "Bewegungen, die man besser sieht als erklärt."
+      "tutorialsLine": "Bewegungen, die man besser sieht als erklärt.",
+      "filmRoom": "Film Room",
+      "filmRoomLine": "Alle haben das Sparring gefilmt? Teilt alle Clips mit einem Code."
     },
     "promoterHub": {
       "goLive": "Live gehen",
@@ -4112,6 +4114,36 @@
       "pFrontHands": "Vorderbrücke, Hände am Boden",
       "pFront": "Vorderbrücke, ohne Hände",
       "pBack": "Rückenbrücke"
+    },
+    "filmRoom": {
+      "defaultTitle": "Sparring",
+      "openFailed": "Film Room konnte nicht geöffnet werden. Versuch’s nochmal.",
+      "joinFailed": "Beitritt fehlgeschlagen. Prüf den Code.",
+      "title": "Film Room",
+      "sub": "Alle Sparring-Clips an einem Ort.",
+      "open": "Film Room öffnen",
+      "haveCode": "Hast du einen Code?",
+      "join": "Beitreten",
+      "counts": "{{clips}} Clips · {{people}} Leute",
+      "saveFailed": "Clip konnte nicht gespeichert werden. Versuch’s nochmal.",
+      "removeAsk": "Diesen Clip für alle entfernen?",
+      "takeOutAsk": "Bist du in diesem Clip? Er wird für alle entfernt.",
+      "filmedBy": "Gefilmt von {{name}}",
+      "you": "dir",
+      "save": "Speichern",
+      "remove": "Entfernen",
+      "takeOut": "Ich bin drin, entfernen",
+      "uploadFailed": "Ein Clip wurde nicht hochgeladen. Versuch’s nochmal.",
+      "closeAsk": "Diesen Film Room für alle schließen?",
+      "leaveAsk": "Diesen Film Room verlassen?",
+      "gone": "Dieser Film Room ist geschlossen oder du bist nicht drin.",
+      "people": "{{n}} Leute: {{names}}",
+      "scanOrType": "Scannen oder diesen Code eingeben",
+      "uploading": "Clip {{n}} von {{of}} wird hinzugefügt · {{pct}}%",
+      "add": "Deine Clips hinzufügen",
+      "empty": "Noch keine Clips. Füg deine hinzu, dann sehen sie alle hier.",
+      "close": "Film Room schließen",
+      "leave": "Film Room verlassen"
     }
   },
   "feedback": {

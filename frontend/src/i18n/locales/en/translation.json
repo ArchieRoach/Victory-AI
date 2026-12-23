@@ -3502,7 +3502,9 @@
       "timer": "Just the round timer",
       "timerLine": "Bells and rest for pads or the bag, with the camera on.",
       "tutorials": "How-to videos",
-      "tutorialsLine": "Moves that are easier to see than explain."
+      "tutorialsLine": "Moves that are easier to see than explain.",
+      "filmRoom": "Film Room",
+      "filmRoomLine": "Everyone filmed the spar? Share all the clips with one code."
     },
     "promoterHub": {
       "goLive": "Go live",
@@ -4128,6 +4130,36 @@
       "pFrontHands": "Front bridge, hands down",
       "pFront": "Front bridge, no hands",
       "pBack": "Back bridge"
+    },
+    "filmRoom": {
+      "defaultTitle": "Sparring",
+      "openFailed": "Couldn’t open a Film Room. Try again.",
+      "joinFailed": "Couldn’t join. Check the code.",
+      "title": "Film Room",
+      "sub": "Everyone’s sparring clips, in one place.",
+      "open": "Open a Film Room",
+      "haveCode": "Got a code?",
+      "join": "Join",
+      "counts": "{{clips}} clips · {{people}} people",
+      "saveFailed": "Couldn’t save that clip. Try again.",
+      "removeAsk": "Remove this clip for everyone?",
+      "takeOutAsk": "Are you in this clip? It’ll be removed for everyone.",
+      "filmedBy": "Filmed by {{name}}",
+      "you": "you",
+      "save": "Save",
+      "remove": "Remove",
+      "takeOut": "I’m in this, remove it",
+      "uploadFailed": "A clip didn’t upload. Try it again.",
+      "closeAsk": "Close this Film Room for everyone?",
+      "leaveAsk": "Leave this Film Room?",
+      "gone": "This Film Room has closed or you’re not in it.",
+      "people": "{{n}} people: {{names}}",
+      "scanOrType": "Scan, or type this code",
+      "uploading": "Adding clip {{n}} of {{of}} · {{pct}}%",
+      "add": "Add your clips",
+      "empty": "No clips yet. Add yours and they show up for everyone here.",
+      "close": "Close this Film Room",
+      "leave": "Leave this Film Room"
     }
   },
   "lib": {

@@ -3486,7 +3486,9 @@
       "timer": "Solo el temporizador",
       "timerLine": "Campana y descanso para manoplas o saco, con la cámara.",
       "tutorials": "Vídeos de técnica",
-      "tutorialsLine": "Movimientos que se entienden mejor viéndolos."
+      "tutorialsLine": "Movimientos que se entienden mejor viéndolos.",
+      "filmRoom": "Film Room",
+      "filmRoomLine": "¿Todos grabaron el sparring? Compartid todos los clips con un código."
     },
     "promoterHub": {
       "goLive": "Emitir en directo",
@@ -4112,6 +4114,36 @@
       "pFrontHands": "Puente frontal, manos en el suelo",
       "pFront": "Puente frontal, sin manos",
       "pBack": "Puente atrás"
+    },
+    "filmRoom": {
+      "defaultTitle": "Sparring",
+      "openFailed": "No se pudo abrir el Film Room. Inténtalo de nuevo.",
+      "joinFailed": "No se pudo entrar. Revisa el código.",
+      "title": "Film Room",
+      "sub": "Todos los clips de sparring, en un sitio.",
+      "open": "Abrir un Film Room",
+      "haveCode": "¿Tienes un código?",
+      "join": "Entrar",
+      "counts": "{{clips}} clips · {{people}} personas",
+      "saveFailed": "No se pudo guardar el clip. Inténtalo de nuevo.",
+      "removeAsk": "¿Quitar este clip para todos?",
+      "takeOutAsk": "¿Sales en este clip? Se quitará para todos.",
+      "filmedBy": "Grabado por {{name}}",
+      "you": "ti",
+      "save": "Guardar",
+      "remove": "Quitar",
+      "takeOut": "Salgo yo, quítalo",
+      "uploadFailed": "Un clip no se subió. Inténtalo de nuevo.",
+      "closeAsk": "¿Cerrar este Film Room para todos?",
+      "leaveAsk": "¿Salir de este Film Room?",
+      "gone": "Este Film Room se cerró o no estás dentro.",
+      "people": "{{n}} personas: {{names}}",
+      "scanOrType": "Escanea o escribe este código",
+      "uploading": "Añadiendo clip {{n}} de {{of}} · {{pct}}%",
+      "add": "Añade tus clips",
+      "empty": "Aún no hay clips. Añade los tuyos y todos los verán aquí.",
+      "close": "Cerrar este Film Room",
+      "leave": "Salir de este Film Room"
     }
   },
   "feedback": {

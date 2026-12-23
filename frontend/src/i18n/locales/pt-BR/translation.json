@@ -3486,7 +3486,9 @@
       "timer": "Só o timer de rounds",
       "timerLine": "Gongo e descanso para manopla ou saco, com a câmera.",
       "tutorials": "Vídeos de como fazer",
-      "tutorialsLine": "Movimentos que é mais fácil ver do que explicar."
+      "tutorialsLine": "Movimentos que é mais fácil ver do que explicar.",
+      "filmRoom": "Film Room",
+      "filmRoomLine": "Todo mundo filmou o sparring? Compartilhem todos os clipes com um código."
     },
     "promoterHub": {
       "goLive": "Entrar ao vivo",
@@ -4112,6 +4114,36 @@
       "pFrontHands": "Ponte frontal, mãos no chão",
       "pFront": "Ponte frontal, sem mãos",
       "pBack": "Ponte para trás"
+    },
+    "filmRoom": {
+      "defaultTitle": "Sparring",
+      "openFailed": "Não deu para abrir o Film Room. Tente de novo.",
+      "joinFailed": "Não deu para entrar. Confira o código.",
+      "title": "Film Room",
+      "sub": "Todos os clipes de sparring, num só lugar.",
+      "open": "Abrir um Film Room",
+      "haveCode": "Tem um código?",
+      "join": "Entrar",
+      "counts": "{{clips}} clipes · {{people}} pessoas",
+      "saveFailed": "Não deu para salvar o clipe. Tente de novo.",
+      "removeAsk": "Remover este clipe para todos?",
+      "takeOutAsk": "Você aparece neste clipe? Ele será removido para todos.",
+      "filmedBy": "Filmado por {{name}}",
+      "you": "você",
+      "save": "Salvar",
+      "remove": "Remover",
+      "takeOut": "Estou nele, remover",
+      "uploadFailed": "Um clipe não subiu. Tente de novo.",
+      "closeAsk": "Fechar este Film Room para todos?",
+      "leaveAsk": "Sair deste Film Room?",
+      "gone": "Este Film Room fechou ou você não está nele.",
+      "people": "{{n}} pessoas: {{names}}",
+      "scanOrType": "Escaneie ou digite este código",
+      "uploading": "Adicionando clipe {{n}} de {{of}} · {{pct}}%",
+      "add": "Adicione seus clipes",
+      "empty": "Ainda sem clipes. Adicione os seus e todos verão aqui.",
+      "close": "Fechar este Film Room",
+      "leave": "Sair deste Film Room"
     }
   },
   "feedback": {

@@ -3486,7 +3486,9 @@
       "timer": "只用回合计时器",
       "timerLine": "手靶或沙袋的铃声和休息，开着摄像头。",
       "tutorials": "教学视频",
-      "tutorialsLine": "比起讲解，看一眼更明白的动作。"
+      "tutorialsLine": "比起讲解，看一眼更明白的动作。",
+      "filmRoom": "录像室",
+      "filmRoomLine": "大家都拍了实战？用一个代码分享所有视频。"
     },
     "promoterHub": {
       "goLive": "开始直播",
@@ -4112,6 +4114,36 @@
       "pFrontHands": "前颈桥（手撑地）",
       "pFront": "前颈桥（不用手）",
       "pBack": "后颈桥"
+    },
+    "filmRoom": {
+      "defaultTitle": "实战",
+      "openFailed": "无法打开录像室。请重试。",
+      "joinFailed": "无法加入。请检查代码。",
+      "title": "录像室",
+      "sub": "所有实战视频，集中在一处。",
+      "open": "打开录像室",
+      "haveCode": "有代码吗？",
+      "join": "加入",
+      "counts": "{{clips}} 个视频 · {{people}} 人",
+      "saveFailed": "无法保存视频。请重试。",
+      "removeAsk": "为所有人删除这个视频？",
+      "takeOutAsk": "你在这个视频里吗？它会为所有人删除。",
+      "filmedBy": "拍摄者：{{name}}",
+      "you": "你",
+      "save": "保存",
+      "remove": "删除",
+      "takeOut": "我在里面，删除",
+      "uploadFailed": "有个视频没传上。请重试。",
+      "closeAsk": "为所有人关闭这个录像室？",
+      "leaveAsk": "离开这个录像室？",
+      "gone": "这个录像室已关闭，或你不在其中。",
+      "people": "{{n}} 人：{{names}}",
+      "scanOrType": "扫描或输入这个代码",
+      "uploading": "正在添加第 {{n}}/{{of}} 个视频 · {{pct}}%",
+      "add": "添加你的视频",
+      "empty": "还没有视频。添加你的，大家都能在这里看到。",
+      "close": "关闭这个录像室",
+      "leave": "离开这个录像室"
     }
   },
   "feedback": {

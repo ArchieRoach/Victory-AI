@@ -3486,7 +3486,9 @@
       "timer": "Tylko timer rund",
       "timerLine": "Gong i przerwa na tarcze lub worek, z kamerą.",
       "tutorials": "Filmy instruktażowe",
-      "tutorialsLine": "Ruchy, które łatwiej zobaczyć niż opisać."
+      "tutorialsLine": "Ruchy, które łatwiej zobaczyć niż opisać.",
+      "filmRoom": "Film Room",
+      "filmRoomLine": "Wszyscy nagrali sparing? Udostępnijcie klipy jednym kodem."
     },
     "promoterHub": {
       "goLive": "Na żywo",
@@ -4112,6 +4114,36 @@
       "pFrontHands": "Mostek przodem, ręce na ziemi",
       "pFront": "Mostek przodem, bez rąk",
       "pBack": "Mostek tyłem"
+    },
+    "filmRoom": {
+      "defaultTitle": "Sparing",
+      "openFailed": "Nie udało się otworzyć Film Room. Spróbuj ponownie.",
+      "joinFailed": "Nie udało się dołączyć. Sprawdź kod.",
+      "title": "Film Room",
+      "sub": "Wszystkie klipy ze sparingu w jednym miejscu.",
+      "open": "Otwórz Film Room",
+      "haveCode": "Masz kod?",
+      "join": "Dołącz",
+      "counts": "{{clips}} klipów · {{people}} osób",
+      "saveFailed": "Nie udało się zapisać klipu. Spróbuj ponownie.",
+      "removeAsk": "Usunąć ten klip dla wszystkich?",
+      "takeOutAsk": "Jesteś w tym klipie? Zostanie usunięty dla wszystkich.",
+      "filmedBy": "Nagrał(a) {{name}}",
+      "you": "ty",
+      "save": "Zapisz",
+      "remove": "Usuń",
+      "takeOut": "Jestem tu, usuń",
+      "uploadFailed": "Klip się nie wgrał. Spróbuj ponownie.",
+      "closeAsk": "Zamknąć ten Film Room dla wszystkich?",
+      "leaveAsk": "Opuścić ten Film Room?",
+      "gone": "Ten Film Room jest zamknięty albo cię w nim nie ma.",
+      "people": "{{n}} osób: {{names}}",
+      "scanOrType": "Zeskanuj lub wpisz ten kod",
+      "uploading": "Dodaję klip {{n}} z {{of}} · {{pct}}%",
+      "add": "Dodaj swoje klipy",
+      "empty": "Brak klipów. Dodaj swoje, a wszyscy je tu zobaczą.",
+      "close": "Zamknij ten Film Room",
+      "leave": "Opuść ten Film Room"
     }
   },
   "feedback": {
