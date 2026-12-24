@@ -1199,7 +1199,15 @@
       "teamThereLine5": "Três coaches, um objetivo: fazer de você {{destination}}.",
       "matchedCoach5": "Escolhido para o seu estilo {{style}}.",
       "painPromoter": "Não consigo ser notado por promotores de verdade",
-      "ledToNoPro": "Não consigo virar profissional"
+      "ledToNoPro": "Não consigo virar profissional",
+      "ledNervous": "Tenho receio do sparring",
+      "ledFade": "Eu caio nos rounds finais",
+      "ledWalkThrough": "Os adversários atravessam meus golpes",
+      "ledTrapped": "Fico preso nas cordas",
+      "ledOffBalance": "Perco o equilíbrio quando soco",
+      "ledSameMistakes": "Continuo cometendo os mesmos erros",
+      "ledNoFights": "Não consigo lutas",
+      "commitEveryDay": "Todo dia"
     },
     "publicProfilePage": {
       "streamTitle": "Título da transmissão",
@@ -4243,7 +4251,14 @@
         "stopped": "você perdeu a motivação e parou",
         "caught": "você é atingido demais no sparring",
         "no_progress": "você treina pesado sem ver progresso",
-        "no_pro": "sem conseguir virar profissional"
+        "no_pro": "sem conseguir virar profissional",
+        "nervous": "com receio do sparring",
+        "fade": "caindo nos rounds finais",
+        "walk_through": "vendo os adversários atravessarem seus golpes",
+        "trapped": "preso nas cordas",
+        "off_balance": "sem equilíbrio ao socar",
+        "same_mistakes": "cometendo os mesmos erros de novo e de novo",
+        "no_fights": "sem conseguir lutas"
       },
       "payoff": {
         "confident": "se sentir confiante em todo treino",
@@ -4283,7 +4298,21 @@
       "reflect5Held": "Você quer se tornar {{destination}}, mas {{held}} vive atrapalhando. Certo?",
       "reflect5Become": "Você quer se tornar {{destination}}. Certo?",
       "notYourFault5a": "Não é culpa sua. Ninguém estava olhando sua técnica.",
-      "notYourFault5b": "Não é culpa sua. Ninguém te mostrou isso."
+      "notYourFault5b": "Não é culpa sua. Ninguém te mostrou isso.",
+      "fix": {
+        "stuck": "Seus rounds sobem de nível com você, então seu nível não para.",
+        "no_progress": "Você recebe uma nota após cada round, então vê seu progresso.",
+        "stopped": "Rounds curtos e uma meta semanal que você escolhe facilitam continuar.",
+        "caught": "Seu coach observa sua guarda e movimento de cabeça e mostra o que deixou os golpes entrarem.",
+        "nervous": "Rounds de defesa no seu ritmo, para chegar pronto ao sparring.",
+        "fade": "Seu coach de S&C constrói seu fôlego para os rounds finais.",
+        "walk_through": "Treinos de potência, e seu coach confere a base e o giro por trás de cada golpe.",
+        "trapped": "Treinos de movimentação e ângulos para sair das cordas.",
+        "off_balance": "Seu coach confere sua base após cada round, para você socar com firmeza.",
+        "same_mistakes": "Após cada round você fica sabendo a próxima coisa a corrigir.",
+        "no_pro": "Seu Promotor monta seu Fighter Card, com seu cartel e melhores rounds para mostrar a promotores.",
+        "no_fights": "Seu Promotor monta seu Fighter Card, com seu cartel e melhores rounds para mostrar a matchmakers."
+      }
     },
     "tips": {
       "technique": "técnica",
@@ -4302,7 +4331,8 @@
       "trainEnd": "Encerra a sessão agora e salva os rounds que você completou.",
       "resultsFirstName": "{{name}}, estes números só são comparados com você. Na próxima sessão, você vai tentar bater.",
       "resultsFirst": "Estes números só são comparados com você. Na próxima sessão, você vai tentar bater.",
-      "yourFightCoach": "seu Fight Coach"
+      "yourFightCoach": "seu Fight Coach",
+      "homeWeekPlan7": "Novo: escolha de 2 a 7 treinos nesta semana. {{partner}} acompanha o ritmo que você escolher."
     },
     "why": {
       "spot": {

@@ -867,9 +867,10 @@ def coach_eye_report(dims: list, drills: dict) -> List[dict]:
 # Goal: fighters keep training week after week.
 # Psychology: a goal you chose yourself feels like yours (autonomy), so you keep it; one set
 #   for you feels like homework. Last week's choice is offered again (a default you can change).
-# Design: every Monday the fighter picks 2, 3 or 4 sessions and one skill to work on. Their
+# Design: every Monday the fighter picks 2 to 7 sessions and one skill to work on. Their
 #   partner's condition and the week's progress follow that choice, not a number we set.
-WEEK_TARGETS = (2, 3, 4)
+#   The range runs to every day: some fighters train daily, and it's their week to plan.
+WEEK_TARGETS = (2, 3, 4, 5, 6, 7)
 
 
 def week_plan_view(plan: Optional[dict], sessions_this_week: int, wk: str) -> dict:

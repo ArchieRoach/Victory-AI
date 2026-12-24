@@ -1199,7 +1199,15 @@
       "teamThereLine5": "Drei Coaches, ein Ziel: dich {{destination}} zu machen.",
       "matchedCoach5": "Passend zu deinem Stil: {{style}}.",
       "painPromoter": "Echte Promoter werden nicht auf mich aufmerksam",
-      "ledToNoPro": "Ich schaffe den Sprung zu den Profis nicht"
+      "ledToNoPro": "Ich schaffe den Sprung zu den Profis nicht",
+      "ledNervous": "Ich habe Angst vorm Sparring",
+      "ledFade": "Ich baue in den späten Runden ab",
+      "ledWalkThrough": "Gegner laufen durch meine Schläge",
+      "ledTrapped": "Ich lande in den Seilen",
+      "ledOffBalance": "Ich verliere beim Schlagen das Gleichgewicht",
+      "ledSameMistakes": "Ich mache immer dieselben Fehler",
+      "ledNoFights": "Ich bekomme keine Kämpfe",
+      "commitEveryDay": "Jeden Tag"
     },
     "publicProfilePage": {
       "streamTitle": "Stream-Titel",
@@ -4243,7 +4251,14 @@
         "stopped": "du hast die Motivation verloren und aufgehört",
         "caught": "du wirst im Sparring zu oft getroffen",
         "no_progress": "du trainierst hart, ohne Fortschritt zu sehen",
-        "no_pro": "schaffst den Sprung zu den Profis nicht"
+        "no_pro": "schaffst den Sprung zu den Profis nicht",
+        "nervous": "mit Angst vorm Sparring",
+        "fade": "in den späten Runden kraftlos",
+        "walk_through": "mit Gegnern, die durch deine Schläge laufen",
+        "trapped": "in den Seilen gefangen",
+        "off_balance": "beim Schlagen ohne Gleichgewicht",
+        "same_mistakes": "mit immer denselben Fehlern",
+        "no_fights": "ohne Kämpfe"
       },
       "payoff": {
         "confident": "dass du dich bei jedem Training sicher fühlst",
@@ -4283,7 +4298,21 @@
       "reflect5Held": "Du willst {{destination}} werden, aber {{held}} steht dir im Weg. Stimmt’s?",
       "reflect5Become": "Du willst {{destination}} werden. Stimmt’s?",
       "notYourFault5a": "Das liegt nicht an dir. Niemand hat auf deine Technik geachtet.",
-      "notYourFault5b": "Das liegt nicht an dir. Niemand hat es dir gezeigt."
+      "notYourFault5b": "Das liegt nicht an dir. Niemand hat es dir gezeigt.",
+      "fix": {
+        "stuck": "Deine Runden werden mit dir schwerer, so bleibt dein Level in Bewegung.",
+        "no_progress": "Nach jeder Runde bekommst du eine Bewertung, so siehst du deinen Fortschritt.",
+        "stopped": "Kurze Runden und ein Wochenziel, das du wählst, machen das Dranbleiben leicht.",
+        "caught": "Dein Coach achtet auf Deckung und Kopfbewegung und zeigt dir, was Treffer zugelassen hat.",
+        "nervous": "Defensivrunden in deinem Tempo, damit du bereit ins Sparring gehst.",
+        "fade": "Dein S&C Coach baut deine Ausdauer für die späten Runden auf.",
+        "walk_through": "Krafttraining, und dein Coach prüft Stand und Drehung hinter jedem Schlag.",
+        "trapped": "Beinarbeit- und Winkelübungen, mit denen du aus den Seilen kommst.",
+        "off_balance": "Dein Coach prüft nach jeder Runde deinen Stand, damit du aus einer festen Basis schlägst.",
+        "same_mistakes": "Nach jeder Runde erfährst du die eine Sache, die du als Nächstes verbesserst.",
+        "no_pro": "Dein Promoter baut deine Fighter Card mit Bilanz und besten Runden für Promoter.",
+        "no_fights": "Dein Promoter baut deine Fighter Card mit Bilanz und besten Runden für Matchmaker."
+      }
     },
     "tips": {
       "technique": "Technik",
@@ -4302,7 +4331,8 @@
       "trainEnd": "Beendet die Einheit jetzt und speichert alle abgeschlossenen Runden.",
       "resultsFirstName": "{{name}}, diese Zahlen werden nur mit dir verglichen. Nächstes Mal versuchst du, sie zu schlagen.",
       "resultsFirst": "Diese Zahlen werden nur mit dir verglichen. Nächstes Mal versuchst du, sie zu schlagen.",
-      "yourFightCoach": "dein Fight-Coach"
+      "yourFightCoach": "dein Fight-Coach",
+      "homeWeekPlan7": "Neu: Wähle diese Woche 2 bis 7 Einheiten. {{partner}} hält mit dem Schritt, was du wählst."
     },
     "why": {
       "spot": {

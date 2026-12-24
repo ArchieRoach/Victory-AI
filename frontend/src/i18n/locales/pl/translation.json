@@ -1199,7 +1199,15 @@
       "teamThereLine5": "Trzech trenerów, jeden cel: {{destination}}.",
       "matchedCoach5": "Dobrany do twojego stylu: {{style}}.",
       "painPromoter": "Prawdziwi promotorzy mnie nie zauważają",
-      "ledToNoPro": "Nie mogę przejść na zawodowstwo"
+      "ledToNoPro": "Nie mogę przejść na zawodowstwo",
+      "ledNervous": "Boję się sparingów",
+      "ledFade": "Słabnę w późniejszych rundach",
+      "ledWalkThrough": "Rywale idą przez moje ciosy",
+      "ledTrapped": "Ląduję przy linach",
+      "ledOffBalance": "Tracę równowagę przy ciosach",
+      "ledSameMistakes": "Ciągle popełniam te same błędy",
+      "ledNoFights": "Nie mogę dostać walk",
+      "commitEveryDay": "Codziennie"
     },
     "publicProfilePage": {
       "streamTitle": "Tytuł transmisji",
@@ -4243,7 +4251,14 @@
         "stopped": "straciłeś motywację i przestałeś",
         "caught": "za często obrywasz na sparingach",
         "no_progress": "trenujesz ciężko bez widocznych postępów",
-        "no_pro": "bez szans na zawodowstwo"
+        "no_pro": "bez szans na zawodowstwo",
+        "nervous": "boisz się sparingów",
+        "fade": "słabniesz w późniejszych rundach",
+        "walk_through": "rywale idą przez twoje ciosy",
+        "trapped": "lądujesz przy linach",
+        "off_balance": "tracisz równowagę przy ciosach",
+        "same_mistakes": "powtarzasz te same błędy",
+        "no_fights": "nie możesz dostać walk"
       },
       "payoff": {
         "confident": "pewność siebie na każdym treningu",
@@ -4283,7 +4298,21 @@
       "reflect5Held": "Chcesz zostać {{destination}}, ale {{held}} ciągle przeszkadza. Zgadza się?",
       "reflect5Become": "Chcesz zostać {{destination}}. Zgadza się?",
       "notYourFault5a": "To nie twoja wina. Nikt nie patrzył na twoją technikę.",
-      "notYourFault5b": "To nie twoja wina. Nikt ci tego nie pokazał."
+      "notYourFault5b": "To nie twoja wina. Nikt ci tego nie pokazał.",
+      "fix": {
+        "stuck": "Rundy rosną razem z tobą, więc twój poziom idzie w górę.",
+        "no_progress": "Po każdej rundzie dostajesz wynik, więc widzisz postępy.",
+        "stopped": "Krótkie rundy i wybrany przez ciebie cel tygodniowy ułatwiają regularność.",
+        "caught": "Trener obserwuje gardę i ruch głowy i pokazuje, co przepuściło ciosy.",
+        "nervous": "Rundy obrony w twoim tempie, żebyś wchodził na sparing gotowy.",
+        "fade": "Trener S&C buduje twoją kondycję na późniejsze rundy.",
+        "walk_through": "Ćwiczenia siły, a trener sprawdza postawę i rotację za każdym ciosem.",
+        "trapped": "Ćwiczenia pracy nóg i kątów, które uczą schodzić z lin.",
+        "off_balance": "Trener sprawdza postawę po każdej rundzie, żebyś bił z pewnej pozycji.",
+        "same_mistakes": "Po każdej rundzie dowiadujesz się, co poprawić jako następne.",
+        "no_pro": "Twój Promotor tworzy Fighter Card z rekordem i najlepszymi rundami dla promotorów.",
+        "no_fights": "Twój Promotor tworzy Fighter Card z rekordem i najlepszymi rundami dla matchmakerów."
+      }
     },
     "tips": {
       "technique": "technikę",
@@ -4302,7 +4331,8 @@
       "trainEnd": "Kończy sesję teraz i zapisuje ukończone rundy.",
       "resultsFirstName": "{{name}}, te liczby porównujemy tylko z tobą. Na następnej sesji spróbujesz je pobić.",
       "resultsFirst": "Te liczby porównujemy tylko z tobą. Na następnej sesji spróbujesz je pobić.",
-      "yourFightCoach": "twój Fight Coach"
+      "yourFightCoach": "twój Fight Coach",
+      "homeWeekPlan7": "Nowość: wybierz od 2 do 7 treningów w tym tygodniu. {{partner}} dotrzyma ci tempa."
     },
     "why": {
       "spot": {

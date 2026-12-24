@@ -102,11 +102,46 @@ export function hasClip(text) {
 // The saved natural-voice clip for a line (a local blob URL), for laying calls over a share clip.
 export const clipFor = (text) => clips.get(text) || null;
 
+// A phone propped across the room is hard to hear at normal media volume, so the voice goes
+// through a boost (about twice as loud) with a limiter in front of the speaker so it never crackles.
+// The clips are local blob URLs, so the browser lets us route them this way.
+let boost = null;
+function boostVoice(el) {
+  try {
+    const AC = typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext);
+    if (!AC) return;
+    const ctx = new AC();
+    const gain = ctx.createGain();
+    gain.gain.value = VOICE_BOOST;
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -6;
+    limiter.knee.value = 4;
+    limiter.ratio.value = 12;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.15;
+    // Only reroute once the audio engine is really running: a stalled one would leave the voice
+    // silent, which is worse than quiet. Until then the clip plays straight to the speaker.
+    const wire = () => {
+      if (boost || ctx.state !== "running") return;
+      ctx.createMediaElementSource(el).connect(gain).connect(limiter).connect(ctx.destination);
+      boost = ctx;
+    };
+    Promise.resolve(ctx.resume?.()).then(wire, () => {});
+    wire();
+  } catch {}
+}
+const keepBoostAwake = () => {
+  try { if (boost && boost.state !== "running") boost.resume(); } catch {}
+};
+export const VOICE_BOOST = 2.2;
+
 export function unlockSpeech() {
   preferPlayback();
+  keepBoostAwake();
   try {
     if (!player && typeof Audio !== "undefined") {
       player = new Audio();
+      boostVoice(player);
       player.addEventListener("ended", playNext);
       player.addEventListener("playing", () => { if (player.src !== SILENT) speaking(true); });
       player.addEventListener("ended", () => { if (!queue.length) speaking(false); });
@@ -131,6 +166,7 @@ function dropClip(text) {
 
 function playClip(text, rate) {
   lastSource = "natural";
+  keepBoostAwake();
   try {
     player.src = clips.get(text);
     player.playbackRate = rate > 1 ? 1.08 : 1;

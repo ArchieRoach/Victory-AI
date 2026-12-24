@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { whyWeAsk } from "@/lib/onboardingWhy";
 import { previousStep } from "@/lib/onboardingBack";
 import { GOALS } from "@/lib/goals";
-import { labelLines, planLines, destinationOf, destinationShort, teamLines, PAYOFF_IDS } from "@/lib/onboardingPitch";
+import { labelLines, planLines, destinationOf, destinationShort, teamLines, PAYOFF_IDS, ledToChoices } from "@/lib/onboardingPitch";
 import { sayCombo, comboSpeech } from "@/lib/comboCaller";
 import { unlockSpeech, primeVoice } from "@/lib/speech";
 import { appEvent, whoSentMe } from "@/lib/growthEvents";
@@ -167,6 +167,21 @@ export const AffirmationPhase = ({ stats, onNext }) => {
   );
 };
 
+const LED_TO_OPTIONS = {
+  stuck: { value: "stuck", get label() { return tx("ui.onboardingFlow.led5Stuck", "I’m stuck at the same level"); }, icon: Repeat },
+  no_progress: { value: "no_progress", get label() { return tx("ui.onboardingFlow.led5Progress", "I can’t see my progress"); }, icon: TrendingUp },
+  stopped: { value: "stopped", get label() { return tx("ui.onboardingFlow.led5Stopped", "I lost motivation"); }, icon: CalendarDays },
+  caught: { value: "caught", get label() { return tx("ui.onboardingFlow.led5Caught", "I get caught in sparring"); }, icon: Shield },
+  no_pro: { value: "no_pro", get label() { return tx("ui.onboardingFlow.ledToNoPro", "I can’t turn professional"); }, icon: Medal },
+  nervous: { value: "nervous", get label() { return tx("ui.onboardingFlow.ledNervous", "I dread sparring"); }, icon: Heart },
+  fade: { value: "fade", get label() { return tx("ui.onboardingFlow.ledFade", "I fade in the later rounds"); }, icon: Wind },
+  walk_through: { value: "walk_through", get label() { return tx("ui.onboardingFlow.ledWalkThrough", "People walk through my shots"); }, icon: Dumbbell },
+  trapped: { value: "trapped", get label() { return tx("ui.onboardingFlow.ledTrapped", "I get trapped on the ropes"); }, icon: Footprints },
+  off_balance: { value: "off_balance", get label() { return tx("ui.onboardingFlow.ledOffBalance", "I’m off balance when I punch"); }, icon: Activity },
+  same_mistakes: { value: "same_mistakes", get label() { return tx("ui.onboardingFlow.ledSameMistakes", "I keep making the same mistakes"); }, icon: Repeat },
+  no_fights: { value: "no_fights", get label() { return tx("ui.onboardingFlow.ledNoFights", "I can’t get fights"); }, icon: Trophy },
+};
+
 // PHASE 2: WHY HOOK
 const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
   const { t } = useTranslation();
@@ -198,13 +213,8 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
     {
       id: "what_it_led_to",
       get question() { return tx("ui.onboardingFlow.ledToQ", "And what has that led to so far?"); },
-      options: [
-        { value: "stuck", get label() { return tx("ui.onboardingFlow.led5Stuck", "I’m stuck at the same level"); }, icon: Repeat },
-        { value: "no_progress", get label() { return tx("ui.onboardingFlow.led5Progress", "I can’t see my progress"); }, icon: TrendingUp },
-        { value: "stopped", get label() { return tx("ui.onboardingFlow.led5Stopped", "I lost motivation"); }, icon: CalendarDays },
-        { value: "caught", get label() { return tx("ui.onboardingFlow.led5Caught", "I get caught in sparring"); }, icon: Shield },
-        { value: "no_pro", get label() { return tx("ui.onboardingFlow.ledToNoPro", "I can’t turn professional"); }, icon: Medal },
-      ],
+      // Follows from the challenge they just picked (see ledToChoices), so every answer fits.
+      options: ledToChoices(answers?.biggest_frustration).map((id) => LED_TO_OPTIONS[id]),
     },
     {
       id: "experience_level",
@@ -536,7 +546,7 @@ const PROMOTER_NAMES = ["Don", "Lou", "Vee", "Sal"];
 //   down to confirm) makes the next step feel like keeping your word. A side-by-side of what
 //   you'd get makes the value concrete in seconds.
 // Design: an honest with-vs-without (features and facts only, never promised results), then pick
-//   2, 3 or 4 days and press and hold to commit. The choice becomes this week's real plan
+//   2 to 7 days and press and hold to commit. The choice becomes this week's real plan
 //   (PUT /week-plan), so it means something after onboarding too.
 const COMPARE_ROWS = [
   { key: "checked", get label() { return tx("ui.onboardingFlow.cmpChecked", "Techniques checked each round"); },
@@ -654,6 +664,8 @@ function WhoSentYou() {
   );
 }
 
+export const COMMIT_DAYS = [2, 3, 4, 5, 6, 7];
+
 export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }) => {
   const name = partnerName || tx("lib.tips.yourFightCoach", "your Fight Coach");
   const plan = planLines(answers, partnerName || undefined);
@@ -687,11 +699,12 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
       <WithWithout partnerName={name} />
       <section className="space-y-3" data-testid="commitment">
         <p className="text-victory-text font-heading font-bold">{tx("ui.onboardingFlow.commitQuestion", "How many days will you train this week?")}</p>
-        <div className="flex gap-2" role="radiogroup">
-          {[2, 3, 4].map((n) => (
+        {/* Some fighters train twice a week, some every day: the range is theirs to choose. */}
+        <div className="grid grid-cols-3 gap-2" role="radiogroup">
+          {COMMIT_DAYS.map((n) => (
             <button key={n} type="button" role="radio" aria-checked={days === n} onClick={() => setDays(n)}
-              className={`flex-1 min-h-[48px] rounded-xl font-heading font-bold ${days === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-text"}`}>
-              {tx("ui.onboardingFlow.commitDays", "{{n}} days", { n })}
+              className={`min-h-[48px] rounded-xl font-heading font-bold ${days === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-text"}`}>
+              {n === 7 ? tx("ui.onboardingFlow.commitEveryDay", "Every day") : tx("ui.onboardingFlow.commitDays", "{{n}} days", { n })}
             </button>
           ))}
         </div>
@@ -699,7 +712,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
         {/* Zeigarnik effect: an open, visible "0 of 3" stays on your mind until it's done; the same
             count shows on the Team tab. Curiosity gap: one true thing round 1 will tell you. */}
         <div className="flex items-center gap-3" data-testid="open-loop">
-          <div className="flex gap-1.5" aria-hidden="true">
+          <div className="flex gap-1.5 flex-shrink-0" aria-hidden="true">
             {Array.from({ length: days }, (_, i) => <span key={i} className="w-3 h-3 rounded-full border-2 border-victory-border" />)}
           </div>
           <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.openLoop", "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area.", { days, name })}</p>
@@ -904,13 +917,17 @@ export default function OnboardingFlow() {
       {(
         <header className="p-4 border-b border-victory-border">
           <div className="flex items-center gap-2">
-            {back ? (
-              <button onClick={goBack} aria-label={t("common.back", "Back")} data-testid="onboarding-back"
-                className="touch-target -ml-2 flex items-center text-victory-muted hover:text-victory-text">
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-            ) : <span className="w-7" aria-hidden="true" />}
+            {/* Equal slots either side, so the bar (and "Almost there!" under it) sit centred. */}
+            <div className="w-10 flex-shrink-0 -ml-2">
+              {back && (
+                <button onClick={goBack} aria-label={t("common.back", "Back")} data-testid="onboarding-back"
+                  className="touch-target flex items-center text-victory-muted hover:text-victory-text">
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+              )}
+            </div>
             <Progress value={getProgress()} className="h-2 flex-1" />
+            <div className="w-10 flex-shrink-0 -mr-2" aria-hidden="true" />
           </div>
           {/* Goal gradient effect: only nudge in the final stretch — motivation
               from proximity matters most right before the finish, not throughout. */}

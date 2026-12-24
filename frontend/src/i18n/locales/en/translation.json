@@ -2455,7 +2455,15 @@
       "teamThereLine5": "Three coaches, one job: making you {{destination}}.",
       "matchedCoach5": "Picked to suit your {{style}} style.",
       "painPromoter": "I can’t get noticed by real promoters",
-      "ledToNoPro": "I can’t turn professional"
+      "ledToNoPro": "I can’t turn professional",
+      "ledNervous": "I dread sparring",
+      "ledFade": "I fade in the later rounds",
+      "ledWalkThrough": "People walk through my shots",
+      "ledTrapped": "I get trapped on the ropes",
+      "ledOffBalance": "I’m off balance when I punch",
+      "ledSameMistakes": "I keep making the same mistakes",
+      "ledNoFights": "I can’t get fights",
+      "commitEveryDay": "Every day"
     },
     "ordersPage": {
       "thanksTheFighterS": "Thanks! The fighter’s been paid.",
@@ -4243,7 +4251,14 @@
         "stopped": "out of motivation",
         "caught": "getting caught too much in sparring",
         "no_progress": "training hard without seeing progress",
-        "no_pro": "unable to turn professional"
+        "no_pro": "unable to turn professional",
+        "nervous": "dreading sparring",
+        "fade": "losing the later rounds",
+        "walk_through": "watching people walk through your shots",
+        "trapped": "getting trapped on the ropes",
+        "off_balance": "off balance when you punch",
+        "same_mistakes": "making the same mistakes over and over",
+        "no_fights": "struggling to get fights"
       },
       "payoff": {
         "confident": "feel confident every time you train",
@@ -4273,7 +4288,21 @@
       "reflect5Held": "You want to become {{destination}}, but {{held}} keeps getting in the way. Right?",
       "reflect5Become": "You want to become {{destination}}. Right?",
       "notYourFault5a": "That’s not on you. Nobody’s been watching your technique.",
-      "notYourFault5b": "That’s not on you. Nobody’s been pointing it out."
+      "notYourFault5b": "That’s not on you. Nobody’s been pointing it out.",
+      "fix": {
+        "stuck": "Your rounds step up as you improve, so your level keeps moving.",
+        "no_progress": "You get a score after every round, so you can see your progress.",
+        "stopped": "Short rounds and a weekly target you pick make it easy to keep showing up.",
+        "caught": "Your coach watches your guard and head movement and shows you what let shots in.",
+        "nervous": "Defence rounds at your own pace, so you walk into sparring ready.",
+        "fade": "Your S&C Coach builds your gas tank for the later rounds.",
+        "walk_through": "Power drills, and your coach checks the stance and turn behind every shot.",
+        "trapped": "Footwork and angle drills that teach you to get off the ropes.",
+        "off_balance": "Your coach checks your stance after each round, so you punch from a solid base.",
+        "same_mistakes": "After every round you’re told the one thing to fix next.",
+        "no_pro": "Your Promoter builds your Fighter Card, with your record and best rounds to show promoters.",
+        "no_fights": "Your Promoter builds your Fighter Card, with your record and best rounds to show matchmakers."
+      }
     },
     "why": {
       "spot": {
@@ -4357,7 +4386,8 @@
       "trainEnd": "Ends the session now and saves whatever rounds you’ve completed.",
       "resultsFirstName": "{{name}}, these numbers are only compared with you. Next session, you’ll try to beat them.",
       "resultsFirst": "These numbers are only compared with you. Next session, you’ll try to beat them.",
-      "yourFightCoach": "your Fight Coach"
+      "yourFightCoach": "your Fight Coach",
+      "homeWeekPlan7": "New: pick 2 to 7 sessions this week. {{partner}} keeps pace with whatever you choose."
     },
     "goals": {
       "Get_fitter": "Get fitter",

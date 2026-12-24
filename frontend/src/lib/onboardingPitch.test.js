@@ -66,3 +66,18 @@ test("a fighter who can't get noticed by promoters hears it back, and the Promot
   expect(labelLines(a).reflect).toBe("You want to become a fighter building a winning record, amateur or pro. But not getting noticed by real promoters has left you unable to turn professional. Right?");
   expect(teamLines(a).promoter).toMatch(/Fighter Card/);
 });
+
+test("what it led to follows from their challenge, and every answer has its own fix in the plan", () => {
+  const { ledToChoices, ledToOf, fixOf, planLines: plan } = require("./onboardingPitch");
+  for (const pain of ["defense_weak", "gas_out", "no_power", "footwork", "no_feedback", "no_promoter", undefined]) {
+    const ids = ledToChoices(pain);
+    expect(ids.length).toBeLessThanOrEqual(5);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) { expect(ledToOf(id)).toBeTruthy(); expect(fixOf(id)).toBeTruthy(); }
+  }
+  expect(ledToChoices("gas_out")).toContain("fade");
+  expect(ledToChoices("footwork")).toContain("trapped");
+  expect(ledToChoices("no_promoter")).toContain("no_pro");
+  const steps = plan({ biggest_frustration: "gas_out", what_it_led_to: "fade" }, "Tank").steps.map((s) => s.what).join(" ");
+  expect(steps).toMatch(/gas tank/);
+});
