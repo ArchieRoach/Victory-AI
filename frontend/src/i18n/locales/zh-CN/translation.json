@@ -952,7 +952,8 @@
       "headMovement": "头部移动",
       "afterYouPunchMove": "出拳后要移动头部。站着不动的拳手是活靶子。",
       "runClubInvite": "{{name}} 邀请你加入跑团。点击查看。",
-      "yourCoach": "你的教练"
+      "yourCoach": "你的教练",
+      "followFighters": "关注拳手，充实你的动态。"
     },
     "liveFeedPage": {
       "goLive": "开始直播",
@@ -3472,7 +3473,8 @@
       "scTitle": "体能教练",
       "scLine": "实时循环训练、HIIT 和 Tabata。喊出每个动作和每次休息。",
       "promoterTitle": "推广经理",
-      "promoterLine": "同时在 YouTube、TikTok 和 Instagram 直播，并卖你的周边。"
+      "promoterLine": "同时在 YouTube、TikTok 和 Instagram 直播，并卖你的周边。",
+      "promoterLineNoLive": "出售你比赛的门票，打造你的品牌，销售你的周边。"
     },
     "fightHub": {
       "shadow": "空击",
@@ -4144,7 +4146,8 @@
       "empty": "还没有视频。添加你的，大家都能在这里看到。",
       "close": "关闭这个录像室",
       "leave": "离开这个录像室",
-      "report": "举报"
+      "report": "举报",
+      "onePerson": "目前只有你：{{names}}"
     }
   },
   "feedback": {

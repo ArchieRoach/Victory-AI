@@ -952,7 +952,8 @@
       "headMovement": "Movimento de cabeça",
       "afterYouPunchMove": "Depois de socar, mexa a cabeça. Um lutador parado é um alvo fácil.",
       "runClubInvite": "{{name}} te convidou para um clube de corrida. Toque para ver.",
-      "yourCoach": "Seu treinador"
+      "yourCoach": "Seu treinador",
+      "followFighters": "Siga lutadores para encher seu feed."
     },
     "liveFeedPage": {
       "goLive": "Ao vivo",
@@ -3472,7 +3473,8 @@
       "scTitle": "Coach de S&C",
       "scLine": "Circuitos ao vivo, HIIT e Tabata. Chama cada exercício e cada descanso.",
       "promoterTitle": "Promoter",
-      "promoterLine": "Faça live no YouTube, TikTok e Instagram ao mesmo tempo e venda seu merch."
+      "promoterLine": "Faça live no YouTube, TikTok e Instagram ao mesmo tempo e venda seu merch.",
+      "promoterLineNoLive": "Venda ingressos das suas lutas, construa sua marca e venda seu merch."
     },
     "fightHub": {
       "shadow": "Sombra",
@@ -4144,7 +4146,8 @@
       "empty": "Ainda sem clipes. Adicione os seus e todos verão aqui.",
       "close": "Fechar este Film Room",
       "leave": "Sair deste Film Room",
-      "report": "Denunciar"
+      "report": "Denunciar",
+      "onePerson": "Só você por enquanto: {{names}}"
     }
   },
   "feedback": {

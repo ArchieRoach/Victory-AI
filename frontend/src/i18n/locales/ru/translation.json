@@ -952,7 +952,8 @@
       "headMovement": "Движения головой",
       "afterYouPunchMove": "После удара двигай головой. Неподвижный боец — лёгкая мишень.",
       "runClubInvite": "{{name}} пригласил тебя в беговой клуб. Нажми, чтобы посмотреть.",
-      "yourCoach": "Твой тренер"
+      "yourCoach": "Твой тренер",
+      "followFighters": "Подпишись на бойцов, чтобы заполнить ленту."
     },
     "liveFeedPage": {
       "goLive": "Выйти в эфир",
@@ -3472,7 +3473,8 @@
       "scTitle": "Тренер по ОФП",
       "scLine": "Круговые, HIIT и табата вживую. Называет каждое упражнение и отдых.",
       "promoterTitle": "Промоутер",
-      "promoterLine": "Эфир сразу на YouTube, TikTok и Instagram и продажа мерча."
+      "promoterLine": "Эфир сразу на YouTube, TikTok и Instagram и продажа мерча.",
+      "promoterLineNoLive": "Продавай билеты на свои бои, строй бренд и продавай мерч."
     },
     "fightHub": {
       "shadow": "Бой с тенью",
@@ -4144,7 +4146,8 @@
       "empty": "Клипов пока нет. Добавь свои, и все увидят их здесь.",
       "close": "Закрыть этот Film Room",
       "leave": "Выйти из этого Film Room",
-      "report": "Пожаловаться"
+      "report": "Пожаловаться",
+      "onePerson": "Пока только ты: {{names}}"
     }
   },
   "feedback": {

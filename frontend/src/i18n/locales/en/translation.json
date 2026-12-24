@@ -2269,7 +2269,8 @@
       "headMovement": "Head Movement",
       "afterYouPunchMove": "After you punch, move your head. A stationary fighter is an easy target.",
       "runClubInvite": "{{name}} invited you to a run club. Tap to see it.",
-      "yourCoach": "Your coach"
+      "yourCoach": "Your coach",
+      "followFighters": "Follow fighters to fill your feed."
     },
     "joinSquadPage": {
       "couldnTJoinTry": "Couldn’t join — try again",
@@ -3488,7 +3489,8 @@
       "scTitle": "S&C Coach",
       "scLine": "Live circuits, HIIT and Tabata. Calls every move and every rest.",
       "promoterTitle": "Promoter",
-      "promoterLine": "Go live on YouTube, TikTok and Instagram at once, and sell your merch."
+      "promoterLine": "Go live on YouTube, TikTok and Instagram at once, and sell your merch.",
+      "promoterLineNoLive": "Sell tickets to your fights, build your brand and sell your merch."
     },
     "fightHub": {
       "shadow": "Shadowboxing",
@@ -4160,7 +4162,8 @@
       "empty": "No clips yet. Add yours and they show up for everyone here.",
       "close": "Close this Film Room",
       "leave": "Leave this Film Room",
-      "report": "Report"
+      "report": "Report",
+      "onePerson": "Just you so far: {{names}}"
     }
   },
   "lib": {

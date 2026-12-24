@@ -1,5 +1,6 @@
 import { Swords, Dumbbell, Megaphone } from "lucide-react";
 import { tx } from "@/i18n/tx";
+import { LIVE_STREAMING } from "@/lib/features";
 
 // The fighter's team of three AI coaches.
 // Goal: one clear picture of everything the app does, so new fighters get it in seconds and
@@ -23,7 +24,7 @@ export const COACHES = [
   {
     id: "promoter", path: "/promoter", icon: Megaphone, tone: "orange",
     get title() { return tx("ui.coaches.promoterTitle", "Promoter"); },
-    get line() { return tx("ui.coaches.promoterLine", "Go live on YouTube, TikTok and Instagram at once, and sell your merch."); },
+    get line() { return LIVE_STREAMING ? tx("ui.coaches.promoterLine", "Go live on YouTube, TikTok and Instagram at once, and sell your merch.") : tx("ui.coaches.promoterLineNoLive", "Sell tickets to your fights, build your brand and sell your merch."); },
   },
 ];
 

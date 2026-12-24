@@ -4,6 +4,7 @@ import axios from "axios";
 import { Zap, Lock } from "lucide-react";
 import { API, useAuth } from "@/App";
 import { tx } from "@/i18n/tx";
+import { LIVE_STREAMING } from "@/lib/features";
 
 const FREE_FEATURES = [
   "Round timer",
@@ -96,7 +97,7 @@ function NoSubscriptionScreen({ feature }) {
         <p className="text-victory-muted text-xs font-semibold mb-3">
           {tx("ui.subscriptionGate.alwaysFree", "Always free")}
         </p>
-        {FREE_FEATURES.map((f) => (
+        {FREE_FEATURES.filter((f) => LIVE_STREAMING || f !== "Live streaming").map((f) => (
           <div key={f} className="flex items-center gap-2 text-sm text-victory-text">
             <span className="w-1.5 h-1.5 rounded-full bg-victory-lime flex-shrink-0" />
             {f}

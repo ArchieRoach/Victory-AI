@@ -29,6 +29,7 @@ import { STYLE_STORAGE_KEY, withArticle } from "@/lib/fighterStyle";
 import { tx } from "@/i18n/tx";
 import { RollingNumber } from "@/components/RollingNumber";
 import { LikeHeart } from "@/components/LikeHeart";
+import { LIVE_STREAMING } from "@/lib/features";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function timeAgo(str) {
@@ -373,12 +374,12 @@ function FeedEmpty({ onGoLive }) {
       </div>
       <div className="space-y-1.5">
         <p className="text-victory-text font-bold text-lg">{tx("ui.homePage.yourFeedIsEmpty", "Your feed is empty")}</p>
-        <p className="text-victory-muted text-sm">{tx("ui.homePage.followFightersOrBe", "Follow fighters or be the first to go live today.")}</p>
+        <p className="text-victory-muted text-sm">{LIVE_STREAMING ? tx("ui.homePage.followFightersOrBe", "Follow fighters or be the first to go live today.") : tx("ui.homePage.followFighters", "Follow fighters to fill your feed.")}</p>
       </div>
-      <div className="flex gap-3">
+      {LIVE_STREAMING && <div className="flex gap-3">
         <button onClick={() => navigate("/live")} className="victory-btn-ghost px-5 py-2.5 text-sm">{tx("ui.homePage.browseLive", "Browse Live")}</button>
         <button onClick={onGoLive} className="victory-btn-primary px-5 py-2.5 text-sm">{tx("ui.homePage.goLive", "Go Live")}</button>
-      </div>
+      </div>}
     </div>
   );
 }

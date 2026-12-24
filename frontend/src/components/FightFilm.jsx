@@ -5,6 +5,7 @@ import { API } from "@/App";
 import { Film, Eye, Plus } from "lucide-react";
 import { HighlightShareSheet } from "@/components/HighlightShareSheet";
 import { tx } from "@/i18n/tx";
+import { LIVE_STREAMING } from "@/lib/features";
 
 // A fighter's curated reel of their best rounds — content and reputation that grows with
 // every session and lives only here.
@@ -23,7 +24,7 @@ export function FightFilm({ userId, isOwn }) {
   };
 
   if (!film) return <div className="skeleton-shimmer h-40 rounded-lg" />;
-  if (!film.reel.length && !isOwn) return null;
+  if (!film.reel.length && (!isOwn || !LIVE_STREAMING)) return null;
 
   return (
     <section className="victory-card p-4" data-testid="fight-film">
