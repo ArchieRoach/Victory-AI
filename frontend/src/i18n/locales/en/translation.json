@@ -2710,7 +2710,8 @@
       "dayStreak": "Day streak",
       "viewProfile": "View profile",
       "coachCheckin": "Coach check-ins",
-      "coachCheckinDesc": "Every few days your Fight Coach asks what you’re struggling with"
+      "coachCheckinDesc": "Every few days your Fight Coach asks what you’re struggling with",
+      "fighterTools": "Fighter tools"
     },
     "publicProfilePage": {
       "couldnTUnfollowTry": "Couldn’t unfollow. Try again.",

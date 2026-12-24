@@ -2248,7 +2248,8 @@
       "dayStreak": "Días seguidos",
       "viewProfile": "Ver perfil",
       "coachCheckin": "Preguntas del coach",
-      "coachCheckinDesc": "Cada pocos días tu Fight Coach te pregunta con qué te cuesta"
+      "coachCheckinDesc": "Cada pocos días tu Fight Coach te pregunta con qué te cuesta",
+      "fighterTools": "Herramientas del luchador"
     },
     "rateRoundPage": {
       "goBack": "Volver",

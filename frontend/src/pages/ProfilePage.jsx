@@ -35,6 +35,7 @@ import { WEIGHT_CLASS_DATA } from "@/utils/weightClasses";
 import { tx } from "@/i18n/tx";
 import { WalletCard } from "@/components/WalletCard";
 import { uploadMedia } from "@/lib/upload";
+import { LIVE_STREAMING } from "@/lib/features";
 
 const RECORD_FIELDS = ["amateur_wins", "amateur_losses", "amateur_draws", "pro_wins", "pro_losses", "pro_draws"];
 
@@ -231,13 +232,18 @@ export default function ProfilePage() {
     if (!window.confirm(t("profile.deleteAccountConfirm"))) return;
     setDeletingAccount(true);
     try {
-      await withMinDuration(axios.delete(`${API}/users/me`, { withCredentials: true }), 900);
-      if ((await logout()) === "native") return;
-      navigate("/login", { replace: true });
-    } catch {
-      toast.error(t("profile.deleteAccountFailed"));
+      await withMinDuration(axios.delete(`${API}/users/me`), 900);
+    } catch (e) {
+      const reason = e?.response?.data?.detail;
+      toast.error(typeof reason === "string" ? reason : t("profile.deleteAccountFailed"));
       setDeletingAccount(false);
+      return;
     }
+    // The account is gone by now; a slow sign-out must never be reported as a failed delete.
+    try {
+      if ((await logout()) === "native") return;
+    } catch {}
+    navigate("/login", { replace: true });
   };
 
   const levelIndex = EXPERIENCE_LEVELS.indexOf(formData.experience_level);
@@ -872,11 +878,11 @@ export default function ProfilePage() {
           { icon: GraduationCap, label: t("schools.title"), to: "/schools" },
           { icon: QrCode, label: tx("ui.profilePage.inviteFriends", "Invite friends"), to: "/invite", testId: "profile-invite" },
         ]} />
-        <MenuGroup title={tx("ui.profilePage.promoterTools", "Fighter & streamer tools")} items={[
+        <MenuGroup title={LIVE_STREAMING ? tx("ui.profilePage.promoterTools", "Fighter & streamer tools") : tx("ui.profilePage.fighterTools", "Fighter tools")} items={[
           { icon: Trophy, label: tx("ui.profilePage.proBoxerFighterCard", "Pro boxer? Fighter Card"), to: "/pro/dashboard", testId: "pro-dashboard-link" },
           { icon: CreditCard, label: tx("ui.profilePage.yourOrders", "Your orders"), to: "/orders" },
-          { icon: TrendingUp, label: tx("ui.profilePage.streamerDashboard", "Streamer Dashboard"), to: "/dashboard" },
-          { icon: Swords, label: tx("ui.profilePage.emoteStudio", "Emote Studio"), to: "/emotes" },
+          LIVE_STREAMING && { icon: TrendingUp, label: tx("ui.profilePage.streamerDashboard", "Streamer Dashboard"), to: "/dashboard" },
+          LIVE_STREAMING && { icon: Swords, label: tx("ui.profilePage.emoteStudio", "Emote Studio"), to: "/emotes" },
         ]} />
         <MenuGroup title={tx("ui.profilePage.account", "Account")} items={[
           user?.has_subscription && { icon: CreditCard, label: tx("ui.profilePage.subscription", "Subscription"), to: "/billing", testId: "billing-link" },

@@ -2248,7 +2248,8 @@
       "dayStreak": "أيام متتالية",
       "viewProfile": "عرض الملف",
       "coachCheckin": "متابعات المدرب",
-      "coachCheckinDesc": "كل بضعة أيام يسألك مدرب القتال عمّا يصعب عليك"
+      "coachCheckinDesc": "كل بضعة أيام يسألك مدرب القتال عمّا يصعب عليك",
+      "fighterTools": "أدوات المقاتل"
     },
     "rateRoundPage": {
       "goBack": "رجوع",
