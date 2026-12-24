@@ -9289,6 +9289,48 @@ async def revenuecat_webhook(request: Request):
     return {"received": True}
 
 
+# Owner tool: send yourself a push and say exactly what's missing if it doesn't arrive (which
+# Railway setting is empty, the key doesn't read, no phone has allowed notifications, or Apple's reason).
+@api_router.post("/admin/test-push")
+async def admin_test_push(user: dict = Depends(get_current_user)):
+    if not await is_admin(user):
+        raise HTTPException(403, "Admins only")
+    settings = {"APNS_KEY_ID": bool(APNS_KEY_ID), "APNS_TEAM_ID": bool(APNS_TEAM_ID),
+                "APNS_KEY": bool(APNS_KEY), "APNS_BUNDLE_ID": bool(APNS_BUNDLE_ID)}
+    out = {"settings": settings, "bundle_id": APNS_BUNDLE_ID, "key_ok": None, "phones": 0, "results": []}
+    if not all(settings.values()):
+        return out
+    try:
+        token = _apns_provider_token()
+        out["key_ok"] = True
+    except Exception as exc:
+        out["key_ok"] = False
+        out["key_error"] = str(exc)[:200]
+        return out
+    tokens = await db.apns_tokens.find({"user_id": user["user_id"]}, {"_id": 0}).to_list(10)
+    out["phones"] = len(tokens)
+    client = _apns_http()
+    if client is None or not tokens:
+        return out
+    payload = {"aps": {"alert": {"title": "Test from Victory AI", "body": "Push notifications work."}, "sound": "default"}, "url": "/home"}
+    headers = {"authorization": f"bearer {token}", "apns-topic": APNS_BUNDLE_ID, "apns-push-type": "alert", "apns-priority": "10"}
+    for t in tokens:
+        env = t.get("environment") or "production"
+        host = "api.sandbox.push.apple.com" if env == "sandbox" else "api.push.apple.com"
+        try:
+            r = await client.post(f"https://{host}/3/device/{t['device_token']}", json=payload, headers=headers)
+            reason = ""
+            if r.status_code != 200:
+                try:
+                    reason = r.json().get("reason", "")
+                except ValueError:
+                    pass
+            out["results"].append({"environment": env, "status": r.status_code, "reason": reason})
+        except httpx.HTTPError as exc:
+            out["results"].append({"environment": env, "status": 0, "reason": str(exc)[:120]})
+    return out
+
+
 # Owner tool: why is this account on the paywall? Shows every plan row and re-reads the App Store
 # (RevenueCat) live, so a sandbox purchase that Apple has ended shows as exactly that.
 @api_router.get("/admin/plan-check")
