@@ -111,6 +111,37 @@ function Experiments() {
   );
 }
 
+function PushCheck() {
+  const [res, setRes] = useState(null);
+  const send = async () => {
+    setRes("busy");
+    try { setRes((await axios.post(`${API}/admin/test-push`)).data); }
+    catch (e) { setRes({ error: e?.response?.data?.detail || "Couldn't send" }); }
+  };
+  const missing = res && res.settings ? Object.entries(res.settings).filter(([, ok]) => !ok).map(([k]) => k) : [];
+  const ok = res?.results?.some((r) => r.status === 200);
+  return (
+    <section className="victory-card p-4 space-y-3" data-testid="admin-push-check">
+      <p className="font-heading font-bold text-victory-text">Test push notifications</p>
+      <p className="text-victory-muted text-xs">Sends a push to every iPhone you've allowed notifications on, and says what's wrong if it fails.</p>
+      <button type="button" onClick={send} disabled={res === "busy"} className="victory-btn-secondary" data-testid="push-test">Send me a test push</button>
+      {res && res !== "busy" && (res.error ? <p className="text-victory-danger text-sm">{res.error}</p> : (
+        <div className="text-sm space-y-1" data-testid="push-check-result">
+          {missing.length > 0 && <p className="text-victory-text">Missing in Railway: <b>{missing.join(", ")}</b></p>}
+          {res.key_ok === false && <p className="text-victory-text">APNS_KEY doesn't read as a key. Paste the whole .p8 file, including the BEGIN and END lines. ({res.key_error})</p>}
+          {res.key_ok && res.phones === 0 && <p className="text-victory-text">Settings look right, but no iPhone has allowed notifications on this account yet. Open the app on your iPhone, allow notifications, then try again.</p>}
+          {res.results?.map((r, i) => (
+            <p key={i} className="text-victory-muted font-mono text-xs">{r.environment} · {r.status === 200 ? "sent ✓" : `failed ${r.status} ${r.reason}`}</p>
+          ))}
+          {ok && <p className="text-victory-text">Sent. It should be on your phone now.</p>}
+          {res.results?.some((r) => r.reason === "DeviceTokenNotForTopic") && <p className="text-victory-text">APNS_BUNDLE_ID ({res.bundle_id}) doesn't match the app. It should be the app's bundle ID.</p>}
+          {res.results?.some((r) => ["InvalidProviderToken", "BadCertificateEnvironment"].includes(r.reason)) && <p className="text-victory-text">Apple refused the key: check APNS_KEY_ID and APNS_TEAM_ID match the key you made.</p>}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function PlanCheck() {
   const [q, setQ] = useState("");
   const [res, setRes] = useState(null);
@@ -155,6 +186,7 @@ export default function AdminNetworkPage() {
       </header>
       <main className="px-4 space-y-4 max-w-2xl mx-auto">
         <PlanCheck />
+        <PushCheck />
         <FirstRounds />
         <Founding />
         <Cohorts />

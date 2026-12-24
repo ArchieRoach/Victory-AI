@@ -63,6 +63,22 @@ def test_owner_signed_in_with_apple_relay_still_has_pro():
         server._clerk_verified_emails = real
 
 
+def test_push_check_says_what_is_missing():
+    async def admin_only(user):
+        return user["user_id"] == "u_owner"
+    real = server.is_admin
+    server.is_admin = admin_only
+    try:
+        current["user"] = MEMBER
+        assert client.post("/api/admin/test-push").status_code == 403
+        current["user"] = OWNER
+        server.APNS_KEY_ID = ""
+        r = client.post("/api/admin/test-push").json()
+        assert r["settings"]["APNS_KEY_ID"] is False and r["results"] == []
+    finally:
+        server.is_admin = real
+
+
 def test_plan_check_explains_the_paywall():
     async def admin_only(user):
         return user["user_id"] == "u_owner"
