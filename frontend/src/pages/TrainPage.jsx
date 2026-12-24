@@ -43,6 +43,7 @@ import { saveRoundClip } from "@/lib/roundClips";
 import { earbudsConnected } from "@/lib/audioRoute";
 import { uploadMedia } from "@/lib/upload";
 import { IconSwap } from "@/components/IconSwap";
+import { LIVE_STREAMING } from "@/lib/features";
 
 const LIVE_COACH_KEY = "victory_live_coach";
 // On unless the fighter switched it off: it runs on the phone and uploads nothing, so it's
@@ -166,7 +167,7 @@ export default function TrainPage() {
   const [kind, setKind] = useState(() => (["freestyle", "boss"].includes(searchParams.get("mode")) ? searchParams.get("mode") : "standard"));
   const canPickKind = isUnlocked(unlocks, "round_types");
   const canCall = isUnlocked(unlocks, "combo_calls");
-  const canGoLive = isUnlocked(unlocks, "go_live");
+  const canGoLive = LIVE_STREAMING && isUnlocked(unlocks, "go_live");
   const kindsOpen = KINDS.filter((k) => k.key !== "boss" || isUnlocked(unlocks, "boss"));
   const [boss, setBoss] = useState(null);
   const [callsOn, setCallsOn] = useState(() => (style === "sparring" ? false : readCalls()));

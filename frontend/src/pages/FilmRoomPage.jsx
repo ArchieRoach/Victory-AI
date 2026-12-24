@@ -204,7 +204,9 @@ function Room({ roomId }) {
   return (
     <main className="max-w-md mx-auto p-4 pt-6 space-y-5" data-testid="filmroom-room">
       <Header title={room.title} onBack={() => navigate("/film-room")}
-        sub={tx("ui.filmRoom.people", "{{n}} people: {{names}}", { n: room.member_count, names: room.members.join(", ") })} />
+        sub={room.member_count === 1
+          ? tx("ui.filmRoom.onePerson", "Just you so far: {{names}}", { names: room.members.join(", ") })
+          : tx("ui.filmRoom.people", "{{n}} people: {{names}}", { n: room.member_count, names: room.members.join(", ") })} />
       {room.joining_open && (
         <section className="victory-card p-4 flex items-center gap-4" data-testid="filmroom-code-card">
           {qr && <img src={qr} alt="" className="w-28 h-28 rounded-lg bg-white p-1 flex-shrink-0" />}

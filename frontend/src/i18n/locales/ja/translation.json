@@ -952,7 +952,8 @@
       "headMovement": "ヘッドムーブ",
       "afterYouPunchMove": "打ったら頭を動かそう。止まっているファイターは格好の的です。",
       "runClubInvite": "{{name}}からランクラブへの招待が届きました。タップして見る。",
-      "yourCoach": "コーチ"
+      "yourCoach": "コーチ",
+      "followFighters": "ファイターをフォローしてフィードを埋めよう。"
     },
     "liveFeedPage": {
       "goLive": "ライブ配信",
@@ -3472,7 +3473,8 @@
       "scTitle": "S&Cコーチ",
       "scLine": "ライブサーキット、HIIT、タバタ。すべての種目と休憩をコール。",
       "promoterTitle": "プロモーター",
-      "promoterLine": "YouTube・TikTok・Instagramで同時ライブ、グッズ販売も。"
+      "promoterLine": "YouTube・TikTok・Instagramで同時ライブ、グッズ販売も。",
+      "promoterLineNoLive": "試合のチケットを売り、ブランドを作り、グッズを売ろう。"
     },
     "fightHub": {
       "shadow": "シャドーボクシング",
@@ -4144,7 +4146,8 @@
       "empty": "まだ動画がありません。追加するとここで全員が見られます。",
       "close": "このフィルムルームを閉じる",
       "leave": "このフィルムルームから抜ける",
-      "report": "報告"
+      "report": "報告",
+      "onePerson": "今はあなただけ：{{names}}"
     }
   },
   "feedback": {

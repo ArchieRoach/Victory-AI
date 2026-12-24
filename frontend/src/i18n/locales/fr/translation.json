@@ -952,7 +952,8 @@
       "headMovement": "Mouvements de tête",
       "afterYouPunchMove": "Après avoir frappé, bouge la tête. Un boxeur immobile est une cible facile.",
       "runClubInvite": "{{name}} t'a invité dans un club de course. Touche pour voir.",
-      "yourCoach": "Ton coach"
+      "yourCoach": "Ton coach",
+      "followFighters": "Suis des combattants pour remplir ton fil."
     },
     "liveFeedPage": {
       "goLive": "Passer en direct",
@@ -3472,7 +3473,8 @@
       "scTitle": "Coach S&C",
       "scLine": "Circuits en direct, HIIT et Tabata. Annonce chaque exercice et chaque repos.",
       "promoterTitle": "Promoteur",
-      "promoterLine": "Passe en direct sur YouTube, TikTok et Instagram en même temps, et vends ton merch."
+      "promoterLine": "Passe en direct sur YouTube, TikTok et Instagram en même temps, et vends ton merch.",
+      "promoterLineNoLive": "Vends les billets de tes combats, construis ta marque et vends ton merch."
     },
     "fightHub": {
       "shadow": "Shadow boxing",
@@ -4144,7 +4146,8 @@
       "empty": "Pas encore de clips. Ajoute les tiens et tout le monde les verra ici.",
       "close": "Fermer ce Film Room",
       "leave": "Quitter ce Film Room",
-      "report": "Signaler"
+      "report": "Signaler",
+      "onePerson": "Juste toi pour l’instant : {{names}}"
     }
   },
   "feedback": {

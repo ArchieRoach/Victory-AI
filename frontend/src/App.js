@@ -119,6 +119,7 @@ import { syncWidget } from "@/lib/widgetSync";
 import { tx } from "@/i18n/tx";
 import { needsFresh, freshNativeToken, nativeSignOut, nativeProblem } from "@/lib/mobileToken";
 import { CornerLoader } from "@/components/CornerLoader";
+import { LIVE_STREAMING } from "@/lib/features";
 const TokensPage = lazyPage(() => import("@/pages/TokensPage"));
 const DiscoverPage = lazyPage(() => import("@/pages/DiscoverPage"));
 const FighterMarketPage = lazyPage(() => import("@/pages/FighterMarketPage"));
@@ -419,7 +420,7 @@ const TrialExpirationBanner = () => {
 const RootRedirect = () => {
   const { isAuthenticated, loading } = useAuth();
   if (loading) return <CornerLoader />;
-  return <Navigate to={isAuthenticated ? "/live" : "/welcome"} replace />;
+  return <Navigate to={isAuthenticated ? (LIVE_STREAMING ? "/live" : "/home") : "/welcome"} replace />;
 };
 
 // Finishes a /join link that was opened while signed out, once sign-up is done.
@@ -547,7 +548,7 @@ const AppRouter = () => {
   useEffect(() => {
     const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 2000));
     const cancel = window.cancelIdleCallback || clearTimeout;
-    const id = idle(() => [HomePage, LiveFeedPage, TrainPage, FeedPage].forEach((page) => page.preload()));
+    const id = idle(() => [HomePage, TrainPage, FeedPage].forEach((page) => page.preload()));
     return () => cancel(id);
   }, []);
 
@@ -627,12 +628,12 @@ const AppRouter = () => {
         <Route path="/profile/:userId" element={<ProtectedRoute><PublicProfilePage /></ProtectedRoute>} />
 
         {/* Live Streaming */}
-        <Route path="/live" element={<ProtectedRoute><LiveFeedPage /></ProtectedRoute>} />
-        <Route path="/stream/:streamId" element={<ProtectedRoute><StreamViewPage /></ProtectedRoute>} />
-        <Route path="/go-live" element={<ProtectedRoute><GoLivePage /></ProtectedRoute>} />
+        <Route path="/live" element={LIVE_STREAMING ? <ProtectedRoute><LiveFeedPage /></ProtectedRoute> : <Navigate to="/home" replace />} />
+        <Route path="/stream/:streamId" element={LIVE_STREAMING ? <ProtectedRoute><StreamViewPage /></ProtectedRoute> : <Navigate to="/home" replace />} />
+        <Route path="/go-live" element={LIVE_STREAMING ? <ProtectedRoute><GoLivePage /></ProtectedRoute> : <Navigate to="/home" replace />} />
         <Route path="/emotes" element={<ProtectedRoute><EmoteStudioPage /></ProtectedRoute>} />
-        <Route path="/dashboard" element={<ProtectedRoute><StreamerDashboardPage /></ProtectedRoute>} />
-        <Route path="/highlights" element={<ProtectedRoute><HighlightsPage /></ProtectedRoute>} />
+        <Route path="/dashboard" element={LIVE_STREAMING ? <ProtectedRoute><StreamerDashboardPage /></ProtectedRoute> : <Navigate to="/home" replace />} />
+        <Route path="/highlights" element={LIVE_STREAMING ? <ProtectedRoute><HighlightsPage /></ProtectedRoute> : <Navigate to="/home" replace />} />
         <Route path="/rate/:highlightId" element={<ProtectedRoute><RateRoundPage /></ProtectedRoute>} />
         <Route path="/callouts" element={<ProtectedRoute><CalloutsPage /></ProtectedRoute>} />
         <Route path="/join/:inviteId" element={<JoinSquadPage />} />

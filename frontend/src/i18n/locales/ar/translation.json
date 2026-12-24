@@ -952,7 +952,8 @@
       "headMovement": "حركة الرأس",
       "afterYouPunchMove": "بعد اللكم، حرّك رأسك. الملاكم الثابت هدف سهل.",
       "runClubInvite": "دعاك {{name}} إلى نادي جري. اضغط لتراه.",
-      "yourCoach": "مدربك"
+      "yourCoach": "مدربك",
+      "followFighters": "تابع المقاتلين لتملأ صفحتك."
     },
     "liveFeedPage": {
       "goLive": "ابدأ البث",
@@ -3472,7 +3473,8 @@
       "scTitle": "مدرب اللياقة",
       "scLine": "دوائر تدريب مباشرة وHIIT وTabata. ينادي كل تمرين وكل راحة.",
       "promoterTitle": "المروّج",
-      "promoterLine": "بث على YouTube وTikTok وInstagram معًا، وبِع منتجاتك."
+      "promoterLine": "بث على YouTube وTikTok وInstagram معًا، وبِع منتجاتك.",
+      "promoterLineNoLive": "بِع تذاكر نزالاتك، وابنِ علامتك، وبِع منتجاتك."
     },
     "fightHub": {
       "shadow": "ملاكمة الظل",
@@ -4144,7 +4146,8 @@
       "empty": "لا مقاطع بعد. أضف مقاطعك وسيراها الجميع هنا.",
       "close": "إغلاق غرفة الفيديو",
       "leave": "مغادرة غرفة الفيديو",
-      "report": "إبلاغ"
+      "report": "إبلاغ",
+      "onePerson": "أنت فقط حتى الآن: {{names}}"
     }
   },
   "feedback": {
