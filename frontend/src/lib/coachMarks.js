@@ -29,7 +29,7 @@ export const TIPS = {
       : tx("lib.tips.homeOneRound", "Start here. One 3-minute round with {{partner}}. That's your whole first session.", { partner }),
   home_partner: ({ partner }) =>
     tx("lib.tips.homePartner", "This is {{partner}}. Train and they stay sharp. Take a few days off and they slide to the bench. One session brings them back.", { partner }),
-  home_week_plan: ({ partner }) => tx("lib.tips.homeWeekPlan", "New: pick 2, 3 or 4 sessions this week. {{partner}} keeps pace with whatever you choose.", { partner }),
+  home_week_plan: ({ partner }) => tx("lib.tips.homeWeekPlan7", "New: pick 2 to 7 sessions this week. {{partner}} keeps pace with whatever you choose.", { partner }),
   home_drive_cards: () => tx("lib.tips.homeDriveCards", "These cards move. The ones you tap most rise to the top."),
   home_coming_up: () => tx("lib.tips.homeComingUp", "What's coming next, soonest first. Only real dates, never a fake countdown."),
   train_video: ({ focus }) =>

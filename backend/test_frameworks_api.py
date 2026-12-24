@@ -54,7 +54,7 @@ def setup():
 def test_pick_your_week_sets_target_focus_and_the_partner_follows():
     as_user(ARCHIE)
     assert client.get("/api/week-plan").json()["chosen"] is False
-    assert client.put("/api/week-plan", json={"target": 5}).status_code == 400
+    assert client.put("/api/week-plan", json={"target": 8}).status_code == 400
     assert client.put("/api/week-plan", json={"target": 2, "focus": "Nonsense"}).status_code == 400
     w = client.put("/api/week-plan", json={"target": 2, "focus": "Jab"}).json()
     assert w["chosen"] and w["target"] == 2 and w["left"] == 2

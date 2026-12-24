@@ -1199,7 +1199,15 @@
       "teamThereLine5": "三位教练，一个目标：让你成为{{destination}}。",
       "matchedCoach5": "按你的{{style}}风格挑选。",
       "painPromoter": "真正的推广人注意不到我",
-      "ledToNoPro": "我没法转为职业"
+      "ledToNoPro": "我没法转为职业",
+      "ledNervous": "我害怕实战",
+      "ledFade": "后面几回合我就没劲了",
+      "ledWalkThrough": "对手硬扛我的拳往前压",
+      "ledTrapped": "我总被逼到围绳边",
+      "ledOffBalance": "出拳时我站不稳",
+      "ledSameMistakes": "我总犯同样的错误",
+      "ledNoFights": "我约不到比赛",
+      "commitEveryDay": "每天"
     },
     "publicProfilePage": {
       "streamTitle": "直播标题",
@@ -4243,7 +4251,14 @@
         "stopped": "失去动力停了下来",
         "caught": "实战中被打中太多",
         "no_progress": "练得很努力却看不到进步",
-        "no_pro": "没法转为职业"
+        "no_pro": "没法转为职业",
+        "nervous": "害怕实战",
+        "fade": "后面几回合没劲",
+        "walk_through": "看着对手硬扛你的拳往前压",
+        "trapped": "总被逼到围绳边",
+        "off_balance": "出拳时站不稳",
+        "same_mistakes": "一次又一次犯同样的错",
+        "no_fights": "约不到比赛"
       },
       "payoff": {
         "confident": "每次训练都更有信心",
@@ -4283,7 +4298,21 @@
       "reflect5Held": "你想成为{{destination}}，但{{held}}一直在拖后腿。对吗？",
       "reflect5Become": "你想成为{{destination}}。对吗？",
       "notYourFault5a": "这不怪你。一直没人看你的技术。",
-      "notYourFault5b": "这不怪你。一直没人指出来。"
+      "notYourFault5b": "这不怪你。一直没人指出来。",
+      "fix": {
+        "stuck": "回合会随你的进步变难，你的水平会一直往上走。",
+        "no_progress": "每回合结束都有评分，你能看到自己的进步。",
+        "stopped": "短回合加上你自己选的每周目标，让坚持变得容易。",
+        "caught": "教练盯着你的防守和头部移动，告诉你是哪里让拳打进来。",
+        "nervous": "按你自己的节奏练防守回合，准备好再去实战。",
+        "fade": "体能教练帮你练出撑到后面回合的体能。",
+        "walk_through": "力量训练，教练还会检查每一拳背后的站姿和转身。",
+        "trapped": "步法和角度训练，教你从围绳边脱身。",
+        "off_balance": "每回合后教练检查你的站姿，让你从稳的底盘出拳。",
+        "same_mistakes": "每回合结束后，告诉你下一个要改的地方。",
+        "no_pro": "你的推广人为你做好选手卡，附上战绩和最佳回合，拿给推广方看。",
+        "no_fights": "你的推广人为你做好选手卡，附上战绩和最佳回合，拿给配对人看。"
+      }
     },
     "tips": {
       "technique": "技术",
@@ -4302,7 +4331,8 @@
       "trainEnd": "立即结束训练并保存已完成的回合。",
       "resultsFirstName": "{{name}}，这些数字只和你自己比较。下次训练，你会尝试打破它们。",
       "resultsFirst": "这些数字只和你自己比较。下次训练，你会尝试打破它们。",
-      "yourFightCoach": "你的格斗教练"
+      "yourFightCoach": "你的格斗教练",
+      "homeWeekPlan7": "新功能：这周选择 2 到 7 次训练。{{partner}} 会跟上你选择的节奏。"
     },
     "why": {
       "spot": {

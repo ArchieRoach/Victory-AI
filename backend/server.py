@@ -15184,7 +15184,7 @@ async def get_week_plan(user: dict = Depends(get_current_user)):
 @api_router.put("/week-plan")
 async def set_week_plan(data: WeekPlanIn, user: dict = Depends(get_current_user)):
     if data.target not in gx.WEEK_TARGETS:
-        raise HTTPException(400, "Pick 2, 3 or 4 sessions")
+        raise HTTPException(400, "Pick 2 to 7 sessions")
     if data.focus and data.focus not in DIMENSIONS:
         raise HTTPException(400, "Pick one of the skills")
     update = {"week_plan": {"week_id": gx.week_id(), "target": data.target, "focus": data.focus,

@@ -109,7 +109,47 @@ const LED_TO = {
   caught: "getting caught too much in sparring",
   no_progress: "training hard without seeing progress",
   no_pro: "unable to turn professional",
+  nervous: "dreading sparring",
+  fade: "losing the later rounds",
+  walk_through: "watching people walk through your shots",
+  trapped: "getting trapped on the ropes",
+  off_balance: "off balance when you punch",
+  same_mistakes: "making the same mistakes over and over",
+  no_fights: "struggling to get fights",
 };
+
+// SPIN implication, tied to the challenge they just named: two answers that follow from it, then
+// the three everyone can feel. Every answer has its own line in the plan (FIX), so no one picks
+// something we then ignore.
+const LED_TO_FOR = {
+  defense_weak: ["caught", "nervous"],
+  gas_out: ["fade", "caught"],
+  no_power: ["walk_through", "caught"],
+  footwork: ["trapped", "off_balance"],
+  no_feedback: ["same_mistakes", "caught"],
+  no_promoter: ["no_pro", "no_fights"],
+};
+const LED_TO_ALWAYS = ["stuck", "no_progress", "stopped"];
+export function ledToChoices(frustration) {
+  return [...(LED_TO_FOR[frustration] || ["caught", "no_pro"]), ...LED_TO_ALWAYS];
+}
+
+// What the plan does about what it led to. Honest: what the app actually does, never a result.
+const FIX = {
+  stuck: "Your rounds step up as you improve, so your level keeps moving.",
+  no_progress: "You get a score after every round, so you can see your progress.",
+  stopped: "Short rounds and a weekly target you pick make it easy to keep showing up.",
+  caught: "Your coach watches your guard and head movement and shows you what let shots in.",
+  nervous: "Defence rounds at your own pace, so you walk into sparring ready.",
+  fade: "Your S&C Coach builds your gas tank for the later rounds.",
+  walk_through: "Power drills, and your coach checks the stance and turn behind every shot.",
+  trapped: "Footwork and angle drills that teach you to get off the ropes.",
+  off_balance: "Your coach checks your stance after each round, so you punch from a solid base.",
+  same_mistakes: "After every round you’re told the one thing to fix next.",
+  no_pro: "Your Promoter builds your Fighter Card, with your record and best rounds to show promoters.",
+  no_fights: "Your Promoter builds your Fighter Card, with your record and best rounds to show matchmakers.",
+};
+export const fixOf = (id) => say("fix", FIX, id);
 
 // SPIN need-payoff: what changing it would mean to them. They say the benefit, we don't.
 const PAYOFF = {
@@ -162,7 +202,7 @@ export function planLines(answers = {}, partner = tx("lib.pitch.yourFightCoach",
       { when: tx("lib.pitch.thisWeek", "This week"), what: beginner
         ? tx("lib.pitch.step1BeginnerBecome", "Short, simple rounds with {{partner}}, who watches your {{focus}} so you never have to guess.", { partner, focus })
         : tx("lib.pitch.step1Become", "Rounds at your level with {{partner}}, who watches your {{focus}} so you never have to guess.", { partner, focus }) },
-      { when: tx("lib.pitch.everyRound", "Every round"), what: tx("lib.pitch.step2Become", "You see what got better and the one thing to work on next.") },
+      { when: tx("lib.pitch.everyRound", "Every round"), what: fixOf(answers.what_it_led_to) || tx("lib.pitch.step2Become", "You see what got better and the one thing to work on next.") },
       { when: tx("lib.pitch.weekByWeek", "Week by week"), what: tx("lib.pitch.step3Become", "Combos get harder as you land them, and your drills follow your {{focus}}. Each week is a step towards {{destination}}.", { focus, destination }) },
     ],
   };
