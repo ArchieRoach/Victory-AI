@@ -1049,7 +1049,7 @@ export default function TrainPage() {
       {framingStep && (
         <FramingCheck videoRef={videoPreviewRef} stream={cameraStreamRef.current} framing={coach.status === "ready" ? coach.framing : "searching"} coachStatus={coach.status}
           mirror={mirrored} portrait={shape !== "landscape"}
-          facing={facing} onFlip={flipCamera} speak={voiceEnabled ? speakFramingCue : null}
+          facing={facing} onFlip={flipCamera} onReopen={() => swapCamera(facing).catch(() => {})} speak={voiceEnabled ? speakFramingCue : null}
           onStart={startCountIn} onCancel={() => { setFramingStep(false); resetTimer(); }} />
       )}
       {countIn != null && countIn > 0 && (

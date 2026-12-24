@@ -3425,7 +3425,8 @@
       "loading": "Preparando el inicio sin manos…",
       "noAuto": "El inicio sin manos no funciona en este móvil. Toca Empezar ya.",
       "okSpoken": "Estás en el encuadre. Quédate quieto.",
-      "searchingSpoken": "Ponte donde la cámara pueda verte."
+      "searchingSpoken": "Ponte donde la cámara pueda verte.",
+      "cameraStarting": "Encendiendo tu cámara…"
     },
     "shareRound": {
       "button": "Comparte tu asalto",

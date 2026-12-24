@@ -90,3 +90,19 @@ test("while the body-spotter loads it says so, instead of asking you to stand in
   expect(div.textContent).toContain("Tap Start now");
   act(() => root.unmount());
 });
+
+test("a camera that hasn't sent a picture says it's starting, then asks for the camera again once", () => {
+  jest.useFakeTimers();
+  const div = document.createElement("div");
+  const root = createRoot(div);
+  const onReopen = jest.fn();
+  const stream = { id: "s1" };
+  Object.defineProperty(HTMLMediaElement.prototype, "srcObject", { configurable: true, get() { return this._src; }, set(v) { this._src = v; } });
+  HTMLMediaElement.prototype.play = () => Promise.resolve();
+  act(() => root.render(<FramingCheck videoRef={{ current: null }} stream={stream} framing="searching" onStart={() => {}} onCancel={() => {}} onReopen={onReopen} />));
+  expect(div.textContent).toContain("Starting your camera");
+  act(() => { jest.advanceTimersByTime(12000); });
+  expect(onReopen).toHaveBeenCalledTimes(1);
+  act(() => root.unmount());
+  jest.useRealTimers();
+});
