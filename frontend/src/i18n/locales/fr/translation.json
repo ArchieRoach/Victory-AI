@@ -4143,7 +4143,8 @@
       "add": "Ajoute tes clips",
       "empty": "Pas encore de clips. Ajoute les tiens et tout le monde les verra ici.",
       "close": "Fermer ce Film Room",
-      "leave": "Quitter ce Film Room"
+      "leave": "Quitter ce Film Room",
+      "report": "Signaler"
     }
   },
   "feedback": {

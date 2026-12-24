@@ -4159,7 +4159,8 @@
       "add": "Add your clips",
       "empty": "No clips yet. Add yours and they show up for everyone here.",
       "close": "Close this Film Room",
-      "leave": "Leave this Film Room"
+      "leave": "Leave this Film Room",
+      "report": "Report"
     }
   },
   "lib": {

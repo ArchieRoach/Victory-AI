@@ -34,10 +34,11 @@ Season 1 starts 11 January. Film a round, hear your combos called out loud, and 
 ## Description
 
 ```
-Get better at boxing, every round. Prop up your phone, press start, and your AI coach calls your combos, counts your punches and scores what it sees.
+Become the fighter you want to be. Prop up your phone, press start, and your coach calls your combos, counts your punches and scores what it sees.
 
-TRAIN WITH A PARTNER WHO KNOWS YOU
-• Pick your partner's style and name. They coach you through every round, out loud.
+YOUR TEAM OF THREE
+• A Fight Coach for your boxing, an S&C Coach for your strength and gas tank, and a Promoter to build your name. Pick a face and a name for each.
+• Your coach talks you through every round, out loud.
 • Combo calls in plain words ("Jab, cross, hook"), or numbers if your coach taught you those. They start at your level and get harder as you land them.
 • Live Coach counts your punches, combos, guard drops and head movement as you go. It runs on your phone, and nothing is uploaded.
 • Bag work, pads, circuits and HIIT: save your own round timer, then film yourself with the timer, bells and coach on the same screen.
@@ -51,7 +52,7 @@ TRAIN TOGETHER
 • Join a squad, take on squad missions and cheer each other on.
 • Keep a weekly streak: two training days a week keeps it alive.
 • Climb the season ranks, face the weekly Boss Round and chase the Golden Gloves.
-• Go live and let the community watch you train.
+• Film Room: everyone filmed the spar? Share all the clips with one code, no group chat needed.
 
 BUILT FOR YOUR IPHONE
 • Siri: "Start a round in Victory AI".

@@ -9129,8 +9129,8 @@ REPORTABLE_COLLECTIONS = {"post": "posts", "comment": "comments", "stream": "str
 REPORTABLE_ID_FIELDS = {"post": "post_id", "comment": "comment_id", "stream": "stream_id"}
 
 class ReportCreate(BaseModel):
-    content_type: Literal["post", "comment", "stream", "user"]
-    content_id: str
+    content_type: Literal["post", "comment", "stream", "user", "film_clip"]
+    content_id: str = Field(..., max_length=60)
     reason: str = Field("", max_length=300)
 
 @api_router.post("/reports")
@@ -9146,6 +9146,17 @@ async def create_report(data: ReportCreate, user: dict = Depends(get_current_use
     if existing:
         return {"message": "Already reported", "content_hidden": False}
 
+    # A Film Room clip is only seen by the people in that room, so one report takes it down at once;
+    # the report keeps who filmed it and where it was, for the 24-hour review.
+    snapshot = None
+    if data.content_type == "film_clip":
+        room = await db.film_rooms.find_one({"members": user["user_id"], "clips.clip_id": data.content_id[:20]}, {"_id": 0})
+        if not room:
+            raise HTTPException(404, "Clip not found")
+        clip = next(c for c in room["clips"] if c.get("clip_id") == data.content_id[:20])
+        snapshot = {"room_id": room["room_id"], "by": clip.get("by"), "video_url": clip.get("video_url")}
+        await db.film_rooms.update_one({"room_id": room["room_id"]}, {"$pull": {"clips": {"clip_id": clip["clip_id"]}}})
+
     await db.reports.insert_one({
         "report_id": f"report_{uuid.uuid4().hex[:12]}",
         "content_type": data.content_type,
@@ -9153,7 +9164,10 @@ async def create_report(data: ReportCreate, user: dict = Depends(get_current_use
         "reporter_id": user["user_id"],
         "reason": data.reason,
         "created_at": datetime.now(timezone.utc).isoformat(),
+        **({"snapshot": snapshot} if snapshot else {}),
     })
+    if snapshot:
+        return {"message": "Report submitted", "content_hidden": True}
 
     # User reports aren't auto-actioned — account-level bans need a human,
     # since a report count alone is too easy to brigade.

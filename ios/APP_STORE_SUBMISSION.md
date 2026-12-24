@@ -79,9 +79,14 @@ Steps:
 > Dynamic Island during rounds, Siri Shortcuts ("Start a round"), AirPods head-motion tracking, haptics, and Liquid
 > Glass sign-in on iOS 26.
 >
-> User content: posts, chat and live streams are filtered by automatic moderation. Every post,
-> comment and profile has Report and Block, and reports are acted on within 24 hours (Terms §
-> Acceptable use). Accounts can be deleted in Profile → Delete Account.
+> User content: posts and chat are filtered by automatic moderation. Every post, comment and
+> profile has Report and Block, and reports are acted on within 24 hours (Terms § Acceptable use).
+> Accounts can be deleted in Profile → Delete Account.
+>
+> Film Room (Fight → Film Room): people at the same sparring session join with a code and share
+> the clips they filmed, visible only to that room. Under-18s and adults can never share a room.
+> Any member can take a clip down, every clip has Report (a report removes it at once), and rooms
+> delete themselves after 7 days.
 >
 > Corner Surprises are free rewards earned by training. They can't be bought and the odds are
 > shown in the app.
@@ -95,13 +100,13 @@ Steps:
 Answer honestly. These answers match how the app works today:
 
 - Unrestricted web access: **No** (outside links open in an in-app Safari sheet).
-- User-generated content, messaging or chat: **Yes** (posts, comments, live chat). Moderated, with report and block.
-- Live streaming: **Yes**.
+- User-generated content, messaging or chat: **Yes** (posts, comments, chat, Film Room clips). Moderated, with report and block.
+- Live streaming: **No** (switched off in this version).
 - Contests: **Yes** (seasons, Golden Gloves, competitions; no paid entry, no cash prizes).
 - Gambling / simulated gambling: **No**. Fantasy uses free points only, never money.
 - Loot boxes / paid random items: **No**. Corner Surprises are free, never sold, odds shown.
 - Realistic violence: **Infrequent/Mild** (boxing training videos).
-- Expected result: **13+ or higher**. Apple may set it higher because of live streaming. Accept what the questionnaire gives you.
+- Expected result: **13+ or higher**. Accept what the questionnaire gives you.
 
 ## 5. App Privacy ("nutrition label")
 
@@ -110,8 +115,8 @@ Must match `ios/VictoryAI/PrivacyInfo.xcprivacy`. Tracking: **No**. No data is u
 | Data type | Linked to you | Purpose |
 |---|---|---|
 | Name, Email address, User ID | Yes | App functionality |
-| Photos or videos (round videos, posts) | Yes | App functionality |
-| Audio (live streams only) | Yes | App functionality |
+| Photos or videos (round videos, posts, Film Room clips) | Yes | App functionality |
+| Audio (in filmed videos) | Yes | App functionality |
 | Other user content (posts, comments) | Yes | App functionality |
 | Purchase history | Yes | App functionality |
 | Product interaction (PostHog) | Yes | Analytics, app functionality |
