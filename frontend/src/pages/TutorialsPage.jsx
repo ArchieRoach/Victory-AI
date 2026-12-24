@@ -87,7 +87,7 @@ function AddTutorial({ onAdded, initialKind = "technique" }) {
       {preview && (
         <div className="relative rounded-lg overflow-hidden bg-black">
           <video ref={videoRef} src={preview} controls playsInline className="w-full max-h-[55vh] object-contain" data-testid="tutorial-preview" />
-          <CreativeOverlay videoRef={videoRef} creative={ready || creative.type === "sc" ? creative : { ...creative, moves: creative.moves.filter((m) => typeof m.t === "number") }} />
+          <CreativeOverlay videoRef={videoRef} creative={ready || (creative.type === "sc" && creative.name.trim()) ? creative : creative.type === "sc" ? null : { ...creative, moves: creative.moves.filter((m) => typeof m.t === "number") }} />
         </div>
       )}
       <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={tx("ui.tutorials.titlePh", "Title, e.g. The check hook")}
