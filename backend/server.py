@@ -3846,7 +3846,23 @@ async def delete_account(user: dict = Depends(get_current_user)):
     user_id = user["user_id"]
     if await db.gyms.find_one({"owner_id": user_id}):
         raise HTTPException(400, "Transfer or delete your gym before deleting your account")
+    # Deleting the account must always finish (App Store rule 5.1.1(v)): one cleanup step
+    # failing on odd old data used to abort the whole delete and leave the person stuck.
+    try:
+        await _purge_personal_data(user)
+    except Exception:
+        logger.exception("Account delete: cleanup step failed for %s", user_id)
+    try:
+        await db.film_rooms.delete_many({"owner_id": user_id})
+        await db.film_rooms.update_many({"members": user_id}, {"$pull": {"members": user_id, "clips": {"by": user_id}}})
+    except Exception:
+        logger.exception("Account delete: film room cleanup failed for %s", user_id)
+    await db.users.delete_one({"user_id": user_id})
+    return {"message": "Account and personal data deleted"}
 
+
+async def _purge_personal_data(user: dict):
+    user_id = user["user_id"]
     post_ids = await db.posts.distinct("post_id", {"user_id": user_id})
     if post_ids:
         await db.comments.delete_many({"post_id": {"$in": post_ids}})
@@ -3886,7 +3902,8 @@ async def delete_account(user: dict = Depends(get_current_user)):
     await db.live_activity_tokens.delete_many({"user_id": user_id})
     await db.ghost_rounds.delete_many({"user_id": user_id})
     await db.squad_invites.delete_many({"inviter_id": user_id})
-    await db.waitlist.delete_many({"email": user["email"]})
+    if user.get("email"):
+        await db.waitlist.delete_many({"email": user["email"]})
     own_highlights = await db.highlights.find({"streamer_id": user_id}, {"highlight_id": 1, "share_video_url": 1}).to_list(1000)
     for hl in own_highlights:
         if hl.get("share_video_url"):
@@ -3920,8 +3937,6 @@ async def delete_account(user: dict = Depends(get_current_user)):
     if user.get("gym_id"):
         await db.gyms.update_one({"gym_id": user["gym_id"]}, {"$pull": {"members": user_id}, "$inc": {"member_count": -1}})
 
-    await db.users.delete_one({"user_id": user_id})
-    return {"message": "Account and personal data deleted"}
 
 @api_router.get("/users/me/export")
 async def export_my_data(user: dict = Depends(get_current_user)):

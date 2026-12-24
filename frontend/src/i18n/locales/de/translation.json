@@ -2248,7 +2248,8 @@
       "dayStreak": "Tage in Folge",
       "viewProfile": "Profil ansehen",
       "coachCheckin": "Coach-Check-ins",
-      "coachCheckinDesc": "Alle paar Tage fragt dich dein Fight Coach, womit du zu kämpfen hast"
+      "coachCheckinDesc": "Alle paar Tage fragt dich dein Fight Coach, womit du zu kämpfen hast",
+      "fighterTools": "Kämpfer-Tools"
     },
     "rateRoundPage": {
       "goBack": "Zurück",

@@ -2248,7 +2248,8 @@
       "dayStreak": "連続日数",
       "viewProfile": "プロフィールを見る",
       "coachCheckin": "コーチからの声かけ",
-      "coachCheckinDesc": "数日ごとにファイトコーチが、何に苦戦しているかを聞きます"
+      "coachCheckinDesc": "数日ごとにファイトコーチが、何に苦戦しているかを聞きます",
+      "fighterTools": "ファイターツール"
     },
     "rateRoundPage": {
       "goBack": "戻る",

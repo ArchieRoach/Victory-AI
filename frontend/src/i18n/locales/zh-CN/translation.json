@@ -2248,7 +2248,8 @@
       "dayStreak": "连续天数",
       "viewProfile": "查看主页",
       "coachCheckin": "教练问候",
-      "coachCheckinDesc": "每隔几天，你的格斗教练会问你最近哪里吃力"
+      "coachCheckinDesc": "每隔几天，你的格斗教练会问你最近哪里吃力",
+      "fighterTools": "拳手工具"
     },
     "rateRoundPage": {
       "goBack": "返回",

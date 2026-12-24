@@ -2248,7 +2248,8 @@
       "dayStreak": "Jours d'affilée",
       "viewProfile": "Voir le profil",
       "coachCheckin": "Points avec le coach",
-      "coachCheckinDesc": "Tous les quelques jours, ton Fight Coach te demande sur quoi tu bloques"
+      "coachCheckinDesc": "Tous les quelques jours, ton Fight Coach te demande sur quoi tu bloques",
+      "fighterTools": "Outils du combattant"
     },
     "rateRoundPage": {
       "goBack": "Retour",

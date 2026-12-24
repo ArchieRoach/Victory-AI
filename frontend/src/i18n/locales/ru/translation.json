@@ -2248,7 +2248,8 @@
       "dayStreak": "Дней подряд",
       "viewProfile": "Открыть профиль",
       "coachCheckin": "Вопросы тренера",
-      "coachCheckinDesc": "Раз в несколько дней твой Fight Coach спрашивает, что тебе даётся тяжело"
+      "coachCheckinDesc": "Раз в несколько дней твой Fight Coach спрашивает, что тебе даётся тяжело",
+      "fighterTools": "Инструменты бойца"
     },
     "rateRoundPage": {
       "goBack": "Назад",
