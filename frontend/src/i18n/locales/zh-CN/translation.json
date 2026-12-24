@@ -3425,7 +3425,8 @@
       "loading": "正在准备免手动开始…",
       "noAuto": "这台手机无法免手动开始。请点“立即开始”。",
       "okSpoken": "你已在画面中，保持不动。",
-      "searchingSpoken": "站到镜头能看到你的位置。"
+      "searchingSpoken": "站到镜头能看到你的位置。",
+      "cameraStarting": "正在启动相机…"
     },
     "shareRound": {
       "button": "分享你的回合",

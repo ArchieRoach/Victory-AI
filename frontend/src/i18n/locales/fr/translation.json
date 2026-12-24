@@ -3425,7 +3425,8 @@
       "loading": "Préparation du démarrage mains libres…",
       "noAuto": "Le démarrage mains libres ne marche pas sur ce téléphone. Appuie sur Démarrer.",
       "okSpoken": "Tu es dans le cadre. Ne bouge plus.",
-      "searchingSpoken": "Place-toi là où la caméra peut te voir."
+      "searchingSpoken": "Place-toi là où la caméra peut te voir.",
+      "cameraStarting": "Démarrage de ta caméra…"
     },
     "shareRound": {
       "button": "Partage ton round",

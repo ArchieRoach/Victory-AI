@@ -40,11 +40,19 @@ const SPOKEN = {
 };
 const REPEAT_MS = 5000;
 
-export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel, coachStatus = "ready", facing, onFlip, speak }) {
+// A camera that's switched on but hasn't sent a picture yet: how long before we re-attach it to
+// the screen, and how long before we ask for the camera again.
+const REATTACH_MS = 2500;
+const REOPEN_MS = 5000;
+
+export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, portrait = true, onStart, onCancel, coachStatus = "ready", facing, onFlip, onReopen, speak }) {
   const [count, setCount] = useState(null);
   const okSince = useRef(0);
   const framing = useSteady(rawFraming);
   const ownVideo = useRef(null);
+  const [live, setLive] = useState(false);
+  const onReopenRef = useRef(onReopen);
+  onReopenRef.current = onReopen;
   const speakRef = useRef(speak);
   speakRef.current = speak;
   const talking = !!speak && facing !== "user" && coachStatus === "ready";
@@ -73,10 +81,32 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
     v.setAttribute("playsinline", "");
     v.setAttribute("muted", "");
     if (v.srcObject !== stream) v.srcObject = stream;
-    const kick = () => { if (v.paused || v.readyState < 2) v.play?.().catch(() => {}); };
+    setLive(false);
+    const started = performance.now();
+    let reattached = false;
+    let reopened = false;
+    const kick = () => {
+      if (v.readyState >= 2 && v.videoWidth > 0) { setLive(true); return; }
+      if (v.paused || v.readyState < 2) v.play?.().catch(() => {});
+      const waited = performance.now() - started;
+      // A phone camera can take a few seconds to warm up, and an iPhone sometimes never shows a
+      // stream on a new screen until it's attached again. Try that first, then the camera itself.
+      if (!reattached && waited > REATTACH_MS) {
+        reattached = true;
+        v.srcObject = null;
+        v.srcObject = stream;
+        v.play?.().catch(() => {});
+      } else if (!reopened && waited > REOPEN_MS && onReopenRef.current) {
+        reopened = true;
+        onReopenRef.current();
+      }
+    };
+    const onFrames = () => { if (v.videoWidth > 0) setLive(true); };
+    v.addEventListener("loadeddata", onFrames);
+    v.addEventListener("playing", onFrames);
     kick();
     const id = setInterval(kick, 500);
-    return () => clearInterval(id);
+    return () => { clearInterval(id); v.removeEventListener("loadeddata", onFrames); v.removeEventListener("playing", onFrames); };
   }, [stream]);
   const setVideo = (el) => {
     ownVideo.current = el;
@@ -120,6 +150,13 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
       <div className="relative h-[70vh] max-w-full rounded-3xl overflow-hidden bg-black" style={{ aspectRatio: portrait ? "9 / 16" : "16 / 9" }}>
         <video ref={setVideo} autoPlay muted playsInline className="w-full h-full object-cover" data-testid="framing-video"
           style={mirror ? { transform: "scaleX(-1)" } : undefined} />
+        {/* Say what's happening while the camera warms up, so a black box never looks broken. */}
+        {!live && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/80" data-testid="framing-camera-starting">
+            <span className="w-8 h-8 rounded-full border-2 border-white/30 border-t-white animate-spin" aria-hidden="true" />
+            <span className="text-sm font-semibold">{tx("ui.framingCheck.cameraStarting", "Starting your camera…")}</span>
+          </div>
+        )}
         <svg viewBox="0 0 90 160" className={`absolute inset-0 w-full h-full pointer-events-none ${ok ? "text-victory-lime" : "text-white/70"}`} aria-hidden="true">
           <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray={ok ? "0" : "3 2"}>
             <circle cx="45" cy="34" r="9" />

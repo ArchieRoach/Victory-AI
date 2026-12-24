@@ -3425,7 +3425,8 @@
       "loading": "Preparando o início sem as mãos…",
       "noAuto": "O início sem as mãos não funciona neste celular. Toque em Começar agora.",
       "okSpoken": "Você está no enquadramento. Fique parado.",
-      "searchingSpoken": "Fique onde a câmera consiga te ver."
+      "searchingSpoken": "Fique onde a câmera consiga te ver.",
+      "cameraStarting": "Ligando sua câmera…"
     },
     "shareRound": {
       "button": "Compartilhe seu round",

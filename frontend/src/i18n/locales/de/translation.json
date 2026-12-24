@@ -3425,7 +3425,8 @@
       "loading": "Freihändiger Start wird vorbereitet…",
       "noAuto": "Freihändiger Start funktioniert auf diesem Handy nicht. Tippe auf Jetzt starten.",
       "okSpoken": "Du bist im Bild. Halt still.",
-      "searchingSpoken": "Stell dich so hin, dass die Kamera dich sieht."
+      "searchingSpoken": "Stell dich so hin, dass die Kamera dich sieht.",
+      "cameraStarting": "Kamera startet…"
     },
     "shareRound": {
       "button": "Teile deine Runde",
