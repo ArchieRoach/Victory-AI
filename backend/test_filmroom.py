@@ -97,6 +97,22 @@ def test_joining_closes_after_a_day_and_rooms_go_after_a_week():
     assert client.get(f"/api/film-rooms/{room['room_id']}").status_code == 404
 
 
+def test_reporting_a_clip_takes_it_down_and_keeps_it_for_review():
+    current["user"] = A
+    room = client.post("/api/film-rooms", json={"title": "Report"}).json()
+    current["user"] = B
+    client.post("/api/film-rooms/join", json={"code": room["code"]})
+    clip_id = client.post(f"/api/film-rooms/{room['room_id']}/clips", json={"video_url": clip("u_b")}).json()["clips"][0]["clip_id"]
+    current["user"] = KID
+    assert client.post("/api/reports", json={"content_type": "film_clip", "content_id": clip_id, "reason": "harassment"}).status_code == 404
+    current["user"] = A
+    r = client.post("/api/reports", json={"content_type": "film_clip", "content_id": clip_id, "reason": "harassment"}).json()
+    assert r["content_hidden"] is True
+    assert client.get(f"/api/film-rooms/{room['room_id']}").json()["clips"] == []
+    rep = run(server.db.reports.find_one({"content_id": clip_id}))
+    assert rep["snapshot"]["by"] == "u_b" and rep["snapshot"]["video_url"] == clip("u_b")
+
+
 def test_owner_leaving_closes_the_room():
     current["user"] = A
     room = client.post("/api/film-rooms", json={"title": "Bye"}).json()

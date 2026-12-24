@@ -3,12 +3,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import QRCode from "qrcode";
 import { toast } from "sonner";
-import { ChevronLeft, Download, Film, Plus, Trash2, Users } from "lucide-react";
+import { ChevronLeft, Download, Film, Flag, Plus, Trash2, Users } from "lucide-react";
 import { API } from "@/App";
 import { tx } from "@/i18n/tx";
 import { BottomNav } from "@/components/BottomNav";
 import { uploadMedia } from "@/lib/upload";
 import { fetchVideoFile, shareVideoFile } from "@/lib/shareVideo";
+import { ReportModal } from "@/components/ReportModal";
 
 // Goal: everyone at a sparring session gets every clip without a group chat, and each new face who
 //   joins to get their clip is a new user (the invite rides on a real moment, not a prompt).
@@ -104,8 +105,9 @@ function RoomList() {
   );
 }
 
-function Clip({ c, roomId, onChange }) {
+function Clip({ c, roomId, onChange, onReload }) {
   const [saving, setSaving] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const save = async () => {
     setSaving(true);
     try {
@@ -135,7 +137,14 @@ function Clip({ c, roomId, onChange }) {
           className="w-10 min-h-[40px] rounded-full border border-victory-border text-victory-muted flex items-center justify-center">
           <Trash2 className="w-4 h-4" />
         </button>
+        {!c.mine && (
+          <button type="button" onClick={() => setReporting(true)} aria-label={tx("ui.filmRoom.report", "Report")} data-testid="filmroom-report"
+            className="w-10 min-h-[40px] rounded-full border border-victory-border text-victory-muted flex items-center justify-center">
+            <Flag className="w-4 h-4" />
+          </button>
+        )}
       </div>
+      {reporting && <ReportModal contentType="film_clip" contentId={c.clip_id} onClose={() => { setReporting(false); onReload(); }} />}
     </li>
   );
 }
@@ -146,9 +155,8 @@ function Room({ roomId }) {
   const [qr, setQr] = useState(null);
   const [upload, setUpload] = useState(null);
   const input = useRef(null);
-  useEffect(() => {
-    axios.get(`${API}/film-rooms/${roomId}`).then((r) => setRoom(r.data)).catch(() => setRoom(false));
-  }, [roomId]);
+  const reload = () => axios.get(`${API}/film-rooms/${roomId}`).then((r) => setRoom(r.data)).catch(() => setRoom(false));
+  useEffect(() => { reload(); }, [roomId]); // eslint-disable-line react-hooks/exhaustive-deps
   const link = room ? `${window.location.origin}/film-room/join/${room.code}` : "";
   useEffect(() => {
     if (!link) return;
@@ -215,7 +223,7 @@ function Room({ roomId }) {
         <p className="text-victory-muted text-sm text-center py-6">{tx("ui.filmRoom.empty", "No clips yet. Add yours and they show up for everyone here.")}</p>
       ) : (
         <ul className="space-y-3">
-          {room.clips.map((c) => <Clip key={c.clip_id} c={c} roomId={roomId} onChange={setRoom} />)}
+          {room.clips.map((c) => <Clip key={c.clip_id} c={c} roomId={roomId} onChange={setRoom} onReload={reload} />)}
         </ul>
       )}
       <button type="button" onClick={leave} className="w-full min-h-[44px] text-victory-muted text-sm flex items-center justify-center gap-1">
