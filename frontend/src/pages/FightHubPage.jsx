@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Footprints, Target, Shield, Columns2, Timer, PlayCircle, Film } from "lucide-react";
+import { Footprints, Target, Shield, Columns2, PlayCircle, Film } from "lucide-react";
 import { useAuth } from "@/App";
 import { BottomNav } from "@/components/BottomNav";
 import { CoachHeader, CoachOption } from "@/components/CoachHeader";
@@ -35,9 +35,6 @@ export default function FightHubPage() {
         <CoachOption icon={Columns2} tone="teal" testId="fight-compare" onClick={() => navigate("/compare")}
           title={tx("ui.fightHub.compare", "Side by side with a pro")}
           line={tx("ui.fightHub.compareLine", "Watch your round next to a pro's.")} />
-        <CoachOption icon={Timer} tone="teal" testId="fight-timer" onClick={() => navigate("/timer")}
-          title={tx("ui.fightHub.timer", "Just the round timer")}
-          line={tx("ui.fightHub.timerLine", "Bells and rest for pads or the bag, with the camera on.")} />
         {/* Chat with this coach, at the bottom of their page. */}
         <PartnerBuddy coach="fight" />
       </main>
