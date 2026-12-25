@@ -56,7 +56,7 @@ export default function GymPosterPage() {
               <h2 className="text-2xl font-extrabold leading-tight">{tx("ui.gymPosterPage.trainingAt", "Training at")} {poster.gym}?</h2>
               <p className="text-sm">{tx("ui.gymPosterPage.scanBeforeYouTrain", "Scan before you train. Your verified time today counts")} <b>{poster.multiplier}x</b> {tx("ui.gymPosterPage.forTheGym", "for the gym.")}</p>
               {qr ? <img src={qr} alt={`Check-in code for ${poster.gym}`} className="w-64 h-64 mx-auto" /> : <div className="w-64 h-64 mx-auto bg-gray-100" />}
-              <p className="text-[11px] text-gray-600">{tx("ui.gymPosterPage.noLocationTrackingThe", "No location tracking. The code only tells us which gym.")}</p>
+              <p className="text-xs text-gray-600">{tx("ui.gymPosterPage.noLocationTrackingThe", "No location tracking. The code only tells us which gym.")}</p>
             </section>
             <div className="grid grid-cols-2 gap-2 print:hidden">
               <button className="victory-btn-primary flex items-center justify-center gap-2" onClick={() => window.print()}><Printer className="w-4 h-4" /> {tx("ui.gymPosterPage.print", "Print")}</button>

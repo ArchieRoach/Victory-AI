@@ -114,7 +114,7 @@ export default function SeasonWrappedPage() {
         {!w && <div className="skeleton-shimmer h-96 rounded-2xl" />}
         {w && !w.ready && (
           <div className="victory-card p-6 text-center space-y-2">
-            <Zap className="w-8 h-8 mx-auto text-victory-lime" />
+            <Zap className="w-8 h-8 mx-auto text-victory-accent" />
             <p className="text-victory-text font-heading font-bold">{tx("ui.seasonWrappedPage.yourWrappedArrivesWhen", "Your Wrapped arrives when the season ends")}</p>
             {w.opens_in_days != null && <p className="text-victory-muted text-sm">{w.next || tx("ui.seasonWrappedPage.wrapped2", "Wrapped")} {tx("ui.seasonWrappedPage.in", "in")} {w.opens_in_days} {tx("ui.seasonWrappedPage.daysEverySessionAdds", "days. Every session adds to the story.")}</p>}
           </div>
@@ -122,7 +122,7 @@ export default function SeasonWrappedPage() {
         {card && (
           <>
             <div className="flex gap-1 mb-4" aria-hidden="true">
-              {cards.map((_, n) => <div key={n} className={`h-1 flex-1 rounded-full ${n <= i ? "bg-victory-lime" : "bg-victory-card-highlight"}`} />)}
+              {cards.map((_, n) => <div key={n} className={`h-1 flex-1 rounded-full ${n <= i ? "bg-victory-accent" : "bg-victory-card-highlight"}`} />)}
             </div>
             <div className="flex-1 overflow-hidden rounded-2xl" style={{ touchAction: "pan-y" }} {...handlers}
               role="group" aria-roledescription="carousel" aria-label={`Card ${i + 1} of ${cards.length}`}>
@@ -131,9 +131,9 @@ export default function SeasonWrappedPage() {
                   <div key={n} className="w-full flex-shrink-0 h-full" aria-hidden={n !== i}>
                     <div className="h-full victory-card rounded-2xl p-8 flex flex-col items-center justify-center text-center gap-3 min-h-[24rem] select-none">
                       <p className="section-label">{c.label}</p>
-                      <p className="font-heading font-extrabold text-5xl text-victory-lime break-words">{c.big}</p>
+                      <p className="font-heading font-extrabold text-5xl text-victory-accent break-words">{c.big}</p>
                       <p className="text-victory-text text-base max-w-xs">{c.line}</p>
-                      {n < cards.length - 1 && <p className="text-[11px] text-victory-muted mt-4">{tx("ui.seasonWrappedPage.swipeOrTapFor", "Swipe or tap for the next one")}</p>}
+                      {n < cards.length - 1 && <p className="text-xs text-victory-muted mt-4">{tx("ui.seasonWrappedPage.swipeOrTapFor", "Swipe or tap for the next one")}</p>}
                     </div>
                   </div>
                 ))}

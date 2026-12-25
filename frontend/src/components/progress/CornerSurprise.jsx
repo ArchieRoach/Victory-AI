@@ -21,7 +21,7 @@ export function CornerSurprise({ surprise }) {
   return (
     <section className="victory-card p-4 space-y-3 border-victory-border" data-testid="corner-surprise">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><Gift className="w-3 h-3" /> {tx("ui.cornerSurprise.cornerSurprise", "Corner surprise")}</p>
+        <p className="section-label flex items-center gap-2"><Gift className="w-3 h-3" /> {tx("ui.cornerSurprise.cornerSurprise", "Corner surprise")}</p>
         <button aria-label={tx("ui.cornerSurprise.seeTheOdds", "See the odds")} className="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-victory-muted" onClick={showOdds}>
           <Info className="w-4 h-4" />
         </button>
@@ -37,16 +37,16 @@ export function CornerSurprise({ surprise }) {
         </button>
       ) : (
         <div className="rounded-xl bg-victory-card-highlight p-4 space-y-1 mask-reveal" style={{ "--reveal-at": origin }}>
-          <p className="text-victory-text font-heading font-extrabold flex items-center gap-1.5"><Zap className="w-4 h-4 text-victory-orange" /> {surprise.title}</p>
+          <p className="text-victory-text font-heading font-extrabold flex items-center gap-2"><Zap className="w-4 h-4 text-victory-orange" /> {surprise.title}</p>
           <p className="text-victory-text text-sm">{surprise.body}</p>
           {surprise.search && (
-            <a className="text-[12px] text-victory-lime font-semibold inline-flex min-h-[44px] items-center" target="_blank" rel="noreferrer"
+            <a className="text-xs text-victory-accent font-semibold inline-flex min-h-[44px] items-center" target="_blank" rel="noreferrer"
               href={`https://www.youtube.com/results?search_query=${encodeURIComponent(surprise.search)}`}>{tx("ui.cornerSurprise.watchHowTheyDid", "Watch how they did it")}</a>
           )}
         </div>
       )}
       {odds && (
-        <div className="text-[11px] text-victory-muted space-y-0.5">
+        <div className="text-xs text-victory-muted space-y-1">
           {odds.odds.map((o) => <p key={o.kind}>{o.label}: <span className="font-mono text-victory-text">{o.pct}%</span></p>)}
           <p>{tx("ui.cornerSurprise.upTo", "Up to")} {odds.daily_cap} {tx("ui.cornerSurprise.surprisesADaySurprises", "surprises a day. Surprises are earned by training, never sold.")}</p>
         </div>

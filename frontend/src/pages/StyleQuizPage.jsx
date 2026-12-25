@@ -58,7 +58,7 @@ export default function StyleQuizPage() {
         {!done && (
           <>
             <div className="h-1.5 rounded-full bg-victory-card-highlight overflow-hidden" aria-hidden="true">
-              <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": (100 * answers.length) / QUESTIONS.length }} />
+              <div className="bar-fill h-full bg-victory-accent rounded-full" style={{ "--pct": (100 * answers.length) / QUESTIONS.length }} />
             </div>
             <p className="text-victory-text font-heading font-extrabold text-2xl pt-2">{q.q}</p>
             <div className="space-y-2">
@@ -76,14 +76,14 @@ export default function StyleQuizPage() {
           <>
             <section className="victory-card p-6 text-center border-victory-border bg-victory-card-highlight" data-testid="style-result">
               <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mx-auto mb-4">
-                <Swords className="w-8 h-8 text-victory-lime" />
+                <Swords className="w-8 h-8 text-victory-accent" />
               </div>
               <p className="section-label">{tx("ui.styleQuizPage.youFightLike", "You fight like")} {style.legend}</p>
-              <p className="text-victory-lime font-heading font-extrabold text-4xl mt-1">{style.name}</p>
+              <p className="text-victory-accent font-heading font-extrabold text-4xl mt-1">{style.name}</p>
               <p className="text-victory-text text-sm mt-3">{style.blurb}</p>
-              <div className="flex flex-wrap justify-center gap-1.5 mt-4">
+              <div className="flex flex-wrap justify-center gap-2 mt-4">
                 {style.focus.map((f) => (
-                  <span key={f} className="text-[11px] font-heading font-bold px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-lime">{f}</span>
+                  <span key={f} className="text-xs font-heading font-bold px-3 py-1 rounded-md bg-victory-card-highlight text-victory-accent">{f}</span>
                 ))}
               </div>
             </section>
@@ -94,7 +94,7 @@ export default function StyleQuizPage() {
             </section>
 
             <button className="victory-btn-primary" onClick={trainIt}>{tx("ui.styleQuizPage.trainLike", "Train like")} {withArticle(style.name)}</button>
-            <p className="text-victory-muted text-[11px] text-center -mt-2">{tx("ui.styleQuizPage.yourAiPartnerBuilds", "Your AI partner builds every session around your style and scores your rounds from video.")}</p>
+            <p className="text-victory-muted text-xs text-center -mt-2">{tx("ui.styleQuizPage.yourAiPartnerBuilds", "Your AI partner builds every session around your style and scores your rounds from video.")}</p>
             <div className="grid grid-cols-2 gap-2">
               <button className="victory-btn-secondary flex items-center justify-center gap-2" onClick={share}><Share2 className="w-4 h-4" /> {tx("ui.styleQuizPage.share", "Share")}</button>
               <button className="victory-btn-ghost flex items-center justify-center gap-2" onClick={() => setAnswers([])}><RotateCcw className="w-4 h-4" /> {tx("ui.styleQuizPage.retake", "Retake")}</button>

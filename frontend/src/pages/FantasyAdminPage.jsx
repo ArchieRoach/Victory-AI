@@ -49,7 +49,7 @@ export default function FantasyAdminPage() {
     return (
       <div className="min-h-screen bg-victory-bg flex flex-col items-center justify-center text-center px-6">
         <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-          <ShieldAlert className="w-8 h-8 text-victory-lime/60" />
+          <ShieldAlert className="w-8 h-8 text-victory-accent/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">Admins only</p>
         <p className="text-victory-muted text-sm">
@@ -78,7 +78,7 @@ export default function FantasyAdminPage() {
                 load();
               } catch (err) { toast.error(errMsg(err)); }
             }}>
-            <RefreshCw className="w-5 h-5 text-victory-lime" />
+            <RefreshCw className="w-5 h-5 text-victory-accent" />
           </button>
         </header>
       </div>
@@ -89,7 +89,7 @@ export default function FantasyAdminPage() {
           <p className="section-label">Enquiries</p>
           {!enquiries.length && <p className="text-victory-muted text-sm">None yet.</p>}
           {enquiries.slice(0, 30).map((e, i) => (
-            <div key={i} className="victory-card p-3 text-[12px] space-y-0.5">
+            <div key={i} className="victory-card p-3 text-xs space-y-1">
               <p className="text-victory-text font-semibold">
                 {e.kind === "cosmetic" ? `Cosmetic: ${e.cosmetic_id}` : `${e.kind}: ${e.company}`}
                 <span className="text-victory-muted font-normal"> · {e.status} · {(e.created_at || "").slice(0, 10)}</span>
@@ -132,7 +132,7 @@ function FeedStatus() {
     : st.paused ? `Paused this month: ${st.paused}`
     : `On · world-title cards import daily · ${st.used} of ${st.limit} requests used this month`;
   return (
-    <div className={`victory-card p-3 text-[12px] ${st.paused || !st.key_set ? "text-victory-orange" : "text-victory-teal"}`} data-testid="feed-status">
+    <div className={`victory-card p-3 text-xs ${st.paused || !st.key_set ? "text-victory-orange" : "text-victory-teal"}`} data-testid="feed-status">
       <span className="font-semibold">Data feed:</span> {text}
     </div>
   );
@@ -152,7 +152,7 @@ function AdminCardRow({ card, post }) {
   };
 
   return (
-    <div className="victory-card p-3 text-[12px] space-y-2">
+    <div className="victory-card p-3 text-xs space-y-2">
       <button className="w-full text-left" onClick={expand}>
         <p className="text-victory-text font-semibold">{card.title} <span className="text-victory-muted font-normal">· {card.status} · {card.reason} · {(card.date || "").slice(0, 10)}</span></p>
         <p className="text-victory-muted">{card.card_id}{card.featured ? " · featured" : ""}{card.sponsor?.name ? ` · ${card.sponsor.name}` : ""}</p>
@@ -205,7 +205,7 @@ export function ResultRow({ bout, onSave }) {
         <input type="number" className="victory-input w-20" min={1} max={bout.scheduled_rounds} value={r.round}
           onChange={(e) => setR({ ...r, round: Number(e.target.value) })} aria-label="Round" />
         <label className="flex items-center gap-1 text-victory-muted">
-          <input type="checkbox" className="accent-victory-lime" checked={r.clean_sweep} onChange={(e) => setR({ ...r, clean_sweep: e.target.checked })} /> Won every round
+          <input type="checkbox" className="accent-victory-accent" checked={r.clean_sweep} onChange={(e) => setR({ ...r, clean_sweep: e.target.checked })} /> Won every round
         </label>
         <button className="victory-btn-secondary w-auto px-3"
           onClick={() => onSave({ ...r, winner_index: noWinner ? null : r.winner_index })}>
@@ -221,7 +221,7 @@ function FeatureForm({ post }) {
   return (
     <section className="space-y-2">
       <p className="section-label">Promoter deal: feature a card</p>
-      <p className="text-victory-muted text-[11px]">Use a card id from the list, or a Boxing Data event id to import any show (even outside the UK).</p>
+      <p className="text-victory-muted text-xs">Use a card id from the list, or a Boxing Data event id to import any show (even outside the UK).</p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <input className="victory-input min-w-0" placeholder="Card id (fc_… / fm_…)" value={f.card_id} onChange={(e) => setF({ ...f, card_id: e.target.value })} />
         <input className="victory-input min-w-0" placeholder="or Boxing Data event id" value={f.provider_event_id} onChange={(e) => setF({ ...f, provider_event_id: e.target.value })} />
@@ -251,8 +251,8 @@ function ManualCardForm({ post }) {
   return (
     <section className="space-y-2">
       <p className="section-label">Add an amateur (or off-feed) card</p>
-      <p className="text-victory-muted text-[11px]">Type each boxer's record from the club or promoter sheet, or paste the card below. Prices use the same formula as pro cards.</p>
-      <textarea className="victory-input min-h-[88px] py-3 font-mono text-[12px]" aria-label="Paste a fight card"
+      <p className="text-victory-muted text-xs">Type each boxer's record from the club or promoter sheet, or paste the card below. Prices use the same formula as pro cards.</p>
+      <textarea className="victory-input min-h-[88px] py-3 font-mono text-xs" aria-label="Paste a fight card"
         placeholder={"Paste a card: one fight per line\nLee Smith (8-0) vs Kay Jones (3-5-1), 6 rounds"}
         onBlur={(e) => {
           const { bouts, skipped } = parseCard(e.target.value, 3);
@@ -262,10 +262,10 @@ function ManualCardForm({ post }) {
         }} />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <input className="victory-input min-w-0 sm:col-span-2" placeholder="Title" value={card.title} onChange={(e) => setCard({ ...card, title: e.target.value })} />
-        <label className="text-[11px] text-victory-muted min-w-0">Date
+        <label className="text-xs text-victory-muted min-w-0">Date
           <input className="victory-input mt-1 w-full min-w-0 appearance-none text-base" type="date" value={card.date} onChange={(e) => setCard({ ...card, date: e.target.value })} />
         </label>
-        <label className="text-[11px] text-victory-muted min-w-0">Town
+        <label className="text-xs text-victory-muted min-w-0">Town
           <input className="victory-input mt-1 w-full min-w-0 text-base" placeholder="Town, England" value={card.location} onChange={(e) => setCard({ ...card, location: e.target.value })} />
         </label>
         <input className="victory-input min-w-0 sm:col-span-2" placeholder="Promoter (optional)" value={card.promoter} onChange={(e) => setCard({ ...card, promoter: e.target.value })} />
@@ -273,10 +273,10 @@ function ManualCardForm({ post }) {
       {card.bouts.map((b, i) => (
         <div key={i} className="victory-card p-3 space-y-2">
           <div className="flex gap-2 items-end">
-            <label className="text-[11px] text-victory-muted flex-1 min-w-0">Fight {i + 1} · division
+            <label className="text-xs text-victory-muted flex-1 min-w-0">Fight {i + 1} · division
               <input className="victory-input mt-1 w-full min-w-0 text-base" placeholder="e.g. Welterweight" value={b.division} onChange={(e) => setBout(i, { division: e.target.value })} />
             </label>
-            <label className="text-[11px] text-victory-muted w-20">Rounds
+            <label className="text-xs text-victory-muted w-20">Rounds
               <input className="victory-input mt-1 w-full text-base" type="number" min={1} max={12} value={b.scheduled_rounds} onChange={(e) => setBout(i, { scheduled_rounds: Number(e.target.value) })} />
             </label>
           </div>
@@ -285,8 +285,8 @@ function ManualCardForm({ post }) {
               <input className="victory-input w-full min-w-0" placeholder={`Boxer ${k + 1} name`} value={f.name} onChange={(e) => setFighter(i, k, { name: e.target.value })} />
               <div className="grid grid-cols-4 gap-1">
                 {[["wins", "Won"], ["losses", "Lost"], ["draws", "Drew"], ["ko_wins", "KOs"]].map(([field, label]) => (
-                  <label key={field} className="text-[10px] text-victory-muted text-center">{label}
-                    <input className="victory-input mt-0.5 w-full min-w-0 text-center text-base" type="number" min={0} value={f[field]}
+                  <label key={field} className="text-xs text-victory-muted text-center">{label}
+                    <input className="victory-input mt-1 w-full min-w-0 text-center text-base" type="number" min={0} value={f[field]}
                       onChange={(e) => setFighter(i, k, { [field]: Number(e.target.value) })} />
                   </label>
                 ))}

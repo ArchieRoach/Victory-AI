@@ -49,25 +49,25 @@ export default function ProCardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-victory-bg pb-10" data-testid="pro-card">
+    <div className="min-h-screen bg-victory-bg pb-12" data-testid="pro-card">
       <header className="p-4 flex items-center justify-between">
         <button onClick={() => navigate(-1)} aria-label={tx("ui.proCardPage.back", "Back")} className="w-11 h-11 flex items-center justify-center text-victory-muted"><ArrowLeft className="w-5 h-5" /></button>
-        {isMe && <button className="text-victory-lime text-sm font-semibold min-h-[44px]" onClick={() => navigate("/pro/dashboard")}>{tx("ui.proCardPage.manage", "Manage")}</button>}
+        {isMe && <button className="text-victory-accent text-sm font-semibold min-h-[44px]" onClick={() => navigate("/pro/dashboard")}>{tx("ui.proCardPage.manage", "Manage")}</button>}
       </header>
-      <main className="px-4 space-y-5">
+      <main className="px-4 space-y-6">
         <Tilt className="text-center space-y-2">
-          {f.picture && <img src={f.picture} alt="" className="w-24 h-24 rounded-full object-cover mx-auto border-2 border-victory-lime" />}
-          <h1 className="font-heading font-extrabold text-victory-lime text-3xl leading-none">{f.alias}</h1>
-          <p className="text-victory-text font-semibold flex items-center justify-center gap-1.5">{f.ring_name} {f.verified && <BadgeCheck className="w-4 h-4 text-victory-teal" aria-label={tx("ui.proCardPage.verifiedPro", "Verified pro")} />}</p>
+          {f.picture && <img src={f.picture} alt="" className="w-24 h-24 rounded-full object-cover mx-auto border-2 border-victory-accent" />}
+          <h1 className="font-heading font-extrabold text-victory-accent text-3xl leading-none">{f.alias}</h1>
+          <p className="text-victory-text font-semibold flex items-center justify-center gap-2">{f.ring_name} {f.verified && <BadgeCheck className="w-4 h-4 text-victory-teal" aria-label={tx("ui.proCardPage.verifiedPro", "Verified pro")} />}</p>
           {f.founding_fighter && (
-            <p className="text-victory-lime text-xs font-semibold flex items-center justify-center gap-1" data-testid="founding-badge">
+            <p className="text-victory-accent text-xs font-semibold flex items-center justify-center gap-1" data-testid="founding-badge">
               <Star className="w-3.5 h-3.5" aria-hidden="true" /> {tx("ui.proCardPage.founding", "Founding Fighter")}
             </p>
           )}
           <p className="text-victory-muted text-sm">{f.division} · <span className="font-mono">{f.record}</span></p>
           {f.titles.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-1.5 pt-1">
-              {f.titles.map((t) => <span key={t} className="text-[11px] px-2.5 py-1 rounded-md bg-victory-card-highlight text-victory-lime border border-victory-border flex items-center gap-1"><Trophy className="w-3 h-3" /> {t}</span>)}
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              {f.titles.map((t) => <span key={t} className="text-xs px-3 py-1 rounded-md bg-victory-card-highlight text-victory-accent border border-victory-border flex items-center gap-1"><Trophy className="w-3 h-3" /> {t}</span>)}
             </div>
           )}
           {f.bio && <p className="text-victory-text text-sm max-w-md mx-auto">{f.bio}</p>}
@@ -95,10 +95,10 @@ export default function ProCardPage() {
               {data.merch.map((i) => (
                 <button key={i.item_id} onClick={() => setOpen(i)} className="victory-card overflow-hidden text-left">
                   <img src={i.image_url} alt={i.title} className="w-full aspect-square object-cover" loading="lazy" />
-                  <div className="p-2.5">
+                  <div className="p-3">
                     <p className="text-victory-text text-sm font-semibold truncate">{i.title}</p>
-                    <p className="font-mono text-victory-lime text-sm font-bold">{gbp(i.price_gbp)}</p>
-                    <p className="text-victory-muted text-[10px] flex items-center gap-1"><ShieldCheck className="w-3 h-3" /> {tx("ui.proCardPage.buyerProtection", "Buyer Protection")}</p>
+                    <p className="font-mono text-victory-accent text-sm font-bold">{gbp(i.price_gbp)}</p>
+                    <p className="text-victory-muted text-xs flex items-center gap-1"><ShieldCheck className="w-3 h-3" /> {tx("ui.proCardPage.buyerProtection", "Buyer Protection")}</p>
                   </div>
                 </button>
               ))}

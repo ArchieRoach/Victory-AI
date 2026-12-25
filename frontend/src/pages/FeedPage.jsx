@@ -83,7 +83,7 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
             />
           ) : (
             <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-              <span className="text-victory-lime font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
+              <span className="text-victory-accent font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
             </div>
           )}
           <div className="min-w-0">
@@ -128,7 +128,7 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
       {post.tags?.length > 0 && (
         <div className="flex flex-wrap gap-1 px-4 pt-3">
           {post.tags.map((tag) => (
-            <span key={tag} className="text-xs bg-victory-card-highlight text-victory-lime px-2 py-0.5 rounded-md">
+            <span key={tag} className="text-xs bg-victory-card-highlight text-victory-accent px-2 py-1 rounded-md">
               #{tag}
             </span>
           ))}
@@ -139,14 +139,14 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
       <div className="flex items-center gap-4 px-4 py-3">
         <button
           onClick={() => onLike(post.post_id)}
-          className={`flex items-center gap-1.5 touch-target ${post.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"} transition-colors`}
+          className={`flex items-center gap-2 touch-target ${post.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"} transition-colors`}
         >
           <LikeHeart liked={post.liked_by_me} />
           <RollingNumber value={post.like_count || 0} className="text-sm" />
         </button>
         <button
           onClick={toggleComments}
-          className="flex items-center gap-1.5 text-victory-muted hover:text-victory-text transition-colors touch-target"
+          className="flex items-center gap-2 text-victory-muted hover:text-victory-text transition-colors touch-target"
         >
           <MessageCircle className="w-5 h-5" />
           <span className="text-sm">{commentCount}</span>
@@ -158,8 +158,13 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
       {showComments && (
         <div className="border-t border-victory-border px-4 py-3 space-y-3">
           {loadingComments ? (
-            <div className="flex justify-center py-2">
-              <div className="w-4 h-4 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+            <div className="space-y-3" aria-busy="true">
+              {[0, 1].map((i) => (
+                <div key={i} className="flex gap-2">
+                  <div className="skeleton-shimmer w-6 h-6 rounded-full flex-shrink-0" />
+                  <div className="skeleton-shimmer h-4 flex-1" />
+                </div>
+              ))}
             </div>
           ) : comments.length === 0 ? (
             <p className="text-victory-muted text-sm text-center py-1">{t("feed.noComments")}</p>
@@ -167,12 +172,12 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
             comments.map((c) => (
               <div key={c.comment_id} className="flex gap-2">
                 <div className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                  <span className="text-victory-lime text-xs font-bold">
+                  <span className="text-victory-accent text-xs font-bold">
                     {(c.author?.display_name || c.author?.name || "?")[0].toUpperCase()}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-victory-lime text-xs font-semibold mr-1">
+                  <span className="text-victory-accent text-xs font-semibold mr-1">
                     {c.author?.display_name || c.author?.name}
                   </span>
                   <span className="text-victory-text text-sm">{c.text}</span>
@@ -187,14 +192,14 @@ function PostCard({ post, onLike, onDelete, currentUserId, isDeleting }) {
               onChange={(e) => setCommentText(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && submitComment()}
               placeholder={t("feed.addComment")}
-              className="victory-input flex-1 text-sm py-1.5"
+              className="victory-input flex-1 text-sm py-2"
               maxLength={300}
             />
             <button
               onClick={submitComment}
               disabled={submitting || !commentText.trim()}
               aria-label={t("feed.addComment")}
-              className="w-11 h-11 touch-target rounded-full bg-victory-lime flex items-center justify-center disabled:opacity-40"
+              className="w-11 h-11 touch-target rounded-full bg-victory-accent flex items-center justify-center disabled:opacity-40"
             >
               <Send className="w-4 h-4 text-victory-bg" />
             </button>
@@ -321,7 +326,7 @@ export default function FeedPage() {
           <button
             onClick={() => navigate("/post/create")}
             aria-label={tx("ui.feedPage.createPost", "Create post")}
-            className="w-11 h-11 touch-target rounded-full bg-victory-lime flex items-center justify-center"
+            className="w-11 h-11 touch-target rounded-full bg-victory-accent flex items-center justify-center"
             data-testid="create-post-btn"
           >
             <Plus className="w-5 h-5 text-victory-bg" />
@@ -334,9 +339,9 @@ export default function FeedPage() {
             <button
               key={key}
               onClick={() => setFeedType(key)}
-              className={`flex items-center gap-1.5 touch-target px-3 rounded-full text-sm font-medium transition-colors ${
+              className={`flex items-center gap-2 touch-target px-3 rounded-full text-sm font-medium transition-colors ${
                 feedType === key
-                  ? "bg-victory-lime text-victory-bg"
+                  ? "bg-victory-accent text-victory-bg"
                   : "bg-victory-card text-victory-muted"
               }`}
             >
@@ -382,7 +387,7 @@ export default function FeedPage() {
                 className="victory-btn-ghost w-full"
               >
                 {loadingMore ? (
-                  <div className="w-4 h-4 border-2 border-victory-lime border-t-transparent rounded-full animate-spin mx-auto" />
+                  <div className="w-4 h-4 border-2 border-victory-accent border-t-transparent rounded-full animate-spin mx-auto" />
                 ) : (
                   t("feed.loadMore")
                 )}

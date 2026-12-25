@@ -118,8 +118,8 @@ export default function GymDetailPage() {
         </button>
         <div className="flex-1 min-w-0">
           <h1 className="text-lg font-heading font-bold text-victory-text truncate">{gym.name}</h1>
-          <p className="text-victory-muted text-sm flex items-center gap-1.5 flex-wrap">
-            {gym.city && <span className="flex items-center"><MapPin className="w-3 h-3 mr-0.5" />{gym.city}</span>}
+          <p className="text-victory-muted text-sm flex items-center gap-2 flex-wrap">
+            {gym.city && <span className="flex items-center"><MapPin className="w-3 h-3 mr-1" />{gym.city}</span>}
             <span>{gym.style}</span>
             <span>· {gym.member_count}/{cap} {t("gym.members")}</span>
           </p>
@@ -149,16 +149,16 @@ export default function GymDetailPage() {
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-3">
           <div className="victory-card p-3 text-center">
-            <p className="font-mono font-bold text-xl text-victory-lime">{gym.avg_score?.toFixed(1) || "—"}</p>
-            <p className="text-victory-muted text-xs mt-0.5">{t("gym.avgScore")}</p>
+            <p className="font-mono font-bold text-xl text-victory-accent">{gym.avg_score?.toFixed(1) || "—"}</p>
+            <p className="text-victory-muted text-xs mt-1">{t("gym.avgScore")}</p>
           </div>
           <div className="victory-card p-3 text-center">
             <p className="font-mono font-bold text-xl text-victory-text">{gym.member_count}/{cap}</p>
-            <p className="text-victory-muted text-xs mt-0.5">{t("gym.members")}</p>
+            <p className="text-victory-muted text-xs mt-1">{t("gym.members")}</p>
           </div>
           <div className="victory-card p-3 text-center">
             <p className="font-mono font-bold text-xl text-victory-text">{gym.total_sessions}</p>
-            <p className="text-victory-muted text-xs mt-0.5">{t("gym.sessions")}</p>
+            <p className="text-victory-muted text-xs mt-1">{t("gym.sessions")}</p>
           </div>
         </div>
 
@@ -207,9 +207,9 @@ export default function GymDetailPage() {
           <div className="victory-card p-4 flex items-center justify-between">
             <div>
               <p className="text-victory-muted text-xs mb-1">{t("gym.inviteCode")}</p>
-              <p className="font-mono font-bold text-victory-lime">{gym.invite_code}</p>
+              <p className="font-mono font-bold text-victory-accent">{gym.invite_code}</p>
             </div>
-            <button onClick={copyInviteCode} className="flex items-center gap-1.5 text-xs text-victory-muted border border-victory-border rounded-full px-3 py-1.5 touch-target">
+            <button onClick={copyInviteCode} className="flex items-center gap-2 text-xs text-victory-muted border border-victory-border rounded-full px-3 py-2 touch-target">
               <Copy className="w-3.5 h-3.5" />
               {t("gym.copy")}
             </button>
@@ -223,7 +223,7 @@ export default function GymDetailPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`touch-target px-4 rounded-full text-sm font-medium transition-colors flex items-center justify-center ${
-                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
+                activeTab === tab ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-muted"
               }`}
             >
               {t(`gym.tab_${tab}`)}
@@ -239,7 +239,7 @@ export default function GymDetailPage() {
                   key={scope}
                   onClick={() => setLeaderboardScope(scope)}
                   className={`touch-target px-3 rounded-full text-xs font-medium transition-colors flex items-center justify-center ${
-                    leaderboardScope === scope ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
+                    leaderboardScope === scope ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-muted"
                   }`}
                 >
                   {t(`gym.scope_${scope}`)}
@@ -264,19 +264,19 @@ export default function GymDetailPage() {
                     <img src={member.avatar_url || member.picture} alt={member.display_name} className="w-9 h-9 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
                   ) : (
                     <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                      <span className="text-victory-lime text-xs font-bold">{(member.display_name || member.name || "?")[0].toUpperCase()}</span>
+                      <span className="text-victory-accent text-xs font-bold">{(member.display_name || member.name || "?")[0].toUpperCase()}</span>
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className={`font-semibold truncate ${member.user_id === user?.user_id ? "text-victory-lime" : "text-victory-text"}`}>
+                    <div className="flex items-center gap-2">
+                      <p className={`font-semibold truncate ${member.user_id === user?.user_id ? "text-victory-accent" : "text-victory-text"}`}>
                         {member.display_name || member.name}
                       </p>
                       {gym.owner_id === member.user_id && (
-                        <span className="text-xs bg-victory-card-highlight text-victory-lime px-1.5 py-0.5 rounded-md">{t("gym.owner")}</span>
+                        <span className="text-xs bg-victory-card-highlight text-victory-accent px-2 py-1 rounded-md">{t("gym.owner")}</span>
                       )}
                       {(gym.coaches || []).includes(member.user_id) && (
-                        <span className="text-xs bg-victory-card-highlight text-victory-teal px-1.5 py-0.5 rounded-md">{tx("ui.gymDetailPage.coach", "Coach")}</span>
+                        <span className="text-xs bg-victory-card-highlight text-victory-teal px-2 py-1 rounded-md">{tx("ui.gymDetailPage.coach", "Coach")}</span>
                       )}
                     </div>
                     <p className="text-victory-muted text-xs">{member.total_sessions} {t("gym.sessions")}</p>
@@ -284,12 +284,12 @@ export default function GymDetailPage() {
                   <div className="text-right">
                     {leaderboardScope === "week" ? (
                       <>
-                        <p className="font-mono font-bold text-victory-lime">{member.weekly_sessions || 0}</p>
+                        <p className="font-mono font-bold text-victory-accent">{member.weekly_sessions || 0}</p>
                         <p className="text-victory-muted text-xs">{t("gym.thisWeek")}</p>
                       </>
                     ) : (
                       <>
-                        <p className="font-mono font-bold text-victory-lime">{member.avg_score?.toFixed(1) || "—"}</p>
+                        <p className="font-mono font-bold text-victory-accent">{member.avg_score?.toFixed(1) || "—"}</p>
                         <p className="text-victory-muted text-xs">{t("gym.avg")}</p>
                       </>
                     )}
@@ -313,7 +313,7 @@ export default function GymDetailPage() {
                 <div key={post.post_id} className="victory-card p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center">
-                      <span className="text-victory-lime text-xs font-bold">
+                      <span className="text-victory-accent text-xs font-bold">
                         {(post.author?.display_name || post.author?.name || "?")[0].toUpperCase()}
                       </span>
                     </div>
@@ -349,8 +349,8 @@ function CoachPicker({ gym, onChange }) {
   return (
     <div className="mt-4">
       <p className="section-label mb-1">{tx("ui.gymDetailPage.coaches", "Coaches")}</p>
-      <p className="text-victory-muted text-[11px] mb-2">{tx("ui.gymDetailPage.coachesAndYouCan", "Coaches (and you) can be asked to mentor members. They see a mentee's progress and leave short notes.")}</p>
-      <div className="flex flex-wrap gap-1.5">
+      <p className="text-victory-muted text-xs mb-2">{tx("ui.gymDetailPage.coachesAndYouCan", "Coaches (and you) can be asked to mentor members. They see a mentee's progress and leave short notes.")}</p>
+      <div className="flex flex-wrap gap-2">
         {gym.members_detail.filter((m) => m.user_id !== gym.owner_id).map((m) => {
           const on = (gym.coaches || []).includes(m.user_id);
           return (

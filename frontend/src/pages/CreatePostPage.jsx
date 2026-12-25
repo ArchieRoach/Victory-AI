@@ -132,7 +132,7 @@ export default function CreatePostPage() {
         </h1>
       </header>
 
-      <main className="px-4 py-4 space-y-5">
+      <main className="px-4 py-4 space-y-6">
         {/* Post type selector (only for regular posts) */}
         {!isCompeteMode && (
           <div>
@@ -142,8 +142,8 @@ export default function CreatePostPage() {
                 <button
                   key={key}
                   onClick={() => setPostType(key)}
-                  className={`flex items-center gap-1.5 touch-target px-3 rounded-xl text-sm font-medium transition-colors flex-1 justify-center ${
-                    postType === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
+                  className={`flex items-center gap-2 touch-target px-3 rounded-xl text-sm font-medium transition-colors flex-1 justify-center ${
+                    postType === key ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-muted"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -171,7 +171,7 @@ export default function CreatePostPage() {
           ) : (
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="w-full aspect-video rounded-xl border-2 border-dashed border-victory-border flex flex-col items-center justify-center gap-3 text-victory-muted hover:border-victory-border hover:text-victory-lime transition-colors"
+              className="w-full aspect-video rounded-xl border-2 border-dashed border-victory-border flex flex-col items-center justify-center gap-3 text-victory-muted hover:border-victory-border hover:text-victory-accent transition-colors"
             >
               <Video className="w-10 h-10" />
               <p className="text-sm">{t("createPost.tapToUpload")}</p>
@@ -216,7 +216,7 @@ export default function CreatePostPage() {
                     key={key}
                     onClick={() => setCompType(key)}
                     className={`flex-1 touch-target flex items-center justify-center rounded-xl text-sm font-medium transition-colors ${
-                      compType === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
+                      compType === key ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-muted"
                     }`}
                   >
                     {label}
@@ -224,13 +224,13 @@ export default function CreatePostPage() {
                 ))}
               </div>
               {compType === "ai_judge" && (
-                <p className="text-victory-muted text-xs mt-1.5">{t("createPost.aiJudgeNote")}</p>
+                <p className="text-victory-muted text-xs mt-2">{t("createPost.aiJudgeNote")}</p>
               )}
             </div>
             <div>
               <div className="flex justify-between items-center mb-1">
                 <label className="victory-label">{t("createPost.votingDuration")}</label>
-                <span className="text-victory-lime font-mono">{duration}h</span>
+                <span className="text-victory-accent font-mono">{duration}h</span>
               </div>
               <input
                 type="range" min={6} max={168} step={6}
@@ -268,7 +268,7 @@ export default function CreatePostPage() {
                   onClick={() => toggleTag(tag)}
                   className={`touch-target px-3 flex items-center justify-center rounded-full text-xs font-medium transition-colors ${
                     tags.includes(tag)
-                      ? "bg-victory-lime text-victory-bg"
+                      ? "bg-victory-accent text-victory-bg"
                       : "bg-victory-card text-victory-muted"
                   }`}
                 >
@@ -289,7 +289,7 @@ export default function CreatePostPage() {
               <span>{uploadProgress}%</span>
             </div>
             <div className="h-1.5 bg-victory-border rounded-full overflow-hidden">
-              <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": uploadProgress }} />
+              <div className="bar-fill h-full bg-victory-accent rounded-full" style={{ "--pct": uploadProgress }} />
             </div>
           </div>
         )}

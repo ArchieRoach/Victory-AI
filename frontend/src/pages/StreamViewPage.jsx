@@ -24,7 +24,7 @@ import { RollingNumber } from "@/components/RollingNumber";
 
 const TYPE_COLORS = {
   training: "bg-victory-card-highlight text-victory-teal",
-  sparring:  "bg-victory-card-highlight text-victory-lime",
+  sparring:  "bg-victory-card-highlight text-victory-accent",
   smoker:    "bg-victory-card-highlight text-victory-orange",
   bout:      "bg-victory-card-highlight text-victory-danger",
 };
@@ -196,7 +196,7 @@ export default function StreamViewPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -207,7 +207,7 @@ export default function StreamViewPage() {
         <p className="text-victory-muted">{loadError || tx("ui.streamViewPage.streamUnavailable", "Stream unavailable.")}</p>
         <button
           onClick={() => navigate("/live")}
-          className="px-5 py-2 rounded-full bg-victory-lime text-black font-semibold"
+          className="px-6 py-2 rounded-full bg-victory-accent text-black font-semibold"
         >
           {tx("ui.streamViewPage.backToLive", "Back to live")}
         </button>
@@ -228,26 +228,26 @@ export default function StreamViewPage() {
         <div className="fixed inset-0 z-50 flex items-end" onClick={handleClipDismiss}>
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
-            className="relative w-full bg-victory-bg rounded-t-2xl p-5 space-y-4"
+            className="relative w-full bg-victory-bg rounded-t-2xl p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-10 h-1 rounded-full bg-victory-border mx-auto" />
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                <Scissors className="w-5 h-5 text-victory-lime" />
+                <Scissors className="w-5 h-5 text-victory-accent" />
               </div>
               <div>
                 <p className="text-victory-text font-bold">{tx("ui.streamViewPage.clipSaved", "Clip saved!")}</p>
                 <p className="text-victory-muted text-xs">{tx("ui.streamViewPage.shareItToStart", "Share it to start trending")}</p>
               </div>
-              <button onClick={handleClipDismiss} aria-label={tx("ui.streamViewPage.dismiss", "Dismiss")} className="w-11 h-11 -my-2.5 -mr-2 ml-auto flex items-center justify-center touch-target text-victory-muted">
+              <button onClick={handleClipDismiss} aria-label={tx("ui.streamViewPage.dismiss", "Dismiss")} className="w-11 h-11 -my-3 -mr-2 ml-auto flex items-center justify-center touch-target text-victory-muted">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="flex gap-3">
               <button
                 onClick={handleClipShare}
-                className="flex-1 flex items-center justify-center gap-2 bg-victory-lime text-victory-bg font-bold py-3 rounded-xl"
+                className="flex-1 flex items-center justify-center gap-2 bg-victory-accent text-victory-bg font-bold py-3 rounded-xl"
               >
                 <Share2 className="w-4 h-4" /> {tx("ui.streamViewPage.shareNow", "Share Now")}
               </button>
@@ -283,17 +283,17 @@ export default function StreamViewPage() {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             {isLive && (
-              <span className="flex items-center gap-1 bg-victory-danger text-white text-xs font-bold px-2 py-0.5 rounded">
+              <span className="flex items-center gap-1 bg-victory-danger text-white text-xs font-bold px-2 py-1 rounded">
                 <Radio className="w-3 h-3" /> {tx("ui.streamViewPage.live", "LIVE")}
               </span>
             )}
             {stream.type && (
-              <span className={`text-xs font-medium px-2 py-0.5 rounded capitalize ${TYPE_COLORS[stream.type] || "bg-victory-border text-victory-muted"}`}>
+              <span className={`text-xs font-medium px-2 py-1 rounded capitalize ${TYPE_COLORS[stream.type] || "bg-victory-border text-victory-muted"}`}>
                 {stream.type}
               </span>
             )}
           </div>
-          <h1 className="text-victory-text font-semibold text-sm truncate mt-0.5">{stream.title}</h1>
+          <h1 className="text-victory-text font-semibold text-sm truncate mt-1">{stream.title}</h1>
         </div>
         <div className="flex items-center gap-1 text-victory-muted text-xs flex-shrink-0">
           <Users className="w-3.5 h-3.5" />
@@ -337,7 +337,7 @@ export default function StreamViewPage() {
             {stream.user_avatar ? (
               <img src={stream.user_avatar} alt={stream.user_name} className="w-8 h-8 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-sm font-bold flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-sm font-bold flex-shrink-0">
                 {(stream.display_name || stream.user_name || "F")[0].toUpperCase()}
               </div>
             )}
@@ -357,7 +357,7 @@ export default function StreamViewPage() {
                 className={`flex items-center gap-1 touch-target px-3 rounded-xl border transition-colors disabled:opacity-50 text-xs font-bold ${
                   following
                     ? "border-victory-border text-victory-muted hover:border-victory-danger hover:text-victory-danger"
-                    : "border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
+                    : "border-victory-accent text-victory-accent hover:bg-victory-card-highlight"
                 }`}
               >
                 {following ? <UserCheck className="w-3 h-3" /> : <UserPlus className="w-3 h-3" />}
@@ -368,7 +368,7 @@ export default function StreamViewPage() {
             {/* Token balance chip — tap to top up */}
             <button
               onClick={() => setShowTopUp(true)}
-              className="flex items-center gap-1 touch-target bg-victory-card-highlight text-victory-lime text-xs font-mono font-bold px-2.5 rounded-full hover:bg-victory-card-highlight transition-colors"
+              className="flex items-center gap-1 touch-target bg-victory-card-highlight text-victory-accent text-xs font-mono font-bold px-3 rounded-full hover:bg-victory-card-highlight transition-colors"
             >
               <Zap className="w-3 h-3" />
               {tokenBalance.toLocaleString()}
@@ -377,7 +377,7 @@ export default function StreamViewPage() {
             {/* Emotes shop button */}
             <button
               onClick={() => setShowEmotes(true)}
-              className="flex items-center gap-1.5 touch-target border border-victory-border text-victory-text text-xs rounded-lg px-3 hover:border-victory-lime transition-colors"
+              className="flex items-center gap-2 touch-target border border-victory-border text-victory-text text-xs rounded-lg px-3 hover:border-victory-accent transition-colors"
             >
               <Smile className="w-3.5 h-3.5" />
               {tx("ui.streamViewPage.emotes", "Emotes")}
@@ -387,7 +387,7 @@ export default function StreamViewPage() {
               <button
                 onClick={handleClip}
                 disabled={clipping}
-                className="flex items-center gap-1.5 touch-target border border-victory-border text-victory-text text-xs rounded-lg px-3 hover:border-victory-lime transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 touch-target border border-victory-border text-victory-text text-xs rounded-lg px-3 hover:border-victory-accent transition-colors disabled:opacity-50"
               >
                 <Scissors className="w-3.5 h-3.5" />
                 {clipping ? tx("ui.streamViewPage.saving", "Saving...") : tx("ui.streamViewPage.clip30s", "Clip 30s")}
@@ -400,7 +400,7 @@ export default function StreamViewPage() {
       {/* ── Chat / Fantasy section ── */}
       <div className="flex-1 bg-victory-bg p-3 space-y-3">
         {showFantasy && (
-          <div className="flex gap-1.5" role="tablist" aria-label={tx("ui.streamViewPage.sidePanel", "Side panel")}>
+          <div className="flex gap-2" role="tablist" aria-label={tx("ui.streamViewPage.sidePanel", "Side panel")}>
             {[["chat", "Chat"], ["fantasy", "Fantasy"]].map(([key, label]) => (
               <button
                 key={key}
@@ -446,7 +446,7 @@ export default function StreamViewPage() {
         {tokenBalance < 50 && (
           <button
             onClick={() => setShowTopUp(true)}
-            className="w-full touch-target rounded-xl border border-victory-border text-victory-lime text-xs font-semibold flex items-center justify-center gap-2 hover:bg-victory-card-highlight transition-colors"
+            className="w-full touch-target rounded-xl border border-victory-border text-victory-accent text-xs font-semibold flex items-center justify-center gap-2 hover:bg-victory-card-highlight transition-colors"
           >
             <Zap className="w-3.5 h-3.5" />
             {tx("ui.streamViewPage.topUpTokensTo", "Top up tokens to tip the streamer")}

@@ -62,7 +62,7 @@ export const DrillCard = ({ dimension, score, id }) => {
       data-testid={`drill-card-${dimension}`}
     >
       <div className="flex items-start justify-between mb-2">
-        <span className="text-victory-lime font-semibold">{dimension}</span>
+        <span className="text-victory-accent font-semibold">{dimension}</span>
         {score !== undefined && (
           <span className="font-mono text-sm font-semibold text-victory-muted bg-victory-card-highlight px-2 py-1 rounded">
             {score}/10

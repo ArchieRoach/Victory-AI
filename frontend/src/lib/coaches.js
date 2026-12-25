@@ -34,5 +34,5 @@ export const coach = (id) => COACHES.find((c) => c.id === id);
 export const COACH_FOR_TYPE = { bag: "fight", shadowboxing: "fight", pads: "fight", sparring: "fight",
   circuit: "sc", hiit: "sc", skipping: "sc", strength: "sc" };
 
-export const TONE_TEXT = { lime: "text-victory-lime", teal: "text-victory-teal", orange: "text-victory-orange" };
+export const TONE_TEXT = { lime: "text-victory-muted", teal: "text-victory-teal", orange: "text-victory-orange" };
 export const TONE_BG = { lime: "bg-victory-card-highlight border-victory-border", teal: "bg-victory-card-highlight border-victory-border", orange: "bg-victory-card-highlight border-victory-border" };

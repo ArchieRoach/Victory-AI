@@ -74,7 +74,7 @@ export default function FightCampPage() {
             <NextFight fight={fight} isMinor={me.is_minor} onCheckin={() => setPanel({ checkin: fight.fight_id })} onDone={done} />
           ) : panel !== "fight" ? (
             <div className="victory-card p-4 flex items-center gap-3">
-              <CalendarDays className="w-6 h-6 text-victory-lime flex-shrink-0" />
+              <CalendarDays className="w-6 h-6 text-victory-accent flex-shrink-0" />
               <p className="text-victory-text text-sm flex-1">{tx("ui.fightCampPage.noFightBooked", "No fight booked")}</p>
               <button className="victory-btn-primary w-auto px-4 min-h-[44px] text-sm" onClick={() => setPanel("fight")}>{tx("ui.fightCampPage.addMyNextFight", "Add my next fight")}</button>
             </div>
@@ -112,9 +112,9 @@ function BuddyPrompt({ msg, name, open, setOpen, fight, onDone }) {
   return (
     <div className="victory-card p-3 space-y-2 border-victory-border bg-victory-card-highlight" data-testid="buddy-prompt">
       <div className="flex gap-2">
-        <MessageCircle className="w-4 h-4 text-victory-lime flex-shrink-0 mt-0.5" />
+        <MessageCircle className="w-4 h-4 text-victory-accent flex-shrink-0 mt-1" />
         <div className="flex-1 min-w-0">
-          <p className="text-[11px] text-victory-lime font-bold">{name}</p>
+          <p className="text-xs text-victory-accent font-bold">{name}</p>
           <p className="text-victory-text text-sm">{msg.text}</p>
         </div>
         <button className="w-11 h-11 -mr-2 -mt-2 rounded-full flex items-center justify-center" aria-label={tx("ui.fightCampPage.dismiss", "Dismiss")} onClick={dismiss}>
@@ -154,7 +154,7 @@ function RecordCard({ record, editing, onEdit, onDone }) {
         <div className="space-y-2">
           <div className="grid grid-cols-3 gap-2">
             {["wins", "losses", "draws"].map((k) => (
-              <label key={k} className="text-[11px] text-victory-muted capitalize">{k}
+              <label key={k} className="text-xs text-victory-muted capitalize">{k}
                 <input type="number" min={0} className="victory-input mt-1 text-base" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
               </label>
             ))}
@@ -164,14 +164,14 @@ function RecordCard({ record, editing, onEdit, onDone }) {
       ) : (
         <>
           <div className="flex justify-center gap-8">
-            {[["wins", "Won", "text-victory-lime"], ["losses", "Lost", "text-victory-muted"], ["draws", "Drew", "text-victory-text"]].map(([k, label, cls]) => (
+            {[["wins", "Won", "text-victory-accent"], ["losses", "Lost", "text-victory-muted"], ["draws", "Drew", "text-victory-text"]].map(([k, label, cls]) => (
               <div key={k} className="text-center">
                 <p className={`font-mono font-bold text-3xl ${cls}`}>{record[k]}</p>
                 <p className="text-victory-muted text-xs mt-1">{label}</p>
               </div>
             ))}
           </div>
-          <p className={`text-center text-[11px] mt-3 flex items-center justify-center gap-1 ${record.verified ? "text-victory-teal" : "text-victory-muted"}`}>
+          <p className={`text-center text-xs mt-3 flex items-center justify-center gap-1 ${record.verified ? "text-victory-teal" : "text-victory-muted"}`}>
             {record.verified ? <><ShieldCheck className="w-3.5 h-3.5" /> {tx("ui.fightCampPage.verifiedBy", "Verified by")} {record.verified_by}</> : tx("ui.fightCampPage.selfReportedYourGym", "Self-reported — your gym owner can verify it")}
           </p>
         </>
@@ -200,19 +200,19 @@ function NextFight({ fight, isMinor, onCheckin, onDone }) {
     <div className="victory-card p-4 space-y-3" data-testid="next-fight">
       <div className="flex items-start gap-3">
         <div className="text-center flex-shrink-0 w-14">
-          <p className="font-mono font-bold text-3xl text-victory-lime leading-none">{Math.max(fight.days_to_go, 0)}</p>
-          <p className="text-[10px] text-victory-muted mt-1">{fight.days_to_go === 1 ? tx("ui.fightCampPage.dayToGo", "day to go") : tx("ui.fightCampPage.daysToGo", "days to go")}</p>
+          <p className="font-mono font-bold text-3xl text-victory-accent leading-none">{Math.max(fight.days_to_go, 0)}</p>
+          <p className="text-xs text-victory-muted mt-1">{fight.days_to_go === 1 ? tx("ui.fightCampPage.dayToGo", "day to go") : tx("ui.fightCampPage.daysToGo", "days to go")}</p>
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-victory-text font-semibold truncate">{fight.event_name}</p>
-          <p className="text-victory-muted text-[12px]">{tx("ui.fightCampPage.vs", "vs")} {fight.opponent_name} ({opp.wins || 0}-{opp.losses || 0}-{opp.draws || 0}){fight.opponent_club ? ` · ${fight.opponent_club}` : ""}</p>
-          <p className="text-victory-muted text-[11px]">{fight.scheduled_rounds} {tx("ui.fightCampPage.rounds", "rounds")}{fight.weight_class ? ` · ${fight.weight_class}` : ""}{fight.target_weight_kg ? tx("ui.fightCampPage.kg", " · {{target_weight_kg}} kg", { target_weight_kg: fight.target_weight_kg }) : ""}</p>
-          {fight.fantasy_opt_in && <p className="text-victory-teal text-[11px]">{tx("ui.fightCampPage.inFantasy", "In Fantasy")}{isMinor ? tx("ui.fightCampPage.yourGymAndSquad", " (your gym and squad only)") : ""}</p>}
+          <p className="text-victory-muted text-xs">{tx("ui.fightCampPage.vs", "vs")} {fight.opponent_name} ({opp.wins || 0}-{opp.losses || 0}-{opp.draws || 0}){fight.opponent_club ? ` · ${fight.opponent_club}` : ""}</p>
+          <p className="text-victory-muted text-xs">{fight.scheduled_rounds} {tx("ui.fightCampPage.rounds", "rounds")}{fight.weight_class ? ` · ${fight.weight_class}` : ""}{fight.target_weight_kg ? tx("ui.fightCampPage.kg", " · {{target_weight_kg}} kg", { target_weight_kg: fight.target_weight_kg }) : ""}</p>
+          {fight.fantasy_opt_in && <p className="text-victory-teal text-xs">{tx("ui.fightCampPage.inFantasy", "In Fantasy")}{isMinor ? tx("ui.fightCampPage.yourGymAndSquad", " (your gym and squad only)") : ""}</p>}
         </div>
       </div>
       {fight.camp_goals?.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {fight.camp_goals.map((g) => <span key={g} className="text-[11px] px-2 py-1 rounded-md bg-victory-card-highlight text-victory-text">{g}</span>)}
+        <div className="flex flex-wrap gap-2">
+          {fight.camp_goals.map((g) => <span key={g} className="text-xs px-2 py-1 rounded-md bg-victory-card-highlight text-victory-text">{g}</span>)}
         </div>
       )}
       <div className="flex gap-2">
@@ -247,21 +247,21 @@ function FightForm({ isMinor, onCancel, onDone }) {
       <label className="victory-label" htmlFor="ff-opp">{tx("ui.fightCampPage.opponent", "Opponent")}</label>
       <input id="ff-opp" className="victory-input" maxLength={60} value={f.opponent_name} onChange={set("opponent_name")} />
       <input className="victory-input" maxLength={80} placeholder={tx("ui.fightCampPage.theirClubOptional", "Their club (optional)")} aria-label={tx("ui.fightCampPage.opponentSClub", "Opponent's club")} value={f.opponent_club} onChange={set("opponent_club")} />
-      <p className="text-[11px] text-victory-muted">{tx("ui.fightCampPage.theirRecordIfYou", "Their record, if you know it (it sets the fantasy prices)")}</p>
+      <p className="text-xs text-victory-muted">{tx("ui.fightCampPage.theirRecordIfYou", "Their record, if you know it (it sets the fantasy prices)")}</p>
       <div className="grid grid-cols-3 gap-2">
         {[["ow", "Won"], ["ol", "Lost"], ["od", "Drew"]].map(([k, l]) => (
-          <label key={k} className="text-[11px] text-victory-muted">{l}<input type="number" min={0} className="victory-input mt-1 text-base" value={f[k]} onChange={set(k)} /></label>
+          <label key={k} className="text-xs text-victory-muted">{l}<input type="number" min={0} className="victory-input mt-1 text-base" value={f[k]} onChange={set(k)} /></label>
         ))}
       </div>
       <div className="grid grid-cols-3 gap-2">
-        <label className="text-[11px] text-victory-muted">{tx("ui.fightCampPage.rounds2", "Rounds")}<input type="number" min={1} max={12} className="victory-input mt-1 text-base" value={f.scheduled_rounds} onChange={set("scheduled_rounds")} /></label>
-        <label className="text-[11px] text-victory-muted col-span-2">{tx("ui.fightCampPage.fightWeightKg", "Fight weight (kg)")}<input type="number" step="0.1" className="victory-input mt-1 text-base" value={f.target_weight_kg} onChange={set("target_weight_kg")} /></label>
+        <label className="text-xs text-victory-muted">{tx("ui.fightCampPage.rounds2", "Rounds")}<input type="number" min={1} max={12} className="victory-input mt-1 text-base" value={f.scheduled_rounds} onChange={set("scheduled_rounds")} /></label>
+        <label className="text-xs text-victory-muted col-span-2">{tx("ui.fightCampPage.fightWeightKg", "Fight weight (kg)")}<input type="number" step="0.1" className="victory-input mt-1 text-base" value={f.target_weight_kg} onChange={set("target_weight_kg")} /></label>
       </div>
       <input className="victory-input" maxLength={40} placeholder={tx("ui.fightCampPage.weightClassOptional", "Weight class (optional)")} aria-label={tx("ui.fightCampPage.weightClass", "Weight class")} value={f.weight_class} onChange={set("weight_class")} />
       <label className="victory-label" htmlFor="ff-goals">{tx("ui.fightCampPage.campGoalsUpTo", "Camp goals (up to 3, comma separated)")}</label>
       <input id="ff-goals" className="victory-input" maxLength={180} placeholder={tx("ui.fightCampPage.sharperJabMoreSparring", "sharper jab, more sparring, make weight")} value={f.goals} onChange={set("goals")} />
-      <label className="flex items-start gap-2 text-[12px] text-victory-text min-h-[44px]">
-        <input type="checkbox" className="mt-1 accent-victory-lime" checked={f.fantasy_opt_in} onChange={set("fantasy_opt_in")} />
+      <label className="flex items-start gap-2 text-xs text-victory-text min-h-[44px]">
+        <input type="checkbox" className="mt-1 accent-victory-accent" checked={f.fantasy_opt_in} onChange={set("fantasy_opt_in")} />
         <span>{tx("ui.fightCampPage.putThisFightIn", "Put this fight in Fantasy so friends can pick me")}{isMinor ? tx("ui.fightCampPage.onlyYourGymAnd", " (only your gym and squad will see it)") : ""}{tx("ui.fightCampPage.theVenueIsNever", ". The venue is never shown.")}</span>
       </label>
       <div className="flex gap-2">
@@ -286,12 +286,12 @@ function CheckinForm({ fightId, onDone }) {
   return (
     <div className="space-y-2" data-testid="checkin-form">
       <div className="grid grid-cols-3 gap-2">
-        <label className="text-[11px] text-victory-muted">{tx("ui.fightCampPage.sessionsThisWeek", "Sessions this week")}<input type="number" min={0} max={21} className="victory-input mt-1 text-base" value={c.sessions} onChange={set("sessions")} /></label>
-        <label className="text-[11px] text-victory-muted">{tx("ui.fightCampPage.sparringRounds", "Sparring rounds")}<input type="number" min={0} className="victory-input mt-1 text-base" value={c.sparring_rounds} onChange={set("sparring_rounds")} /></label>
-        <label className="text-[11px] text-victory-muted">{tx("ui.fightCampPage.weightKg", "Weight (kg)")}<input type="number" step="0.1" className="victory-input mt-1 text-base" value={c.weight_kg} onChange={set("weight_kg")} /></label>
+        <label className="text-xs text-victory-muted">{tx("ui.fightCampPage.sessionsThisWeek", "Sessions this week")}<input type="number" min={0} max={21} className="victory-input mt-1 text-base" value={c.sessions} onChange={set("sessions")} /></label>
+        <label className="text-xs text-victory-muted">{tx("ui.fightCampPage.sparringRounds", "Sparring rounds")}<input type="number" min={0} className="victory-input mt-1 text-base" value={c.sparring_rounds} onChange={set("sparring_rounds")} /></label>
+        <label className="text-xs text-victory-muted">{tx("ui.fightCampPage.weightKg", "Weight (kg)")}<input type="number" step="0.1" className="victory-input mt-1 text-base" value={c.weight_kg} onChange={set("weight_kg")} /></label>
       </div>
-      <p className="text-[11px] text-victory-muted">{tx("ui.fightCampPage.energy", "Energy")}</p>
-      <div className="flex gap-1.5">
+      <p className="text-xs text-victory-muted">{tx("ui.fightCampPage.energy", "Energy")}</p>
+      <div className="flex gap-2">
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} onClick={() => setC({ ...c, energy: n })} aria-label={`Energy ${n} of 5`}
             className={`filter-pill flex-1 ${+c.energy === n ? "filter-pill-active" : "filter-pill-inactive"}`}>{n}</button>
@@ -317,20 +317,20 @@ function ResultForm({ fight, onDone }) {
   if (!fight) return null;
   return (
     <div className="space-y-2" data-testid="result-form">
-      <div className="grid grid-cols-4 gap-1.5">
+      <div className="grid grid-cols-4 gap-2">
         {[["win", "Won"], ["loss", "Lost"], ["draw", "Draw"], ["nc", "No contest"]].map(([k, l]) => (
           <button key={k} onClick={() => setR({ ...r, outcome: k })} className={`filter-pill ${r.outcome === k ? "filter-pill-active" : "filter-pill-inactive"}`}>{l}</button>
         ))}
       </div>
       {needsMethod && (
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-3 gap-2">
           {[["UD", "Points (all judges)"], ["SD", "Split decision"], ["MD", "Majority"], ["KO", "Knockout"], ["TKO", "Stoppage"], ["DQ", "Disqualified"]].map(([k, l]) => (
-            <button key={k} onClick={() => setR({ ...r, method: k })} className={`filter-pill text-[11px] ${r.method === k ? "filter-pill-active" : "filter-pill-inactive"}`}>{l}</button>
+            <button key={k} onClick={() => setR({ ...r, method: k })} className={`filter-pill text-xs ${r.method === k ? "filter-pill-active" : "filter-pill-inactive"}`}>{l}</button>
           ))}
         </div>
       )}
       {needsMethod && ["KO", "TKO", "DQ"].includes(r.method) && (
-        <label className="text-[11px] text-victory-muted block">{tx("ui.fightCampPage.round", "Round")}<input type="number" min={1} max={fight.scheduled_rounds} className="victory-input mt-1 text-base" value={r.round} onChange={(e) => setR({ ...r, round: e.target.value })} /></label>
+        <label className="text-xs text-victory-muted block">{tx("ui.fightCampPage.round", "Round")}<input type="number" min={1} max={fight.scheduled_rounds} className="victory-input mt-1 text-base" value={r.round} onChange={(e) => setR({ ...r, round: e.target.value })} /></label>
       )}
       <BusyButton className="victory-btn-primary w-full" onClick={save}>{tx("ui.fightCampPage.saveResult", "Save result")}</BusyButton>
     </div>
@@ -340,10 +340,10 @@ function ResultForm({ fight, onDone }) {
 function CampLog({ checkins }) {
   return (
     <section className="space-y-2">
-      <p className="section-label flex items-center gap-1.5"><Dumbbell className="w-3 h-3" /> {tx("ui.fightCampPage.thisCamp", "This camp")}</p>
+      <p className="section-label flex items-center gap-2"><Dumbbell className="w-3 h-3" /> {tx("ui.fightCampPage.thisCamp", "This camp")}</p>
       <div className="victory-card space-y-1">
         {checkins.map((c) => (
-          <div key={c.created_at} className="px-3 py-2 flex items-center gap-3 text-[12px]">
+          <div key={c.created_at} className="px-3 py-2 flex items-center gap-3 text-xs">
             <span className="text-victory-muted w-14">{new Date(c.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>
             <span className="text-victory-text flex-1">{c.sessions} {tx("ui.fightCampPage.sessions", "sessions ·")} {c.sparring_rounds} {tx("ui.fightCampPage.sparringRds", "sparring rds")}{c.weight_kg ? tx("ui.fightCampPage.kg2", " · {{weight_kg}} kg", { weight_kg: c.weight_kg }) : ""}</span>
             <span className="font-mono text-victory-muted">{c.energy}/5</span>
@@ -368,20 +368,20 @@ function GymCard({ gym, isOwner }) {
   };
   return (
     <section className="space-y-2">
-      <p className="section-label flex items-center gap-1.5"><Building2 className="w-3 h-3" /> {tx("ui.fightCampPage.gym", "Gym")}</p>
+      <p className="section-label flex items-center gap-2"><Building2 className="w-3 h-3" /> {tx("ui.fightCampPage.gym", "Gym")}</p>
       {gym ? (
         <Link to={`/gyms/${gym.gym_id}`} className="victory-card p-3 flex items-center justify-between active:scale-[0.99] transition-transform">
           <span className="text-victory-text font-semibold">{gym.name}</span>
-          <span className="text-[11px] text-victory-muted">{isOwner ? tx("ui.fightCampPage.youRunThisGym", "You run this gym") : tx("ui.fightCampPage.member", "Member")}</span>
+          <span className="text-xs text-victory-muted">{isOwner ? tx("ui.fightCampPage.youRunThisGym", "You run this gym") : tx("ui.fightCampPage.member", "Member")}</span>
         </Link>
       ) : (
-        <Link to="/gyms" className="victory-card p-3 block text-sm text-victory-muted">{tx("ui.fightCampPage.notInAGym", "Not in a gym yet —")} <span className="text-victory-lime font-semibold">{tx("ui.fightCampPage.findYours", "find yours")}</span> {tx("ui.fightCampPage.soYourCoachCan", "so your coach can verify your record.")}</Link>
+        <Link to="/gyms" className="victory-card p-3 block text-sm text-victory-muted">{tx("ui.fightCampPage.notInAGym", "Not in a gym yet —")} <span className="text-victory-accent font-semibold">{tx("ui.fightCampPage.findYours", "find yours")}</span> {tx("ui.fightCampPage.soYourCoachCan", "so your coach can verify your record.")}</Link>
       )}
       {isOwner && queue.length > 0 && (
         <div className="victory-card p-3 space-y-2">
-          <p className="text-[12px] text-victory-text font-semibold">{tx("ui.fightCampPage.recordsToCheck", "Records to check")}</p>
+          <p className="text-xs text-victory-text font-semibold">{tx("ui.fightCampPage.recordsToCheck", "Records to check")}</p>
           {queue.map((m) => (
-            <div key={m.user_id} className="flex items-center justify-between text-[12px]">
+            <div key={m.user_id} className="flex items-center justify-between text-xs">
               <span className="text-victory-text">{m.name} <span className="font-mono text-victory-muted">{m.record.wins}-{m.record.losses}-{m.record.draws}</span></span>
               <button className="victory-btn-secondary w-auto px-3 min-h-[44px] text-xs flex items-center gap-1" onClick={() => verify(m)}><Check className="w-3.5 h-3.5" /> {tx("ui.fightCampPage.correct", "Correct")}</button>
             </div>
@@ -407,23 +407,23 @@ function PartnersCard({ openTo, options, onChange }) {
   };
   return (
     <section className="space-y-2">
-      <p className="section-label flex items-center gap-1.5"><Users className="w-3 h-3" /> {tx("ui.fightCampPage.whoILlWork", "Who I'll work with")}</p>
+      <p className="section-label flex items-center gap-2"><Users className="w-3 h-3" /> {tx("ui.fightCampPage.whoILlWork", "Who I'll work with")}</p>
       <div className="victory-card p-3 space-y-2">
-        <p className="text-[11px] text-victory-muted">{tx("ui.fightCampPage.showOthersYouRe", "Show others you're open to:")}</p>
-        <div className="flex flex-wrap gap-1.5">
+        <p className="text-xs text-victory-muted">{tx("ui.fightCampPage.showOthersYouRe", "Show others you're open to:")}</p>
+        <div className="flex flex-wrap gap-2">
           {Object.entries(options).map(([k, label]) => (
             <button key={k} onClick={() => toggle(k)} className={`filter-pill ${openTo.includes(k) ? "filter-pill-active" : "filter-pill-inactive"}`}>{label}</button>
           ))}
         </div>
-        <p className="text-[11px] text-victory-muted pt-1">{tx("ui.fightCampPage.findBoxersOpenTo", "Find boxers open to:")}</p>
-        <div className="flex flex-wrap gap-1.5">
+        <p className="text-xs text-victory-muted pt-1">{tx("ui.fightCampPage.findBoxersOpenTo", "Find boxers open to:")}</p>
+        <div className="flex flex-wrap gap-2">
           {Object.entries(options).map(([k, label]) => (
             <button key={k} onClick={() => search(k)} className={`filter-pill ${looking === k ? "filter-pill-active" : "filter-pill-inactive"}`}>{label}</button>
           ))}
         </div>
-        {looking && !found.length && <p className="text-[12px] text-victory-muted">{tx("ui.fightCampPage.noOneYetYour", "No one yet. Your gym-mates show up first when they switch it on.")}</p>}
+        {looking && !found.length && <p className="text-xs text-victory-muted">{tx("ui.fightCampPage.noOneYetYour", "No one yet. Your gym-mates show up first when they switch it on.")}</p>}
         {found.map((p) => (
-          <Link key={p.user_id} to={`/profile/${p.user_id}`} className="flex items-center justify-between text-[12px] min-h-[44px]">
+          <Link key={p.user_id} to={`/profile/${p.user_id}`} className="flex items-center justify-between text-xs min-h-[44px]">
             <span className="text-victory-text">{p.display_name} {p.same_gym && <span className="text-victory-teal">{tx("ui.fightCampPage.yourGym", "· your gym")}</span>}</span>
             <span className="font-mono text-victory-muted">{p.record.wins}-{p.record.losses}-{p.record.draws}{p.weight_class ? ` · ${p.weight_class}` : ""}</span>
           </Link>
@@ -437,11 +437,11 @@ function History({ fights }) {
   const label = { win: "W", loss: "L", draw: "D", nc: "NC" };
   return (
     <section className="space-y-2">
-      <p className="section-label flex items-center gap-1.5"><Swords className="w-3 h-3" /> {tx("ui.fightCampPage.fights", "Fights")}</p>
+      <p className="section-label flex items-center gap-2"><Swords className="w-3 h-3" /> {tx("ui.fightCampPage.fights", "Fights")}</p>
       <div className="victory-card space-y-1">
         {fights.map((f) => (
-          <div key={f.fight_id} className="px-3 py-2 flex items-center gap-3 text-[12px]">
-            <span className={`font-mono font-bold w-6 ${f.result?.outcome === "win" ? "text-victory-lime" : f.result?.outcome === "loss" ? "text-victory-danger" : "text-victory-muted"}`}>{label[f.result?.outcome] || "?"}</span>
+          <div key={f.fight_id} className="px-3 py-2 flex items-center gap-3 text-xs">
+            <span className={`font-mono font-bold w-6 ${f.result?.outcome === "win" ? "text-victory-accent" : f.result?.outcome === "loss" ? "text-victory-danger" : "text-victory-muted"}`}>{label[f.result?.outcome] || "?"}</span>
             <span className="text-victory-text flex-1 truncate">{tx("ui.fightCampPage.vs", "vs")} {f.opponent_name} · {f.event_name}</span>
             <span className="text-victory-muted">{f.result?.method || ""}{f.result?.round ? ` R${f.result.round}` : ""}</span>
           </div>
@@ -455,9 +455,9 @@ function BuddyLog({ messages, name }) {
   if (!messages.length) return null;
   return (
     <section className="space-y-2">
-      <p className="section-label flex items-center gap-1.5"><MessageCircle className="w-3 h-3" /> {name}</p>
+      <p className="section-label flex items-center gap-2"><MessageCircle className="w-3 h-3" /> {name}</p>
       {messages.map((m) => (
-        <div key={m.msg_id} className="victory-card px-3 py-2 text-[12px] text-victory-muted">{m.text}</div>
+        <div key={m.msg_id} className="victory-card px-3 py-2 text-xs text-victory-muted">{m.text}</div>
       ))}
     </section>
   );

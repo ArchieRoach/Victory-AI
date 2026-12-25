@@ -10,7 +10,7 @@ const BANNER_MS     = 4500;
 const PARTICIPATION_MS = 20_000;
 // Matches the server's 10s scoring window: with no taps for that long the meter is stale.
 const METER_STALE_MS = 10_000;
-const COLORS = ["text-victory-lime", "text-victory-teal", "text-victory-orange"];
+const COLORS = ["text-victory-accent", "text-victory-teal", "text-victory-orange"];
 
 let nextId = 0;
 
@@ -101,13 +101,13 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
       {banner && (
         <button
           onClick={() => onOpenHighlight?.(banner.highlight_id)}
-          className="pointer-events-auto absolute top-3 left-1/2 animate-slide-down flex items-center gap-2 bg-victory-bg/90 backdrop-blur border border-victory-border rounded-full pl-2 pr-4 py-1.5 min-h-[44px]"
+          className="pointer-events-auto absolute top-3 left-1/2 animate-slide-down flex items-center gap-2 bg-victory-bg/90 backdrop-blur border border-victory-border rounded-full pl-2 pr-4 py-2 min-h-[44px]"
         >
-          <span className="w-8 h-8 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
+          <span className="w-8 h-8 rounded-full bg-victory-accent flex items-center justify-center flex-shrink-0">
             <Scissors className="w-4 h-4 text-victory-bg" strokeWidth={2.5} />
           </span>
           <span className="text-left leading-tight">
-            <span className="block text-victory-lime text-[11px] font-heading font-extrabold">{tx("ui.hypeOverlay.highlightClipped", "HIGHLIGHT CLIPPED")}</span>
+            <span className="block text-victory-accent text-xs font-heading font-extrabold">{tx("ui.hypeOverlay.highlightClipped", "HIGHLIGHT CLIPPED")}</span>
             <span className="block text-victory-text text-xs">
               <span className="font-mono font-bold">{banner.reactions}</span> {tx("ui.hypeOverlay.reactionsAtOnce", "reactions at once")}
               {banner.wasPartOfIt && <span className="text-victory-teal"> {tx("ui.hypeOverlay.youWerePartOf", "· you were part of it")}</span>}
@@ -119,22 +119,22 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
       {!disabled && (
         <div className="absolute bottom-3 right-3 flex flex-col items-end gap-1 pointer-events-auto">
           {meter && meter.ratio > 0 && (
-            <div className="animate-fade-in mb-1 w-40 bg-victory-bg/80 backdrop-blur border border-victory-border rounded-xl px-2.5 py-2" role="status" aria-live="polite">
+            <div className="animate-fade-in mb-1 w-40 bg-victory-bg/80 backdrop-blur border border-victory-border rounded-xl px-3 py-2" role="status" aria-live="polite">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-heading font-extrabold text-victory-lime">{tx("ui.hypeOverlay.hype", "HYPE")}</span>
-                <span className="font-mono text-[10px] text-victory-muted">{meter.reactors}/{meter.needed_reactors}</span>
+                <span className="text-xs font-heading font-extrabold text-victory-accent">{tx("ui.hypeOverlay.hype", "HYPE")}</span>
+                <span className="font-mono text-xs text-victory-muted">{meter.reactors}/{meter.needed_reactors}</span>
               </div>
               <div className="h-1.5 rounded-full bg-victory-border overflow-hidden">
                 <div
-                  className="bar-fill h-full rounded-full bg-victory-lime"
+                  className="bar-fill h-full rounded-full bg-victory-accent"
                   style={{ "--pct": Math.round(meter.ratio * 100) }}
                 />
               </div>
-              <p className="text-victory-text text-[11px] mt-1 leading-tight">{meterLabel}</p>
+              <p className="text-victory-text text-xs mt-1 leading-tight">{meterLabel}</p>
             </div>
           )}
           {combo > 1 && (
-            <span key={combo} className="animate-scale-in font-mono font-bold text-sm text-victory-lime drop-shadow">
+            <span key={combo} className="animate-scale-in font-mono font-bold text-sm text-victory-accent drop-shadow">
               x{combo}
             </span>
           )}
@@ -143,7 +143,7 @@ export function HypeOverlay({ onHype, burst, highlight, onOpenHighlight, disable
             aria-label={tx("ui.hypeOverlay.sendHype", "Send hype")}
             className="w-14 h-14 rounded-full bg-victory-bg/70 backdrop-blur border border-victory-border flex items-center justify-center active:scale-[0.97] transition-transform no-select"
           >
-            <Flame className="w-7 h-7 text-victory-lime fill-victory-lime/30" strokeWidth={2.5} />
+            <Flame className="w-7 h-7 text-victory-accent fill-victory-accent/30" strokeWidth={2.5} />
           </button>
         </div>
       )}

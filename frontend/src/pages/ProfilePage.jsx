@@ -291,9 +291,9 @@ export default function ProfilePage() {
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`flex-shrink-0 flex items-center gap-1.5 pb-3 pt-3 pr-6 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+              className={`flex-shrink-0 flex items-center gap-2 pb-3 pt-3 pr-6 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
                 tab === key
-                  ? "border-victory-lime text-victory-lime"
+                  ? "border-victory-accent text-victory-accent"
                   : "border-transparent text-victory-muted hover:text-victory-text"
               }`}
             >
@@ -310,20 +310,20 @@ export default function ProfilePage() {
         {/* Profile header, laid out the way people already know from Instagram (Jakob's law): big
             photo with your numbers beside it, name and bio under it, then Edit / View buttons. */}
         <section className="space-y-3 pt-4" data-testid="profile-header">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             {/* The photo itself is the way to change it: tap, pick, saved. */}
             <button type="button" onClick={() => avatarInputRef.current?.click()} disabled={uploadingAvatar}
               aria-label={tx("ui.profilePage.changePhoto", "Change photo")} data-testid="top-change-photo"
-              className="relative w-20 h-20 flex-shrink-0 rounded-full p-[3px] bg-victory-lime active:scale-[0.97] transition-transform">
+              className="relative w-20 h-20 flex-shrink-0 rounded-full p-[3px] bg-victory-accent active:scale-[0.97] transition-transform">
               <span className="block w-full h-full rounded-full overflow-hidden bg-victory-card border-2 border-victory-bg flex items-center justify-center">
                 {avatarSrc && !pictureErrored ? (
                   <img src={avatarSrc} alt={user?.name || ""} className="w-full h-full object-cover"
                     onError={() => setPictureErrored(true)} />
                 ) : (
-                  <User className="w-8 h-8 text-victory-lime" />
+                  <User className="w-8 h-8 text-victory-accent" />
                 )}
               </span>
-              <span className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-victory-lime border-2 border-victory-bg flex items-center justify-center">
+              <span className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-victory-accent border-2 border-victory-bg flex items-center justify-center">
                 {uploadingAvatar
                   ? <span className="w-3 h-3 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
                   : <Camera className="w-3 h-3 text-victory-bg" />}
@@ -438,7 +438,7 @@ export default function ProfilePage() {
                 const daysLeft = nextMilestone - stats.current_streak;
                 return (
                   <div>
-                    <div className="flex items-center justify-between mb-1.5 text-xs">
+                    <div className="flex items-center justify-between mb-2 text-xs">
                       <span className="text-victory-muted">{t("profile.nextMilestone", { days: nextMilestone })}</span>
                       <span className={daysLeft === 1 ? "text-victory-orange font-bold" : "text-victory-muted"}>
                         {daysLeft === 1 ? t("profile.oneDayLeft") : t("profile.daysLeft", { count: daysLeft })}
@@ -457,12 +457,12 @@ export default function ProfilePage() {
         {editing && <section className="victory-card p-4 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-heading font-bold text-victory-text flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-victory-lime" />
+              <Trophy className="w-5 h-5 text-victory-accent" />
               {t("profile.fighterProfile")}
             </h2>
             <button
               onClick={() => navigate(`/profile/${user?.user_id}`)}
-              className="text-xs text-victory-muted flex items-center gap-1 touch-target hover:text-victory-lime"
+              className="text-xs text-victory-muted flex items-center gap-1 touch-target hover:text-victory-accent"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               {t("profile.viewPublic")}
@@ -472,11 +472,11 @@ export default function ProfilePage() {
           {/* Profile completeness — goal gradient: only real filled-in fields count */}
           {completenessDone < completenessTotal && (
             <div>
-              <div className="flex items-center justify-between mb-1.5 text-xs">
+              <div className="flex items-center justify-between mb-2 text-xs">
                 <span className="text-victory-muted">
                   {t("profile.completeness", { done: completenessDone, total: completenessTotal })}
                 </span>
-                <span className={completenessDone === completenessTotal - 1 ? "text-victory-lime font-bold" : "text-victory-muted"}>
+                <span className={completenessDone === completenessTotal - 1 ? "text-victory-accent font-bold" : "text-victory-muted"}>
                   {completenessDone === completenessTotal - 1 ? t("profile.almostDone") : `${completenessPct}%`}
                 </span>
               </div>
@@ -491,14 +491,14 @@ export default function ProfilePage() {
                 {avatarSrc ? (
                   <ProgressiveImage src={avatarSrc} alt={tx("ui.profilePage.profile", "Profile")} className="w-full h-full" />
                 ) : (
-                  <User className="w-8 h-8 text-victory-lime" />
+                  <User className="w-8 h-8 text-victory-accent" />
                 )}
               </div>
               <button
                 onClick={() => avatarInputRef.current?.click()}
                 disabled={uploadingAvatar}
                 aria-label={tx("ui.profilePage.changePhoto", "Change photo")}
-                className="absolute bottom-0 right-0 touch-target rounded-full bg-victory-lime flex items-center justify-center shadow-lg border-2 border-victory-bg"
+                className="absolute bottom-0 right-0 touch-target rounded-full bg-victory-accent flex items-center justify-center shadow-lg border-2 border-victory-bg"
               >
                 {uploadingAvatar
                   ? <div className="w-3 h-3 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
@@ -568,9 +568,9 @@ export default function ProfilePage() {
                   key={unit}
                   type="button"
                   onClick={() => setExtendedForm({ ...extendedForm, weight_unit: unit })}
-                  className={`touch-target px-5 flex items-center justify-center rounded-xl text-sm font-bold border transition-colors ${
+                  className={`touch-target px-6 flex items-center justify-center rounded-xl text-sm font-bold border transition-colors ${
                     extendedForm.weight_unit === unit
-                      ? "bg-victory-lime text-victory-bg border-victory-lime"
+                      ? "bg-victory-accent text-victory-bg border-victory-accent"
                       : "border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-text"
                   }`}
                 >
@@ -671,7 +671,7 @@ export default function ProfilePage() {
               {extendedForm.titles.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-3">
                   {extendedForm.titles.map((title, i) => (
-                    <span key={i} className="flex items-center gap-1.5 bg-victory-card-highlight text-victory-lime text-xs font-medium px-3 py-1 rounded-full">
+                    <span key={i} className="flex items-center gap-2 bg-victory-card-highlight text-victory-accent text-xs font-medium px-3 py-1 rounded-full">
                       {title}
                       <button onClick={() => removeTitle(i)} className="touch-target -m-2 flex items-center justify-center hover:text-victory-danger transition-colors rounded-full" aria-label={tx("ui.profilePage.removeTitle", "Remove title")}>
                         <X className="w-3 h-3" />
@@ -692,7 +692,7 @@ export default function ProfilePage() {
                 <button
                   onClick={addTitle}
                   disabled={!titleInput.trim()}
-                  className="touch-target px-4 flex items-center justify-center rounded-xl border border-victory-lime text-victory-lime text-sm font-semibold disabled:opacity-40 whitespace-nowrap"
+                  className="touch-target px-4 flex items-center justify-center rounded-xl border border-victory-accent text-victory-accent text-sm font-semibold disabled:opacity-40 whitespace-nowrap"
                 >
                   {tx("ui.profilePage.add", "Add")}
                 </button>
@@ -705,7 +705,7 @@ export default function ProfilePage() {
             <p className="victory-label mb-2">{t("profile.virtualRecord")}</p>
             <div className="grid grid-cols-2 gap-3">
               <div className="victory-card p-3 text-center">
-                <p className="font-mono font-bold text-xl text-victory-lime">{user?.competition_wins || 0}</p>
+                <p className="font-mono font-bold text-xl text-victory-accent">{user?.competition_wins || 0}</p>
                 <p className="text-victory-muted text-xs">{t("profile.competition_wins")}</p>
               </div>
               <div className="victory-card p-3 text-center">
@@ -731,7 +731,7 @@ export default function ProfilePage() {
         {beltCatalogue.length > 0 && (
           <section className="victory-card p-4">
             <div className="flex items-center gap-2 mb-4">
-              <Trophy className="w-5 h-5 text-victory-lime" />
+              <Trophy className="w-5 h-5 text-victory-accent" />
               <h2 className="font-heading font-bold text-victory-text">{tx("ui.profilePage.beltsTitles", "Belts & Titles")}</h2>
               <span className="ml-auto text-victory-muted text-xs">
                 {beltCatalogue.filter(b => b.earned).length}/{beltCatalogue.length} {tx("ui.profilePage.earned", "earned")}
@@ -743,7 +743,7 @@ export default function ProfilePage() {
                 <p className="text-victory-muted text-xs font-semibold mb-2">{tx("ui.profilePage.earned2", "Earned")}</p>
                 <div className="flex flex-wrap gap-2">
                   {beltCatalogue.filter(b => b.earned).map(belt => (
-                    <div key={belt.belt_id} title={belt.desc} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${
+                    <div key={belt.belt_id} title={belt.desc} className={`flex items-center gap-2 px-3 py-2 rounded-full text-xs font-semibold border ${
                       belt.tier === "legend" ? "bg-yellow-500/15 border-yellow-400/40 text-yellow-300" :
                       belt.tier === "diamond" ? "bg-blue-400/15 border-blue-400/40 text-blue-300" :
                       belt.tier === "gold" ? "bg-amber-500/15 border-amber-400/40 text-amber-300" :
@@ -768,7 +768,7 @@ export default function ProfilePage() {
                       <p className="text-victory-muted text-xs font-medium flex items-center gap-1">
                         <Lock className="w-3 h-3" /> {belt.name}
                       </p>
-                      <p className="text-victory-muted text-[10px] truncate">{belt.progress}</p>
+                      <p className="text-victory-muted text-xs truncate">{belt.progress}</p>
                     </div>
                   </div>
                 ))}
@@ -788,7 +788,7 @@ export default function ProfilePage() {
         {/* Notifications */}
         <section className="victory-card p-4">
           <h2 className="font-heading font-bold text-victory-text mb-4 flex items-center gap-2">
-            <Bell className="w-5 h-5 text-victory-lime" />
+            <Bell className="w-5 h-5 text-victory-accent" />
             {t("profile.notifications")}
           </h2>
           <div className="flex items-center justify-between">
@@ -826,7 +826,7 @@ export default function ProfilePage() {
             <div className="flex items-center justify-between mt-4 pt-4">
               <div className="flex items-center gap-3">
                 {pushSubscribed
-                  ? <Bell className="w-4 h-4 text-victory-lime flex-shrink-0" />
+                  ? <Bell className="w-4 h-4 text-victory-accent flex-shrink-0" />
                   : <BellOff className="w-4 h-4 text-victory-muted flex-shrink-0" />}
                 <div>
                   <p className="text-victory-text text-sm">{tx("ui.profilePage.pushNotifications", "Push notifications")}</p>

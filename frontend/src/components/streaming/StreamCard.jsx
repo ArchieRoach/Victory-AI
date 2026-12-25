@@ -84,7 +84,7 @@ export function StreamCard({ stream }) {
       onClick={() => navigate(`/stream/${stream.stream_id}`)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="victory-card overflow-hidden text-left w-full group transition-all hover:border-victory-border hover:shadow-lg hover:shadow-black/30"
+      className="victory-card overflow-hidden text-left w-full group transition hover:border-victory-border hover:shadow-lg hover:shadow-black/30"
     >
       {/* ── Thumbnail area ── */}
       <div className="w-full aspect-video bg-black relative overflow-hidden">
@@ -109,7 +109,7 @@ export function StreamCard({ stream }) {
               className="w-16 h-16 rounded-full border-2 border-victory-border"
             />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-2xl font-bold border-2 border-victory-border">
+            <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-2xl font-bold border-2 border-victory-border">
               {initial}
             </div>
           )}
@@ -130,7 +130,7 @@ export function StreamCard({ stream }) {
 
         {/* LIVE badge */}
         {isLive && (
-          <div className="absolute top-2 left-2 flex items-center gap-1 bg-victory-danger text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow">
+          <div className="absolute top-2 left-2 flex items-center gap-1 bg-victory-danger text-white text-xs font-extrabold px-2 py-1 rounded shadow">
             <Radio className="w-2.5 h-2.5" />
             {tx("ui.streamCard.live", "LIVE")}
           </div>
@@ -138,7 +138,7 @@ export function StreamCard({ stream }) {
 
         {/* Weight class chip */}
         {stream.weight_class && (
-          <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-white text-[10px] font-medium px-2 py-0.5 rounded">
+          <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded">
             {stream.weight_class}
           </div>
         )}
@@ -147,7 +147,7 @@ export function StreamCard({ stream }) {
         <div className="absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
           {/* Viewer count */}
           {isLive && (
-            <div className="flex items-center gap-1 bg-black/60 backdrop-blur-sm text-white text-[10px] px-2 py-0.5 rounded">
+            <div className="flex items-center gap-1 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded">
               <Users className="w-2.5 h-2.5" />
               {(stream.viewer_count ?? 0).toLocaleString()}
             </div>
@@ -155,14 +155,14 @@ export function StreamCard({ stream }) {
 
           {/* Fighter record */}
           {record && (
-            <div className="ml-auto bg-black/70 backdrop-blur-sm text-victory-lime text-[10px] font-mono font-bold px-2 py-0.5 rounded">
+            <div className="ml-auto bg-black/70 backdrop-blur-sm text-victory-accent text-xs font-mono font-bold px-2 py-1 rounded">
               {record}
             </div>
           )}
         </div>
 
         {/* Hover shimmer on desktop */}
-        <div className="absolute inset-0 ring-inset ring-1 ring-transparent group-hover:ring-victory-lime/20 rounded transition-all pointer-events-none" />
+        <div className="absolute inset-0 ring-inset ring-1 ring-transparent group-hover:ring-victory-accent/20 rounded transition pointer-events-none" />
       </div>
 
       {/* ── Card info ── */}
@@ -172,21 +172,21 @@ export function StreamCard({ stream }) {
           {stream.user_avatar ? (
             <ProgressiveImage src={stream.user_avatar} alt={name} className="w-full h-full" />
           ) : (
-            <span className="text-victory-lime text-xs font-bold">{initial}</span>
+            <span className="text-victory-accent text-xs font-bold">{initial}</span>
           )}
         </div>
 
         <div className="flex-1 min-w-0">
           <p className="text-victory-text font-semibold text-sm line-clamp-2 break-words leading-tight" title={stream.title}>{stream.title}</p>
-          <p className="text-victory-muted text-xs truncate mt-0.5">{name}</p>
+          <p className="text-victory-muted text-xs truncate mt-1">{name}</p>
         </div>
 
         {/* Category badge */}
         {stream.category && (
           <span
-            className={`text-[10px] font-semibold px-2 py-0.5 rounded flex-shrink-0 mt-0.5 ${
+            className={`text-xs font-semibold px-2 py-1 rounded flex-shrink-0 mt-1 ${
               stream.category === "Professional"
-                ? "bg-victory-card-highlight text-victory-lime"
+                ? "bg-victory-card-highlight text-victory-accent"
                 : "bg-victory-card-highlight text-victory-teal"
             }`}
           >

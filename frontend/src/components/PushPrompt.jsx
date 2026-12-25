@@ -48,18 +48,18 @@ export function PushPrompt() {
     <div className="fixed bottom-20 left-4 right-4 z-50 max-w-sm mx-auto">
       <div className="bg-victory-card rounded-2xl p-4 shadow-2xl flex gap-3 items-start">
         <div className="w-10 h-10 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-          <Bell className="w-5 h-5 text-victory-lime" />
+          <Bell className="w-5 h-5 text-victory-accent" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-victory-text text-sm font-bold">{tx("ui.pushPrompt.stayInTheFight", "Stay in the fight")}</p>
-          <p className="text-victory-muted text-xs mt-0.5">
+          <p className="text-victory-muted text-xs mt-1">
             {tx("ui.pushPrompt.nudgeLine", "Your coach nudges you on training days, and you hear when your squad reacts to your rounds.")}
           </p>
           <div className="flex gap-2 mt-3">
             <button
               onClick={handleEnable}
               disabled={loading}
-              className="flex-1 py-2 rounded-xl bg-victory-lime text-victory-bg text-xs font-bold disabled:opacity-50"
+              className="flex-1 py-2 rounded-xl bg-victory-accent text-victory-bg text-xs font-bold disabled:opacity-50"
             >
               {loading ? tx("ui.pushPrompt.enabling", "Enabling…") : tx("ui.pushPrompt.enableNotifications", "Enable notifications")}
             </button>
@@ -71,7 +71,7 @@ export function PushPrompt() {
             </button>
           </div>
         </div>
-        <button onClick={dismiss} aria-label={tx("ui.pushPrompt.dismiss", "Dismiss")} className="w-11 h-11 -m-2.5 flex items-center justify-center touch-target text-victory-muted hover:text-victory-text flex-shrink-0">
+        <button onClick={dismiss} aria-label={tx("ui.pushPrompt.dismiss", "Dismiss")} className="w-11 h-11 -m-3 flex items-center justify-center touch-target text-victory-muted hover:text-victory-text flex-shrink-0">
           <X className="w-4 h-4" />
         </button>
       </div>

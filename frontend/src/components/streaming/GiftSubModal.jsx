@@ -51,9 +51,9 @@ function GiftSubCheckout({ streamId, onClose }) {
       <div className="w-full max-w-md bg-victory-bg rounded-2xl overflow-hidden shadow-2xl">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-victory-border">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-victory-border">
           <div className="flex items-center gap-2">
-            <Gift className="w-5 h-5 text-victory-lime" />
+            <Gift className="w-5 h-5 text-victory-accent" />
             <h2 className="font-heading font-extrabold text-victory-text text-lg">{tx("ui.giftSubModal.giftASub", "Gift a Sub")}</h2>
           </div>
           <button onClick={onClose} aria-label={tx("ui.giftSubModal.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target">
@@ -61,22 +61,22 @@ function GiftSubCheckout({ streamId, onClose }) {
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-6 space-y-4">
           {/* Tier selector */}
           <div className="grid grid-cols-2 gap-2">
             {TIERS.map((t) => (
               <button
                 key={t.count}
                 onClick={() => setSelected(t.count)}
-                className={`p-3 rounded-xl border text-left transition-all ${
+                className={`p-3 rounded-xl border text-left transition ${
                   selected === t.count
-                    ? "border-victory-lime bg-victory-card-highlight scale-[1.02]"
+                    ? "border-victory-accent bg-victory-card-highlight scale-[1.02]"
                     : "border-victory-border bg-victory-card hover:border-victory-border"
                 }`}
               >
-                <p className={`font-bold text-sm ${selected === t.count ? "text-victory-lime" : "text-victory-text"}`}>{t.label}</p>
-                <p className="text-victory-muted text-xs mt-0.5">{t.description}</p>
-                <p className={`font-mono font-extrabold text-base mt-1.5 ${selected === t.count ? "text-victory-lime" : "text-victory-text"}`}>£{t.price}</p>
+                <p className={`font-bold text-sm ${selected === t.count ? "text-victory-accent" : "text-victory-text"}`}>{t.label}</p>
+                <p className="text-victory-muted text-xs mt-1">{t.description}</p>
+                <p className={`font-mono font-extrabold text-base mt-2 ${selected === t.count ? "text-victory-accent" : "text-victory-text"}`}>£{t.price}</p>
               </button>
             ))}
           </div>
@@ -88,8 +88,8 @@ function GiftSubCheckout({ streamId, onClose }) {
               {BADGE_THRESHOLDS.map((b) => (
                 <div key={b.min} className={`flex flex-col items-center gap-1 ${selected >= b.min ? "opacity-100" : "opacity-30"}`}>
                   <span className="text-xl">{b.emoji}</span>
-                  <span className="text-[10px] text-victory-muted text-center leading-tight">{b.label}</span>
-                  <span className="text-[10px] text-victory-lime font-bold">{b.min}+</span>
+                  <span className="text-xs text-victory-muted text-center leading-tight">{b.label}</span>
+                  <span className="text-xs text-victory-accent font-bold">{b.min}+</span>
                 </div>
               ))}
             </div>

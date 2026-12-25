@@ -36,11 +36,11 @@ export default function FighterMarketPage() {
         </div>
       </header>
 
-      <main className="px-4 space-y-5">
+      <main className="px-4 space-y-6">
         <section className="space-y-2">
-          <p className="section-label flex items-center gap-1.5"><BadgeCheck className="w-3 h-3" /> {tx("ui.fighterMarketPage.verifiedPros", "Verified pros")}</p>
+          <p className="section-label flex items-center gap-2"><BadgeCheck className="w-3 h-3" /> {tx("ui.fighterMarketPage.verifiedPros", "Verified pros")}</p>
           {pros === null ? <div className="skeleton-shimmer h-24 rounded-lg" /> : pros.length === 0 ? (
-            <p className="text-victory-muted text-sm">{tx("ui.fighterMarketPage.noVerifiedProsYet", "No verified pros yet. Are you one?")} <button className="text-victory-lime font-semibold" onClick={() => navigate("/pro/apply")}>{tx("ui.fighterMarketPage.getYourFighterCard", "Get your Fighter Card")}</button></p>
+            <p className="text-victory-muted text-sm">{tx("ui.fighterMarketPage.noVerifiedProsYet", "No verified pros yet. Are you one?")} <button className="text-victory-accent font-semibold" onClick={() => navigate("/pro/apply")}>{tx("ui.fighterMarketPage.getYourFighterCard", "Get your Fighter Card")}</button></p>
           ) : (
             <div className="flex gap-3 overflow-x-auto -mx-4 px-4 pb-1">
               {pros.map((p) => (
@@ -49,9 +49,9 @@ export default function FighterMarketPage() {
                   {p.picture ? <img src={p.picture} alt="" className="w-12 h-12 rounded-full object-cover" /> :
                     <div className="w-12 h-12 rounded-full bg-victory-card-highlight" />}
                   <p className="text-victory-text font-heading font-extrabold text-sm leading-tight truncate">{p.alias}</p>
-                  <p className="text-victory-muted text-[11px] truncate">{p.ring_name}</p>
-                  <p className="text-victory-muted text-[11px]">{p.division} · <span className="font-mono">{p.record}</span></p>
-                  {p.spotlight && <span className="text-[10px] text-victory-orange font-bold flex items-center gap-1"><Zap className="w-3 h-3" /> {tx("ui.fighterMarketPage.spotlight", "Spotlight")}</span>}
+                  <p className="text-victory-muted text-xs truncate">{p.ring_name}</p>
+                  <p className="text-victory-muted text-xs">{p.division} · <span className="font-mono">{p.record}</span></p>
+                  {p.spotlight && <span className="text-xs text-victory-orange font-bold flex items-center gap-1"><Zap className="w-3 h-3" /> {tx("ui.fighterMarketPage.spotlight", "Spotlight")}</span>}
                 </button>
               ))}
             </div>
@@ -59,17 +59,17 @@ export default function FighterMarketPage() {
         </section>
 
         <section className="space-y-2">
-          <p className="section-label flex items-center gap-1.5"><Store className="w-3 h-3" /> {tx("ui.fighterMarketPage.merch", "Merch")}</p>
+          <p className="section-label flex items-center gap-2"><Store className="w-3 h-3" /> {tx("ui.fighterMarketPage.merch", "Merch")}</p>
           {items.length === 0 ? <p className="text-victory-muted text-sm">{tx("ui.fighterMarketPage.nothingForSaleYet", "Nothing for sale yet.")}</p> : (
             <div className="grid grid-cols-2 gap-3">
               {items.map((i) => (
                 <button key={i.item_id} onClick={() => setOpen(i)} className="victory-card overflow-hidden text-left" data-testid="merch-tile">
                   <img src={i.image_url} alt={i.title} className="w-full aspect-square object-cover" loading="lazy" />
-                  <div className="p-2.5 space-y-0.5">
+                  <div className="p-3 space-y-1">
                     <p className="text-victory-text text-sm font-semibold truncate">{i.title}</p>
-                    <p className="text-victory-muted text-[11px] truncate">{i.alias}</p>
-                    <p className="font-mono text-victory-lime text-sm font-bold">{gbp(i.price_gbp)}</p>
-                    <p className="text-victory-muted text-[10px] flex items-center gap-1"><ShieldCheck className="w-3 h-3" /> +{gbp(i.buyer_protection_gbp)} {tx("ui.fighterMarketPage.buyerProtection", "Buyer Protection")}</p>
+                    <p className="text-victory-muted text-xs truncate">{i.alias}</p>
+                    <p className="font-mono text-victory-accent text-sm font-bold">{gbp(i.price_gbp)}</p>
+                    <p className="text-victory-muted text-xs flex items-center gap-1"><ShieldCheck className="w-3 h-3" /> +{gbp(i.buyer_protection_gbp)} {tx("ui.fighterMarketPage.buyerProtection", "Buyer Protection")}</p>
                   </div>
                 </button>
               ))}

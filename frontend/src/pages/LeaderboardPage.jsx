@@ -33,7 +33,7 @@ export default function LeaderboardPage() {
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="leaderboard-page">
       <header className="p-4 border-b border-victory-border">
         <h1 className="text-xl font-heading font-extrabold text-victory-text flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-victory-lime" />
+          <Trophy className="w-5 h-5 text-victory-accent" />
           {t("leaderboard.title")}
         </h1>
         <p className="text-victory-muted text-sm">{tx("ui.leaderboardPage.statusOnlyGoesUp", "Status only goes up. Ranks reset every Monday.")}</p>
@@ -44,7 +44,7 @@ export default function LeaderboardPage() {
         <GoldenGloves />
         <ForYou p={progress} />
 
-        <div className="flex gap-1.5 overflow-x-auto" role="tablist">
+        <div className="flex gap-2 overflow-x-auto" role="tablist">
           {TABS.map(([key, label]) => (
             <button key={key} role="tab" aria-selected={tab === key} onClick={() => setParams({ tab: key }, { replace: true })}
               className={`filter-pill ${tab === key ? "filter-pill-active" : "filter-pill-inactive"}`}>{label}</button>
@@ -67,17 +67,17 @@ function ForYou({ p }) {
   if (!f) return null;
   return (
     <section className="victory-card p-4 space-y-2" data-testid="for-you">
-      <p className="section-label flex items-center gap-1.5"><Compass className="w-3 h-3" /> {tx("ui.leaderboardPage.yourNextStep", "Your next step")}</p>
+      <p className="section-label flex items-center gap-2"><Compass className="w-3 h-3" /> {tx("ui.leaderboardPage.yourNextStep", "Your next step")}</p>
       <p className="text-victory-text text-sm">{f.line}</p>
-      <Link to="/combos" className="text-[12px] text-victory-lime font-semibold inline-flex items-center gap-1 min-h-[44px]">
+      <Link to="/combos" className="text-xs text-victory-accent font-semibold inline-flex items-center gap-1 min-h-[44px]">
         <Swords className="w-3.5 h-3.5" /> {tx("ui.leaderboardPage.buildYourOwnCombination", "Build your own combination for this week")}
       </Link>
       {f.mentor_note && (
-        <p className="text-[12px] text-victory-teal">{f.mentor_note.mentor_name.split(" ")[0]}: “{f.mentor_note.text}”</p>
+        <p className="text-xs text-victory-teal">{f.mentor_note.mentor_name.split(" ")[0]}: “{f.mentor_note.text}”</p>
       )}
       {p.peers && (
-        <p className="text-[12px] text-victory-muted flex items-start gap-1.5 pt-1">
-          <Users2 className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+        <p className="text-xs text-victory-muted flex items-start gap-2 pt-1">
+          <Users2 className="w-3.5 h-3.5 mt-1 flex-shrink-0" />
           <span>{p.peers.text} {tx("ui.leaderboardPage.youReOn", "You're on")} <span className="font-mono text-victory-text">{p.peers.mine_per_week}</span>.</span>
         </p>
       )}

@@ -36,7 +36,7 @@ export default function OrdersPage() {
           <div className="victory-card p-6 text-center space-y-2">
             <Package className="w-8 h-8 text-victory-muted mx-auto" />
             <p className="text-victory-text font-semibold">{tx("ui.ordersPage.noOrdersYet", "No orders yet")}</p>
-            <button className="text-victory-lime font-semibold text-sm min-h-[44px]" onClick={() => navigate("/shop")}>{tx("ui.ordersPage.visitTheFighterMarket", "Visit the Fighter Market")}</button>
+            <button className="text-victory-accent font-semibold text-sm min-h-[44px]" onClick={() => navigate("/shop")}>{tx("ui.ordersPage.visitTheFighterMarket", "Visit the Fighter Market")}</button>
           </div>
         ) : orders.map((o) => (
           <section key={o.order_id} className="victory-card p-3 space-y-2">
@@ -66,7 +66,7 @@ export default function OrdersPage() {
               <button className="victory-btn-ghost min-h-[44px] text-sm" onClick={() => setIssueFor(null)}>{tx("ui.ordersPage.cancel", "Cancel")}</button>
               <button className="victory-btn-primary min-h-[44px] text-sm" disabled={reason.trim().length < 5} onClick={report}>{tx("ui.ordersPage.send", "Send")}</button>
             </div>
-            <p className="text-victory-muted text-[11px]">{tx("ui.ordersPage.yourMoneyStaysHeld", "Your money stays held until this is sorted.")}</p>
+            <p className="text-victory-muted text-xs">{tx("ui.ordersPage.yourMoneyStaysHeld", "Your money stays held until this is sorted.")}</p>
           </section>
         )}
       </main>

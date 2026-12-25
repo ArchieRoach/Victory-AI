@@ -14,7 +14,7 @@ function Chips({ options, value, onChange, label, testId }) {
       {options.map(([v, l]) => (
         <button key={v || "all"} type="button" onClick={() => onChange(v)} aria-pressed={value === v} aria-label={`${label}: ${l}`}
           className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-[0.97] motion-safe:transition-transform ${
-            value === v ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
+            value === v ? "border-victory-accent bg-victory-card-highlight text-victory-accent" : "border-victory-border text-victory-muted"}`}>
           {l}
         </button>
       ))}
@@ -66,7 +66,7 @@ export default function ExerciseLibraryPage() {
                 <div className="min-w-0 flex-1">
                   <p className="text-victory-text font-semibold leading-tight">{e.name}</p>
                   <p className="text-victory-muted text-xs">{categoryLabel(e.category)} · {levelLabel(e.level)} · {e.equipment.map(equipmentLabel).join(", ")}</p>
-                  <p className="text-victory-muted text-[11px]">{sourceLabel(e.sources[e.sources.length - 1])}</p>
+                  <p className="text-victory-muted text-xs">{sourceLabel(e.sources[e.sources.length - 1])}</p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-victory-muted flex-shrink-0" />
               </button>

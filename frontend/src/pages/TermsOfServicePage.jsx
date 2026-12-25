@@ -30,7 +30,7 @@ export default function TermsOfServicePage() {
             These Terms of Service ("Terms") are a binding agreement between you and Victory AI
             ("we", "us") governing your use of the Victory AI app and website (the "Service"). By
             creating an account or using the Service you accept these Terms and our{" "}
-            <button onClick={() => navigate("/privacy")} className="text-victory-lime underline">Privacy Policy</button>.
+            <button onClick={() => navigate("/privacy")} className="text-victory-accent underline">Privacy Policy</button>.
             If you do not agree, do not use the Service.
           </p>
         </Section>
@@ -177,7 +177,7 @@ export default function TermsOfServicePage() {
             We may update these Terms; if a change is material we will notify you in the app or
             by email and update the date above. Continuing to use the Service after a change
             means you accept the updated Terms. Questions:{" "}
-            <a href="mailto:support@victoryai.co.uk" className="text-victory-lime underline">support@victoryai.co.uk</a>.
+            <a href="mailto:support@victoryai.co.uk" className="text-victory-accent underline">support@victoryai.co.uk</a>.
           </p>
         </Section>
 

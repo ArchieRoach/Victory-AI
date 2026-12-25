@@ -95,7 +95,7 @@ function AddTutorial({ onAdded, initialKind = "technique" }) {
       <div className="flex gap-2" role="radiogroup">
         {Object.keys(KIND_LABEL).map((k) => (
           <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)}
-            className={`flex-1 min-h-[40px] rounded-full text-sm font-semibold ${kind === k ? "bg-victory-card-highlight text-victory-lime" : "text-victory-muted border border-victory-border"}`}>
+            className={`flex-1 min-h-[40px] rounded-full text-sm font-semibold ${kind === k ? "bg-victory-card-highlight text-victory-accent" : "text-victory-muted border border-victory-border"}`}>
             {KIND_LABEL[k]()}
           </button>
         ))}
@@ -104,7 +104,7 @@ function AddTutorial({ onAdded, initialKind = "technique" }) {
       <div className="flex flex-wrap gap-2">
         {STRUGGLE_IDS.map((id) => (
           <button key={id} type="button" onClick={() => toggle(id)} aria-pressed={topics.includes(id)}
-            className={`rounded-full px-3 min-h-[34px] text-xs ${topics.includes(id) ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+            className={`rounded-full px-3 min-h-[34px] text-xs ${topics.includes(id) ? "bg-victory-card-highlight text-victory-accent" : "border border-victory-border text-victory-muted"}`}>
             {struggleLabel(id)}
           </button>
         ))}
@@ -147,7 +147,7 @@ function TutorialVideo({ t }) {
         <div className="flex gap-2 overflow-x-auto px-4 pt-3" role="tablist" aria-label={tx("ui.creative.levels", "Levels")} data-testid="tutorial-levels">
           {levels.map((l, i) => (
             <button key={i} type="button" role="tab" aria-selected={i === at} onClick={() => jump(l)}
-              className={`flex-shrink-0 rounded-full px-3 min-h-[36px] text-xs font-semibold ${i === at ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+              className={`flex-shrink-0 rounded-full px-3 min-h-[36px] text-xs font-semibold ${i === at ? "bg-victory-card-highlight text-victory-accent" : "border border-victory-border text-victory-muted"}`}>
               {tx("ui.creative.level", "Level {{n}}", { n: i + 1 })}{l.name ? ` · ${l.name}` : ""}
             </button>
           ))}
@@ -225,7 +225,7 @@ export default function TutorialsPage() {
                 {open === t.tutorial_id ? <TutorialVideo t={t} /> : null}
                 <button type="button" onClick={() => play(t)} className="w-full p-4 flex items-center gap-3 text-left">
                   <span className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                    <Play className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+                    <Play className="w-5 h-5 text-victory-accent" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-victory-text font-heading font-bold">{t.title}</span>
@@ -238,7 +238,7 @@ export default function TutorialsPage() {
                   <div className="px-4 pb-4 space-y-3">
                     {t.cues?.length > 0 && (
                       <ol className="space-y-1">
-                        {t.cues.map((c, i) => <li key={i} className="text-victory-text text-sm"><span className="text-victory-lime font-mono mr-2">{i + 1}</span>{c}</li>)}
+                        {t.cues.map((c, i) => <li key={i} className="text-victory-text text-sm"><span className="text-victory-accent font-mono mr-2">{i + 1}</span>{c}</li>)}
                       </ol>
                     )}
                     {fix && (

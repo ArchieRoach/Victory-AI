@@ -32,7 +32,7 @@ export function FightTicketsEditor() {
   if (!state.allowed) {
     return (
       <div className="victory-card p-4 flex items-start gap-3">
-        <Ticket className="w-5 h-5 text-victory-muted flex-shrink-0 mt-0.5" />
+        <Ticket className="w-5 h-5 text-victory-muted flex-shrink-0 mt-1" />
         <p className="text-victory-muted text-sm">{tx("ui.fightTickets.adultsOnly", "Ticket links for your fights open when you're 18.")}</p>
       </div>
     );
@@ -89,7 +89,7 @@ export function FightTicketsEditor() {
             </p>
             <p className="text-victory-muted text-xs">{fightDate(fight.date)} · {days === 0 ? tx("ui.nextFight.today", "Tonight")
               : days === 1 ? tx("ui.nextFight.tomorrow", "Tomorrow") : tx("ui.nextFight.inDays", "In {{n}} days", { n: days })}</p>
-            <p className="text-victory-muted text-xs flex items-center gap-1 mt-0.5">
+            <p className="text-victory-muted text-xs flex items-center gap-1 mt-1">
               {fight.ticket_site && <BadgeCheck className="w-3.5 h-3.5 text-victory-teal" />}
               {tx("ui.fightTickets.checked", "Tickets on {{host}}, link checked", { host: fight.ticket_host })}
             </p>

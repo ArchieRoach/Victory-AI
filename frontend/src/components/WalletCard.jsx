@@ -56,9 +56,9 @@ export function WalletCard({ always = false }) {
         <span className="absolute left-1/2 w-[70%] max-w-[270px] h-32 rounded-2xl p-3 text-left flex flex-col justify-between"
           style={{ bottom: 20, transform: `translate(-50%, ${-58 * rise}px) rotate(${-2 * rise}deg)`,
             background: `linear-gradient(135deg, ${C("lime")}, ${C("teal")})`, color: C("bg"), boxShadow: `0 12px 30px ${C("lime", 0.25 * rise)}` }}>
-          <span className="text-[10px] font-heading font-bold opacity-80">{tx("ui.walletCard.yourBalance", "Your balance")}</span>
+          <span className="text-xs font-heading font-bold opacity-80">{tx("ui.walletCard.yourBalance", "Your balance")}</span>
           <span className="font-mono font-bold text-3xl leading-none" data-testid="wallet-balance">{gbp(shown)}</span>
-          <span className="text-[10px] font-semibold opacity-80">
+          <span className="text-xs font-semibold opacity-80">
             {w.ready_pence > 0 ? tx("ui.walletCard.readyLine", "{{ready}} ready to pay out", { ready: gbp(w.ready_pence) }) : tx("ui.walletCard.onItsWay", "On its way to you")}
           </span>
         </span>
@@ -79,7 +79,7 @@ export function WalletCard({ always = false }) {
             const Icon = meta.icon;
             return (
               <div key={s.key} className="flex items-center gap-3 rounded-lg bg-victory-card-highlight px-3 py-2">
-                <Icon className="w-4 h-4 text-victory-lime shrink-0" />
+                <Icon className="w-4 h-4 text-victory-accent shrink-0" />
                 <span className="flex-1 text-sm text-victory-text">{meta.label}
                   {s.key === "merch" && s.sales ? <span className="text-victory-muted"> · {tx("ui.walletCard.sales", "{{count}} sales", { count: s.sales })}</span> : null}
                 </span>
@@ -90,15 +90,15 @@ export function WalletCard({ always = false }) {
           <div className="grid grid-cols-2 gap-2 text-center">
             <div className="rounded-lg bg-victory-card-highlight p-2">
               <p className="font-mono text-victory-text text-sm">{gbp(w.on_hold_pence)}</p>
-              <p className="text-victory-muted text-[11px] flex items-center justify-center gap-1"><Clock className="w-3 h-3" /> {tx("ui.walletCard.onHold", "On hold")}</p>
+              <p className="text-victory-muted text-xs flex items-center justify-center gap-1"><Clock className="w-3 h-3" /> {tx("ui.walletCard.onHold", "On hold")}</p>
             </div>
             <div className="rounded-lg bg-victory-card-highlight p-2">
               <p className="font-mono text-victory-text text-sm">{gbp(w.paid_pence)}</p>
-              <p className="text-victory-muted text-[11px] flex items-center justify-center gap-1"><CheckCircle2 className="w-3 h-3" /> {tx("ui.walletCard.paidToBank", "Paid to your bank")}</p>
+              <p className="text-victory-muted text-xs flex items-center justify-center gap-1"><CheckCircle2 className="w-3 h-3" /> {tx("ui.walletCard.paidToBank", "Paid to your bank")}</p>
             </div>
           </div>
           {w.on_hold_pence > 0 && (
-            <p className="text-victory-muted text-[11px]">
+            <p className="text-victory-muted text-xs">
               {tx("ui.walletCard.holdWhy", "Money on hold is safe. Stream money waits {{days}} days in case a fan asks for a refund. Merch money is released when the buyer confirms it arrived (or {{merchDays}} days after you ship).",
                 { days: w.hold_days, merchDays: w.merch_hold_days })}
             </p>

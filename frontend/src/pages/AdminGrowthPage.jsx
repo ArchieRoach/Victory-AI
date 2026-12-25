@@ -106,7 +106,7 @@ export default function AdminGrowthPage() {
       <header className="sticky top-0 material-header z-10 px-4 py-3 flex items-center gap-3">
         <button onClick={() => navigate(-1)} aria-label="Back" className="w-10 h-10 flex items-center justify-center text-victory-muted"><ArrowLeft className="w-5 h-5" /></button>
         <h1 className="font-heading font-extrabold text-victory-text">Growth: links, creators and posts</h1>
-        <button type="button" onClick={() => navigate("/admin/network")} className="ml-auto text-victory-lime text-sm font-semibold min-h-[40px] px-2" data-testid="to-network">Network →</button>
+        <button type="button" onClick={() => navigate("/admin/network")} className="ml-auto text-victory-accent text-sm font-semibold min-h-[40px] px-2" data-testid="to-network">Network →</button>
       </header>
       <main className="px-4 max-w-6xl mx-auto space-y-6 pt-4">
         {error && <p className="victory-card p-4 text-victory-text">{error}</p>}
@@ -145,7 +145,7 @@ export default function AdminGrowthPage() {
               <div className="flex rounded-full bg-victory-card p-1" role="radiogroup" aria-label="Attribution">
                 {["first", "last"].map((t) => (
                   <button key={t} role="radio" aria-checked={touch === t} onClick={() => setTouch(t)}
-                    className={`px-3 min-h-[36px] rounded-full text-sm ${touch === t ? "bg-victory-lime text-victory-bg" : "text-victory-muted"}`}>
+                    className={`px-3 min-h-[36px] rounded-full text-sm ${touch === t ? "bg-victory-accent text-victory-bg" : "text-victory-muted"}`}>
                     {t === "first" ? "First touch (default)" : "Last touch"}
                   </button>
                 ))}
@@ -177,7 +177,7 @@ export default function AdminGrowthPage() {
                   <span className="text-victory-muted">{s.channel_type}{s.test ? " · TEST" : ""}</span>
                   <span className="text-victory-text font-semibold">{s.handle} · {s.post}</span>
                   <button onClick={() => navigator.clipboard?.writeText(s.link).then(() => toast.success("Copied"))}
-                    className="flex items-center gap-1 text-victory-lime font-mono text-xs break-all"><Copy className="w-3 h-3 flex-shrink-0" />{s.link}</button>
+                    className="flex items-center gap-1 text-victory-accent font-mono text-xs break-all"><Copy className="w-3 h-3 flex-shrink-0" />{s.link}</button>
                   <label className="text-xs text-victory-muted flex items-center gap-2 ml-auto">Views
                     <input defaultValue={s.views ?? ""} inputMode="numeric" onBlur={(e) => saveViews(s, e.target.value)}
                       className="w-28 px-2 min-h-[36px] rounded-lg bg-victory-card-highlight border border-victory-border text-victory-text" />

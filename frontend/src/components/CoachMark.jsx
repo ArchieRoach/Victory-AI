@@ -37,9 +37,9 @@ export function CoachMark({ id, tip, position = "top", hold = false, delay = 700
         <div role="status" aria-live="polite"
           className={`absolute z-40 ${position === "top" ? "bottom-full mb-3" : "top-full mt-3"} left-1/2 -translate-x-1/2 w-max max-w-[240px] animate-fade-in`}
           data-testid={`tip-${id}`}>
-          <GlassView glassEffectStyle="regular" className="px-3 py-2.5 text-left">
+          <GlassView glassEffectStyle="regular" className="px-3 py-3 text-left">
             <p className="text-victory-text text-xs leading-snug">{text}</p>
-            <button onClick={() => dismiss(id)} className="text-victory-lime text-[11px] font-bold mt-1.5 min-h-[32px] px-1 -mx-1">
+            <button onClick={() => dismiss(id)} className="text-victory-accent text-xs font-bold mt-1 min-h-[44px] min-w-[44px] px-2 -mx-2">
               {tx("ui.coachMark.gotIt", "Got it")}
             </button>
           </GlassView>

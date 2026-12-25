@@ -48,14 +48,14 @@ export default function CreatorGuidesPage() {
           <details key={id} className="victory-card p-4" data-testid={`guide-${id}`}>
             <summary className="flex items-center gap-3 cursor-pointer min-h-[44px]">
               <span className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                <Icon className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+                <Icon className="w-5 h-5 text-victory-accent" aria-hidden="true" />
               </span>
               <span className="text-victory-text font-heading font-bold">{title()}</span>
             </summary>
             <ol className="mt-3 space-y-2">
               {steps().map((s, i) => (
                 <li key={i} className="flex gap-3 text-sm text-victory-text">
-                  <span className="font-mono text-victory-lime">{i + 1}</span><span>{s}</span>
+                  <span className="font-mono text-victory-accent">{i + 1}</span><span>{s}</span>
                 </li>
               ))}
             </ol>

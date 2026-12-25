@@ -127,19 +127,19 @@ export default function SquadsPage() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h1 className="text-xl font-heading font-extrabold text-victory-text flex items-center gap-2">
-              <Swords className="w-5 h-5 text-victory-lime" />
+              <Swords className="w-5 h-5 text-victory-accent" />
               {t("squads.title")}
             </h1>
             <p className="text-victory-muted text-sm">{t("squads.subtitle")}</p>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => setShowJoin(true)} className="victory-btn-ghost px-3 py-1.5 text-sm">
+            <button onClick={() => setShowJoin(true)} className="victory-btn-ghost px-3 py-2 text-sm">
               {t("squads.joinByCode")}
             </button>
             <button
               onClick={() => setShowCreate(true)}
               aria-label={t("squads.createBtn")}
-              className="w-11 h-11 rounded-full bg-victory-lime flex items-center justify-center touch-target"
+              className="w-11 h-11 rounded-full bg-victory-accent flex items-center justify-center touch-target"
             >
               <Plus className="w-5 h-5 text-victory-bg" />
             </button>
@@ -155,7 +155,7 @@ export default function SquadsPage() {
           data-testid="squads-invite"
         >
           <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-            <QrCode className="w-5 h-5 text-victory-lime" />
+            <QrCode className="w-5 h-5 text-victory-accent" />
           </div>
           <div className="min-w-0">
             <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.squadsPage.bringYourGym", "Bring your gym")}</p>
@@ -168,7 +168,7 @@ export default function SquadsPage() {
             className="victory-card w-full p-4 flex items-center gap-3 text-left border-victory-border bg-victory-card-highlight active:scale-[0.99] transition-transform"
           >
             <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-              <Megaphone className="w-5 h-5 text-victory-lime" />
+              <Megaphone className="w-5 h-5 text-victory-accent" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.squadsPage.callouts", "Callouts")}</p>
@@ -180,7 +180,7 @@ export default function SquadsPage() {
 
         {toRate.length > 0 && (
           <section data-testid="rounds-to-rate">
-            <p className="section-label mb-2 flex items-center gap-1.5"><Gavel className="w-3 h-3" /> {tx("ui.squadsPage.roundsToRate", "Rounds to rate")}</p>
+            <p className="section-label mb-2 flex items-center gap-2"><Gavel className="w-3 h-3" /> {tx("ui.squadsPage.roundsToRate", "Rounds to rate")}</p>
             <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1">
               {toRate.map((h) => {
                 const mine = h.my_stamp && stampByKey(h.my_stamp);
@@ -195,9 +195,9 @@ export default function SquadsPage() {
                     <div className="absolute bottom-0 left-0 right-0 p-2">
                       <p className="text-victory-text text-xs font-semibold truncate">{h.streamer_name || tx("ui.squadsPage.squadMate", "Squad mate")}</p>
                       {mine ? (
-                        <p className="text-victory-muted text-[10px] flex items-center gap-1"><Check className="w-3 h-3 text-victory-lime" /> {mine.label}</p>
+                        <p className="text-victory-muted text-xs flex items-center gap-1"><Check className="w-3 h-3 text-victory-accent" /> {mine.label}</p>
                       ) : (
-                        <p className="text-victory-lime text-[10px] font-heading font-bold">{tx("ui.squadsPage.rateIt", "Rate it")}</p>
+                        <p className="text-victory-accent text-xs font-heading font-bold">{tx("ui.squadsPage.rateIt", "Rate it")}</p>
                       )}
                     </div>
                   </button>
@@ -223,12 +223,12 @@ export default function SquadsPage() {
               className="victory-card w-full p-4 flex items-center gap-3 text-left"
             >
               <div className="w-11 h-11 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                <Swords className="w-5 h-5 text-victory-lime" />
+                <Swords className="w-5 h-5 text-victory-accent" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-victory-text truncate">{squad.name}</p>
                 <p className="text-victory-muted text-xs">
-                  <Users className="w-3 h-3 inline mr-0.5" />{squad.member_count}
+                  <Users className="w-3 h-3 inline mr-1" />{squad.member_count}
                 </p>
               </div>
               <ChevronRight className="w-5 h-5 text-victory-muted flex-shrink-0" />

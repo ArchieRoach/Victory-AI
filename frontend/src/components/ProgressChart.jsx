@@ -44,7 +44,7 @@ export const ProgressChart = ({ sessions: allSessions }) => {
       return (
         <div className="bg-victory-card rounded-lg px-3 py-2">
           <p className="text-victory-text font-medium">{data.fullDate}</p>
-          <p className="text-victory-lime font-mono">
+          <p className="text-victory-accent font-mono">
             {data.score.toFixed(1)}/10
           </p>
         </div>
@@ -56,11 +56,11 @@ export const ProgressChart = ({ sessions: allSessions }) => {
   if (sessions.length === 1) {
     return (
       <div className="h-32 flex flex-col items-center justify-center">
-        <div className="w-4 h-4 rounded-full bg-victory-lime mb-2" />
+        <div className="w-4 h-4 rounded-full bg-victory-accent mb-2" />
         <p className="text-victory-muted text-sm">
           {tx("ui.progressChart.session1YourBaseline", "Session 1 — your baseline")}
         </p>
-        <p className="text-victory-lime font-mono text-lg">
+        <p className="text-victory-accent font-mono text-lg">
           {sessions[0].overall_score.toFixed(1)}/10
         </p>
       </div>

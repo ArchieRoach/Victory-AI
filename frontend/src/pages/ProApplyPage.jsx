@@ -42,7 +42,7 @@ export default function ProApplyPage() {
         <button onClick={() => navigate(-1)} aria-label={tx("ui.proApplyPage.back", "Back")} className="w-11 h-11 flex items-center justify-center text-victory-muted"><ArrowLeft className="w-5 h-5" /></button>
         <h1 className="font-heading font-extrabold text-victory-text text-lg flex items-center gap-2"><BadgeCheck className="w-5 h-5 text-victory-teal" /> {tx("ui.proApplyPage.getYourFighterCard", "Get your Fighter Card")}</h1>
       </header>
-      <form onSubmit={submit} className="px-4 pb-10 space-y-4 max-w-lg">
+      <form onSubmit={submit} className="px-4 pb-12 space-y-4 max-w-lg">
         <BirthDateCard why="Fighter Cards are for adults, and we don't have your date of birth yet." />
         <p className="text-victory-muted text-sm">{tx("ui.proApplyPage.forProfessionalBoxersOnce", "For professional boxers. Once we've checked it's really you, you get a verified Fighter Card with your alias, record and belts, your own merch shop, and fans can train with your alias.")}</p>
         {field("alias", "Your alias", { placeholder: "The Reaper", maxLength: 30, required: true })}

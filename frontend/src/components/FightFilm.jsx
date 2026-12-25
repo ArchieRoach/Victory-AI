@@ -30,7 +30,7 @@ export function FightFilm({ userId, isOwn }) {
     <section className="victory-card p-4" data-testid="fight-film">
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-heading font-bold text-victory-text flex items-center gap-2">
-          <Film className="w-5 h-5 text-victory-lime" /> {tx("ui.fightFilm.fightFilm", "Fight Film")}
+          <Film className="w-5 h-5 text-victory-accent" /> {tx("ui.fightFilm.fightFilm", "Fight Film")}
         </h2>
         {isOwn && film.views_7d != null && (
           <span className="text-victory-muted text-xs flex items-center gap-1">
@@ -45,7 +45,7 @@ export function FightFilm({ userId, isOwn }) {
           className="w-full rounded-xl border border-dashed border-victory-border p-4 flex items-center gap-3 text-left active:scale-[0.99] transition-transform"
         >
           <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-            <Plus className="w-5 h-5 text-victory-lime" />
+            <Plus className="w-5 h-5 text-victory-accent" />
           </div>
           <div>
             <p className="text-victory-text text-sm font-semibold">{tx("ui.fightFilm.startYourFightFilm", "Start your Fight Film")}</p>
@@ -65,11 +65,11 @@ export function FightFilm({ userId, isOwn }) {
               <div className="absolute inset-0 scrim-bg" />
               <div className="absolute bottom-0 left-0 right-0 p-2">
                 {hl.round_score != null ? (
-                  <p className="font-mono font-bold text-victory-lime leading-none">{Number(hl.round_score).toFixed(1)}</p>
+                  <p className="font-mono font-bold text-victory-accent leading-none">{Number(hl.round_score).toFixed(1)}</p>
                 ) : hl.peak_reactions > 0 ? (
-                  <p className="font-mono font-bold text-victory-lime leading-none">{hl.peak_reactions}<span className="text-[9px] text-victory-muted font-body ml-1">{tx("ui.fightFilm.hype", "hype")}</span></p>
+                  <p className="font-mono font-bold text-victory-accent leading-none">{hl.peak_reactions}<span className="text-xs text-victory-muted font-body ml-1">{tx("ui.fightFilm.hype", "hype")}</span></p>
                 ) : null}
-                <p className="text-victory-text text-[10px] truncate mt-0.5">{hl.stream_title}</p>
+                <p className="text-victory-text text-xs truncate mt-1">{hl.stream_title}</p>
               </div>
             </button>
           ))}
@@ -92,17 +92,17 @@ export function FighterReputation({ profile }) {
   return (
     <div className="flex flex-wrap gap-2" data-testid="fighter-reputation">
       {traits.map((t) => (
-        <span key={t.name} className="flex items-center gap-1 bg-victory-card-highlight text-victory-teal border border-victory-border rounded-md px-2.5 py-1 text-xs font-heading font-bold">
+        <span key={t.name} className="flex items-center gap-1 bg-victory-card-highlight text-victory-teal border border-victory-border rounded-md px-3 py-1 text-xs font-heading font-bold">
           {t.name} <span className="font-mono">×{t.count}</span>
         </span>
       ))}
       {titles.map((t) => (
-        <span key={t} className="flex items-center gap-1 bg-victory-card-highlight text-victory-lime border border-victory-border rounded-md px-2.5 py-1 text-xs font-heading font-bold">
+        <span key={t} className="flex items-center gap-1 bg-victory-card-highlight text-victory-accent border border-victory-border rounded-md px-3 py-1 text-xs font-heading font-bold">
           {t}
         </span>
       ))}
       {(won > 0 || defended > 0) && (
-        <span className="bg-victory-card-highlight rounded-md px-2.5 py-1 text-xs text-victory-muted">
+        <span className="bg-victory-card-highlight rounded-md px-3 py-1 text-xs text-victory-muted">
           {tx("ui.fightFilm.callouts", "Callouts:")} <span className="font-mono text-victory-text">{won}</span> {tx("ui.fightFilm.won", "won ·")} <span className="font-mono text-victory-text">{defended}</span> {tx("ui.fightFilm.defended", "defended")}
         </span>
       )}

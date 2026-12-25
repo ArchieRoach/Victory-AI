@@ -16,7 +16,7 @@ export function InstallSteps({ onDismiss }) {
     <div className="space-y-2" data-testid="ios-install-steps">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Smartphone className="w-4 h-4 text-victory-lime flex-shrink-0" />
+          <Smartphone className="w-4 h-4 text-victory-accent flex-shrink-0" />
           <p className="text-victory-text text-sm font-semibold">{tx("ui.pushOptIn.getRemindersOnYour", "Get reminders on your iPhone")}</p>
         </div>
         {onDismiss && (
@@ -26,15 +26,15 @@ export function InstallSteps({ onDismiss }) {
         )}
       </div>
       <p className="text-victory-muted text-xs">{tx("ui.pushOptIn.iphoneOnlySendsNotifications", "iPhone only sends notifications to apps on your Home Screen. Takes 10 seconds:")}</p>
-      <ol className="space-y-1.5 text-xs text-victory-text">
+      <ol className="space-y-2 text-xs text-victory-text">
         <li className="flex items-center gap-2">
-          <span className="font-mono text-victory-lime">1</span> {tx("ui.pushOptIn.tap", "Tap")} <Share className="w-3.5 h-3.5 text-victory-teal" aria-label={tx("ui.pushOptIn.share", "Share")} /> {tx("ui.pushOptIn.inSafariSToolbar", "in Safari's toolbar")}
+          <span className="font-mono text-victory-accent">1</span> {tx("ui.pushOptIn.tap", "Tap")} <Share className="w-3.5 h-3.5 text-victory-teal" aria-label={tx("ui.pushOptIn.share", "Share")} /> {tx("ui.pushOptIn.inSafariSToolbar", "in Safari's toolbar")}
         </li>
         <li className="flex items-center gap-2">
-          <span className="font-mono text-victory-lime">2</span> {tx("ui.pushOptIn.choose", "Choose")} <SquarePlus className="w-3.5 h-3.5 text-victory-teal" aria-hidden="true" /> {tx("ui.pushOptIn.addToHomeScreen", "Add to Home Screen")}
+          <span className="font-mono text-victory-accent">2</span> {tx("ui.pushOptIn.choose", "Choose")} <SquarePlus className="w-3.5 h-3.5 text-victory-teal" aria-hidden="true" /> {tx("ui.pushOptIn.addToHomeScreen", "Add to Home Screen")}
         </li>
         <li className="flex items-center gap-2">
-          <span className="font-mono text-victory-lime">3</span> {tx("ui.pushOptIn.openVictoryAiFrom", "Open Victory AI from your Home Screen and turn reminders on")}
+          <span className="font-mono text-victory-accent">3</span> {tx("ui.pushOptIn.openVictoryAiFrom", "Open Victory AI from your Home Screen and turn reminders on")}
         </li>
       </ol>
     </div>
@@ -72,7 +72,7 @@ export function PushOptIn({ reason = "booking" }) {
   return (
     <section className="victory-card p-4 flex items-center gap-3" data-testid="push-opt-in">
       <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-        <Bell className="w-5 h-5 text-victory-lime" />
+        <Bell className="w-5 h-5 text-victory-accent" />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-victory-text text-sm font-semibold">{tx("ui.pushOptIn.wantTheReminder", "Want the reminder?")}</p>

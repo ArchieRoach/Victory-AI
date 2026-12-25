@@ -110,13 +110,13 @@ export default function CompetitionDetailPage() {
           <h1 className="text-lg font-heading font-bold text-victory-text truncate">{comp.title}</h1>
           <div className="flex items-center gap-2 text-xs text-victory-muted">
             {isAI ? (
-              <span className="text-victory-lime font-semibold">{tx("ui.competitionDetailPage.ai", "AI")} {t("compete.judged")}</span>
+              <span className="text-victory-accent font-semibold">{tx("ui.competitionDetailPage.ai", "AI")} {t("compete.judged")}</span>
             ) : isOpen ? (
-              <span className="text-victory-lime flex items-center gap-0.5">
+              <span className="text-victory-accent flex items-center gap-1">
                 <Clock className="w-3 h-3" />{timeLeft()}
               </span>
             ) : (
-              <span className="flex items-center gap-0.5"><CheckCircle className="w-3 h-3" />{t("compete.closed")}</span>
+              <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3" />{t("compete.closed")}</span>
             )}
             <span>·</span>
             <span>{comp.vote_count} {t("compete.votes")}</span>
@@ -132,7 +132,7 @@ export default function CompetitionDetailPage() {
               <img src={comp.challenger.avatar_url || comp.challenger.picture} alt={challengerName} className="w-10 h-10 rounded-full object-cover border border-victory-border" onError={(e) => { e.target.style.display = "none"; }} />
             ) : (
               <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center">
-                <span className="text-victory-lime font-bold">{challengerName[0]?.toUpperCase()}</span>
+                <span className="text-victory-accent font-bold">{challengerName[0]?.toUpperCase()}</span>
               </div>
             )}
             <div>
@@ -154,15 +154,15 @@ export default function CompetitionDetailPage() {
           <div className="victory-card p-4">
             <div className="flex items-center justify-between mb-3">
               <p className="font-semibold text-victory-text">{isAI ? t("compete.aiVerdict") : t("compete.currentScores")}</p>
-              <span className="font-mono font-bold text-2xl text-victory-lime">{comp.avg_score?.toFixed(1)}</span>
+              <span className="font-mono font-bold text-2xl text-victory-accent">{comp.avg_score?.toFixed(1)}</span>
             </div>
             {comp.dimension_averages && Object.keys(comp.dimension_averages).length > 0 && (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {Object.entries(comp.dimension_averages).map(([dim, score]) => (
                   <div key={dim} className="flex items-center gap-2">
                     <span className="text-victory-muted text-xs w-28 truncate">{dim}</span>
                     <div className="flex-1 h-1.5 bg-victory-border rounded-full overflow-hidden">
-                      <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": (score / 10) * 100 }} />
+                      <div className="bar-fill h-full bg-victory-accent rounded-full" style={{ "--pct": (score / 10) * 100 }} />
                     </div>
                     <span className="font-mono text-xs text-victory-text w-6 text-right">{score}</span>
                   </div>
@@ -174,14 +174,14 @@ export default function CompetitionDetailPage() {
               <div className="mt-4 space-y-2 pt-3">
                 {comp.ai_result.feedback && <p className="text-victory-text text-sm">{comp.ai_result.feedback}</p>}
                 {comp.ai_result.highlight && (
-                  <div className="flex items-start gap-1.5">
-                    <CheckCircle className="w-4 h-4 text-victory-lime mt-0.5 flex-shrink-0" />
+                  <div className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-victory-accent mt-1 flex-shrink-0" />
                     <p className="text-victory-text text-sm">{comp.ai_result.highlight}</p>
                   </div>
                 )}
                 {comp.ai_result.improve && (
-                  <div className="flex items-start gap-1.5">
-                    <span className="text-victory-orange font-bold mt-0.5">→</span>
+                  <div className="flex items-start gap-2">
+                    <span className="text-victory-orange font-bold mt-1">→</span>
                     <p className="text-victory-text text-sm">{comp.ai_result.improve}</p>
                   </div>
                 )}
@@ -195,7 +195,7 @@ export default function CompetitionDetailPage() {
           <div className="victory-card p-4 space-y-4">
             <div className="flex items-center justify-between">
               <p className="font-semibold text-victory-text">{t("compete.castVote")}</p>
-              <span className="font-mono font-bold text-xl text-victory-lime">{avgScore.toFixed(1)}</span>
+              <span className="font-mono font-bold text-xl text-victory-accent">{avgScore.toFixed(1)}</span>
             </div>
 
             <div className="space-y-3">
@@ -203,13 +203,13 @@ export default function CompetitionDetailPage() {
                 <div key={dim}>
                   <div className="flex justify-between items-center mb-1">
                     <label className="text-victory-muted text-sm">{dim}</label>
-                    <span className="font-mono text-sm text-victory-lime">{scores[dim]}</span>
+                    <span className="font-mono text-sm text-victory-accent">{scores[dim]}</span>
                   </div>
                   {/* Rubric hint — a voter without judging experience previously had
                       no idea what separates a 4 from an 8, despite this exact text
                       already existing for ScorePage's self-assessment sliders. */}
                   {DIMENSION_RUBRICS[dim] && (
-                    <p className="text-victory-muted text-xs mb-1.5 leading-snug">{DIMENSION_RUBRICS[dim]}</p>
+                    <p className="text-victory-muted text-xs mb-2 leading-snug">{DIMENSION_RUBRICS[dim]}</p>
                   )}
                   <input
                     type="range"
@@ -239,7 +239,7 @@ export default function CompetitionDetailPage() {
                   onClick={submitVote}
                   disabled={submitting}
                   aria-label={tx("ui.competitionDetailPage.castVote", "Cast vote")}
-                  className="w-11 h-11 rounded-full bg-victory-lime flex items-center justify-center disabled:opacity-40 flex-shrink-0 touch-target"
+                  className="w-11 h-11 rounded-full bg-victory-accent flex items-center justify-center disabled:opacity-40 flex-shrink-0 touch-target"
                 >
                   {submitting ? (
                     <div className="w-4 h-4 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />
@@ -255,7 +255,7 @@ export default function CompetitionDetailPage() {
         {/* Already voted */}
         {comp.has_voted && (
           <div className="victory-card p-4 flex items-center gap-3 border border-victory-border">
-            <CheckCircle className="w-5 h-5 text-victory-lime flex-shrink-0" />
+            <CheckCircle className="w-5 h-5 text-victory-accent flex-shrink-0" />
             <p className="text-victory-text text-sm">{t("compete.alreadyVoted")}</p>
           </div>
         )}
@@ -264,7 +264,7 @@ export default function CompetitionDetailPage() {
             the backend when the crowd/AI actually scored it a win. */}
         {didWin && (
           <div className="victory-card p-4 flex items-center gap-3 bg-victory-card-highlight">
-            <Trophy className="w-6 h-6 text-victory-lime flex-shrink-0" />
+            <Trophy className="w-6 h-6 text-victory-accent flex-shrink-0" />
             <div>
               <p className="text-victory-text text-sm font-bold">{t("compete.youWon")}</p>
               <p className="text-victory-muted text-xs">{t("compete.youWonDesc")}</p>
@@ -275,7 +275,7 @@ export default function CompetitionDetailPage() {
         {/* Own competition */}
         {isMine && isOpen && (
           <div className="victory-card p-4 flex items-center gap-3 border border-victory-border">
-            <Swords className="w-5 h-5 text-victory-lime flex-shrink-0" />
+            <Swords className="w-5 h-5 text-victory-accent flex-shrink-0" />
             <div>
               <p className="text-victory-text text-sm font-medium">{t("compete.yourChallenge")}</p>
               <p className="text-victory-muted text-xs">{t("compete.yourChallengeDesc")}</p>
@@ -290,12 +290,12 @@ export default function CompetitionDetailPage() {
             {comp.recent_comments.map((v) => (
               <div key={v.vote_id} className="victory-card p-3 flex gap-2">
                 <div className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                  <span className="text-victory-lime text-xs font-bold">
+                  <span className="text-victory-accent text-xs font-bold">
                     {(v.voter?.display_name || v.voter?.name || "?")[0].toUpperCase()}
                   </span>
                 </div>
                 <div>
-                  <p className="text-victory-lime text-xs font-semibold">{v.voter?.display_name || v.voter?.name}</p>
+                  <p className="text-victory-accent text-xs font-semibold">{v.voter?.display_name || v.voter?.name}</p>
                   <p className="text-victory-text text-sm">{v.comment}</p>
                 </div>
               </div>

@@ -63,7 +63,7 @@ export default function JoinSquadPage() {
               {invite.inviter_picture ? (
                 <img src={invite.inviter_picture} alt="" className="w-12 h-12 rounded-full object-cover border border-victory-border" />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-victory-card-highlight flex items-center justify-center font-heading font-bold text-victory-lime">
+                <div className="w-12 h-12 rounded-full bg-victory-card-highlight flex items-center justify-center font-heading font-bold text-victory-accent">
                   {invite.inviter_name.charAt(0)}
                 </div>
               )}
@@ -73,7 +73,7 @@ export default function JoinSquadPage() {
               </div>
             </div>
             <p className="text-victory-text text-sm">{invite.brag}</p>
-            <p className="text-victory-muted text-xs flex items-center gap-1.5">
+            <p className="text-victory-muted text-xs flex items-center gap-2">
               <Users className="w-3.5 h-3.5" /> <span className="font-mono">{invite.member_count}</span>/8 fighters · weekly leaderboard, callouts, round reactions
             </p>
             {invite.full ? (

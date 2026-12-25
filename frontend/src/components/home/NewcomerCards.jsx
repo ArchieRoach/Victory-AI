@@ -12,7 +12,7 @@ export function NextUnlock({ next }) {
   const line = nextUnlockLine(next);
   if (!line) return null;
   return (
-    <p className="text-[12px] text-victory-muted flex items-center gap-1.5 px-1" data-testid="next-unlock">
+    <p className="text-xs text-victory-muted flex items-center gap-2 px-1" data-testid="next-unlock">
       <Lock className="w-3.5 h-3.5 flex-shrink-0" /> {line}
     </p>
   );
@@ -33,13 +33,13 @@ export function TipForNewcomer() {
   };
   return (
     <section className="victory-card p-4 space-y-2" data-testid="newcomer-tip">
-      <p className="section-label flex items-center gap-1.5"><Lightbulb className="w-3 h-3" /> {tx("ui.newcomerCards.aTipForYou", "A tip for you")}</p>
+      <p className="section-label flex items-center gap-2"><Lightbulb className="w-3 h-3" /> {tx("ui.newcomerCards.aTipForYou", "A tip for you")}</p>
       <p className="text-victory-text text-sm">“{tip.text}”</p>
-      <p className="text-[11px] text-victory-muted">{tip.from}</p>
+      <p className="text-xs text-victory-muted">{tip.from}</p>
       {!done && (
         <div className="flex gap-2">
-          <BusyButton className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-1.5" onClick={() => send("helpful")}><ThumbsUp className="w-3.5 h-3.5" /> {tx("ui.newcomerCards.helpful", "Helpful")}</BusyButton>
-          <BusyButton className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-1.5" onClick={() => send("report")} aria-label={tx("ui.newcomerCards.reportThisTip", "Report this tip")}><Flag className="w-3.5 h-3.5" /></BusyButton>
+          <BusyButton className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-2" onClick={() => send("helpful")}><ThumbsUp className="w-3.5 h-3.5" /> {tx("ui.newcomerCards.helpful", "Helpful")}</BusyButton>
+          <BusyButton className="filter-pill filter-pill-inactive min-h-[44px] flex items-center gap-2" onClick={() => send("report")} aria-label={tx("ui.newcomerCards.reportThisTip", "Report this tip")}><Flag className="w-3.5 h-3.5" /></BusyButton>
         </div>
       )}
     </section>
@@ -68,7 +68,7 @@ export function PassItOn() {
   };
   return (
     <section className="victory-card p-4 space-y-2" data-testid="pass-it-on">
-      <p className="section-label flex items-center gap-1.5"><HeartHandshake className="w-3 h-3" /> {tx("ui.newcomerCards.passItOn", "Pass it on")}</p>
+      <p className="section-label flex items-center gap-2"><HeartHandshake className="w-3 h-3" /> {tx("ui.newcomerCards.passItOn", "Pass it on")}</p>
       <p className="text-victory-text text-sm">
         {mine.helped > 0 ? `Your tips have helped ${mine.helped} newcomer${mine.helped === 1 ? "" : "s"}.` : tx("ui.newcomerCards.whatDoYouWish", "What do you wish someone told you in your first week?")}
       </p>

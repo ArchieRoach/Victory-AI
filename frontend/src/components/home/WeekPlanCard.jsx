@@ -15,11 +15,11 @@ const SKILLS = ["Jab", "Cross", "Footwork", "Guard Position", "Head Movement", "
 function StreakRow({ streak, squadName }) {
   const line = streakLine(streak);
   if (!line) return null;
-  const colour = line.tone === "safe" ? "text-victory-lime" : line.tone === "risk" ? "text-victory-orange" : "text-victory-muted";
+  const colour = line.tone === "safe" ? "text-victory-accent" : line.tone === "risk" ? "text-victory-orange" : "text-victory-muted";
   return (
     <div className="flex items-center gap-2 pt-1" data-testid="week-streak">
       <Flame className={`w-4 h-4 flex-shrink-0 ${colour}`} />
-      <p className="flex-1 text-[12px] text-victory-text">{line.text}</p>
+      <p className="flex-1 text-xs text-victory-text">{line.text}</p>
       {canShareStreak(streak) && <StreakShareButton streak={streak} squadName={squadName} />}
     </div>
   );
@@ -67,7 +67,7 @@ export function WeekPlanCard() {
   if (!w.chosen || editing) {
     return (
       <section className="victory-card p-4 space-y-3" data-testid="week-plan-pick">
-        <p className="section-label flex items-center gap-1.5"><CalendarCheck className="w-3 h-3" /> {tx("ui.weekPlanCard.pickYourWeek", "Pick your week")}</p>
+        <p className="section-label flex items-center gap-2"><CalendarCheck className="w-3 h-3" /> {tx("ui.weekPlanCard.pickYourWeek", "Pick your week")}</p>
         <p className="text-victory-text text-sm">{tx("ui.weekPlanCard.howManySessionsThis", "How many sessions this week? You choose. Your partner keeps pace with you.")}</p>
         <div className="grid grid-cols-3 gap-2">
           {w.targets.map((n) => (
@@ -75,8 +75,8 @@ export function WeekPlanCard() {
               className={`filter-pill min-h-[44px] ${target === n ? "filter-pill-active" : "filter-pill-inactive"}`}>{n} {tx("ui.weekPlanCard.sessions", "sessions")}</button>
           ))}
         </div>
-        <p className="text-[12px] text-victory-muted">{tx("ui.weekPlanCard.oneSkillToWork", "One skill to work on (optional)")}</p>
-        <div className="flex flex-wrap gap-1.5">
+        <p className="text-xs text-victory-muted">{tx("ui.weekPlanCard.oneSkillToWork", "One skill to work on (optional)")}</p>
+        <div className="flex flex-wrap gap-2">
           {SKILLS.map((s) => (
             <button key={s} onClick={() => setFocus(focus === s ? null : s)} aria-pressed={focus === s}
               className={`filter-pill ${focus === s ? "filter-pill-active" : "filter-pill-inactive"}`}>{s}</button>
@@ -95,25 +95,25 @@ export function WeekPlanCard() {
     <section className={`victory-card p-4 space-y-2 ${w.complete ? "border-victory-border bg-victory-card-highlight" : ""} ${justSaved ? "pulse-once" : ""}`}
       onAnimationEnd={() => setJustSaved(false)} data-testid="week-plan">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><CalendarCheck className="w-3 h-3" /> {freshStart ? tx("ui.weekPlanCard.newWeek", "New week, clean slate") : tx("ui.weekPlanCard.yourWeek", "Your week")}</p>
-        <button className="text-[11px] text-victory-muted min-h-[44px] px-2 -mr-2" onClick={() => setEditing(true)}>{tx("ui.weekPlanCard.change", "Change")}</button>
+        <p className="section-label flex items-center gap-2"><CalendarCheck className="w-3 h-3" /> {freshStart ? tx("ui.weekPlanCard.newWeek", "New week, clean slate") : tx("ui.weekPlanCard.yourWeek", "Your week")}</p>
+        <button className="text-xs text-victory-muted min-h-[44px] px-2 -mr-2" onClick={() => setEditing(true)}>{tx("ui.weekPlanCard.change", "Change")}</button>
       </div>
-      <div className="flex gap-1.5" aria-label={`${w.done} of ${w.target} sessions`}>
+      <div className="flex gap-2" aria-label={`${w.done} of ${w.target} sessions`}>
         {Array.from({ length: w.target }, (_, i) => (
-          <div key={i} className={`h-2 flex-1 rounded-full ${i < w.done ? "bg-victory-lime" : "bg-victory-card-highlight"}`} />
+          <div key={i} className={`h-2 flex-1 rounded-full ${i < w.done ? "bg-victory-accent" : "bg-victory-card-highlight"}`} />
         ))}
       </div>
       <p className="text-victory-text text-sm">
         {w.complete
-          ? <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-victory-lime" /> {tx("ui.weekPlanCard.weekDoneExtraSessions", "Week done. Extra sessions are a bonus, not a must.")}</span>
+          ? <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-victory-accent" /> {tx("ui.weekPlanCard.weekDoneExtraSessions", "Week done. Extra sessions are a bonus, not a must.")}</span>
           : <><span className="font-mono">{w.done}/{w.target}</span> {tx("ui.weekPlanCard.sessions", "sessions")}{w.focus ? <> {tx("ui.weekPlanCard.workingOn", "· working on")} <span className="font-semibold">{w.focus}</span></> : null}</>}
       </p>
       <StreakRow streak={w.streak} squadName={w.squad_name} />
       {rem && (
-        <label className="flex items-center gap-2 text-[12px] text-victory-muted pt-1">
+        <label className="flex items-center gap-2 text-xs text-victory-muted pt-1">
           <Bell className="w-3.5 h-3.5 flex-shrink-0" />
           <span className="flex-1">{tx("ui.weekPlanCard.nudgeMe", "Nudge me")}</span>
-          <select className="victory-input w-auto py-1 text-[12px]" aria-label={tx("ui.weekPlanCard.whenToNudgeYou", "When to nudge you")}
+          <select className="victory-input w-auto py-1 text-xs" aria-label={tx("ui.weekPlanCard.whenToNudgeYou", "When to nudge you")}
             value={rem.on ? rem.anchor : ""} onChange={(e) => setReminder(e.target.value)}>
             <option value="">{tx("ui.weekPlanCard.never", "Never")}</option>
             {Object.entries(rem.anchors).filter(([, a]) => a.hour <= rem.last_hour).map(([k, a]) => <option key={k} value={k}>{a.label}</option>)}

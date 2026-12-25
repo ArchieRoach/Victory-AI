@@ -29,7 +29,7 @@ export function BirthDateCard({ why, onSaved }) {
 
   return (
     <form onSubmit={save} className="victory-card p-4 space-y-3" data-testid="birth-date-card">
-      <p className="section-label flex items-center gap-1.5"><CalendarDays className="w-3 h-3" /> {tx("ui.birthDateCard.yourDateOfBirth", "Your date of birth")}</p>
+      <p className="section-label flex items-center gap-2"><CalendarDays className="w-3 h-3" /> {tx("ui.birthDateCard.yourDateOfBirth", "Your date of birth")}</p>
       <p className="text-victory-text text-sm">{why}</p>
       <input type="date" className="victory-input w-full min-w-0 max-w-full appearance-none block" value={value} onChange={(e) => setValue(e.target.value)}
         max={new Date().toISOString().slice(0, 10)} aria-label={tx("ui.birthDateCard.dateOfBirth", "Date of birth")} required />

@@ -131,20 +131,20 @@ export default function ProDashboardPage() {
   const ap = me.alias_partner || {};
   return (
     <div className="min-h-screen bg-victory-bg pb-12" data-testid="pro-dashboard">{header}
-      <main className="px-4 space-y-5">
+      <main className="px-4 space-y-6">
         <button className="victory-card p-4 w-full text-left" onClick={() => navigate(`/pro/${card.user_id}`)}>
-          <p className="font-heading font-extrabold text-victory-lime text-2xl leading-none">{card.alias}</p>
+          <p className="font-heading font-extrabold text-victory-accent text-2xl leading-none">{card.alias}</p>
           <p className="text-victory-muted text-sm">{card.ring_name} · {card.division} · <span className="font-mono">{card.record}</span></p>
-          <p className="text-victory-lime text-xs mt-1">{tx("ui.proDashboardPage.seeYourFighterCard", "See your Fighter Card")}</p>
+          <p className="text-victory-accent text-xs mt-1">{tx("ui.proDashboardPage.seeYourFighterCard", "See your Fighter Card")}</p>
         </button>
 
         <WalletCard always />
-        <button type="button" onClick={() => navigate("/creators")} className="text-victory-lime text-sm underline min-h-[44px]" data-testid="pro-guides">
+        <button type="button" onClick={() => navigate("/creators")} className="text-victory-accent text-sm underline min-h-[44px]" data-testid="pro-guides">
           {tx("ui.proDashboardPage.guides", "Guides: list merch that sells, film better rounds")}
         </button>
 
         <section className="victory-card p-4 space-y-2">
-          <p className="section-label flex items-center gap-1.5"><Banknote className="w-3 h-3" /> {tx("ui.proDashboardPage.payouts", "Payouts")}</p>
+          <p className="section-label flex items-center gap-2"><Banknote className="w-3 h-3" /> {tx("ui.proDashboardPage.payouts", "Payouts")}</p>
           {me.payouts_ready ? <p className="text-victory-text text-sm">{tx("ui.proDashboardPage.readyYouKeep100", "Ready. You keep 100% of each item price and your delivery charge. Buyers pay a small Buyer Protection fee, and you're paid once they confirm it arrived (or 14 days after you ship).")}</p> : (
             <>
               <p className="text-victory-text text-sm">{tx("ui.proDashboardPage.setUpPayoutsWith", "Set up payouts with Stripe so fans can buy your merch. It takes about 5 minutes and needs your ID and bank details.")}</p>
@@ -154,7 +154,7 @@ export default function ProDashboardPage() {
         </section>
 
         <section className="space-y-2">
-          <p className="section-label flex items-center gap-1.5"><Store className="w-3 h-3" /> {tx("ui.proDashboardPage.yourMerch", "Your merch")}</p>
+          <p className="section-label flex items-center gap-2"><Store className="w-3 h-3" /> {tx("ui.proDashboardPage.yourMerch", "Your merch")}</p>
           {items.map((i) => (
             <div key={i.item_id} className="victory-card p-3 flex items-center gap-3">
               <img src={i.image_url} alt="" className="w-14 h-14 rounded-lg object-cover flex-shrink-0" />
@@ -162,7 +162,7 @@ export default function ProDashboardPage() {
                 <p className="text-victory-text text-sm font-semibold truncate">{i.title}</p>
                 <p className="text-victory-muted text-xs">{gbp(i.price_gbp)} · {i.stock} {tx("ui.proDashboardPage.left", "left")}{i.bumped ? tx("ui.proDashboardPage.bumped", " · Bumped") : ""}</p>
               </div>
-              {!native && !i.bumped && <button className="text-victory-lime text-xs font-semibold min-h-[44px] px-2 flex items-center gap-1" onClick={() => go(`/pro/merch/${i.item_id}/bump`)}><Rocket className="w-3.5 h-3.5" /> {tx("ui.proDashboardPage.bump149", "Bump £1.49")}</button>}
+              {!native && !i.bumped && <button className="text-victory-accent text-xs font-semibold min-h-[44px] px-2 flex items-center gap-1" onClick={() => go(`/pro/merch/${i.item_id}/bump`)}><Rocket className="w-3.5 h-3.5" /> {tx("ui.proDashboardPage.bump149", "Bump £1.49")}</button>}
               <button aria-label={tx("ui.proDashboardPage.remove", "Remove")} className="w-11 h-11 flex items-center justify-center text-victory-muted" onClick={() => remove(i.item_id)}><Trash2 className="w-4 h-4" /></button>
             </div>
           ))}
@@ -177,10 +177,10 @@ export default function ProDashboardPage() {
             {(draft.image_url || help) && (<>
             <input aria-label={tx("ui.proDashboardPage.title", "Title")} className="victory-input" placeholder={tx("ui.proDashboardPage.reaperHoodie", "Reaper hoodie")} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} maxLength={60} />
             {help?.kinds && (
-              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={tx("ui.proDashboardPage.kind", "What is it?")}>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={tx("ui.proDashboardPage.kind", "What is it?")}>
                 {Object.entries(help.kinds).map(([k, label]) => (
                   <button key={k} type="button" role="radio" aria-checked={draft.kind === k} onClick={() => setDraft({ ...draft, kind: k })}
-                    className={`filter-pill text-[11px] ${draft.kind === k ? "filter-pill-active" : "filter-pill-inactive"}`}>{tx(`ui.proDashboardPage.kinds.${k}`, label)}</button>
+                    className={`filter-pill text-xs ${draft.kind === k ? "filter-pill-active" : "filter-pill-inactive"}`}>{tx(`ui.proDashboardPage.kinds.${k}`, label)}</button>
                 ))}
               </div>
             )}
@@ -195,10 +195,10 @@ export default function ProDashboardPage() {
               </p>
             )}
             <p className="text-victory-muted text-xs">{tx("ui.proDashboardPage.deliveryLabel", "Delivery")}</p>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {Object.entries(help?.delivery_presets || {}).map(([k, p]) => (
                 <button key={k} type="button" aria-pressed={Number(draft.shipping_gbp) === p.gbp} onClick={() => setDraft({ ...draft, shipping_gbp: String(p.gbp) })}
-                  className={`filter-pill text-[11px] ${Number(draft.shipping_gbp) === p.gbp ? "filter-pill-active" : "filter-pill-inactive"}`}>
+                  className={`filter-pill text-xs ${Number(draft.shipping_gbp) === p.gbp ? "filter-pill-active" : "filter-pill-inactive"}`}>
                   {tx(`ui.proDashboardPage.deliveryPresets.${k}`, p.label)}{p.gbp ? ` · ${gbp(p.gbp)}` : ""}
                 </button>
               ))}
@@ -212,15 +212,15 @@ export default function ProDashboardPage() {
             <button className="victory-card p-3 w-full flex items-center gap-3 text-left" onClick={() => go("/pro/spotlight")}>
               <Zap className="w-5 h-5 text-victory-orange flex-shrink-0" />
               <span className="flex-1 text-sm text-victory-text">{tx("ui.proDashboardPage.spotlightPutYourShop", "Spotlight: put your shop first in the Fighter Market for 7 days")}</span>
-              <span className="font-mono text-sm text-victory-lime">£5.99</span>
+              <span className="font-mono text-sm text-victory-accent">£5.99</span>
             </button>
           )}
         </section>
 
         <section className="space-y-2">
-          <p className="section-label flex items-center gap-1.5"><Truck className="w-3 h-3" /> {tx("ui.proDashboardPage.orders", "Orders")}</p>
+          <p className="section-label flex items-center gap-2"><Truck className="w-3 h-3" /> {tx("ui.proDashboardPage.orders", "Orders")}</p>
           {orders.length === 0 ? <p className="text-victory-muted text-sm">{tx("ui.proDashboardPage.noOrdersYet", "No orders yet.")}</p> : orders.map((o) => (
-            <div key={o.order_id} className="victory-card p-3 space-y-1.5">
+            <div key={o.order_id} className="victory-card p-3 space-y-2">
               <p className="text-victory-text text-sm font-semibold">{o.title}{o.size ? ` (${o.size})` : ""} × {o.quantity}</p>
               <p className="text-victory-muted text-xs">{ORDER_STATUS[o.status] || o.status} {tx("ui.proDashboardPage.youGet", "· you get")} {gbp(o.seller_gets_gbp)}</p>
               {o.shipping && <p className="text-victory-text text-xs whitespace-pre-line">{[o.shipping.name, o.shipping.line1, o.shipping.line2, o.shipping.city, o.shipping.postal_code, o.shipping.country].filter(Boolean).join("\n")}</p>}
@@ -235,7 +235,7 @@ export default function ProDashboardPage() {
         </section>
 
         <section className="victory-card p-4 space-y-3" data-testid="alias-partner-settings">
-          <p className="section-label flex items-center gap-1.5"><Swords className="w-3 h-3" /> {tx("ui.proDashboardPage.fansTrainWith", "Fans train with")} {card.alias}</p>
+          <p className="section-label flex items-center gap-2"><Swords className="w-3 h-3" /> {tx("ui.proDashboardPage.fansTrainWith", "Fans train with")} {card.alias}</p>
           <p className="text-victory-text text-sm">{tx("ui.proDashboardPage.proMembersCanPick", "Pro members can pick")} {card.alias} {tx("ui.proDashboardPage.asTheirAiTraining", "as their AI training partner, in your style and with your catchphrases.")}{ap.fans ? tx("ui.proDashboardPage.fansHavePickedYou", " {{fans}} fans have picked you so far.", { fans: ap.fans }) : ""}</p>
           {ap.avatar_url && <img src={ap.avatar_url} alt="" className="w-24 h-24 rounded-xl object-cover" />}
           <select aria-label={tx("ui.proDashboardPage.coachingStyle", "Coaching style")} className="victory-input" value={partner.style} onChange={(e) => setPartner({ ...partner, style: e.target.value })}>
@@ -245,7 +245,7 @@ export default function ProDashboardPage() {
           <textarea aria-label={tx("ui.proDashboardPage.catchphrases", "Catchphrases")} className="victory-input min-h-[72px]" placeholder={"Catchphrases, one per line\nReap what you sow"} value={partner.catchphrases} onChange={(e) => setPartner({ ...partner, catchphrases: e.target.value })} />
           {!ap.enabled && (
             <label className="flex items-start gap-2 text-xs text-victory-text min-h-[44px]">
-              <input type="checkbox" className="mt-1 accent-victory-lime" checked={partner.consent} onChange={(e) => setPartner({ ...partner, consent: e.target.checked })} />
+              <input type="checkbox" className="mt-1 accent-victory-accent" checked={partner.consent} onChange={(e) => setPartner({ ...partner, consent: e.target.checked })} />
               {tx("ui.proDashboardPage.iAgreeThatVictory", "I agree that Victory AI can use my alias and an AI character based on it as a training partner for Pro members. I can switch it off at any time.")}
             </label>
           )}
@@ -256,14 +256,14 @@ export default function ProDashboardPage() {
         </section>
 
         <section className="victory-card p-4 space-y-3">
-          <p className="section-label flex items-center gap-1.5"><Film className="w-3 h-3" /> {tx("ui.proDashboardPage.talkingClips", "Talking clips")}</p>
+          <p className="section-label flex items-center gap-2"><Film className="w-3 h-3" /> {tx("ui.proDashboardPage.talkingClips", "Talking clips")}</p>
           <p className="text-victory-text text-sm">{tx("ui.proDashboardPage.makeShortClipsOf", "Make short clips of your character talking (in Higgsfield or any video app) and upload them. They play for fans training with")} {card.alias} {tx("ui.proDashboardPage.atTheseMomentsWe", "at these moments. We check each one before fans see it.")}</p>
           {CLIP_MOMENTS.map(([k, label]) => {
             const c = (me.clips || {})[k];
             return (
               <label key={k} className="flex items-center justify-between gap-2 min-h-[44px] cursor-pointer">
                 <span className="text-sm text-victory-text">{label}</span>
-                <span className="text-xs text-victory-lime font-semibold">{c ? (c.approved ? tx("ui.proDashboardPage.live", "Live ✓") : tx("ui.proDashboardPage.waitingForApproval", "Waiting for approval")) : tx("ui.proDashboardPage.upload", "Upload")}</span>
+                <span className="text-xs text-victory-accent font-semibold">{c ? (c.approved ? tx("ui.proDashboardPage.live", "Live ✓") : tx("ui.proDashboardPage.waitingForApproval", "Waiting for approval")) : tx("ui.proDashboardPage.upload", "Upload")}</span>
                 <input type="file" accept="video/*" className="hidden" onChange={(e) => uploadClip(k, e)} />
               </label>
             );

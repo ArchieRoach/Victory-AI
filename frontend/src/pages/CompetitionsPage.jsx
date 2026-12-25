@@ -37,26 +37,26 @@ function CompetitionCard({ comp, onClick }) {
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-0.5">
+        <div className="flex items-center gap-2 mb-1">
           <p className="font-semibold text-victory-text truncate">{comp.title}</p>
           {isAI && (
-            <span className="text-xs bg-victory-card-highlight text-victory-lime px-1.5 py-0.5 rounded-md flex-shrink-0">{tx("ui.competitionsPage.ai", "AI")}</span>
+            <span className="text-xs bg-victory-card-highlight text-victory-accent px-2 py-1 rounded-md flex-shrink-0">{tx("ui.competitionsPage.ai", "AI")}</span>
           )}
         </div>
         <p className="text-victory-muted text-xs truncate">{challenger}</p>
-        <div className="flex items-center gap-3 mt-1.5">
-          <span className={`text-xs flex items-center gap-0.5 ${isOpen ? "text-victory-lime" : "text-victory-muted"}`}>
+        <div className="flex items-center gap-3 mt-2">
+          <span className={`text-xs flex items-center gap-1 ${isOpen ? "text-victory-accent" : "text-victory-muted"}`}>
             {isOpen ? <Clock className="w-3 h-3" /> : <CheckCircle className="w-3 h-3" />}
             {isOpen ? timeLeft() || t("compete.open") : t("compete.closed")}
           </span>
           <span className="text-xs text-victory-muted">
-            <Star className="w-3 h-3 inline mr-0.5" />
+            <Star className="w-3 h-3 inline mr-1" />
             {comp.avg_score ? comp.avg_score.toFixed(1) : "—"}
             {" · "}{comp.vote_count} {t("compete.votes")}
           </span>
         </div>
         {comp.has_voted && (
-          <span className="text-xs text-victory-teal mt-0.5 block">{t("compete.youVoted")}</span>
+          <span className="text-xs text-victory-teal mt-1 block">{t("compete.youVoted")}</span>
         )}
       </div>
 
@@ -104,14 +104,14 @@ export default function CompetitionsPage() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h1 className="text-xl font-heading font-extrabold text-victory-text flex items-center gap-2">
-              <Swords className="w-5 h-5 text-victory-lime" />
+              <Swords className="w-5 h-5 text-victory-accent" />
               {t("compete.title")}
             </h1>
             <p className="text-victory-muted text-sm">{t("compete.subtitle")}</p>
           </div>
           <button
             onClick={() => navigate("/post/create?mode=compete")}
-            className="w-11 h-11 rounded-full bg-victory-lime flex items-center justify-center touch-target"
+            className="w-11 h-11 rounded-full bg-victory-accent flex items-center justify-center touch-target"
             aria-label={tx("ui.competitionsPage.createCompetition", "Create competition")}
             data-testid="create-comp-btn"
           >
@@ -126,7 +126,7 @@ export default function CompetitionsPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`touch-target px-4 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
-                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
+                activeTab === tab ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-muted"
               }`}
             >
               {t(`compete.tab_${tab}`)}
@@ -142,7 +142,7 @@ export default function CompetitionsPage() {
                 key={s}
                 onClick={() => setStatusFilter(s)}
                 className={`touch-target px-3 flex items-center justify-center rounded-full text-xs font-medium transition-colors ${
-                  statusFilter === s ? "bg-victory-card-highlight text-victory-lime border border-victory-border" : "text-victory-muted border border-victory-border"
+                  statusFilter === s ? "bg-victory-card-highlight text-victory-accent border border-victory-border" : "text-victory-muted border border-victory-border"
                 }`}
               >
                 {t(`compete.status_${s}`)}
@@ -157,14 +157,14 @@ export default function CompetitionsPage() {
         {!hasSubscription && (
           <div className="victory-card p-4 bg-victory-card-highlight flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-              <Star className="w-5 h-5 text-victory-lime" />
+              <Star className="w-5 h-5 text-victory-accent" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-victory-text text-sm font-semibold">{t("compete.aiJudgeBanner")}</p>
               <p className="text-victory-muted text-xs">{t("compete.aiJudgeBannerDesc")}</p>
             </div>
             {!isNativeShell() && (
-              <button onClick={() => navigate("/paywall")} className="flex items-center gap-1 touch-target text-xs text-victory-lime border border-victory-border rounded-full px-3 flex-shrink-0">
+              <button onClick={() => navigate("/paywall")} className="flex items-center gap-1 touch-target text-xs text-victory-accent border border-victory-border rounded-full px-3 flex-shrink-0">
                 <Lock className="w-3 h-3" />
                 {tx("ui.competitionsPage.pro", "Pro")}
               </button>

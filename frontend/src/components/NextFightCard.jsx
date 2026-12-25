@@ -14,12 +14,12 @@ export function NextFightCard({ userId, fight, fighterName }) {
     : fight.event;
   return (
     <section className="victory-card p-4 border-victory-border" data-testid="next-fight">
-      <p className="section-label flex items-center gap-1.5"><Ticket className="w-4 h-4" /> {tx("ui.nextFight.label", "Next fight")}</p>
+      <p className="section-label flex items-center gap-2"><Ticket className="w-4 h-4" /> {tx("ui.nextFight.label", "Next fight")}</p>
       <h2 className="font-heading font-extrabold text-victory-text text-xl leading-tight mt-1">{title}</h2>
       {fight.opponent && fight.event && <p className="text-victory-muted text-sm">{fight.event}</p>}
       <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-victory-text">
-        <span className="flex items-center gap-1.5"><CalendarDays className="w-4 h-4 text-victory-muted" /> {fightDate(fight.date)} · <b className="text-victory-lime">{when}</b></span>
-        {fight.venue && <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-victory-muted" /> {fight.venue}</span>}
+        <span className="flex items-center gap-2"><CalendarDays className="w-4 h-4 text-victory-muted" /> {fightDate(fight.date)} · <b className="text-victory-accent">{when}</b></span>
+        {fight.venue && <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-victory-muted" /> {fight.venue}</span>}
       </div>
       <button type="button" onClick={() => openTickets(userId, fight.ticket_url)} data-testid="get-tickets"
         className="victory-btn-primary w-full mt-4 flex items-center justify-center gap-2">

@@ -25,7 +25,7 @@ function FirstRounds() {
         <button key={r.highlight_id} type="button" onClick={() => watch(r.highlight_id)} className="w-full flex items-center gap-3 text-left min-h-[48px]">
           {r.thumbnail_url ? <img src={r.thumbnail_url} alt="" className="w-10 h-14 object-cover rounded-md" /> : <span className="w-10 h-14 rounded-md bg-victory-card-highlight" />}
           <span className="flex-1 text-victory-text text-sm">{r.name}</span>
-          <span className="text-victory-lime text-sm font-semibold">Watch</span>
+          <span className="text-victory-accent text-sm font-semibold">Watch</span>
         </button>
       ))}
     </section>
@@ -43,7 +43,7 @@ function Founding() {
   };
   return (
     <section className="victory-card p-4 space-y-3" data-testid="admin-founding">
-      <p className="font-heading font-bold text-victory-text flex items-center gap-2"><Star className="w-4 h-4 text-victory-lime" /> Founding Fighters {data ? `(${data.fighters.length}/${data.max})` : ""}</p>
+      <p className="font-heading font-bold text-victory-text flex items-center gap-2"><Star className="w-4 h-4 text-victory-accent" /> Founding Fighters {data ? `(${data.fighters.length}/${data.max})` : ""}</p>
       <p className="text-victory-muted text-xs">Hand-picked early pros and streamers. They get the badge and a push. Their user ID is on their profile link (/profile/ID).</p>
       {data?.fighters.map((f) => (
         <div key={f.user_id} className="flex items-center justify-between text-sm">
@@ -77,7 +77,7 @@ function Cohorts() {
                 <tr key={b.key} className="border-t border-victory-border">
                   <td className="py-2 pr-2 text-victory-text">{b.label}</td>
                   <td className="font-mono">{b.stayed_pct}%</td><td className="font-mono">{b.left_pct}%</td>
-                  <td className={`font-mono ${b.gap > 0 ? "text-victory-lime" : "text-victory-muted"}`}>{b.gap > 0 ? "+" : ""}{b.gap}</td>
+                  <td className={`font-mono ${b.gap > 0 ? "text-victory-accent" : "text-victory-muted"}`}>{b.gap > 0 ? "+" : ""}{b.gap}</td>
                 </tr>
               ))}
             </tbody>

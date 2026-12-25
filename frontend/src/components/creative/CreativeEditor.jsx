@@ -42,14 +42,14 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
           className="victory-input w-full" data-testid="creative-combo" />
         <p className="text-victory-muted text-xs">{tx("ui.creative.comboHelp", "1 jab, 2 cross, 3 hook, 4 rear hook, 5 and 6 uppercuts, add b for body (3b). Moves: slip, roll, bob, pull, in, back, pivot, angle, ch (check hook).")}</p>
         <button type="button" onClick={() => onChange({ ...value, flip: !value.flip })} aria-pressed={!!value.flip} data-testid="creative-flip"
-          className={`rounded-full px-3 min-h-[36px] text-xs font-semibold ${value.flip ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+          className={`rounded-full px-3 min-h-[36px] text-xs font-semibold ${value.flip ? "bg-victory-card-highlight text-victory-accent" : "border border-victory-border text-victory-muted"}`}>
           {tx("ui.creative.facingLeft", "I face left in the video")}
         </button>
         {first.length > 0 && (
           <>
-            <ol className="flex flex-wrap gap-1.5">
+            <ol className="flex flex-wrap gap-2">
               {first.map((m, i) => (
-                <li key={i} className={`rounded-full px-2.5 py-1 text-xs font-semibold ${i === open ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-text"}`}>
+                <li key={i} className={`rounded-full px-3 py-1 text-xs font-semibold ${i === open ? "bg-victory-card-highlight text-victory-accent" : "border border-victory-border text-victory-text"}`}>
                   {MOVES[m.m].label()}{typeof m.t === "number" ? ` · ${fmt(m.t)}` : ""}
                 </li>
               ))}
@@ -84,7 +84,7 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
       <input value={value.name} maxLength={40} onChange={(e) => set({ name: e.target.value })}
         placeholder={tx("ui.creative.exercisePh", "Exercise, e.g. Neck bridges")} className="victory-input w-full" data-testid="creative-name" />
       <button type="button" onClick={() => set({ style: value.style === "card" ? undefined : "card" })} aria-pressed={value.style === "card"} data-testid="creative-card-style"
-        className={`rounded-full px-3 min-h-[36px] text-xs font-semibold ${value.style === "card" ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+        className={`rounded-full px-3 min-h-[36px] text-xs font-semibold ${value.style === "card" ? "bg-victory-card-highlight text-victory-accent" : "border border-victory-border text-victory-muted"}`}>
         {tx("ui.creative.cardStyle", "White card with a picture of each position")}
       </button>
       <p className="text-victory-muted text-xs">{tx("ui.creative.levelsHelp", "Hard exercise? Show it as levels in one video: film the easiest first, then each harder one. Tap Mark start as each level begins.")}</p>
@@ -93,7 +93,7 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
           <li key={i} className="rounded-lg border border-victory-border p-2 space-y-2" data-testid="creative-level">
             {many && (
               <div className="flex items-center gap-2">
-                <span className="text-victory-lime text-xs font-bold w-14 flex-shrink-0">{tx("ui.creative.level", "Level {{n}}", { n: i + 1 })}</span>
+                <span className="text-victory-accent text-xs font-bold w-14 flex-shrink-0">{tx("ui.creative.level", "Level {{n}}", { n: i + 1 })}</span>
                 <input value={l.name} maxLength={40} onChange={(e) => setLevel(i, { name: e.target.value })}
                   placeholder={tx("ui.creative.levelPh", "e.g. Wall bridge")} className="victory-input flex-1 min-w-0" data-testid="creative-level-name" />
               </div>
@@ -113,7 +113,7 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
                 aria-label={tx("ui.creative.reps", "Reps")} placeholder="10" className="victory-input w-20 text-center" data-testid="creative-reps" />
               {i > 0 && (
                 <button type="button" onClick={() => setLevel(i, { t: now() })} data-testid="creative-level-mark"
-                  className={`min-h-[40px] px-3 rounded-full text-xs font-semibold ${typeof l.t === "number" ? "border border-victory-border text-victory-text" : "bg-victory-card-highlight text-victory-lime"}`}>
+                  className={`min-h-[40px] px-3 rounded-full text-xs font-semibold ${typeof l.t === "number" ? "border border-victory-border text-victory-text" : "bg-victory-card-highlight text-victory-accent"}`}>
                   {typeof l.t === "number" ? tx("ui.creative.startsAt", "Starts {{time}}", { time: fmt(l.t) }) : tx("ui.creative.markStart", "Mark start")}
                 </button>
               )}
@@ -133,10 +133,10 @@ export default function CreativeEditor({ value, onChange, videoRef }) {
       )}
       <p className="text-victory-muted text-xs">{tx("ui.creative.repsHelp", "Reps, or a time like 30s")}</p>
       <p className="text-victory-muted text-xs">{tx("ui.creative.muscles", "What it works (up to {{n}})", { n: MAX_MUSCLES })}</p>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {MUSCLE_KEYS.map((k) => (
           <button key={k} type="button" onClick={() => toggle(k)} aria-pressed={value.muscles.includes(k)}
-            className={`rounded-full px-3 min-h-[34px] text-xs ${value.muscles.includes(k) ? "bg-victory-card-highlight text-victory-lime" : "border border-victory-border text-victory-muted"}`}>
+            className={`rounded-full px-3 min-h-[34px] text-xs ${value.muscles.includes(k) ? "bg-victory-card-highlight text-victory-accent" : "border border-victory-border text-victory-muted"}`}>
             {MUSCLES[k]()}
           </button>
         ))}

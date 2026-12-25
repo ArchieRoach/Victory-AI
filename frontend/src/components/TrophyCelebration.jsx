@@ -91,7 +91,7 @@ export function TrophyCelebration({ items, onDone }) {
         </p>
         <p className="streak-reveal font-heading font-extrabold text-3xl text-victory-text mt-1">{item.name}</p>
         {item.desc && <p className="streak-reveal text-victory-muted text-sm mt-1 max-w-[18rem]">{item.desc}</p>}
-        <button onClick={advance} className="streak-reveal mt-5 min-h-[44px] px-8 rounded-full font-heading font-bold"
+        <button onClick={advance} className="streak-reveal mt-6 min-h-[44px] px-8 rounded-full font-heading font-bold"
           style={{ background: C(tone), color: C("bg") }} data-testid="trophy-continue">
           {items.length > 1 ? tx("ui.trophyCelebration.next", "Next") : tx("ui.trophyCelebration.continue", "Continue")}
         </button>

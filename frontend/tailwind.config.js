@@ -18,6 +18,9 @@ module.exports = {
         "2xl": "1400px",
       },
     },
+    // Two weights: 400 for reading, 800 for anything that leads. Hierarchy comes from weight and
+    // colour before size.
+    fontWeight: { thin: "400", extralight: "400", light: "400", normal: "400", medium: "400", semibold: "800", bold: "800", extrabold: "800", black: "800" },
     extend: {
       colors: {
         border: "hsl(var(--border))",
@@ -62,6 +65,8 @@ module.exports = {
           "card-highlight": "rgb(var(--victory-card-highlight) / <alpha-value>)",
           border: "rgb(var(--victory-border) / <alpha-value>)",
           lime: "rgb(var(--victory-lime) / <alpha-value>)",
+          // Named by its job: the one colour for the main action on a screen.
+          accent: "rgb(var(--victory-lime) / <alpha-value>)",
           orange: "rgb(var(--victory-orange) / <alpha-value>)",
           teal: "rgb(var(--victory-teal) / <alpha-value>)",
           danger: "rgb(var(--victory-danger) / <alpha-value>)",
@@ -74,11 +79,30 @@ module.exports = {
         body: ["Switzer", "Inter", "system-ui", "sans-serif"],
         mono: ["IBM Plex Mono", "Switzer", "ui-monospace", "monospace"],
       },
+      // Design audit: two corner sizes (12 for controls, 24 for cards) plus round pills and faces.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        sm: "12px", DEFAULT: "12px", md: "12px", lg: "12px", xl: "12px", "2xl": "24px", "3xl": "24px",
       },
+      // Six text sizes: 12, 14, 16, 20, 24, 36. 6xl and up are only the big timer numerals.
+      fontSize: {
+        xs: ["0.75rem", { lineHeight: "1rem" }],
+        sm: ["0.875rem", { lineHeight: "1.25rem" }],
+        base: ["1rem", { lineHeight: "1.5rem" }],
+        lg: ["1rem", { lineHeight: "1.5rem" }],
+        xl: ["1.25rem", { lineHeight: "1.75rem" }],
+        "2xl": ["1.5rem", { lineHeight: "2rem" }],
+        "3xl": ["1.5rem", { lineHeight: "2rem" }],
+        "4xl": ["2.25rem", { lineHeight: "2.5rem" }],
+        "5xl": ["2.25rem", { lineHeight: "2.5rem" }],
+      },
+      // One shadow, everywhere one is used.
+      boxShadow: {
+        sm: "0 8px 24px rgb(0 0 0 / 0.35)", DEFAULT: "0 8px 24px rgb(0 0 0 / 0.35)", md: "0 8px 24px rgb(0 0 0 / 0.35)",
+        lg: "0 8px 24px rgb(0 0 0 / 0.35)", xl: "0 8px 24px rgb(0 0 0 / 0.35)", "2xl": "0 8px 24px rgb(0 0 0 / 0.35)",
+      },
+      // One duration and one curve for every transition.
+      transitionDuration: { DEFAULT: "200ms", 75: "200ms", 100: "200ms", 150: "200ms", 200: "200ms", 300: "200ms", 500: "200ms", 700: "200ms", 1000: "200ms" },
+      transitionTimingFunction: { DEFAULT: "cubic-bezier(0.2, 0, 0, 1)", in: "cubic-bezier(0.2, 0, 0, 1)", out: "cubic-bezier(0.2, 0, 0, 1)", "in-out": "cubic-bezier(0.2, 0, 0, 1)" },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

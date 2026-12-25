@@ -152,15 +152,15 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
         <div className="flex items-center justify-between px-4 py-2">
           <div className="flex items-center gap-2 min-w-0">
             {hl?.source === "auto" ? (
-              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-accent text-xs font-heading font-bold px-2 py-1 rounded-md border border-victory-border">
                 <Flame className="w-3 h-3" /> {tx("ui.highlightShareSheet.autoHighlight", "AUTO HIGHLIGHT")}
               </span>
             ) : hl?.source === "training" ? (
-              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-teal text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-teal text-xs font-heading font-bold px-2 py-1 rounded-md border border-victory-border">
                 <Dumbbell className="w-3 h-3" /> {tx("ui.highlightShareSheet.yourRound", "YOUR ROUND")}
               </span>
             ) : (
-              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-muted text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-muted text-xs font-heading font-bold px-2 py-1 rounded-md border border-victory-border">
                 <Scissors className="w-3 h-3" /> {tx("ui.highlightShareSheet.clip", "CLIP")}
               </span>
             )}
@@ -199,7 +199,7 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
               <div className="absolute inset-0">
                 <div className="skeleton-shimmer absolute inset-0" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 gap-2">
-                  <Scissors className="w-7 h-7 text-victory-lime" />
+                  <Scissors className="w-7 h-7 text-victory-accent" />
                   <p className="text-victory-text text-sm font-heading font-bold">
                     {status === "clipping" ? tx("ui.highlightShareSheet.capturingTheMoment", "Capturing the moment…") : tx("ui.highlightShareSheet.addingYourWatermark", "Adding your watermark…")}
                   </p>
@@ -213,8 +213,8 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
         {hl?.source === "training" && hl.round_score != null && (
           <div className="flex items-center justify-center gap-4 px-4 pt-4">
             <div className="text-center">
-              <p className="font-mono font-bold text-2xl text-victory-lime">{Number(hl.round_score).toFixed(1)}</p>
-              <p className="text-victory-muted text-[11px]">{tx("ui.highlightShareSheet.aiScore", "AI score")}</p>
+              <p className="font-mono font-bold text-2xl text-victory-accent">{Number(hl.round_score).toFixed(1)}</p>
+              <p className="text-victory-muted text-xs">{tx("ui.highlightShareSheet.aiScore", "AI score")}</p>
             </div>
             {hl.score_delta > 0 && (
               <>
@@ -223,14 +223,14 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
                   <p className="font-mono font-bold text-2xl text-victory-teal flex items-center gap-1 justify-center">
                     <TrendingUp className="w-4 h-4" />+{Number(hl.score_delta).toFixed(1)}
                   </p>
-                  <p className="text-victory-muted text-[11px]">{tx("ui.highlightShareSheet.sinceLastSession", "since last session")}</p>
+                  <p className="text-victory-muted text-xs">{tx("ui.highlightShareSheet.sinceLastSession", "since last session")}</p>
                 </div>
               </>
             )}
             <div className="w-px h-8 bg-victory-border" />
             <div className="text-center">
               <p className="font-mono font-bold text-2xl text-victory-text">{hl.share_count || 0}</p>
-              <p className="text-victory-muted text-[11px]">{tx("ui.highlightShareSheet.shares", "shares")}</p>
+              <p className="text-victory-muted text-xs">{tx("ui.highlightShareSheet.shares", "shares")}</p>
             </div>
           </div>
         )}
@@ -238,20 +238,20 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
         {hl?.peak_reactions > 0 && (
           <div className="flex items-center justify-center gap-4 px-4 pt-4">
             <div className="text-center">
-              <p className="font-mono font-bold text-2xl text-victory-lime">{hl.peak_reactions}</p>
-              <p className="text-victory-muted text-[11px]">{tx("ui.highlightShareSheet.reactionsAtOnce", "reactions at once")}</p>
+              <p className="font-mono font-bold text-2xl text-victory-accent">{hl.peak_reactions}</p>
+              <p className="text-victory-muted text-xs">{tx("ui.highlightShareSheet.reactionsAtOnce", "reactions at once")}</p>
             </div>
             <div className="w-px h-8 bg-victory-border" />
             <div className="text-center">
               <p className="font-mono font-bold text-2xl text-victory-text flex items-center gap-1 justify-center">
                 <Users className="w-4 h-4 text-victory-muted" />{hl.peak_reactors}
               </p>
-              <p className="text-victory-muted text-[11px]">{tx("ui.highlightShareSheet.peopleHyped", "people hyped")}</p>
+              <p className="text-victory-muted text-xs">{tx("ui.highlightShareSheet.peopleHyped", "people hyped")}</p>
             </div>
             <div className="w-px h-8 bg-victory-border" />
             <div className="text-center">
               <p className="font-mono font-bold text-2xl text-victory-text">{hl.share_count || 0}</p>
-              <p className="text-victory-muted text-[11px]">{tx("ui.highlightShareSheet.shares", "shares")}</p>
+              <p className="text-victory-muted text-xs">{tx("ui.highlightShareSheet.shares", "shares")}</p>
             </div>
           </div>
         )}
@@ -268,7 +268,7 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
           {fileError && (
             <p className="text-victory-muted text-xs text-center">{tx("ui.highlightShareSheet.couldnTLoadThe", "Couldn't load the video file. Check your connection and reopen this sheet.")}</p>
           )}
-          <p className="text-victory-muted text-[11px] text-center">
+          <p className="text-victory-muted text-xs text-center">
             {tx("ui.highlightShareSheet.opensYourShareSheet", "Opens your share sheet: TikTok, Instagram, Snapchat, YouTube Shorts and more")}
           </p>
 
@@ -303,7 +303,7 @@ export function HighlightShareSheet({ highlightId, initial = null, onClose, onCh
               disabled={busy === "film"}
               aria-pressed={!!hl.on_fight_film}
               className={`w-full min-h-[48px] rounded-xl border flex items-center justify-center gap-2 font-heading font-bold text-sm transition-colors disabled:opacity-50 ${
-                hl.on_fight_film ? "bg-victory-card-highlight border-victory-lime text-victory-lime" : "bg-victory-card border-victory-border text-victory-text"
+                hl.on_fight_film ? "bg-victory-card-highlight border-victory-accent text-victory-accent" : "bg-victory-card border-victory-border text-victory-text"
               }`}
             >
               <Film className="w-4 h-4" /> {hl.on_fight_film ? tx("ui.highlightShareSheet.onYourFightFilm", "On your Fight Film") : tx("ui.highlightShareSheet.addToYourFight", "Add to your Fight Film")}

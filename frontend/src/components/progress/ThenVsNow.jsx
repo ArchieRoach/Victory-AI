@@ -47,8 +47,8 @@ export function ThenVsNow() {
   return (
     <section className="victory-card p-4 space-y-3" data-testid="then-vs-now">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><History className="w-3 h-3" /> {tx("ui.thenVsNow.thenVsNow", "Then vs now")}</p>
-        <span className="text-[11px] text-victory-muted">{t.days} {tx("ui.thenVsNow.days", "days ·")} {t.sessions_between + 2} {tx("ui.thenVsNow.scoredSessions", "scored sessions")}</span>
+        <p className="section-label flex items-center gap-2"><History className="w-3 h-3" /> {tx("ui.thenVsNow.thenVsNow", "Then vs now")}</p>
+        <span className="text-xs text-victory-muted">{t.days} {tx("ui.thenVsNow.days", "days ·")} {t.sessions_between + 2} {tx("ui.thenVsNow.scoredSessions", "scored sessions")}</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
@@ -58,12 +58,12 @@ export function ThenVsNow() {
               {side.video ? (
                 <video ref={ref} src={side.video} muted playsInline loop preload="metadata" className="w-full h-full object-cover" />
               ) : (
-                <p className="absolute inset-0 flex items-center justify-center text-[11px] text-victory-muted p-2 text-center">{tx("ui.thenVsNow.noClipSaved", "No clip saved")}</p>
+                <p className="absolute inset-0 flex items-center justify-center text-xs text-victory-muted p-2 text-center">{tx("ui.thenVsNow.noClipSaved", "No clip saved")}</p>
               )}
-              <span className="absolute top-1.5 left-1.5 text-[10px] font-heading font-bold px-2 py-0.5 rounded-md bg-victory-bg/80 text-victory-text">{label}</span>
+              <span className="absolute top-1.5 left-1.5 text-xs font-heading font-bold px-2 py-1 rounded-md bg-victory-bg/80 text-victory-text">{label}</span>
             </div>
-            <p className="text-[11px] text-victory-muted">{fmt(side.date)}</p>
-            <p className="font-mono font-bold text-xl text-victory-lime">{side.overall?.toFixed(1) ?? "–"}</p>
+            <p className="text-xs text-victory-muted">{fmt(side.date)}</p>
+            <p className="font-mono font-bold text-xl text-victory-accent">{side.overall?.toFixed(1) ?? "–"}</p>
           </div>
         ))}
       </div>
@@ -74,13 +74,13 @@ export function ThenVsNow() {
         </button>
       )}
       {t.now.video && (
-        <Link to={`/compare?video=${encodeURIComponent(t.now.video)}`} className="text-sm text-victory-lime flex items-center justify-center min-h-[44px]" data-testid="compare-latest">
+        <Link to={`/compare?video=${encodeURIComponent(t.now.video)}`} className="text-sm text-victory-accent flex items-center justify-center min-h-[44px]" data-testid="compare-latest">
           {tx("ui.thenVsNow.compareFighter", "Now put it next to a fighter you look up to")}
         </Link>
       )}
 
       {t.overall_change != null && (
-        <p className={`text-sm font-semibold ${up ? "text-victory-lime" : "text-victory-text"}`}>
+        <p className={`text-sm font-semibold ${up ? "text-victory-accent" : "text-victory-text"}`}>
           {up ? tx("ui.thenVsNow.upOverallSinceYour", "Up {{overall_change}} overall since your first session.", { overall_change: t.overall_change }) : t.overall_change === 0 ? tx("ui.thenVsNow.levelWithYourFirst", "Level with your first session overall.") : `Down ${-t.overall_change} overall: the next sessions are where it comes back.`}
         </p>
       )}
@@ -88,9 +88,9 @@ export function ThenVsNow() {
       {t.biggest_gains.length > 0 && (
         <ul className="space-y-1">
           {t.biggest_gains.map((g) => (
-            <li key={g.dimension} className="flex items-center justify-between text-[12px]">
-              <span className="text-victory-text flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5 text-victory-lime" /> {g.dimension}</span>
-              <span className="font-mono text-victory-muted">{g.then} → <span className="text-victory-lime font-bold">{g.now}</span></span>
+            <li key={g.dimension} className="flex items-center justify-between text-xs">
+              <span className="text-victory-text flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5 text-victory-accent" /> {g.dimension}</span>
+              <span className="font-mono text-victory-muted">{g.then} → <span className="text-victory-accent font-bold">{g.now}</span></span>
             </li>
           ))}
         </ul>
@@ -98,8 +98,8 @@ export function ThenVsNow() {
       {t.slipped.length > 0 && (
         <ul className="space-y-1 pt-1">
           {t.slipped.map((g) => (
-            <li key={g.dimension} className="flex items-center justify-between text-[12px]">
-              <span className="text-victory-muted flex items-center gap-1.5"><TrendingDown className="w-3.5 h-3.5 text-victory-orange" /> {g.dimension}{tx("ui.thenVsNow.workOnThisNext", ": work on this next")}</span>
+            <li key={g.dimension} className="flex items-center justify-between text-xs">
+              <span className="text-victory-muted flex items-center gap-2"><TrendingDown className="w-3.5 h-3.5 text-victory-orange" /> {g.dimension}{tx("ui.thenVsNow.workOnThisNext", ": work on this next")}</span>
               <span className="font-mono text-victory-muted">{g.then} → {g.now}</span>
             </li>
           ))}

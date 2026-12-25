@@ -49,16 +49,16 @@ export function DriveCards({ unlocks }) {
         return (
           <button key={key} data-card={key} onClick={() => go(key, c.path)}
             className="victory-card w-full p-3 flex items-center gap-3 text-left min-h-[56px]">
-            <Icon className="w-5 h-5 text-victory-lime flex-shrink-0" />
+            <Icon className="w-5 h-5 text-victory-accent flex-shrink-0" />
             <span className="flex-1 min-w-0">
               <span className="block text-victory-text text-sm font-semibold truncate">{c.title}</span>
-              <span className="block text-[12px] text-victory-muted">{c.line}</span>
+              <span className="block text-xs text-victory-muted">{c.line}</span>
             </span>
             <ChevronRight className="w-4 h-4 text-victory-muted flex-shrink-0" />
           </button>
         );
       })}
-      <button onClick={reset} className="text-[11px] text-victory-muted min-h-[44px] w-full text-right">{tx("ui.driveCards.resetMyHome", "Reset my Home")}</button>
+      <button onClick={reset} className="text-xs text-victory-muted min-h-[44px] w-full text-right">{tx("ui.driveCards.resetMyHome", "Reset my Home")}</button>
     </section>
   );
 }

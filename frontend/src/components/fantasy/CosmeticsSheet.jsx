@@ -49,23 +49,23 @@ export function CosmeticsSheet({ api }) {
 
   return (
     <div className="space-y-2" data-testid="fantasy-cosmetics">
-      <p className="section-label flex items-center gap-1.5"><Palette className="w-3 h-3" /> {tx("ui.cosmeticsSheet.teamLooks", "Team looks")}</p>
-      <p className="text-[11px] text-victory-muted">{tx("ui.cosmeticsSheet.justForShowThey", "Just for show. They never change your points.")}</p>
+      <p className="section-label flex items-center gap-2"><Palette className="w-3 h-3" /> {tx("ui.cosmeticsSheet.teamLooks", "Team looks")}</p>
+      <p className="text-xs text-victory-muted">{tx("ui.cosmeticsSheet.justForShowThey", "Just for show. They never change your points.")}</p>
       {data.items.map((item) => (
         <div key={item.id} className="victory-card p-3 space-y-2">
           <div className="flex items-center gap-3">
             <div className="flex-1 min-w-0">
               <p className="text-victory-text text-sm font-semibold">{item.name}</p>
-              <p className="text-victory-muted text-[11px]">{item.description}</p>
+              <p className="text-victory-muted text-xs">{item.description}</p>
             </div>
             {item.owned ? (
               item.id === "team_name" ? null : data.equipped === item.id ? (
-                <span className="text-victory-lime text-xs font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> {tx("ui.cosmeticsSheet.on2", "On")}</span>
+                <span className="text-victory-accent text-xs font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> {tx("ui.cosmeticsSheet.on2", "On")}</span>
               ) : (
                 <button className="victory-btn-secondary w-auto px-3 min-h-[44px] text-xs" onClick={() => equip(item)}>{tx("ui.cosmeticsSheet.use", "Use")}</button>
               )
             ) : native ? (
-              <span className="text-victory-muted text-[11px]">{tx("ui.cosmeticsSheet.notOwned", "Not owned")}</span>
+              <span className="text-victory-muted text-xs">{tx("ui.cosmeticsSheet.notOwned", "Not owned")}</span>
             ) : (
               <BusyButton className="victory-btn-ghost w-auto px-3 min-h-[44px] text-xs flex items-center gap-1" onClick={() => buy(item)}>
                 <ShoppingBag className="w-3.5 h-3.5" /> £{item.price_gbp.toFixed(2)}
@@ -82,7 +82,7 @@ export function CosmeticsSheet({ api }) {
         </div>
       ))}
       {!native && (
-        <p className="text-[10px] text-victory-muted">{tx("ui.cosmeticsSheet.boughtOnceYoursTo", "Bought once, yours to keep. Under 18? Tapping a price makes a link to send to a parent.")}</p>
+        <p className="text-xs text-victory-muted">{tx("ui.cosmeticsSheet.boughtOnceYoursTo", "Bought once, yours to keep. Under 18? Tapping a price makes a link to send to a parent.")}</p>
       )}
     </div>
   );

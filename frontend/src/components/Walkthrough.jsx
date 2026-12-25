@@ -102,17 +102,17 @@ export function Walkthrough({ enabled }) {
   return createPortal(
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={tx("ui.walkthrough.label", "Quick tour")} data-testid="walkthrough">
       {/* The cutout: everything except the real button is dimmed. Taps outside do nothing, so the tour can't be lost by accident. */}
-      <div ref={holeRef} className="absolute pointer-events-none ring-2 ring-victory-lime/70"
+      <div ref={holeRef} className="absolute pointer-events-none ring-2 ring-victory-accent/70"
         style={{ borderRadius: RADIUS, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.68)", left: rect?.x, top: rect?.y, width: rect?.w, height: rect?.h }} />
       <div className="absolute inset-0" aria-hidden="true" />
-      <div className="absolute left-4 right-4 mx-auto max-w-sm victory-card p-5 animate-fade-in" style={cardPos} key={i} aria-live="polite">
-        <p className="text-[11px] font-bold text-victory-lime">{step.label}</p>
+      <div className="absolute left-4 right-4 mx-auto max-w-sm victory-card p-6 animate-fade-in" style={cardPos} key={i} aria-live="polite">
+        <p className="text-xs font-bold text-victory-accent">{step.label}</p>
         <h2 className="font-heading font-bold text-xl text-victory-text mt-1">{step.title}</h2>
         <p className="text-sm text-victory-muted mt-2 leading-relaxed">{step.body}</p>
         <div className="flex items-center justify-between mt-4">
-          <div className="flex items-center gap-1.5 shrink-0" aria-label={tx("ui.walkthrough.progress", "Step {{n}} of {{total}}", { n: i + 1, total: steps.length })}>
+          <div className="flex items-center gap-2 shrink-0" aria-label={tx("ui.walkthrough.progress", "Step {{n}} of {{total}}", { n: i + 1, total: steps.length })}>
             {steps.map((s, n) => (
-              <span key={s.target} className={`h-1.5 rounded-full transition-all ${n === i ? "w-5 bg-victory-lime" : "w-1.5 bg-victory-muted/40"}`} />
+              <span key={s.target} className={`h-1.5 rounded-full transition ${n === i ? "w-5 bg-victory-accent" : "w-1.5 bg-victory-muted/40"}`} />
             ))}
           </div>
           <div className="flex items-center gap-1">
@@ -122,7 +122,7 @@ export function Walkthrough({ enabled }) {
             </button>
           )}
           <button ref={nextRef} type="button" onClick={() => (last ? finish() : setI(i + 1))}
-            className="victory-btn-primary !w-auto shrink-0 px-5 min-h-[44px] flex items-center gap-1.5" data-testid="walkthrough-next">
+            className="victory-btn-primary !w-auto shrink-0 px-6 min-h-[44px] flex items-center gap-2" data-testid="walkthrough-next">
             {last ? tx("ui.walkthrough.done", "Let's go") : tx("ui.walkthrough.next", "Next")}
           </button>
           </div>

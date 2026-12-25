@@ -83,7 +83,7 @@ export default function InvitePage() {
       <main className="max-w-md mx-auto p-4 space-y-4">
         {!me ? <div className="skeleton-shimmer h-96 rounded-lg" /> : (
           <>
-            <section className="victory-card p-5 text-center space-y-3">
+            <section className="victory-card p-6 text-center space-y-3">
               <p className="text-victory-text font-heading font-extrabold text-xl leading-tight">
                 {tx("ui.invitePage.bothGet", "You both get {{tokens}} tokens", { tokens: me.reward_tokens })}
               </p>
@@ -93,7 +93,7 @@ export default function InvitePage() {
                 {qr ? <img src={qr} alt={tx("ui.invitePage.qrAlt", "Your invite QR code")} className="w-56 h-56" /> : <div className="w-56 h-56" />}
               </button>
               <p className="text-victory-muted text-xs">{tx("ui.invitePage.scanHint", "At the gym? Tap the code to make it big. They scan it with their phone camera.")}</p>
-              <p className="font-mono text-victory-lime text-2xl font-bold" data-testid="invite-code">{me.code}</p>
+              <p className="font-mono text-victory-accent text-2xl font-bold" data-testid="invite-code">{me.code}</p>
             </section>
 
             <button onClick={share} className="victory-btn-primary w-full flex items-center justify-center gap-2" data-testid="invite-share">
@@ -114,7 +114,7 @@ export default function InvitePage() {
                 </button>
               )}
               <button onClick={copy} className={`victory-btn-ghost flex items-center justify-center gap-2 ${contactsSupported() ? "" : "col-span-2"}`}>
-                <IconSwap on={copied} onIcon={<Check className="w-4 h-4 text-victory-lime" />} offIcon={<Copy className="w-4 h-4" />} />
+                <IconSwap on={copied} onIcon={<Check className="w-4 h-4 text-victory-accent" />} offIcon={<Copy className="w-4 h-4" />} />
                 {copied ? tx("ui.invitePage.copied", "Copied") : tx("ui.invitePage.copyLink", "Copy link")}
               </button>
             </div>
@@ -122,7 +122,7 @@ export default function InvitePage() {
             <section className="victory-card p-4 grid grid-cols-3 text-center" data-testid="invite-stats">
               <div><p className="font-mono text-xl font-bold text-victory-text">{me.joined}</p><p className="text-victory-muted text-xs">{tx("ui.invitePage.joined", "joined")}</p></div>
               <div><p className="font-mono text-xl font-bold text-victory-text">{me.trained}</p><p className="text-victory-muted text-xs">{tx("ui.invitePage.trained", "trained")}</p></div>
-              <div><p className="font-mono text-xl font-bold text-victory-lime">{me.tokens_earned}</p><p className="text-victory-muted text-xs">{tx("ui.invitePage.tokensEarned", "tokens earned")}</p></div>
+              <div><p className="font-mono text-xl font-bold text-victory-accent">{me.tokens_earned}</p><p className="text-victory-muted text-xs">{tx("ui.invitePage.tokensEarned", "tokens earned")}</p></div>
             </section>
             <p className="text-victory-muted text-xs text-center">
               {tx("ui.invitePage.rules", "Tokens arrive when a new fighter who joined with your link finishes their first session. Up to 10 friends a month.")}

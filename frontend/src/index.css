@@ -39,12 +39,12 @@
   }
   
   .victory-btn-primary {
-    @apply bg-victory-lime text-victory-bg font-heading font-bold py-3 px-6 rounded-xl min-h-[52px] w-full
+    @apply bg-victory-accent text-victory-bg font-heading font-bold py-3 px-6 rounded-xl min-h-[52px] w-full
     transition-[opacity,background-color,box-shadow] duration-100 ease-out hover:opacity-90 active:opacity-90;
   }
 
   .victory-btn-secondary {
-    @apply bg-transparent border border-victory-lime text-victory-lime font-heading font-semibold py-3 px-6 rounded-xl min-h-[52px]
+    @apply bg-transparent border border-victory-accent text-victory-accent font-heading font-semibold py-3 px-6 rounded-xl min-h-[52px]
     transition-colors duration-100 ease-out hover:bg-victory-card-highlight active:bg-victory-card-highlight;
   }
 
@@ -56,7 +56,7 @@
   .victory-input {
     @apply bg-victory-card border border-victory-border rounded-lg px-4 py-3 min-h-[48px] w-full
     text-victory-text placeholder:text-victory-muted
-    focus:outline-none focus:ring-2 focus:ring-victory-lime/50 focus:border-victory-lime
+    focus:outline-none focus:ring-2 focus:ring-victory-accent/50 focus:border-victory-accent
     transition-colors duration-200;
   }
   
@@ -73,7 +73,7 @@
   }
   
   .dimension-tag {
-    @apply bg-victory-card-highlight text-victory-lime text-xs font-medium px-2 py-1 rounded;
+    @apply bg-victory-card-highlight text-victory-accent text-xs font-medium px-2 py-1 rounded;
   }
   
   .filter-pill {
@@ -81,8 +81,9 @@
     flex items-center justify-center;
   }
   
+  /* A chosen option is marked, not filled: the one yellow fill on a screen is its main action. */
   .filter-pill-active {
-    @apply bg-victory-lime text-victory-bg;
+    @apply bg-victory-card-highlight text-victory-accent border border-victory-accent;
   }
   
   .filter-pill-inactive {
@@ -160,9 +161,10 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .spoke-animate {
-  animation: spoke-reveal 0.5s ease-out forwards;
+  animation: spoke-reveal var(--dur) var(--ease) forwards;
 }
 
+@keyframes skeleton-wait { to { opacity: 1; } }
 /* Skeleton shimmer */
 @keyframes shimmer {
   0% {
@@ -176,9 +178,11 @@ input[type="range"]::-moz-range-thumb {
 .skeleton-shimmer {
   background: linear-gradient(90deg, rgb(var(--victory-card)) 25%, rgb(var(--victory-card-highlight)) 50%, rgb(var(--victory-card)) 75%);
   background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-  border-radius: 8px;
+  /* Fast loads never flash a loader: the skeleton only shows after 300ms of waiting. */
+  opacity: 0;
+  animation: skeleton-wait 1ms linear 300ms forwards, shimmer 1.5s infinite;
 }
+:where(.skeleton-shimmer) { border-radius: 12px; }
 
 /* Section header label — small lime all-caps above a section */
 /* A plain small heading in sentence case: no lime all-caps "eyebrow" above every block. */
@@ -208,7 +212,7 @@ input[type="range"]::-moz-range-thumb {
 /* Results arrive one at a time (hedonic editing: separate gains feel bigger). */
 @keyframes reveal-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-stack > * { animation: reveal-in 0.35s ease-out backwards; }
+  .reveal-stack > * { animation: reveal-in var(--dur) var(--ease) backwards; }
   .reveal-stack > *:nth-child(2) { animation-delay: 0.15s; }
   .reveal-stack > *:nth-child(3) { animation-delay: 0.3s; }
   .reveal-stack > *:nth-child(4) { animation-delay: 0.45s; }
@@ -221,12 +225,12 @@ input[type="range"]::-moz-range-thumb {
 /* Response: no 300ms tap delay, and every press answers the instant a finger lands. Uses the
    individual `scale` property so it composes with any transform a button already has. */
 html { touch-action: manipulation; }
-body { transition: background-color 0.3s ease, color 0.3s ease; }
+body { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 button:not(:disabled):not([class*="active:scale"]):active,
 [role="button"]:not([aria-disabled="true"]):active,
 a.pressable:active { scale: 0.97; }
 @layer base {
-  button, [role="button"], a.pressable { transition: scale 120ms ease-out; }
+  button, [role="button"], a.pressable { transition: scale var(--dur) var(--ease); }
 }
 
 /* Materials: chrome is a translucent layer the content scrolls under. Bigger surfaces are
@@ -363,7 +367,7 @@ p, li { text-wrap: pretty; }
 }
 .glass-interactive::after {
   background: radial-gradient(140px circle at var(--glass-x, 50%) var(--glass-y, 0%), rgb(255 255 255 / 0.16), transparent 65%);
-  opacity: 0; transition: opacity 160ms ease-out; z-index: 0;
+  opacity: 0; transition: opacity var(--dur) var(--ease); z-index: 0;
 }
 .glass-interactive:active::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) { .glass-interactive:hover::after { opacity: 1; } }
@@ -385,20 +389,20 @@ p, li { text-wrap: pretty; }
    Two levels deep is enough for this app: a card, and a tile inside a card.
    Utility names are matched as [class~="…"] so Tailwind's @apply doesn't copy these rules into
    the components built from those utilities. */
-:root { --r-card: 24px; --r-tile: 16px; --r-sheet: 28px; --r-min: 6px; }
+:root { --r-card: 24px; --r-tile: 12px; --r-sheet: 24px; --r-min: 4px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur: 200ms; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric) { --pad: 16px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-1"]) { --pad: 4px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-2"]) { --pad: 8px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-3"]) { --pad: 12px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-4"]) { --pad: 16px; }
-:is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-5"]) { --pad: 20px; }
+:is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-6"]) { --pad: 20px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-6"]) { --pad: 24px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="p-8"]) { --pad: 32px; }
 .victory-card { --r1: var(--r-card); }
 :is(.victory-card-highlight, .glass, .concentric) { --r1: var(--r-tile); }
-:is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="rounded-lg"]) { --r1: 8px; }
+:is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="rounded-lg"]) { --r1: 12px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="rounded-xl"]) { --r1: 12px; }
-:is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="rounded-2xl"]) { --r1: 16px; }
+:is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="rounded-2xl"]) { --r1: 24px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric):is([class~="rounded-3xl"]) { --r1: 24px; }
 :is(.victory-card, .victory-card-highlight, .glass, .concentric) {
   border-radius: var(--r1);
@@ -446,10 +450,10 @@ img[src*="image.pollinations.ai/prompt"]:not([src*="transparent=true"]) {
 }
 .flame-flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: flame-flicker 1.6s ease-in-out infinite; }
 .flame-core { transform-box: fill-box; transform-origin: 50% 100%; animation: flame-core 1.1s ease-in-out infinite; }
-@keyframes streak-pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
-.streak-pop { animation: streak-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.55s backwards; }
+@keyframes streak-pop { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
+.streak-pop { animation: streak-pop var(--dur) var(--ease) 0.55s backwards; }
 @keyframes streak-reveal { from { opacity: 0; transform: translateY(10px) scale(0.9); } to { opacity: 1; transform: none; } }
-.streak-reveal { animation: streak-reveal 0.4s ease-out 0.35s backwards; }
+.streak-reveal { animation: streak-reveal var(--dur) var(--ease) 0.35s backwards; }
 
 /* Mascot idle: bouncing on his toes while he bobs and weaves (see lib/mascotMotion.js) */
 @keyframes mascot-guard {
@@ -499,12 +503,12 @@ img[src*="image.pollinations.ai/prompt"]:not([src*="transparent=true"]) {
 /* Practical animation tips (DESIGN.md §12): */
 /* Icon swaps cross-fade with a little blur so one icon turns into the next (IconSwap.jsx). */
 .icon-swap { display: inline-grid; place-items: center; }
-.icon-swap-item { grid-area: 1 / 1; display: inline-flex; transition: opacity 150ms ease-out, filter 150ms ease-out, transform 150ms ease-out; }
+.icon-swap-item { grid-area: 1 / 1; display: inline-flex; transition: opacity var(--dur) var(--ease), filter var(--dur) var(--ease), transform var(--dur) var(--ease); }
 .icon-swap-item[data-shown="false"] { opacity: 0; filter: blur(4px); transform: scale(0.8); }
 /* Often-changing numbers roll digit by digit (RollingNumber.jsx). */
 .rolling-number { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .rolling-digit { display: inline-block; height: 1.25em; overflow: hidden; }
-.rolling-strip { display: flex; flex-direction: column; transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); will-change: transform; }
+.rolling-strip { display: flex; flex-direction: column; transition: transform var(--dur) var(--ease); will-change: transform; }
 .rolling-strip > span { height: 1.25em; text-align: center; }
 @media (prefers-reduced-motion: reduce) {
   .icon-swap-item, .rolling-strip { transition: none; }
@@ -525,20 +529,20 @@ button[aria-busy="true"] { cursor: progress; opacity: 0.6; }
 /* Transform, not width: progress fills slide on the GPU instead of re-laying out the page each
    frame. The fill is full width and slides in from the left (the track clips it), so its rounded
    end keeps its shape. */
-.bar-fill { width: 100%; transform: translateX(calc(clamp(0, var(--pct, 0), 100) * 1% - 100%)); transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.bar-fill { width: 100%; transform: translateX(calc(clamp(0, var(--pct, 0), 100) * 1% - 100%)); transition: transform var(--dur) var(--ease); }
 .bar-fill-linear { transition: transform 1s linear; }
 /* Shake on error: a field that turns invalid gives one short sideways shake, so the eye goes to it. */
 @keyframes field-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
-[aria-invalid="true"] { animation: field-shake 300ms ease-out; }
+[aria-invalid="true"] { animation: field-shake var(--dur) var(--ease); }
 /* Directional slides: onboarding steps come in from the side you're moving towards. */
 @keyframes step-in-forward { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @keyframes step-in-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
-.step-in-forward { animation: step-in-forward 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
-.step-in-back { animation: step-in-back 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.step-in-forward { animation: step-in-forward var(--dur) var(--ease) both; }
+.step-in-back { animation: step-in-back var(--dur) var(--ease) both; }
 /* Smooth height: auto. Folded sections (<details>) open and close smoothly where the browser
    supports it, and simply snap where it doesn't. */
 :root { interpolate-size: allow-keywords; }
-details::details-content { block-size: 0; overflow: hidden; transition: block-size 250ms cubic-bezier(0.23, 1, 0.32, 1), content-visibility 250ms allow-discrete; }
+details::details-content { block-size: 0; overflow: hidden; transition: block-size var(--dur) var(--ease), content-visibility 250ms allow-discrete; }
 details[open]::details-content { block-size: auto; }
 /* Instant theme switch: when the phone flips light/dark, colours change at once instead of
    every button fading at its own speed (theme.js adds this class for one frame). */
@@ -561,36 +565,35 @@ sup, sub { line-height: 0; }
    of overflowing. Body text only, never headings or buttons. */
 p, li { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
 /* Fluid type: page titles grow a little on bigger screens instead of jumping at breakpoints. */
-h1.text-2xl { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem); }
-h1.text-xl { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem); }
+/* Page titles stay on the type scale (24 and 20). */
 /* Reserved bold width: a label that turns bold when selected keeps the width of its bold self all
    the time, so nothing next to it shifts. Use with data-text="<same label>". */
 .bold-reserve { display: inline-flex; flex-direction: column; align-items: center; }
-.bold-reserve::after { content: attr(data-text); font-weight: 700; height: 0; visibility: hidden; overflow: hidden; user-select: none; pointer-events: none; }
+.bold-reserve::after { content: attr(data-text); font-weight: 800; height: 0; visibility: hidden; overflow: hidden; user-select: none; pointer-events: none; }
 
 /* Squash & stretch: each count-in number lands like a glove on a pad, flattening a little, then
    springing back. */
-@keyframes count-in-pop { 0% { transform: scale(1.35, 0.75); opacity: 0; } 45% { transform: scale(0.92, 1.08); opacity: 1; } 100% { transform: none; } }
-.count-in-digit { display: inline-block; animation: count-in-pop 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes count-in-pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.count-in-digit { display: inline-block; animation: count-in-pop var(--dur) var(--ease) both; }
 @media (prefers-reduced-motion: reduce) { .count-in-digit { animation: none; } }
 
 /* Beautiful-animation rules (DESIGN.md §7): */
 /* Stretch moving knobs: a toggle knob stretches about 12% while pressed, towards where it's going. */
-.toggle-knob { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), scale 150ms ease-out; }
+.toggle-knob { transition: transform var(--dur) var(--ease), scale var(--dur) var(--ease); }
 :active > * > .toggle-knob, :active > .toggle-knob, button:active .toggle-knob { scale: 1.12 1; }
 /* Stagger list rows by 30ms: a short list settles row by row instead of all at once (first 8). */
 @keyframes row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.stagger-rows > * { animation: row-in 220ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.stagger-rows > * { animation: row-in var(--dur) var(--ease) both; }
 .stagger-rows > :nth-child(2) { animation-delay: 30ms; } .stagger-rows > :nth-child(3) { animation-delay: 60ms; }
 .stagger-rows > :nth-child(4) { animation-delay: 90ms; } .stagger-rows > :nth-child(5) { animation-delay: 120ms; }
 .stagger-rows > :nth-child(6) { animation-delay: 150ms; } .stagger-rows > :nth-child(7) { animation-delay: 180ms; }
 .stagger-rows > :nth-child(n+8) { animation-delay: 210ms; }
 /* Masks for reveals: content opens as a growing circle from the spot that was tapped. */
 @keyframes mask-reveal { from { clip-path: circle(0% at var(--reveal-at, 50% 50%)); } to { clip-path: circle(150% at var(--reveal-at, 50% 50%)); } }
-.mask-reveal { animation: mask-reveal 380ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mask-reveal { animation: mask-reveal var(--dur) var(--ease) both; }
 /* Pulse to confirm success: one soft pulse, never a loop. */
 @keyframes pulse-once { 0% { transform: none; } 40% { transform: scale(1.02); } 100% { transform: none; } }
-.pulse-once { animation: pulse-once 260ms ease-out; }
+.pulse-once { animation: pulse-once var(--dur) var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   .toggle-knob { transition: none; }
   :active > * > .toggle-knob, :active > .toggle-knob, button:active .toggle-knob { scale: none; }
@@ -625,18 +628,18 @@ p, blockquote, figcaption { hanging-punctuation: first allow-end; }
 /* High-craft transitions (DESIGN.md §7): */
 /* Checkbox check: the tick draws itself. */
 @keyframes check-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.check-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: check-draw 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.check-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: check-draw var(--dur) var(--ease) both; }
 /* Like button: pop and a ring burst on a new like. */
 @keyframes like-pop { 0% { transform: scale(0.6); } 55% { transform: scale(1.25); } 100% { transform: scale(1); } }
-.like-pop { animation: like-pop 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.like-pop { animation: like-pop var(--dur) var(--ease) both; }
 @keyframes like-ring { from { box-shadow: 0 0 0 0 rgb(var(--victory-danger) / 0.45); } to { box-shadow: 0 0 0 12px rgb(var(--victory-danger) / 0); } }
 .like-ring { animation: like-ring 420ms ease-out both; pointer-events: none; }
 /* 3D tilt: leans with the finger, springs back flat on release. */
-.tilt { transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1); touch-action: pan-y; }
+.tilt { transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform var(--dur) var(--ease); touch-action: pan-y; }
 .tilt[data-tilting] { transition: transform 80ms linear; }
 /* Text state swaps: a label that changes (Making… → done) fades in with a touch of blur. */
 @keyframes text-swap { from { opacity: 0; filter: blur(3px); transform: translateY(3px); } to { opacity: 1; filter: none; transform: none; } }
-.text-swap { display: inline-block; animation: text-swap 200ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.text-swap { display: inline-block; animation: text-swap var(--dur) var(--ease) both; }
 /* Shimmer text: only on lines that describe real work in progress. */
 @keyframes text-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 .text-shimmer {

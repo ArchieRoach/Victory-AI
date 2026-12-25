@@ -56,8 +56,8 @@ export function DraftPanel({ card, me, service }) {
       {/* Coin purse: sticky, so it's always in view while picking */}
       <div className={`victory-card p-3 space-y-2 sticky top-0 z-10 ${check.overCap ? "border-victory-danger/60 bg-victory-danger/5" : ""}`}>
         <div className="flex items-center justify-between">
-          <p className="section-label flex items-center gap-1.5"><Coins className="w-3 h-3" /> {tx("ui.draftPanel.yourCoins", "Your coins")}</p>
-          <p className="text-[10px] text-victory-muted">{tx("ui.draftPanel.pretendCoinsFreeNot", "Pretend coins — free, not real money")}</p>
+          <p className="section-label flex items-center gap-2"><Coins className="w-3 h-3" /> {tx("ui.draftPanel.yourCoins", "Your coins")}</p>
+          <p className="text-xs text-victory-muted">{tx("ui.draftPanel.pretendCoinsFreeNot", "Pretend coins — free, not real money")}</p>
         </div>
         <div className="flex items-baseline justify-between">
           <p className={`font-mono font-bold text-xl ${check.overCap ? "text-victory-danger" : "text-victory-text"}`}>
@@ -68,24 +68,24 @@ export function DraftPanel({ card, me, service }) {
           </p>
         </div>
         <div className="h-1.5 rounded-full bg-victory-border overflow-hidden" aria-hidden="true">
-          <div className={`bar-fill h-full rounded-full ${check.overCap ? "bg-victory-danger" : "bg-victory-lime"}`} style={{ "--pct": pct }} />
+          <div className={`bar-fill h-full rounded-full ${check.overCap ? "bg-victory-danger" : "bg-victory-accent"}`} style={{ "--pct": pct }} />
         </div>
         {check.overCap && (
-          <p className="text-victory-danger text-xs flex items-center gap-1.5" role="alert" data-testid="over-cap-warning">
+          <p className="text-victory-danger text-xs flex items-center gap-2" role="alert" data-testid="over-cap-warning">
             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" /> {check.errors[0]}
           </p>
         )}
       </div>
 
       {locked && (
-        <p className="text-victory-muted text-xs flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> {tx("ui.draftPanel.theFightsHaveStarted", "The fights have started, so teams can't change now.")}</p>
+        <p className="text-victory-muted text-xs flex items-center gap-2"><Lock className="w-3.5 h-3.5" /> {tx("ui.draftPanel.theFightsHaveStarted", "The fights have started, so teams can't change now.")}</p>
       )}
 
       {/* The fights: two boxers per fight, tap one to pick them */}
       <div className="space-y-2">
         {card.bouts.map((bout) => (
-          <div key={bout.bout_id} className="victory-card p-2.5">
-            <p className="text-[10px] text-victory-muted mb-1.5">{tx("ui.draftPanel.fight", "Fight")} {bout.order} · {bout.division}</p>
+          <div key={bout.bout_id} className="victory-card p-3">
+            <p className="text-xs text-victory-muted mb-2">{tx("ui.draftPanel.fight", "Fight")} {bout.order} · {bout.division}</p>
             <div className="grid grid-cols-2 gap-2">
               {bout.fighters.map((f) => {
                 const picked = picks.includes(f.fighter_id);
@@ -98,17 +98,17 @@ export function DraftPanel({ card, me, service }) {
                     aria-pressed={picked}
                     aria-label={`${f.name}, ${formatCoins(f.salary)}${picked ? ", picked" : ""}`}
                     className={`text-left rounded-lg border p-2 min-h-[64px] transition-colors disabled:cursor-default ${
-                      picked ? "border-victory-lime bg-victory-card-highlight" : "border-victory-border bg-victory-card-highlight"
+                      picked ? "border-victory-accent bg-victory-card-highlight" : "border-victory-border bg-victory-card-highlight"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1">
                       <p className="text-victory-text text-xs font-semibold leading-tight">{f.name}</p>
-                      {picked && <Check className="w-3.5 h-3.5 text-victory-lime flex-shrink-0" />}
+                      {picked && <Check className="w-3.5 h-3.5 text-victory-accent flex-shrink-0" />}
                     </div>
-                    <p className="text-victory-muted text-[10px] truncate">{plainRecord(f.record)}{f.nickname ? ` · "${f.nickname}"` : ""}</p>
+                    <p className="text-victory-muted text-xs truncate">{plainRecord(f.record)}{f.nickname ? ` · "${f.nickname}"` : ""}</p>
                     {f.victory_pro && (
                       <a href={`/pro/${f.victory_pro.user_id}`} onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[10px] font-bold text-victory-lime mt-0.5" data-testid="victory-pro-badge">
+                        className="inline-flex items-center gap-1 text-xs font-bold text-victory-accent mt-1" data-testid="victory-pro-badge">
                         <BadgeCheck className="w-3 h-3" /> {tx("ui.draftPanel.trainsOnVictoryAi", "Trains on Victory AI")}
                       </a>
                     )}

@@ -32,7 +32,7 @@ import { takeReturn } from "@/lib/paywallMode";
 // One icon set across the app (no emoji as icons): a lime line icon on the lighter surface.
 const OptionIcon = ({ icon: Icon }) => (
   <span className="w-10 h-10 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-    <Icon className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+    <Icon className="w-5 h-5 text-victory-accent" aria-hidden="true" />
   </span>
 );
 
@@ -80,11 +80,11 @@ const BirthDatePhase = ({ onNext }) => {
       </div>
       <p className="text-victory-muted text-xs text-center leading-relaxed px-4">
         {t("onboarding.birth_date.legalPrefix")}{" "}
-        <button onClick={() => navigate("/terms")} className="text-victory-lime underline py-2 -my-2">
+        <button onClick={() => navigate("/terms")} className="text-victory-accent underline py-2 -my-2">
           {t("profile.termsOfService")}
         </button>{" "}
         {t("common.and")}{" "}
-        <button onClick={() => navigate("/privacy")} className="text-victory-lime underline py-2 -my-2">
+        <button onClick={() => navigate("/privacy")} className="text-victory-accent underline py-2 -my-2">
           {t("profile.privacyPolicy")}
         </button>.
       </p>
@@ -144,11 +144,11 @@ export const AffirmationPhase = ({ stats, onNext }) => {
       {stats?.rounds_recorded && stats?.fighters && (
         <div className="grid grid-cols-2 gap-3" data-testid="real-social-proof">
           <div className="victory-card p-4 text-center">
-            <p className="font-mono text-2xl font-bold text-victory-lime">{stats.rounds_recorded}</p>
+            <p className="font-mono text-2xl font-bold text-victory-accent">{stats.rounds_recorded}</p>
             <p className="text-victory-muted text-xs">{t("onboarding.affirmation.roundsRecorded")}</p>
           </div>
           <div className="victory-card p-4 text-center">
-            <p className="font-mono text-2xl font-bold text-victory-lime">{stats.fighters}</p>
+            <p className="font-mono text-2xl font-bold text-victory-accent">{stats.fighters}</p>
             <p className="text-victory-muted text-xs">{tx("ui.onboardingFlow.fightersTraining", "fighters training")}</p>
           </div>
         </div>
@@ -240,7 +240,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
   return (
     <div>
       <div className="mb-6">
-        <p className="text-victory-lime text-xs font-bold mb-2">
+        <p className="text-victory-accent text-xs font-bold mb-2">
           {questionsLeft === 1
             ? t("onboarding.lastQuestion")
             : t("onboarding.questionOf", { current: currentQuestion + 1, total: questions.length })}
@@ -254,13 +254,13 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
             key={option.value}
             onClick={() => pick(option)}
             disabled={submitting}
-            className="w-full p-4 rounded-lg border bg-victory-card border-victory-border text-left flex items-center gap-4 touch-target transition-all hover:border-victory-lime active:scale-[0.98] disabled:opacity-50"
+            className="w-full p-4 rounded-lg border bg-victory-card border-victory-border text-left flex items-center gap-4 touch-target transition hover:border-victory-accent active:scale-[0.98] disabled:opacity-50"
             data-testid={`option-${option.value}`}
           >
             {option.icon && <OptionIcon icon={option.icon} />}
             <span className="min-w-0">
               <span className="block text-victory-text font-medium">{option.label}</span>
-              {option.hint && <span className="block text-victory-muted text-xs mt-0.5">{option.hint}</span>}
+              {option.hint && <span className="block text-victory-muted text-xs mt-1">{option.hint}</span>}
             </span>
           </button>
         ))}
@@ -268,7 +268,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
 
       {submitting && (
         <div className="flex items-center justify-center gap-2 mt-4 text-victory-muted text-sm animate-fade-in">
-          <span className="w-4 h-4 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+          <span className="w-4 h-4 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
           {t("onboarding.settingUp")}
         </div>
       )}
@@ -278,7 +278,7 @@ const WhyHookPhase = ({ onAnswer, currentQuestion, answers, submitting }) => {
 
 function WhyLine({ text }) {
   if (!text) return null;
-  return <p className="text-victory-muted text-xs mt-2 flex items-start gap-1.5" data-testid="why-we-ask"><span aria-hidden="true" className="text-victory-lime">•</span>{text}</p>;
+  return <p className="text-victory-muted text-xs mt-2 flex items-start gap-2" data-testid="why-we-ask"><span aria-hidden="true" className="text-victory-accent">•</span>{text}</p>;
 }
 
 // PHASE 3: SAY IT BACK, THEN THE NEED-PAYOFF QUESTION
@@ -298,7 +298,7 @@ const PersonalizedAffirmation = ({ answers, onPayoff, onEdit }) => {
     enjoy: tx("ui.onboardingFlow.payoff5Enjoy", "I’d enjoy training again"),
   };
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="victory-card p-4 space-y-2 border-victory-border" data-testid="label-reflect">
         <p className="text-victory-text text-lg font-heading font-bold leading-snug">
           {withCue(label.reflect, `label:${answers.primary_goal}`)}
@@ -315,7 +315,7 @@ const PersonalizedAffirmation = ({ answers, onPayoff, onEdit }) => {
         <div className="space-y-3 stagger-rows">
           {PAYOFF_IDS.map((id) => (
             <button key={id} type="button" onClick={() => onPayoff(id)} data-testid={`payoff-${id}`}
-              className="w-full p-4 rounded-lg border bg-victory-card border-victory-border text-left flex items-center gap-4 touch-target transition-all hover:border-victory-lime active:scale-[0.98]">
+              className="w-full p-4 rounded-lg border bg-victory-card border-victory-border text-left flex items-center gap-4 touch-target transition hover:border-victory-accent active:scale-[0.98]">
               <OptionIcon icon={PayoffIcon[id]} />
               <span className="text-victory-text font-medium">{options[id]}</span>
             </button>
@@ -395,9 +395,9 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
             <button
               key={option.value}
               onClick={() => handleSelect(option.value)}
-              className={`w-full p-4 rounded-lg border text-left transition-all ${
+              className={`w-full p-4 rounded-lg border text-left transition ${
                 isSelected
-                  ? "bg-victory-card-highlight border-victory-lime"
+                  ? "bg-victory-card-highlight border-victory-accent"
                   : "bg-victory-card border-victory-border hover:border-victory-muted"
               }`}
               data-testid={`partner-option-${option.value}`}
@@ -410,7 +410,7 @@ const PartnerCreationPhase = ({ styles, onAnswer, currentStep, partnerData, answ
                     <p className="text-victory-muted text-sm mt-1">{option.description}</p>
                   )}
                 </div>
-                {isSelected && <DrawCheck className="w-5 h-5 text-victory-lime" />}
+                {isSelected && <DrawCheck className="w-5 h-5 text-victory-accent" />}
               </div>
             </button>
           );
@@ -526,8 +526,8 @@ const SavingSteps = ({ done, name }) => (
   <ol className="victory-card p-4 space-y-2 text-sm" data-testid="saving-steps" aria-live="polite">
     {SAVE_STEPS.map((step, i) => (
       <li key={step.key} className={`flex items-center gap-2 ${i < done ? "text-victory-text" : "text-victory-muted"}`}>
-        {i < done ? <DrawCheck className="w-4 h-4 text-victory-lime shrink-0" />
-          : <span className={`w-4 h-4 shrink-0 rounded-full border-2 ${i === done ? "border-victory-lime border-t-transparent animate-spin" : "border-victory-border"}`} />}
+        {i < done ? <DrawCheck className="w-4 h-4 text-victory-accent shrink-0" />
+          : <span className={`w-4 h-4 shrink-0 rounded-full border-2 ${i === done ? "border-victory-accent border-t-transparent animate-spin" : "border-victory-border"}`} />}
         <span className={i === done ? "text-shimmer" : ""}>{step.label(name)}</span>
       </li>
     ))}
@@ -567,7 +567,7 @@ const WithWithout = ({ partnerName }) => (
     <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 gap-y-2 items-center text-sm">
       <span />
       <span className="text-victory-muted text-xs text-right">{tx("ui.onboardingFlow.cmpAlone", "On your own")}</span>
-      <span className="text-victory-lime text-xs font-semibold text-right">{tx("ui.onboardingFlow.cmpTeam", "With {{name}}", { name: partnerName })}</span>
+      <span className="text-victory-accent text-xs font-semibold text-right">{tx("ui.onboardingFlow.cmpTeam", "With {{name}}", { name: partnerName })}</span>
       {COMPARE_ROWS.map((r) => (
         <div key={r.key} className="contents">
           <span className="text-victory-muted">{r.label}</span>
@@ -577,9 +577,9 @@ const WithWithout = ({ partnerName }) => (
       ))}
     </div>
     {/* The "chart": a fact, not a forecast: how much of each round gets looked at. */}
-    <div className="space-y-1.5" aria-hidden="true">
+    <div className="space-y-2" aria-hidden="true">
       <div className="h-2 rounded-full bg-victory-card-highlight" />
-      <div className="h-2 rounded-full bg-victory-lime" />
+      <div className="h-2 rounded-full bg-victory-accent" />
     </div>
   </section>
 );
@@ -621,7 +621,7 @@ const CommitHold = ({ days, partnerName, onDone }) => {
       onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !done) { e.preventDefault(); setDone(true); setProgress(1); haptic("success"); onDone(); } }}
       aria-label={tx("ui.onboardingFlow.commitAria", "Commit to training {{days}} days this week", { days })}
       className="relative w-full overflow-hidden rounded-xl min-h-[56px] bg-victory-card-highlight select-none touch-none">
-      <span className="bar-fill absolute inset-y-0 left-0 bg-victory-lime" style={{ "--pct": progress * 100 }} />
+      <span className="bar-fill absolute inset-y-0 left-0 bg-victory-accent" style={{ "--pct": progress * 100 }} />
       <span className={`relative font-heading font-bold ${progress > 0.5 ? "text-victory-bg" : "text-victory-text"}`}>
         {done ? <span key="done" className="text-swap inline-flex items-center gap-2">
             <span style={{ transform: `scale(${0.5 + 0.5 * tickScale})`, opacity: Math.min(1, tickScale * 2) }} className="inline-flex"><DrawCheck className="w-5 h-5" /></span>
@@ -658,7 +658,7 @@ function WhoSentYou() {
       <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={40} autoCapitalize="none" autoCorrect="off"
         placeholder={tx("ui.onboardingFlow.whoSentPlaceholder", "Their code, e.g. kaistorm")}
         aria-label={tx("ui.onboardingFlow.whoSentPlaceholder", "Their code, e.g. kaistorm")}
-        className="flex-1 min-w-0 px-3 min-h-[44px] rounded-xl border bg-victory-card border-victory-border text-victory-text placeholder:text-victory-muted focus:outline-none focus:border-victory-lime" />
+        className="flex-1 min-w-0 px-3 min-h-[44px] rounded-xl border bg-victory-card border-victory-border text-victory-text placeholder:text-victory-muted focus:outline-none focus:border-victory-accent" />
       <button type="submit" className="victory-btn-secondary w-auto px-4 min-h-[44px]">{tx("ui.onboardingFlow.whoSentSave", "Add")}</button>
     </form>
   );
@@ -676,7 +676,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
     setTimeout(onNext, 450);
   };
   return (
-    <div className="space-y-5" data-testid="your-plan">
+    <div className="space-y-6" data-testid="your-plan">
       <div>
         {/* Investment (the honest side of sunk cost): name the real work they've put in, so the
             plan reads as theirs. A true count of their answers, never padded. */}
@@ -691,7 +691,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
       <ol className="space-y-3 stagger-rows">
         {plan.steps.map((step) => (
           <li key={step.when} className="victory-card p-4">
-            <p className="text-victory-lime text-xs font-heading font-bold">{step.when}</p>
+            <p className="text-victory-accent text-xs font-heading font-bold">{step.when}</p>
             <p className="text-victory-text text-sm mt-1">{step.what}</p>
           </li>
         ))}
@@ -703,7 +703,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
         <div className="grid grid-cols-3 gap-2" role="radiogroup">
           {COMMIT_DAYS.map((n) => (
             <button key={n} type="button" role="radio" aria-checked={days === n} onClick={() => setDays(n)}
-              className={`min-h-[48px] rounded-xl font-heading font-bold ${days === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-text"}`}>
+              className={`min-h-[48px] rounded-xl font-heading font-bold ${days === n ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-text"}`}>
               {n === 7 ? tx("ui.onboardingFlow.commitEveryDay", "Every day") : tx("ui.onboardingFlow.commitDays", "{{n}} days", { n })}
             </button>
           ))}
@@ -712,7 +712,7 @@ export const YourPlanScreen = ({ partnerName, answers, answerCount = 0, onNext }
         {/* Zeigarnik effect: an open, visible "0 of 3" stays on your mind until it's done; the same
             count shows on the Team tab. Curiosity gap: one true thing round 1 will tell you. */}
         <div className="flex items-center gap-3" data-testid="open-loop">
-          <div className="flex gap-1.5 flex-shrink-0" aria-hidden="true">
+          <div className="flex gap-2 flex-shrink-0" aria-hidden="true">
             {Array.from({ length: days }, (_, i) => <span key={i} className="w-3 h-3 rounded-full border-2 border-victory-border" />)}
           </div>
           <p className="text-victory-muted text-sm">{tx("ui.onboardingFlow.openLoop", "0 of {{days}} done. After round 1 on video, {{name}} shows you your strongest area.", { days, name })}</p>
@@ -932,7 +932,7 @@ export default function OnboardingFlow() {
           {/* Goal gradient effect: only nudge in the final stretch — motivation
               from proximity matters most right before the finish, not throughout. */}
           {getProgress() >= 85 && (
-            <p className="text-victory-lime text-xs font-semibold mt-2 text-center">
+            <p className="text-victory-accent text-xs font-semibold mt-2 text-center">
               {t("onboarding.almostThere")}
             </p>
           )}

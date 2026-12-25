@@ -17,7 +17,7 @@ function Avatar({ user, size = "w-7 h-7" }) {
       onError={() => setErrored(true)}
     />
   ) : (
-    <div className={`${size} rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-[10px] font-bold flex-shrink-0`}>
+    <div className={`${size} rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-xs font-bold flex-shrink-0`}>
       {(user.user_name || "?")[0].toUpperCase()}
     </div>
   );
@@ -59,7 +59,7 @@ export function TopKnockouts({ streamId, refreshTrigger }) {
       {/* Header */}
       <button
         onClick={() => setCollapsed((v) => !v)}
-        className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-victory-card-highlight transition-colors"
+        className="w-full flex items-center justify-between px-3 py-3 hover:bg-victory-card-highlight transition-colors"
       >
         <div className="flex items-center gap-2">
           <Trophy className="w-4 h-4 text-yellow-400" />
@@ -70,8 +70,8 @@ export function TopKnockouts({ streamId, refreshTrigger }) {
                 <button
                   key={s}
                   onClick={(e) => { e.stopPropagation(); setScope(s); }}
-                  className={`text-[10px] font-semibold px-2.5 py-1.5 rounded-md capitalize transition-colors ${
-                    scope === s ? "bg-victory-lime text-victory-bg" : "text-victory-muted hover:text-victory-text"
+                  className={`text-xs font-semibold px-3 py-2 rounded-md capitalize transition-colors ${
+                    scope === s ? "bg-victory-accent text-victory-bg" : "text-victory-muted hover:text-victory-text"
                   }`}
                 >
                   {s}
@@ -90,12 +90,12 @@ export function TopKnockouts({ streamId, refreshTrigger }) {
         <div className="space-y-1">
           {loading ? (
             <div className="flex justify-center py-4">
-              <div className="w-5 h-5 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
             </div>
           ) : rows.map((row, i) => (
             <div
               key={row.user_id}
-              className={`flex items-center gap-3 px-3 py-2.5 transition-all ${
+              className={`flex items-center gap-3 px-3 py-3 transition ${
                 movedUp(row.user_id, i) ? "animate-pulse bg-victory-card-highlight" : ""
               }`}
             >

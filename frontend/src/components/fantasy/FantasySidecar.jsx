@@ -48,12 +48,12 @@ export function FantasySidecar({ cardId = "card_demo", user, showAdmin = false, 
             {card.title} {card.venue && <span className="text-victory-muted font-body font-normal text-xs">· {card.venue}</span>}
           </h2>
           {card.sponsor?.name && <SponsorLine sponsor={card.sponsor} />}
-          <p className="text-[11px] text-victory-teal flex items-center gap-1 mt-0.5" data-testid="free-to-play">
+          <p className="text-xs text-victory-teal flex items-center gap-1 mt-1" data-testid="free-to-play">
             <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" /> {tx("ui.fantasySidecar.freeGameNoMoney", "Free game · no money, ever · just for fun with friends")}
           </p>
         </div>
-        <span className={`text-[10px] font-heading font-bold px-2 py-0.5 rounded-md flex-shrink-0 ${
-          card.status === "live" ? "bg-victory-danger/15 text-victory-danger" : card.status === "complete" ? "bg-victory-card-highlight text-victory-muted" : "bg-victory-card-highlight text-victory-lime"
+        <span className={`text-xs font-heading font-bold px-2 py-1 rounded-md flex-shrink-0 ${
+          card.status === "live" ? "bg-victory-danger/15 text-victory-danger" : card.status === "complete" ? "bg-victory-card-highlight text-victory-muted" : "bg-victory-card-highlight text-victory-accent"
         }`}>
           {card.status === "upcoming" ? tx("ui.fantasySidecar.pickNow", "Pick now") : card.status === "live" ? tx("ui.fantasySidecar.fightsOn", "Fights on") : tx("ui.fantasySidecar.finished", "Finished")}
         </span>
@@ -61,7 +61,7 @@ export function FantasySidecar({ cardId = "card_demo", user, showAdmin = false, 
 
       {practice && <PracticeBar card={card} me={me} service={service} onPlayed={() => setTab("score")} />}
 
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar" role="tablist">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -98,13 +98,13 @@ function PracticeBar({ card, me, service, onPlayed }) {
   };
   return (
     <div className="victory-card p-3 space-y-2 border-victory-border" data-testid="practice-bar">
-      <p className="text-[11px] text-victory-muted">{tx("ui.fantasySidecar.practiceCardMadeUp", "Practice card: made-up boxers, just to learn the game.")}</p>
+      <p className="text-xs text-victory-muted">{tx("ui.fantasySidecar.practiceCardMadeUp", "Practice card: made-up boxers, just to learn the game.")}</p>
       {card.status === "complete" ? (
         <button className="victory-btn-ghost w-full" onClick={() => service.admin.reset()}>{tx("ui.fantasySidecar.playAgain", "Play again")}</button>
       ) : me.saved ? (
         <button className="victory-btn-primary w-full" disabled={playing} onClick={play}>{playing ? tx("ui.fantasySidecar.fightsOn2", "Fights on…") : tx("ui.fantasySidecar.startTheFights", "Start the fights")}</button>
       ) : (
-        <p className="text-[11px] text-victory-teal">{tx("ui.fantasySidecar.pickYourTeamBelow", "Pick your team below, then start the fights.")}</p>
+        <p className="text-xs text-victory-teal">{tx("ui.fantasySidecar.pickYourTeamBelow", "Pick your team below, then start the fights.")}</p>
       )}
     </div>
   );
@@ -115,7 +115,7 @@ function PracticeBar({ card, me, service, onPlayed }) {
 function SponsorLine({ sponsor }) {
   const label = <>{tx("ui.fantasySidecar.presentedBy", "Presented by")} <span className="font-semibold text-victory-text">{sponsor.name}</span></>;
   return (
-    <p className="text-[10px] text-victory-muted mt-0.5" data-testid="fantasy-sponsor">
+    <p className="text-xs text-victory-muted mt-1" data-testid="fantasy-sponsor">
       {sponsor.url ? <a href={sponsor.url} target="_blank" rel="noopener noreferrer sponsored" className="hover:underline">{label}</a> : label}
     </p>
   );

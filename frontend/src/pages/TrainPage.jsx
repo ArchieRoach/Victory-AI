@@ -105,10 +105,10 @@ const HYPE_LINES = [
 ];
 
 const HYPE_COLORS = {
-  motivate: "text-victory-lime",
+  motivate: "text-victory-accent",
   joke:     "text-victory-orange",
   tip:      "text-victory-teal",
-  validate: "text-victory-lime",
+  validate: "text-victory-accent",
 };
 
 // What the fighter reads next to the coach's name (the type keys above are code, not words).
@@ -1056,7 +1056,7 @@ export default function TrainPage() {
         <button type="button" onClick={() => setCountIn(0)} data-testid="count-in"
           aria-label={tx("ui.trainPage.countInSkip", "Get ready. Tap to start now")}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-victory-bg/90 backdrop-blur-sm">
-          <span key={countIn} className="count-in-digit font-mono font-bold text-victory-lime leading-none" style={{ fontSize: "min(40vw, 12rem)" }}>{countIn}</span>
+          <span key={countIn} className="count-in-digit font-mono font-bold text-victory-accent leading-none" style={{ fontSize: "min(40vw, 12rem)" }}>{countIn}</span>
           <span className="text-victory-muted text-sm mt-6">{tx("ui.trainPage.countInHint", "Hands up. Tap to start now")}</span>
         </button>
       )}
@@ -1065,7 +1065,7 @@ export default function TrainPage() {
         /* ── Config screen ──────────────────────────────────────────────────── */
         <div className="flex-1 flex flex-col justify-center p-6">
           <div className="text-center mb-8">
-            <p className="text-victory-lime text-xs font-bold mb-2">{style === "shadow" ? tx("ui.trainPage.styleShadow", "Fight Coach · Shadowboxing")
+            <p className="text-victory-accent text-xs font-bold mb-2">{style === "shadow" ? tx("ui.trainPage.styleShadow", "Fight Coach · Shadowboxing")
               : style === "bag" ? tx("ui.trainPage.styleBag", "Fight Coach · Bag work")
               : style === "sparring" ? tx("ui.trainPage.styleSparring", "Fight Coach · Sparring")
               : tx("ui.trainPage.readyToWork", "Ready to work")}</p>
@@ -1108,12 +1108,12 @@ export default function TrainPage() {
                       if (key !== "standard") setSessionMode("private");
                       if (key === "boss") { setRoundDuration(FIXED_ROUND_SECONDS); setTotalRounds(1); }
                     }}
-                    className={`flex flex-col items-center gap-1 p-3 rounded-2xl border-2 text-center min-h-[88px] transition-all ${
-                      kind === key ? "border-victory-lime bg-victory-card-highlight" : "border-victory-border bg-victory-card"
+                    className={`flex flex-col items-center gap-1 p-3 rounded-2xl border-2 text-center min-h-[88px] transition ${
+                      kind === key ? "border-victory-accent bg-victory-card-highlight" : "border-victory-border bg-victory-card"
                     }`}>
-                    <Icon className={`w-5 h-5 ${kind === key ? "text-victory-lime" : "text-victory-muted"}`} />
+                    <Icon className={`w-5 h-5 ${kind === key ? "text-victory-accent" : "text-victory-muted"}`} />
                     <span className="text-victory-text text-sm font-bold">{label}</span>
-                    <span className="text-victory-muted text-[10px] leading-tight">{desc}</span>
+                    <span className="text-victory-muted text-xs leading-tight">{desc}</span>
                   </button>
                 ))}
               </div>
@@ -1123,7 +1123,7 @@ export default function TrainPage() {
 
             {weeklyCombo && kind !== "boss" && !copying && (
               <div className="victory-card p-4 flex items-center gap-3" data-testid="weekly-combo">
-                <Swords className="w-5 h-5 text-victory-lime flex-shrink-0" />
+                <Swords className="w-5 h-5 text-victory-accent flex-shrink-0" />
                 <div className="min-w-0">
                   <p className="text-victory-text text-sm font-semibold">{tx("ui.trainPage.thisWeekSCombo", "This week's combo:")} <span className="font-mono">{weeklyCombo.label}</span>{weeklyCombo.name ? ` (${weeklyCombo.name})` : ""}</p>
                   <p className="text-victory-muted text-xs">{canCall && callsOn ? tx("ui.trainPage.yourCoachCallsIt", "Your coach calls it every third combo.") : tx("ui.trainPage.yourPartnerWatchesFor", "Your partner watches for it in recorded rounds.")}</p>
@@ -1142,7 +1142,7 @@ export default function TrainPage() {
               <div className="victory-card p-4 space-y-2 border-victory-border" data-testid="boss-card">
                 {boss ? (
                   <>
-                    <p className="section-label flex items-center gap-1.5"><Skull className="w-3 h-3" /> {tx("ui.trainPage.thisWeekSBoss", "This week's boss")}</p>
+                    <p className="section-label flex items-center gap-2"><Skull className="w-3 h-3" /> {tx("ui.trainPage.thisWeekSBoss", "This week's boss")}</p>
                     <p className="text-victory-text font-heading font-extrabold text-lg">{boss.name}</p>
                     <p className="text-victory-text text-sm">{boss.target.line} {tx("ui.trainPage.inOne3Minute", "in one 3-minute round.")}</p>
                     <p className="text-victory-muted text-xs">
@@ -1170,7 +1170,7 @@ export default function TrainPage() {
                     <p className="text-victory-text text-sm font-semibold">{tx("ui.trainPage.learnTheNumbers", "Learn the numbers")}</p>
                     <div className="grid grid-cols-2 gap-x-3 gap-y-1 mt-2">
                       {numberLegend(stance).map(([n, name]) => (
-                        <p key={n} className="text-sm text-victory-muted"><span className="font-mono font-bold text-victory-lime mr-2">{n}</span>{name}</p>
+                        <p key={n} className="text-sm text-victory-muted"><span className="font-mono font-bold text-victory-accent mr-2">{n}</span>{name}</p>
                       ))}
                     </div>
                     <p className="text-victory-muted text-xs mt-2">{tx("ui.trainPage.bMeansBody", "\"b\" means to the body: 3b is a body hook. The names show under every call while you learn.")}</p>
@@ -1181,7 +1181,7 @@ export default function TrainPage() {
                     className="min-h-[40px] px-4 rounded-full bg-victory-card-highlight text-victory-text text-sm font-semibold flex items-center gap-2 disabled:opacity-60">
                     <Volume2 className="w-4 h-4" /> {voiceTest === "loading" ? tx("ui.trainPage.voiceTestLoading", "Getting the voice ready…") : tx("ui.trainPage.voiceTest", "Test the coach's voice")}
                   </button>
-                  {voiceTest === "natural" && <span className="text-victory-lime text-xs">{tx("ui.trainPage.voiceNatural", "Natural voice ✓")}</span>}
+                  {voiceTest === "natural" && <span className="text-victory-accent text-xs">{tx("ui.trainPage.voiceNatural", "Natural voice ✓")}</span>}
                   {voiceTest === "missing" && <span className="text-victory-orange text-xs">{tx("ui.trainPage.voiceMissing", "Your coach’s voice is still loading. Check your connection and try again.")}</span>}
                 </div>
                 {callsOn && (
@@ -1191,7 +1191,7 @@ export default function TrainPage() {
                       {[["slow", tx("ui.trainPage.paceSlow", "Slow")], ["normal", tx("ui.trainPage.paceNormal", "Normal")], ["fast", tx("ui.trainPage.paceFast", "Fast")]].map(([key, label]) => (
                         <button key={key} type="button" role="radio" aria-checked={pace === key}
                           onClick={() => { setPace(key); setCallPace(key); }}
-                          className={`min-h-[40px] rounded-full text-sm font-semibold ${pace === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card-highlight text-victory-muted"}`}>
+                          className={`min-h-[40px] rounded-full text-sm font-semibold ${pace === key ? "bg-victory-accent text-victory-bg" : "bg-victory-card-highlight text-victory-muted"}`}>
                           {label}
                         </button>
                       ))}
@@ -1206,20 +1206,20 @@ export default function TrainPage() {
               <div className="victory-card p-4 space-y-3" data-testid="train-work">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                    <Target className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+                    <Target className="w-5 h-5 text-victory-accent" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-victory-muted text-xs">{tx("ui.trainPage.workingOn", "Working on")}</p>
                     <p className="text-victory-text font-heading font-bold text-sm">{work ? struggleLabel(work) : tx("ui.trainPage.workNone", "Nothing picked yet")}</p>
                   </div>
-                  <button type="button" onClick={() => setPickingWork((o) => !o)} className="text-victory-lime text-sm font-semibold min-h-[44px] px-2" data-testid="train-work-change">
+                  <button type="button" onClick={() => setPickingWork((o) => !o)} className="text-victory-accent text-sm font-semibold min-h-[44px] px-2" data-testid="train-work-change">
                     {work ? tx("ui.trainPage.workChange", "Change") : tx("ui.trainPage.workPick", "Pick")}
                   </button>
                 </div>
                 {work && !pickingWork && (
                   <p className="text-victory-muted text-xs">
                     {tx("ui.trainPage.workLine", "Your coach calls combos built for this, every round.")}{" "}
-                    {workVideos.count > 0 && <button type="button" onClick={() => navigate(`/tutorials?topic=${work}`)} className="text-victory-lime underline min-h-[32px]" data-testid="train-work-watch">
+                    {workVideos.count > 0 && <button type="button" onClick={() => navigate(`/tutorials?topic=${work}`)} className="text-victory-accent underline min-h-[32px]" data-testid="train-work-watch">
                       {tx("ui.trainPage.workWatch", "Watch how")}
                     </button>}
                   </p>
@@ -1241,12 +1241,12 @@ export default function TrainPage() {
             {focus && (
               <div className="victory-card p-4 flex items-center gap-3 border-victory-border bg-victory-card-highlight" data-testid="train-focus">
                 <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                  <Target className="w-5 h-5 text-victory-lime" />
+                  <Target className="w-5 h-5 text-victory-accent" />
                 </div>
                 <div>
                   <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.trainPage.todaySFocus", "Today's focus:")} {focus}</p>
                   <p className="text-victory-muted text-xs">
-                    {focusPb != null ? <>{tx("ui.trainPage.personalBestToBeat", "Personal best to beat:")} <span className="font-mono text-victory-lime">{focusPb}</span></> : tx("ui.trainPage.turnOnVideoSo", "Turn on video so the AI can score it")}
+                    {focusPb != null ? <>{tx("ui.trainPage.personalBestToBeat", "Personal best to beat:")} <span className="font-mono text-victory-accent">{focusPb}</span></> : tx("ui.trainPage.turnOnVideoSo", "Turn on video so the AI can score it")}
                   </p>
                 </div>
               </div>
@@ -1257,16 +1257,16 @@ export default function TrainPage() {
             <div>
               <div className="flex justify-between items-center mb-3">
                 <label className="text-victory-muted text-sm font-medium">{t("train.roundDuration")}</label>
-                <span className="font-mono text-xl font-semibold text-victory-lime">{formatTime(roundDuration)}</span>
+                <span className="font-mono text-xl font-semibold text-victory-accent">{formatTime(roundDuration)}</span>
               </div>
               <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory" style={{ scrollbarWidth: "none" }}>
                 {[60, 90, 120, 150, 180, 210, 240, 270, 300].map((val) => (
                   <button
                     key={val}
                     onClick={() => setRoundDuration(val)}
-                    className={`snap-center flex-shrink-0 touch-target px-4 flex items-center justify-center rounded-full text-sm font-semibold border transition-all ${
+                    className={`snap-center flex-shrink-0 touch-target px-4 flex items-center justify-center rounded-full text-sm font-semibold border transition ${
                       roundDuration === val
-                        ? "bg-victory-lime text-victory-bg border-victory-lime shadow-lg"
+                        ? "bg-victory-accent text-victory-bg border-victory-accent shadow-lg"
                         : "bg-victory-card text-victory-muted border-victory-border"
                     }`}
                   >
@@ -1287,7 +1287,7 @@ export default function TrainPage() {
                   <button
                     key={val}
                     onClick={() => setRestDuration(val)}
-                    className={`snap-center flex-shrink-0 touch-target px-4 flex items-center justify-center rounded-full text-sm font-semibold border transition-all ${
+                    className={`snap-center flex-shrink-0 touch-target px-4 flex items-center justify-center rounded-full text-sm font-semibold border transition ${
                       restDuration === val
                         ? "bg-victory-teal text-victory-bg border-victory-teal shadow-lg"
                         : "bg-victory-card text-victory-muted border-victory-border"
@@ -1306,16 +1306,16 @@ export default function TrainPage() {
                 <button
                   onClick={() => setTotalRounds((r) => Math.max(1, r - 1))}
                   disabled={totalRounds <= 1}
-                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition-all active:scale-[0.97]"
+                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition active:scale-[0.97]"
                 >−</button>
                 <div className="flex-1 flex flex-col items-center gap-3">
                   <span className="font-mono text-5xl font-extrabold text-victory-text leading-none">{totalRounds}</span>
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-2">
                     {Array.from({ length: 12 }).map((_, i) => (
                       <div
                         key={i}
-                        className={`h-1.5 rounded-full transition-all duration-150 ${
-                          i < totalRounds ? "bg-victory-lime w-3" : "bg-victory-border w-1.5"
+                        className={`h-1.5 rounded-full transition duration-150 ${
+                          i < totalRounds ? "bg-victory-accent w-3" : "bg-victory-border w-1.5"
                         }`}
                       />
                     ))}
@@ -1324,7 +1324,7 @@ export default function TrainPage() {
                 <button
                   onClick={() => setTotalRounds((r) => Math.min(12, r + 1))}
                   disabled={totalRounds >= 12}
-                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition-all active:scale-[0.97]"
+                  className="w-14 h-14 rounded-2xl bg-victory-card flex items-center justify-center text-2xl text-victory-text touch-target disabled:opacity-30 transition active:scale-[0.97]"
                 >+</button>
               </div>
             </div>
@@ -1339,14 +1339,14 @@ export default function TrainPage() {
                 {/* Private AI Room */}
                 <button
                   onClick={() => setSessionMode("private")}
-                  className={`relative flex flex-col items-start gap-2 p-4 rounded-2xl border-2 text-left transition-all ${
+                  className={`relative flex flex-col items-start gap-2 p-4 rounded-2xl border-2 text-left transition ${
                     sessionMode === "private"
-                      ? "border-victory-lime bg-victory-card-highlight ring-1 ring-victory-lime/30"
+                      ? "border-victory-accent bg-victory-card-highlight ring-1 ring-victory-accent/30"
                       : "border-victory-border bg-victory-card hover:border-victory-border"
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    sessionMode === "private" ? "bg-victory-lime" : "bg-victory-border/50"
+                    sessionMode === "private" ? "bg-victory-accent" : "bg-victory-border/50"
                   }`}>
                     <Lock className={`w-5 h-5 ${sessionMode === "private" ? "text-black" : "text-victory-muted"}`} />
                   </div>
@@ -1354,19 +1354,19 @@ export default function TrainPage() {
                     <p className={`font-bold text-sm leading-tight ${sessionMode === "private" ? "text-victory-text" : "text-victory-muted"}`}>
                       {tx("ui.trainPage.privateAiRoom", "Private AI Room")}
                     </p>
-                    <p className="text-victory-muted text-[11px] mt-0.5 leading-snug">
+                    <p className="text-victory-muted text-xs mt-1 leading-snug">
                       {tx("ui.trainPage.trainWithYourAi", "Train with your AI partner — focused & private")}
                     </p>
                   </div>
                   {sessionMode === "private" && (
-                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-victory-lime" />
+                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-victory-accent" />
                   )}
                 </button>
 
                 {/* Public Livestream */}
                 <button
                   onClick={() => setSessionMode("public")}
-                  className={`relative flex flex-col items-start gap-2 p-4 rounded-2xl border-2 text-left transition-all ${
+                  className={`relative flex flex-col items-start gap-2 p-4 rounded-2xl border-2 text-left transition ${
                     sessionMode === "public"
                       ? "border-victory-danger bg-victory-card-highlight ring-1 ring-victory-danger"
                       : "border-victory-border bg-victory-card hover:border-victory-danger"
@@ -1381,7 +1381,7 @@ export default function TrainPage() {
                     <p className={`font-bold text-sm leading-tight ${sessionMode === "public" ? "text-victory-text" : "text-victory-muted"}`}>
                       {tx("ui.trainPage.publicLivestream", "Public Livestream")}
                     </p>
-                    <p className="text-victory-muted text-[11px] mt-0.5 leading-snug">
+                    <p className="text-victory-muted text-xs mt-1 leading-snug">
                       {tx("ui.trainPage.goLiveLetThe", "Go live — let the community watch")}
                     </p>
                   </div>
@@ -1398,7 +1398,7 @@ export default function TrainPage() {
                 </p>
               )}
               {sessionMode === "private" && (
-                <p className="mt-3 text-sm text-victory-lime/70 text-center">
+                <p className="mt-3 text-sm text-victory-accent/70 text-center">
                   {tx("ui.trainPage.yourAiPartnerWill", "Your AI partner will motivate, coach, and banter with you between rounds.")}
                 </p>
               )}
@@ -1426,7 +1426,7 @@ export default function TrainPage() {
               <div className="victory-card p-4 space-y-3 border-victory-border bg-victory-card-highlight" data-testid="video-ask">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                    <Video className="w-5 h-5 text-victory-lime" />
+                    <Video className="w-5 h-5 text-victory-accent" />
                   </div>
                   <div>
                     <p className="text-victory-text font-heading font-bold">{t("train.videoAskTitle", "Get scored by AI?")}</p>
@@ -1483,7 +1483,7 @@ export default function TrainPage() {
                     {[["portrait", tx("ui.trainPage.portrait", "Portrait (Reels)")], ["landscape", tx("ui.trainPage.landscape", "Landscape")]].map(([key, label]) => (
                       <button key={key} type="button" role="radio" aria-checked={shape === key}
                         onClick={() => { setShapeState(key); setVideoShape(key); }}
-                        className={`min-h-[40px] rounded-full text-sm font-semibold ${shape === key ? "bg-victory-lime text-victory-bg" : "bg-victory-card-highlight text-victory-muted"}`}>
+                        className={`min-h-[40px] rounded-full text-sm font-semibold ${shape === key ? "bg-victory-accent text-victory-bg" : "bg-victory-card-highlight text-victory-muted"}`}>
                         {label}
                       </button>
                     ))}
@@ -1527,7 +1527,7 @@ export default function TrainPage() {
           {/* Phase progress bar — full width, shrinks as time runs down */}
           <div className="h-1 w-full bg-victory-border overflow-hidden">
             <div
-              className={`bar-fill bar-fill-linear h-full rounded-r-full ${isResting ? "bg-victory-teal" : "bg-victory-lime"}`}
+              className={`bar-fill bar-fill-linear h-full rounded-r-full ${isResting ? "bg-victory-teal" : "bg-victory-accent"}`}
               style={{ "--pct": (timeLeft / (isResting ? restDuration : roundDuration)) * 100 }}
             />
           </div>
@@ -1555,13 +1555,13 @@ export default function TrainPage() {
                   <SwitchCamera className="w-5 h-5" />
                 </button>
                 {!isResting && recordVideo && (
-                  <span className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-md">
+                  <span className="absolute top-2 left-2 flex items-center gap-2 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-md">
                     <span className="w-1.5 h-1.5 bg-victory-danger rounded-full" />
                     {t("train.recording")}
                   </span>
                 )}
                 {!recordVideo && (
-                  <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-md">
+                  <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-md">
                     {t("train.liveCoachOnly", "Live Coach · nothing is recorded")}
                   </span>
                 )}
@@ -1579,8 +1579,8 @@ export default function TrainPage() {
                       <span className="bg-black/55 backdrop-blur-sm rounded-full px-3 py-1 font-mono font-bold text-xl text-white">
                         {formatTime(timeLeft)} <span className="text-white/60 text-sm">· {currentRound}/{totalRounds}</span>
                       </span>
-                      {currentRound === totalRounds && <span className="text-victory-lime text-[11px] font-bold bg-black/55 rounded-md px-2 py-0.5">{t("train.finalRound")}</span>}
-                      {showTenSecWarning && <span className="text-victory-lime text-[11px] font-bold bg-black/55 rounded-md px-2 py-0.5">{tx("ui.trainPage.last10Short", "Last 10 — finish strong!")}</span>}
+                      {currentRound === totalRounds && <span className="text-victory-accent text-xs font-bold bg-black/55 rounded-md px-2 py-1">{t("train.finalRound")}</span>}
+                      {showTenSecWarning && <span className="text-victory-accent text-xs font-bold bg-black/55 rounded-md px-2 py-1">{tx("ui.trainPage.last10Short", "Last 10 — finish strong!")}</span>}
                     </div>
                     <button type="button" onClick={togglePause} data-testid="full-frame-pause"
                       aria-label={tx("ui.trainPage.pause", "Pause")}
@@ -1601,11 +1601,11 @@ export default function TrainPage() {
                 const isDone = i < currentRound - 1;
                 const isCurrent = i === currentRound - 1;
                 return (
-                  <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${
+                  <div key={i} className={`h-1.5 rounded-full transition duration-300 ${
                     isCurrent
-                      ? `w-5 ${isResting ? "bg-victory-teal" : "bg-victory-lime"}`
+                      ? `w-5 ${isResting ? "bg-victory-teal" : "bg-victory-accent"}`
                       : isDone
-                      ? "w-2 bg-victory-lime/40"
+                      ? "w-2 bg-victory-accent/40"
                       : "w-2 bg-victory-border"
                   }`} />
                 );
@@ -1626,7 +1626,7 @@ export default function TrainPage() {
                 <CornerOrb compact thinking={loadingFeedback} paused={isPaused} resting={isResting} complete={isComplete}
                   watching={liveCoach && coach.status === "ready"} label={partner?.name || tx("ui.trainPage.coach", "Coach")} size={18} />
               )}
-              <p className={`text-sm font-bold ${isResting ? "text-victory-teal" : "text-victory-lime"}`}>
+              <p className={`text-sm font-bold ${isResting ? "text-victory-teal" : "text-victory-accent"}`}>
                 {isResting ? t("train.restLabel") : t("train.roundLabel")}
               </p>
             </div>
@@ -1639,7 +1639,7 @@ export default function TrainPage() {
 
             {/* Goal gradient effect: proximity to the finish should read as more
                 urgent/motivating the closer the fighter actually is to it. */}
-            <p className={`text-sm ${showCam ? "mb-3" : "mb-6"} ${!isResting && currentRound === totalRounds ? "text-victory-lime font-bold" : "text-victory-muted"}`}>
+            <p className={`text-sm ${showCam ? "mb-3" : "mb-6"} ${!isResting && currentRound === totalRounds ? "text-victory-accent font-bold" : "text-victory-muted"}`}>
               {!isResting && currentRound === totalRounds
                 ? t("train.finalRound")
                 : t("train.roundOf", { current: currentRound, total: totalRounds })}
@@ -1658,16 +1658,16 @@ export default function TrainPage() {
                   {/* Partner avatar */}
                   {partner?.avatar_url ? (
                     <img src={partner.avatar_url} alt={partner.name}
-                      className="w-9 h-9 rounded-full object-cover border border-victory-lime flex-shrink-0"
+                      className="w-9 h-9 rounded-full object-cover border border-victory-accent flex-shrink-0"
                       onError={(e) => { e.target.style.display = "none"; }} />
                   ) : (
-                    <div className="w-9 h-9 rounded-full bg-victory-lime flex items-center justify-center text-victory-bg font-bold text-sm flex-shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-victory-accent flex items-center justify-center text-victory-bg font-bold text-sm flex-shrink-0">
                       {partner?.name?.[0] || "C"}
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="text-victory-muted text-[11px] font-semibold mb-1">
-                      {partner?.name || tx("ui.trainPage.coach", "Coach")} · <span className={`${HYPE_COLORS[currentHype.type] || "text-victory-lime"}`}>
+                    <p className="text-victory-muted text-xs font-semibold mb-1">
+                      {partner?.name || tx("ui.trainPage.coach", "Coach")} · <span className={`${HYPE_COLORS[currentHype.type] || "text-victory-accent"}`}>
                         {HYPE_LABEL[currentHype.type] || ""}
                       </span>
                     </p>
@@ -1683,7 +1683,7 @@ export default function TrainPage() {
             {/* 10-second warning */}
             {showTenSecWarning && (
               <div className="victory-card px-4 py-2 mb-4 animate-pulse">
-                <p className="text-victory-lime text-sm font-semibold">
+                <p className="text-victory-accent text-sm font-semibold">
                   💥 {partner?.name || tx("ui.trainPage.coach", "Coach")}{tx("ui.trainPage.last10FinishStrong", ": Last 10 — finish strong!")}
                 </p>
               </div>
@@ -1698,15 +1698,15 @@ export default function TrainPage() {
                   <div className="flex items-center gap-3 mb-4">
                     {partner?.avatar_url ? (
                       <img src={partner.avatar_url} alt={partner.name}
-                        className="w-10 h-10 rounded-full object-cover border border-victory-lime"
+                        className="w-10 h-10 rounded-full object-cover border border-victory-accent"
                         onError={(e) => { e.target.style.display = "none"; }} />
                     ) : (
-                      <div className="w-10 h-10 rounded-full bg-victory-lime flex items-center justify-center text-victory-bg font-bold">
+                      <div className="w-10 h-10 rounded-full bg-victory-accent flex items-center justify-center text-victory-bg font-bold">
                         {partner?.name?.[0] || "C"}
                       </div>
                     )}
                     <div className="flex-1">
-                      <p className="text-victory-lime font-semibold text-sm">
+                      <p className="text-victory-accent font-semibold text-sm">
                         {partner?.name || t("common.champ")} {t("train.says")}
                       </p>
                       <p className="text-victory-muted text-xs">{tx("ui.trainPage.round", "Round")} {currentRound} {tx("ui.trainPage.debrief", "debrief")}</p>
@@ -1747,15 +1747,15 @@ export default function TrainPage() {
                     // that's the line still fresh in the fighter's head at the bell.
                     <div className="space-y-3">
                       <div className="flex items-start gap-2">
-                        <Zap className="w-4 h-4 text-victory-orange mt-0.5 flex-shrink-0" />
+                        <Zap className="w-4 h-4 text-victory-orange mt-1 flex-shrink-0" />
                         <p className="text-victory-text text-sm">{feedback.what_to_tighten}</p>
                       </div>
                       <div className="flex items-start gap-2">
-                        <span className="text-sky-400 mt-0.5 flex-shrink-0 text-sm">📋</span>
+                        <span className="text-sky-400 mt-1 flex-shrink-0 text-sm">📋</span>
                         <p className="text-victory-text text-sm">{feedback.drill_focus}</p>
                       </div>
                       <div className="flex items-start gap-2">
-                        <CheckCircle className="w-4 h-4 text-victory-lime mt-0.5 flex-shrink-0" />
+                        <CheckCircle className="w-4 h-4 text-victory-accent mt-1 flex-shrink-0" />
                         <p className="text-victory-text text-sm">{feedback.what_you_did_well}</p>
                       </div>
                       {feedback.accountability_check && (
@@ -1772,12 +1772,12 @@ export default function TrainPage() {
             )}
 
             {/* Controls */}
-            <div className="flex items-center justify-center gap-5 mt-6">
+            <div className="flex items-center justify-center gap-6 mt-6">
               {/* Skip — secondary */}
               <FirstUseTip id="train_skip_btn" position="top" hold={!isPaused && !isResting}>
                 <button
                   onClick={skipToNext}
-                  className="w-14 h-14 rounded-full bg-victory-card flex items-center justify-center text-victory-muted hover:text-victory-text touch-target transition-all active:scale-[0.97]"
+                  className="w-14 h-14 rounded-full bg-victory-card flex items-center justify-center text-victory-muted hover:text-victory-text touch-target transition active:scale-[0.97]"
                   aria-label={tx("ui.trainPage.skip", "Skip")}
                 >
                   <SkipForward className="w-6 h-6" />
@@ -1787,10 +1787,10 @@ export default function TrainPage() {
               {/* Play/Pause — primary dominant CTA */}
               <button
                 onClick={togglePause}
-                className={`w-20 h-20 rounded-full flex items-center justify-center touch-target transition-all active:scale-[0.97] shadow-xl ${
+                className={`w-20 h-20 rounded-full flex items-center justify-center touch-target transition active:scale-[0.97] shadow-xl ${
                   isPaused
-                    ? "bg-victory-lime text-victory-bg hover:bg-victory-lime/90"
-                    : "bg-victory-card border-2 border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
+                    ? "bg-victory-accent text-victory-bg hover:bg-victory-accent/90"
+                    : "bg-victory-card border-2 border-victory-accent text-victory-accent hover:bg-victory-card-highlight"
                 }`}
                 aria-label={isPaused ? tx("ui.trainPage.resume", "Resume") : tx("ui.trainPage.pause", "Pause")}
               >
@@ -1801,7 +1801,7 @@ export default function TrainPage() {
               <FirstUseTip id="train_end_btn" position="top" hold={!isPaused && !isResting}>
                 <button
                   onClick={endTimer}
-                  className="w-14 h-14 rounded-full bg-victory-card border border-victory-danger/40 flex items-center justify-center text-victory-danger hover:bg-victory-danger/10 touch-target transition-all active:scale-[0.97]"
+                  className="w-14 h-14 rounded-full bg-victory-card border border-victory-danger/40 flex items-center justify-center text-victory-danger hover:bg-victory-danger/10 touch-target transition active:scale-[0.97]"
                   aria-label={tx("ui.trainPage.endSession", "End session")}
                 >
                   <Square className="w-6 h-6" />

@@ -73,12 +73,12 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
             onError={(e) => { e.target.style.display = "none"; }}
           />
         ) : (
-          <div className="w-14 h-14 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-xl font-black border-2 border-victory-border">
+          <div className="w-14 h-14 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-xl font-black border-2 border-victory-border">
             {(fighter.display_name || fighter.name || "F")[0].toUpperCase()}
           </div>
         )}
         {fighter.is_live && (
-          <span className="absolute -bottom-1 -right-1 flex items-center gap-0.5 bg-victory-danger text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md leading-none">
+          <span className="absolute -bottom-1 -right-1 flex items-center gap-1 bg-victory-danger text-white text-xs font-bold px-2 py-1 rounded-md leading-none">
             <Radio className="w-2 h-2" /> {tx("ui.discoverPage.live", "LIVE")}
           </span>
         )}
@@ -90,9 +90,9 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
           {fighter.display_name || fighter.name}
         </p>
 
-        <div className="flex items-center gap-2 flex-wrap mt-0.5">
+        <div className="flex items-center gap-2 flex-wrap mt-1">
           {fighter.weight_class && (
-            <span className="text-[10px] text-victory-lime font-medium">
+            <span className="text-xs text-victory-accent font-medium">
               {fighter.weight_class}
               {weightBadge(fighter.weight_class, weightUnit) && (
                 <span className="text-victory-muted font-normal ml-1">
@@ -102,16 +102,16 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
             </span>
           )}
           {fighter.stance && (
-            <span className={`text-[10px] px-1.5 py-0.5 rounded border ${STANCE_COLORS[fighter.stance] || "bg-victory-border/30 text-victory-muted border-victory-border"}`}>
+            <span className={`text-xs px-2 py-1 rounded border ${STANCE_COLORS[fighter.stance] || "bg-victory-border/30 text-victory-muted border-victory-border"}`}>
               {fighter.stance}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-3 mt-1.5 text-[11px] text-victory-muted">
+        <div className="flex items-center gap-3 mt-2 text-xs text-victory-muted">
           {(record + losses) > 0 && (
             <span className="font-mono">
-              <span className="text-victory-lime font-bold">{record}W</span>
+              <span className="text-victory-accent font-bold">{record}W</span>
               {" "}
               <span className="text-victory-danger">{losses}L</span>
             </span>
@@ -127,7 +127,7 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
         </div>
 
         {fighter.bio && (
-          <p className="text-victory-muted text-[11px] mt-1 truncate">{fighter.bio}</p>
+          <p className="text-victory-muted text-xs mt-1 truncate">{fighter.bio}</p>
         )}
       </div>
 
@@ -137,7 +137,7 @@ function FighterCard({ fighter, onFollowChange, weightUnit }) {
         className={`flex-shrink-0 touch-target px-3 flex items-center justify-center rounded-xl text-xs font-bold border transition-colors disabled:opacity-50 ${
           following
             ? "border-victory-border text-victory-muted hover:border-victory-danger hover:text-victory-danger"
-            : "border-victory-lime text-victory-lime hover:bg-victory-card-highlight"
+            : "border-victory-accent text-victory-accent hover:bg-victory-card-highlight"
         }`}
       >
         {following ? tx("ui.discoverPage.following", "Following") : tx("ui.discoverPage.follow", "Follow")}
@@ -225,7 +225,7 @@ export default function DiscoverPage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={tx("ui.discoverPage.searchFightersByName", "Search fighters by name…")}
-              className="w-full bg-victory-card rounded-xl pl-9 pr-9 py-2.5 text-victory-text text-sm placeholder:text-victory-muted focus:outline-none focus:border-victory-lime"
+              className="w-full bg-victory-card rounded-xl pl-8 pr-8 py-3 text-victory-text text-sm placeholder:text-victory-muted focus:outline-none focus:border-victory-accent"
             />
             {q && (
               <button onClick={() => setQ("")} aria-label={tx("ui.discoverPage.clearSearch", "Clear search")} className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center touch-target text-victory-muted hover:text-victory-text">
@@ -235,15 +235,15 @@ export default function DiscoverPage() {
           </div>
           <button
             onClick={() => setShowFilters((v) => !v)}
-            className={`flex items-center gap-1.5 touch-target px-3 rounded-xl border text-xs font-medium transition-colors flex-shrink-0 ${
+            className={`flex items-center gap-2 touch-target px-3 rounded-xl border text-xs font-medium transition-colors flex-shrink-0 ${
               activeFilters.length > 0 || showFilters
-                ? "border-victory-lime text-victory-lime bg-victory-card-highlight"
+                ? "border-victory-accent text-victory-accent bg-victory-card-highlight"
                 : "border-victory-border text-victory-muted hover:border-victory-border"
             }`}
           >
             {tx("ui.discoverPage.filters", "Filters")}
             {activeFilters.length > 0 && (
-              <span className="w-4 h-4 rounded-full bg-victory-lime text-victory-bg text-[10px] font-black flex items-center justify-center">
+              <span className="w-4 h-4 rounded-full bg-victory-accent text-victory-bg text-xs font-black flex items-center justify-center">
                 {activeFilters.length}
               </span>
             )}
@@ -259,7 +259,7 @@ export default function DiscoverPage() {
               onClick={() => setWeightClass(wc)}
               className={`flex-shrink-0 touch-target px-3 flex items-center justify-center rounded-full text-xs font-medium border transition-colors whitespace-nowrap ${
                 weightClass === wc
-                  ? "bg-victory-lime text-victory-bg border-victory-lime"
+                  ? "bg-victory-accent text-victory-bg border-victory-accent"
                   : "border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-text"
               }`}
             >
@@ -281,7 +281,7 @@ export default function DiscoverPage() {
                     onClick={() => setStance(s)}
                     className={`flex-shrink-0 touch-target px-3 flex items-center justify-center rounded-full text-xs font-medium border transition-colors ${
                       stance === s
-                        ? "bg-victory-lime text-victory-bg border-victory-lime"
+                        ? "bg-victory-accent text-victory-bg border-victory-accent"
                         : "border-victory-border text-victory-muted hover:border-victory-border"
                     }`}
                   >
@@ -301,7 +301,7 @@ export default function DiscoverPage() {
                     onClick={() => setSort(s.value)}
                     className={`touch-target px-3 flex items-center justify-center rounded-full text-xs font-medium border transition-colors ${
                       sort === s.value
-                        ? "bg-victory-lime text-victory-bg border-victory-lime"
+                        ? "bg-victory-accent text-victory-bg border-victory-accent"
                         : "border-victory-border text-victory-muted hover:border-victory-border"
                     }`}
                   >
@@ -327,7 +327,7 @@ export default function DiscoverPage() {
       {/* Pro fighters and their merch: the way in for fans who came for a fighter. */}
       <div className="px-4 pt-3">
         <button onClick={() => navigate("/shop")} className="victory-card p-3 w-full flex items-center gap-3 text-left" data-testid="fighter-market-link">
-          <Store className="w-5 h-5 text-victory-lime flex-shrink-0" />
+          <Store className="w-5 h-5 text-victory-accent flex-shrink-0" />
           <span className="flex-1 min-w-0">
             <span className="block text-victory-text text-sm font-semibold">{tx("ui.discoverPage.fighterMarket", "Fighter Market")}</span>
             <span className="block text-victory-muted text-xs">{tx("ui.discoverPage.verifiedProsTheirFighter", "Verified pros, their Fighter Cards and merch")}</span>
@@ -345,7 +345,7 @@ export default function DiscoverPage() {
         {contactsSupported() && !contactSyncDismissed && (
           <div className="bg-victory-card rounded-2xl p-4 flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-              <Users className="w-5 h-5 text-victory-lime" />
+              <Users className="w-5 h-5 text-victory-accent" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-victory-text text-sm font-semibold">{tx("ui.discoverPage.findFriendsFromYour", "Find friends from your contacts")}</p>
@@ -354,10 +354,10 @@ export default function DiscoverPage() {
             <button
               onClick={handleFindContacts}
               disabled={contactSyncLoading}
-              className="touch-target px-3 flex items-center justify-center rounded-xl text-xs font-bold border border-victory-lime text-victory-lime hover:bg-victory-card-highlight disabled:opacity-50 flex-shrink-0"
+              className="touch-target px-3 flex items-center justify-center rounded-xl text-xs font-bold border border-victory-accent text-victory-accent hover:bg-victory-card-highlight disabled:opacity-50 flex-shrink-0"
             >
               {contactSyncLoading
-                ? <span className="w-4 h-4 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+                ? <span className="w-4 h-4 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
                 : tx("ui.discoverPage.find", "Find")}
             </button>
             <button
@@ -431,7 +431,7 @@ export default function DiscoverPage() {
         {initialDone && !loading && fighters.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
             <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-              <Search className="w-8 h-8 text-victory-lime/60" />
+              <Search className="w-8 h-8 text-victory-accent/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.discoverPage.noFightersFound", "No fighters found")}</p>
             <p className="text-victory-muted text-sm">
@@ -440,7 +440,7 @@ export default function DiscoverPage() {
             {(activeFilters.length > 0 || q) && (
               <button
                 onClick={() => { setWeightClass("All"); setStance("All"); setQ(""); }}
-                className="mt-4 touch-target flex items-center justify-center text-victory-lime text-sm font-semibold underline underline-offset-2"
+                className="mt-4 touch-target flex items-center justify-center text-victory-accent text-sm font-semibold underline underline-offset-2"
               >
                 {tx("ui.discoverPage.clearAllFilters", "Clear all filters")}
               </button>
@@ -461,7 +461,7 @@ export default function DiscoverPage() {
         {/* Loading spinner for pagination */}
         {loading && fighters.length > 0 && (
           <div className="flex justify-center py-4">
-            <div className="w-5 h-5 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+            <div className="w-5 h-5 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
           </div>
         )}
       </div>

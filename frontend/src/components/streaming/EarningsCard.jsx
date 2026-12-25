@@ -41,7 +41,7 @@ export function EarningsCard() {
   if (!e.cash_out) {
     return (
       <section className="victory-card p-4 space-y-1" data-testid="earnings-teen">
-        <p className="section-label flex items-center gap-1.5"><Banknote className="w-3 h-3" /> {tx("ui.earningsCard.yourEarnings", "Your earnings")}</p>
+        <p className="section-label flex items-center gap-2"><Banknote className="w-3 h-3" /> {tx("ui.earningsCard.yourEarnings", "Your earnings")}</p>
         <p className="text-victory-text text-sm">{tx("ui.earningsCard.youGet", "You get")} {e.share_pct}{tx("ui.earningsCard.ofWhatFansSpend", "% of what fans spend on your streams, as tokens.")}</p>
         <p className="text-victory-muted text-xs">{tx("ui.earningsCard.cashingOutToA", "Cashing out to a bank opens when you're 18.")}</p>
       </section>
@@ -51,22 +51,22 @@ export function EarningsCard() {
   return (
     <section className="victory-card p-4 space-y-3 border-victory-border bg-victory-card-highlight" data-testid="earnings">
       <div>
-        <p className="section-label flex items-center gap-1.5"><Banknote className="w-3 h-3" /> {tx("ui.earningsCard.yourMoney", "Your money")}</p>
-        <p className="font-mono text-victory-lime text-4xl font-bold mt-1">{gbp(e.this_month_pence)}</p>
+        <p className="section-label flex items-center gap-2"><Banknote className="w-3 h-3" /> {tx("ui.earningsCard.yourMoney", "Your money")}</p>
+        <p className="font-mono text-victory-accent text-4xl font-bold mt-1">{gbp(e.this_month_pence)}</p>
         <p className="text-victory-muted text-xs">{tx("ui.earningsCard.earnedThisMonthYou", "earned this month · you keep")} {e.share_pct}{tx("ui.earningsCard.ofWhatFansSpend2", "% of what fans spend on your streams")}</p>
       </div>
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-lg bg-victory-card-highlight p-2">
           <p className="font-mono text-victory-text text-sm">{gbp(e.on_hold_pence)}</p>
-          <p className="text-victory-muted text-[11px] flex items-center justify-center gap-1"><Clock className="w-3 h-3" /> {tx("ui.earningsCard.onHold", "On hold")}</p>
+          <p className="text-victory-muted text-xs flex items-center justify-center gap-1"><Clock className="w-3 h-3" /> {tx("ui.earningsCard.onHold", "On hold")}</p>
         </div>
         <div className="rounded-lg bg-victory-card-highlight p-2">
           <p className="font-mono text-victory-text text-sm">{gbp(e.ready_pence)}</p>
-          <p className="text-victory-muted text-[11px]">{tx("ui.earningsCard.readyToPay", "Ready to pay")}</p>
+          <p className="text-victory-muted text-xs">{tx("ui.earningsCard.readyToPay", "Ready to pay")}</p>
         </div>
         <div className="rounded-lg bg-victory-card-highlight p-2">
           <p className="font-mono text-victory-text text-sm">{gbp(e.paid_pence)}</p>
-          <p className="text-victory-muted text-[11px] flex items-center justify-center gap-1"><CheckCircle2 className="w-3 h-3" /> {tx("ui.earningsCard.paid", "Paid")}</p>
+          <p className="text-victory-muted text-xs flex items-center justify-center gap-1"><CheckCircle2 className="w-3 h-3" /> {tx("ui.earningsCard.paid", "Paid")}</p>
         </div>
       </div>
       {Object.entries(e.by_source || {}).some(([, v]) => v > 0) && (
