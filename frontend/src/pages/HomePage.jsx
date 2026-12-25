@@ -444,12 +444,12 @@ export default function HomePage() {
     finally { setLoadingFeed(false); }
   }, []);
 
-  const fetchFollowingFeed = useCallback(async () => {
+  const fetchFollowingFeed = useCallback(async ({ quiet = false } = {}) => {
     setLoadingFollowing(true);
     try {
       const res = await axios.get(`${API}/home/following`);
       setFollowingFeed(res.data);
-    } catch { toast.error(tx("ui.homePage.couldnTLoadFeed", "Couldn't load feed — try again.")); }
+    } catch { if (!quiet) toast.error(tx("ui.homePage.couldnTLoadFeed", "Couldn't load feed — try again.")); }
     finally { setLoadingFollowing(false); }
   }, []);
 
@@ -476,13 +476,13 @@ export default function HomePage() {
 
   useEffect(() => { fetchFeed(); fetchNotifs(); fetchStreakStatus(); }, [fetchFeed, fetchNotifs, fetchStreakStatus]);
 
-  // Lazy-load the following feed the first time the tab is opened
+  // Load the following feed up front: the tab only appears once it has something in it.
   useEffect(() => {
-    if (tab === "following" && !followingFetchedRef.current) {
+    if (!followingFetchedRef.current) {
       followingFetchedRef.current = true;
-      fetchFollowingFeed();
+      fetchFollowingFeed({ quiet: true });
     }
-  }, [tab, fetchFollowingFeed]);
+  }, [fetchFollowingFeed]);
 
   // Mark notifications read when user opens the tab
   useEffect(() => {
@@ -557,7 +557,7 @@ export default function HomePage() {
 
       {/* ── Sticky header ────────────────────────────────────────────────── */}
       <header className="sticky top-0 material-header z-20">
-        <div className="flex items-center justify-between px-4 pt-4 pb-0">
+        <div className={`flex items-center justify-between px-4 pt-4 ${followingFeed.length > 0 || tab !== "foryou" ? "pb-0" : "pb-3"}`}>
           <div>
             <p className="text-victory-muted text-xs font-medium">{greeting},</p>
             <h1 className="text-xl font-heading font-extrabold text-victory-text leading-tight">{name} 🥊</h1>
@@ -587,7 +587,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Tabs */}
+        {/* Goal: Team never looks empty to a newcomer. Psychology: an empty room reads as "nobody's here",
+            right when people are deciding if they like the app. Design: the Following tab (and the tab row)
+            appears only once people they follow have posted; the row also shows on the bell's notifications
+            view, as the way back. */}
+        {(followingFeed.length > 0 || tab !== "foryou") && (
         <div className="flex px-4 pt-3">
           <button
             onClick={() => setTab("foryou")}
@@ -599,7 +603,7 @@ export default function HomePage() {
           >
             {tx("ui.homePage.forYou", "For You")}
           </button>
-          <button
+          {followingFeed.length > 0 && <button
             onClick={() => setTab("following")}
             className={`pb-3 pt-3 pr-6 text-sm font-semibold border-b-2 transition-colors ${
               tab === "following"
@@ -608,8 +612,9 @@ export default function HomePage() {
             }`}
           >
             {tx("ui.homePage.following", "Following")}
-          </button>
+          </button>}
         </div>
+        )}
       </header>
 
       <Walkthrough enabled={tab === "foryou" && !!unlocks?.newcomer} />
