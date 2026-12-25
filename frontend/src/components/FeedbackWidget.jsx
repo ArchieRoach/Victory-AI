@@ -80,12 +80,12 @@ export default function FeedbackWidget() {
       <button
         onClick={() => setOpen(true)}
         data-testid="help-button"
-        className="fixed bottom-20 left-4 z-40 w-12 h-12 rounded-full bg-victory-lime text-victory-bg flex items-center justify-center shadow-lg hover:scale-105 transition-transform"
+        className="fixed bottom-20 left-4 z-40 w-12 h-12 rounded-full bg-victory-card-highlight text-victory-accent border border-victory-border flex items-center justify-center shadow-lg hover:scale-105 transition-transform"
         aria-label={unreadCount > 0 ? `${t("feedback.title")} (${unreadCount} unread)` : t("feedback.title")}
       >
         <MessageSquarePlus className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-victory-danger text-victory-text text-[10px] font-mono font-bold flex items-center justify-center border-2 border-victory-bg">
+          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-victory-danger text-victory-text text-xs font-mono font-bold flex items-center justify-center border-2 border-victory-bg">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -100,11 +100,11 @@ export default function FeedbackWidget() {
       )}
 
       {/* Sheet */}
-      <div className={`fixed bottom-0 left-0 right-0 z-50 bg-victory-card border-t border-victory-border rounded-t-2xl p-5 space-y-4 transition-transform duration-300 ${open ? "translate-y-0" : "translate-y-full"}`}>
+      <div className={`fixed bottom-0 left-0 right-0 z-50 bg-victory-card border-t border-victory-border rounded-t-2xl p-6 space-y-4 transition-transform duration-300 ${open ? "translate-y-0" : "translate-y-full"}`}>
         {done ? (
           <div className="flex flex-col items-center justify-center py-8 gap-3">
             <div className="w-14 h-14 rounded-full bg-victory-card-highlight flex items-center justify-center">
-              <Star className="w-7 h-7 text-victory-lime" />
+              <Star className="w-7 h-7 text-victory-accent" />
             </div>
             <p className="font-heading font-bold text-victory-text text-lg">{t("feedback.thanks")}</p>
             <p className="text-victory-muted text-sm text-center">{t("feedback.thanksDesc")}</p>
@@ -126,7 +126,7 @@ export default function FeedbackWidget() {
               className="w-full touch-target flex items-center gap-3 rounded-xl bg-victory-bg px-3 text-left hover:border-victory-border transition-colors"
               data-testid="open-help"
             >
-              <Zap className="w-4 h-4 text-victory-lime flex-shrink-0" />
+              <Zap className="w-4 h-4 text-victory-accent flex-shrink-0" />
               <span className="flex-1 text-victory-text text-sm">{t("feedback.ask", "Ask Victory: quick answers")}</span>
               <ChevronRight className="w-4 h-4 text-victory-muted" />
             </button>
@@ -137,9 +137,9 @@ export default function FeedbackWidget() {
                 onClick={() => { handleClose(); showMessenger(); }}
                 className="w-full touch-target flex items-center gap-3 rounded-xl bg-victory-bg px-3 text-left hover:border-victory-border transition-colors"
               >
-                <MessagesSquare className="w-4 h-4 text-victory-lime flex-shrink-0" />
+                <MessagesSquare className="w-4 h-4 text-victory-accent flex-shrink-0" />
                 <span className="flex-1 text-victory-text text-sm">{t("feedback.chat", "Chat with the team")}</span>
-                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-victory-danger text-victory-text text-[10px] font-mono font-bold flex items-center justify-center">
+                <span className="min-w-[20px] h-5 px-2 rounded-full bg-victory-danger text-victory-text text-xs font-mono font-bold flex items-center justify-center">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
                 <ChevronRight className="w-4 h-4 text-victory-muted" />
@@ -152,8 +152,8 @@ export default function FeedbackWidget() {
                 <button
                   key={key}
                   onClick={() => setType(key)}
-                  className={`flex-1 touch-target flex items-center justify-center gap-1.5 rounded-xl text-sm font-medium transition-colors ${
-                    type === key ? "bg-victory-lime text-victory-bg" : "bg-victory-bg text-victory-muted"
+                  className={`flex-1 touch-target flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition-colors ${
+                    type === key ? "bg-victory-card-highlight text-victory-accent border border-victory-accent" : "bg-victory-bg text-victory-muted border border-transparent"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export default function FeedbackWidget() {
 
             {/* Star rating */}
             <div>
-              <p className="text-victory-muted text-xs mb-1.5">{t("feedback.ratingLabel")}</p>
+              <p className="text-victory-muted text-xs mb-2">{t("feedback.ratingLabel")}</p>
               <div className="flex gap-2">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -179,7 +179,7 @@ export default function FeedbackWidget() {
                     <Star
                       className={`w-7 h-7 ${
                         (hoverRating || rating) >= star
-                          ? "fill-victory-lime text-victory-lime"
+                          ? "fill-victory-accent text-victory-accent"
                           : "fill-transparent text-victory-border"
                       }`}
                     />

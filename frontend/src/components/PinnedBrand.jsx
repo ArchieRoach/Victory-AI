@@ -34,7 +34,7 @@ export function PinnedBrand({ brand, isOwn, ticketPage = null }) {
           <Palette className="w-5 h-5 text-victory-orange" /> {tx("ui.pinnedBrand.title", "Brand")}
         </h2>
         {isOwn && (
-          <button type="button" onClick={() => navigate("/brand")} className="text-victory-lime text-sm font-bold min-h-[40px] px-2">
+          <button type="button" onClick={() => navigate("/brand")} className="text-victory-accent text-sm font-bold min-h-[40px] px-2">
             {tx("ui.pinnedBrand.edit", "Edit")}
           </button>
         )}

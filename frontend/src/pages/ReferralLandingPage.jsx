@@ -63,7 +63,7 @@ export default function ReferralLandingPage() {
               {invite.inviter_picture ? (
                 <img src={invite.inviter_picture} alt="" className="w-12 h-12 rounded-full object-cover border border-victory-border" />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-victory-card-highlight flex items-center justify-center font-heading font-bold text-victory-lime">
+                <div className="w-12 h-12 rounded-full bg-victory-card-highlight flex items-center justify-center font-heading font-bold text-victory-accent">
                   {invite.inviter_name.charAt(0)}
                 </div>
               )}

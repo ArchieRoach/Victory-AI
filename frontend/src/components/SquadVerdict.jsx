@@ -47,13 +47,13 @@ export function SquadVerdict({ highlightId, sentToSquad = 0 }) {
   return (
     <section className="victory-card p-4 space-y-3" data-testid="squad-verdict">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><Users className="w-3 h-3" /> {tx("ui.squadVerdict.squadVerdict", "Squad verdict")}</p>
-        <span className="text-victory-muted text-[11px] font-mono">{data.count}/{data.sent_to} {tx("ui.squadVerdict.reacted", "reacted")}</span>
+        <p className="section-label flex items-center gap-2"><Users className="w-3 h-3" /> {tx("ui.squadVerdict.squadVerdict", "Squad verdict")}</p>
+        <span className="text-victory-muted text-xs font-mono">{data.count}/{data.sent_to} {tx("ui.squadVerdict.reacted", "reacted")}</span>
       </div>
 
       {verdictStamp ? (
         <div className="flex items-center gap-3 animate-scale-in">
-          <div className="w-11 h-11 rounded-2xl bg-victory-lime flex items-center justify-center flex-shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-victory-accent flex items-center justify-center flex-shrink-0">
             <Gavel className="w-5 h-5 text-victory-bg" />
           </div>
           <div>
@@ -67,23 +67,23 @@ export function SquadVerdict({ highlightId, sentToSquad = 0 }) {
             <Lock className="w-5 h-5 text-victory-muted" />
           </div>
           <p className="text-victory-text text-sm">
-            <span className="font-mono text-victory-lime font-bold">{data.verdict_in}</span> {tx("ui.squadVerdict.more", "more")} {data.verdict_in === 1 ? tx("ui.squadVerdict.reaction", "reaction") : tx("ui.squadVerdict.reactions", "reactions")} {tx("ui.squadVerdict.toUnlockTheVerdict", "to unlock the verdict")}
+            <span className="font-mono text-victory-accent font-bold">{data.verdict_in}</span> {tx("ui.squadVerdict.more", "more")} {data.verdict_in === 1 ? tx("ui.squadVerdict.reaction", "reaction") : tx("ui.squadVerdict.reactions", "reactions")} {tx("ui.squadVerdict.toUnlockTheVerdict", "to unlock the verdict")}
           </p>
         </div>
       )}
 
       {data.count > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {STAMPS.filter((s) => data.tally[s.key] > 0).map(({ key, label, icon: Icon }) => (
-            <span key={key} className="flex items-center gap-1 bg-victory-card-highlight rounded-md px-2.5 py-1 text-xs text-victory-text">
-              <Icon className="w-3 h-3 text-victory-lime" /> {label} <span className="font-mono text-victory-muted">{data.tally[key]}</span>
+            <span key={key} className="flex items-center gap-1 bg-victory-card-highlight rounded-md px-3 py-1 text-xs text-victory-text">
+              <Icon className="w-3 h-3 text-victory-accent" /> {label} <span className="font-mono text-victory-muted">{data.tally[key]}</span>
             </span>
           ))}
         </div>
       )}
 
       {(data.reactions || []).length > 0 && (
-        <ul className="space-y-1.5">
+        <ul className="space-y-2">
           {data.reactions.map((r) => (
             <li key={r.user.user_id} className="text-xs text-victory-muted">
               <span className="text-victory-text font-semibold">{r.user.display_name || r.user.name}</span> · {r.label}

@@ -60,22 +60,22 @@ export function SponsorBanner({ className = "", simulateAd = false }) {
     <>
       {/* Mid-roll countdown */}
       {midRollCountdown !== null && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-victory-card-highlight border border-victory-border text-victory-orange px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold backdrop-blur-sm">
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-victory-card-highlight border border-victory-border text-victory-orange px-6 py-3 rounded-2xl shadow-2xl text-sm font-semibold backdrop-blur-sm">
           <Clock className="w-4 h-4 text-victory-orange" />
           <span>{tx("ui.sponsorBanner.adBreakIn", "Ad break in")} <strong className="text-victory-orange font-mono">{midRollCountdown}s</strong></span>
         </div>
       )}
 
-      <div className={`relative bg-[#0d0d14] border-y border-victory-border px-4 py-2.5 flex items-center justify-between gap-3 ${className}`}>
+      <div className={`relative bg-[#0d0d14] border-y border-victory-border px-4 py-3 flex items-center justify-between gap-3 ${className}`}>
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-8 h-8 rounded-lg bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-            <span className="text-victory-lime text-xs font-extrabold">{initial}</span>
+            <span className="text-victory-accent text-xs font-extrabold">{initial}</span>
           </div>
           <div className="min-w-0">
             <p className="text-white text-xs font-semibold truncate">
-              {tx("ui.sponsorBanner.sponsoredBy", "Sponsored by")} <span className="text-victory-lime">{brandName}</span>
+              {tx("ui.sponsorBanner.sponsoredBy", "Sponsored by")} <span className="text-victory-accent">{brandName}</span>
             </p>
-            <p className="text-victory-muted text-[10px] truncate">{tagline}</p>
+            <p className="text-victory-muted text-xs truncate">{tagline}</p>
           </div>
         </div>
 
@@ -83,17 +83,17 @@ export function SponsorBanner({ className = "", simulateAd = false }) {
           {(isLive || !isNativeShell()) && (
             <button
               onClick={handleLearnMore}
-              className="text-[10px] font-semibold text-victory-lime border border-victory-border rounded-lg px-2.5 touch-target flex items-center justify-center hover:bg-victory-card-highlight transition-colors whitespace-nowrap"
+              className="text-xs font-semibold text-victory-accent border border-victory-border rounded-lg px-3 touch-target flex items-center justify-center hover:bg-victory-card-highlight transition-colors whitespace-nowrap"
             >
               {isLive ? tx("ui.sponsorBanner.learnMore", "Learn More") : tx("ui.sponsorBanner.advertiseHere", "Advertise Here")}
             </button>
           )}
-          <button onClick={() => setDismissed(true)} aria-label={tx("ui.sponsorBanner.dismissAd", "Dismiss ad")} className="w-11 h-11 -my-3.5 flex items-center justify-center touch-target text-victory-muted hover:text-victory-text">
+          <button onClick={() => setDismissed(true)} aria-label={tx("ui.sponsorBanner.dismissAd", "Dismiss ad")} className="w-11 h-11 -my-3 flex items-center justify-center touch-target text-victory-muted hover:text-victory-text">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <span className="absolute top-1 right-8 text-[9px] text-victory-muted">{tx("ui.sponsorBanner.ad", "AD")}</span>
+        <span className="absolute top-1 right-8 text-xs text-victory-muted">{tx("ui.sponsorBanner.ad", "AD")}</span>
       </div>
     </>
   );

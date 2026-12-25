@@ -44,7 +44,7 @@ export function SocialNumbers({ promoterName }) {
   return (
     <section className="victory-card p-4 space-y-3" data-testid="social-numbers">
       <div className="flex items-center gap-2">
-        <Instagram className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+        <Instagram className="w-5 h-5 text-victory-accent" aria-hidden="true" />
         <p className="font-heading font-bold text-victory-text">{tx("ui.socialNumbers.title", "Your numbers")}</p>
       </div>
       {data.connected && data.needs_reconnect && (

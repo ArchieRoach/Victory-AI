@@ -16,7 +16,7 @@ export function AdminPanel({ card, service }) {
   return (
     <div className="space-y-3" data-testid="fantasy-admin">
       <div className="victory-card p-3 border-victory-border bg-victory-card-highlight">
-        <p className="text-victory-orange text-xs flex items-center gap-1.5 font-semibold">
+        <p className="text-victory-orange text-xs flex items-center gap-2 font-semibold">
           <FlaskConical className="w-3.5 h-3.5" /> Test controls — mock data only
         </p>
       </div>
@@ -25,11 +25,11 @@ export function AdminPanel({ card, service }) {
         <button
           onClick={async () => { setBusy(true); await run(() => service.admin.simulateCard()); setBusy(false); }}
           disabled={busy || card.status === "complete"}
-          className="victory-btn-secondary min-h-[44px] text-sm disabled:opacity-40 flex items-center justify-center gap-1.5"
+          className="victory-btn-secondary min-h-[44px] text-sm disabled:opacity-40 flex items-center justify-center gap-2"
         >
           <Play className="w-4 h-4" /> {busy ? "Simulating…" : "Simulate card"}
         </button>
-        <button onClick={() => run(service.admin.reset)} disabled={busy} className="victory-btn-ghost min-h-[44px] text-sm flex items-center justify-center gap-1.5">
+        <button onClick={() => run(service.admin.reset)} disabled={busy} className="victory-btn-ghost min-h-[44px] text-sm flex items-center justify-center gap-2">
           <RotateCcw className="w-4 h-4" /> Reset card
         </button>
       </div>
@@ -58,9 +58,9 @@ function BoutResultForm({ bout, service, run, disabled }) {
     <div className="victory-card p-3 space-y-2">
       <div className="flex items-center justify-between">
         <p className="text-victory-text text-xs font-semibold">{a.name.split(" ").slice(-1)} vs {b.name.split(" ").slice(-1)}</p>
-        <span className="text-[10px] font-heading font-bold text-victory-muted">{bout.status}</span>
+        <span className="text-xs font-heading font-bold text-victory-muted">{bout.status}</span>
       </div>
-      <div className="grid grid-cols-3 gap-1.5">
+      <div className="grid grid-cols-3 gap-2">
         <select className="victory-input min-h-[40px] text-xs px-2" value={noWinner ? "" : winner} disabled={noWinner} onChange={(e) => setWinner(e.target.value)} aria-label="Winner">
           {noWinner && <option value="">No winner</option>}
           {bout.fighters.map((f) => <option key={f.fighter_id} value={f.fighter_id}>{f.name.split(" ").slice(-1)}</option>)}
@@ -72,11 +72,11 @@ function BoutResultForm({ bout, service, run, disabled }) {
           {Array.from({ length: bout.scheduled_rounds }, (_, i) => i + 1).map((r) => <option key={r} value={r}>R{r}</option>)}
         </select>
       </div>
-      <label className="flex items-center gap-2 text-[11px] text-victory-muted">
-        <input type="checkbox" checked={sweep && !noWinner} disabled={noWinner} onChange={(e) => setSweep(e.target.checked)} className="accent-victory-lime" />
+      <label className="flex items-center gap-2 text-xs text-victory-muted">
+        <input type="checkbox" checked={sweep && !noWinner} disabled={noWinner} onChange={(e) => setSweep(e.target.checked)} className="accent-victory-accent" />
         Clean sweep on a scorecard
       </label>
-      <div className="grid grid-cols-3 gap-1.5">
+      <div className="grid grid-cols-3 gap-2">
         <button onClick={() => run(() => service.admin.startBout(bout.bout_id))} disabled={disabled || bout.status !== "upcoming"} className="victory-btn-ghost min-h-[40px] text-xs disabled:opacity-40">Start</button>
         <button onClick={apply} disabled={disabled} className="victory-btn-secondary min-h-[40px] text-xs disabled:opacity-40" title={METHOD_LABEL[method]}>Apply</button>
         <button onClick={() => run(() => service.admin.randomiseBout(bout.bout_id))} disabled={disabled} className="victory-btn-ghost min-h-[40px] text-xs flex items-center justify-center gap-1 disabled:opacity-40">

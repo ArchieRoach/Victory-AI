@@ -55,7 +55,7 @@ function ClipCard({ clip, onLike, onShare }) {
               className="w-9 h-9 rounded-full border border-victory-border flex-shrink-0" />
           ) : (
             <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-              <span className="text-victory-lime font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
+              <span className="text-victory-accent font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
             </div>
           )}
           <div className="min-w-0">
@@ -65,7 +65,7 @@ function ClipCard({ clip, onLike, onShare }) {
         </button>
 
         {clip.is_viral && (
-          <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-orange text-[10px] font-bold px-2 py-0.5 rounded-md border border-victory-border flex-shrink-0">
+          <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-orange text-xs font-bold px-2 py-1 rounded-md border border-victory-border flex-shrink-0">
             <Flame className="w-3 h-3" /> {tx("ui.trendingClipsPage.viral", "VIRAL")}
           </span>
         )}
@@ -80,7 +80,7 @@ function ClipCard({ clip, onLike, onShare }) {
       {clip.share_video_url || clip.video_url ? (
         <div className={`relative bg-black ${clip.share_video_url ? "aspect-[9/16] max-h-[70vh] mx-auto" : "aspect-video"}`}>
           {clip.is_highlight && clip.peak_reactions > 0 && (
-            <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-victory-bg/80 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
+            <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-victory-bg/80 text-victory-accent text-xs font-heading font-bold px-2 py-1 rounded-md border border-victory-border">
               <Flame className="w-3 h-3" /> {clip.peak_reactions} {tx("ui.trendingClipsPage.reactionsAtOnce", "reactions at once")}
             </span>
           )}
@@ -123,21 +123,21 @@ function ClipCard({ clip, onLike, onShare }) {
       )}
 
       {/* Actions */}
-      <div className="flex items-center gap-5 px-4 py-3">
+      <div className="flex items-center gap-6 px-4 py-3">
         <button
           onClick={() => onLike(clip.post_id)}
-          className={`flex items-center gap-1.5 touch-target transition-colors ${clip.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}
+          className={`flex items-center gap-2 touch-target transition-colors ${clip.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}
         >
           <LikeHeart liked={clip.liked_by_me} />
           <RollingNumber value={clip.like_count || 0} className="text-sm" />
         </button>
-        <div className="flex items-center gap-1.5 text-victory-muted">
+        <div className="flex items-center gap-2 text-victory-muted">
           <MessageCircle className="w-5 h-5" />
           <span className="text-sm">{clip.comment_count || 0}</span>
         </div>
         <button
           onClick={() => onShare(clip)}
-          className={`flex items-center gap-1.5 touch-target transition-colors ${shareCount > 0 ? "text-victory-orange" : "text-victory-muted hover:text-victory-orange"}`}
+          className={`flex items-center gap-2 touch-target transition-colors ${shareCount > 0 ? "text-victory-orange" : "text-victory-muted hover:text-victory-orange"}`}
         >
           <Share2 className="w-5 h-5" />
           <span className="text-sm">{shareCount.toLocaleString()}</span>
@@ -287,7 +287,7 @@ export default function TrendingClipsPage() {
               <div key={i} className="bg-victory-card border-b border-victory-border">
                 <div className="flex items-center gap-3 px-4 py-3">
                   <div className="skeleton-shimmer w-9 h-9 rounded-full flex-shrink-0" />
-                  <div className="flex-1 space-y-1.5">
+                  <div className="flex-1 space-y-2">
                     <div className="skeleton-shimmer h-3 w-1/2 rounded" />
                     <div className="skeleton-shimmer h-2.5 w-1/4 rounded" />
                   </div>

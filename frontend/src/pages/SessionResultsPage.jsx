@@ -41,12 +41,12 @@ function ScoreRing({ score }) {
       role="img" aria-label={`${score.toFixed(1)} / 10`}>
       <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 128 128" aria-hidden="true">
         <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-border" strokeWidth="6"/>
-        <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-lime" strokeWidth="6"
+        <circle cx="64" cy="64" r="56" fill="none" className="stroke-victory-accent" strokeWidth="6"
           strokeLinecap="round" strokeDasharray={`${(score / 10) * 351.86 * p} 351.86`} />
       </svg>
       <div aria-hidden="true">
-        <p className="font-heading font-extrabold text-4xl leading-none text-victory-lime font-mono">{(score * p).toFixed(1)}</p>
-        <p className="text-victory-muted text-[10px] text-center font-mono">/10</p>
+        <p className="font-heading font-extrabold text-4xl leading-none text-victory-accent font-mono">{(score * p).toFixed(1)}</p>
+        <p className="text-victory-muted text-xs text-center font-mono">/10</p>
       </div>
     </div>
   );
@@ -475,8 +475,8 @@ export default function SessionResultsPage() {
           {location.state?.pendingScore && <ScoreComing sessionId={routeSessionId} />}
           {/* The win is real the moment the round ends, so it shows while the save finishes. */}
           <section className="victory-card p-4 flex items-start gap-3" data-testid="saving-win">
-            <span className="w-7 h-7 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
-              <DrawCheck className="w-4 h-4 text-victory-bg" />
+            <span className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
+              <DrawCheck className="w-4 h-4 text-victory-accent" />
             </span>
             <div className="min-w-0">
               <p className="section-label">{tx("ui.results.todaysWin", "Today's win")}</p>
@@ -533,8 +533,8 @@ export default function SessionResultsPage() {
                 {t("results.sessionComplete")}
               </h1>
               {scoreDiff !== null && (
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold ${
-                  scoreDiff >= 0 ? "bg-victory-card-highlight text-victory-lime" : "bg-victory-card-highlight text-victory-danger"
+                <span className={`inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-bold ${
+                  scoreDiff >= 0 ? "bg-victory-card-highlight text-victory-accent" : "bg-victory-card-highlight text-victory-danger"
                 }`}>
                   {scoreDiff >= 0 ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />}
                   {t("results.pointsUp", { points: Math.abs(scoreDiff).toFixed(1) })}
@@ -556,8 +556,8 @@ export default function SessionResultsPage() {
         {/* The whole result in five seconds: one win, up to three fixes for the fighter's goal. */}
         <section className="victory-card p-4 space-y-4" data-testid="results-summary">
           <div className="flex items-start gap-3" data-testid="todays-win">
-            <span className="w-7 h-7 rounded-full bg-victory-lime flex items-center justify-center flex-shrink-0">
-              <DrawCheck className="w-4 h-4 text-victory-bg" />
+            <span className="w-7 h-7 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
+              <DrawCheck className="w-4 h-4 text-victory-accent" />
             </span>
             <div className="min-w-0">
               <p className="section-label">{tx("ui.results.todaysWin", "Today's win")}</p>
@@ -622,10 +622,10 @@ export default function SessionResultsPage() {
         {/* Peak-end rule: the last thing on the page is the biggest real moment, then the level bar.
             Von Restorff: one lime button per screen. After a big win it's Share (the invite rule);
             otherwise it's Train again. */}
-        <section ref={navButtonsRef} className={`victory-card p-5 text-center space-y-1 ${
+        <section ref={navButtonsRef} className={`victory-card p-6 text-center space-y-1 ${
           peak.kind === "done" ? "" : "border-victory-border bg-victory-card-highlight"}`} data-testid="peak-moment">
           <PeakStamp kind={peak.kind}>
-            <Trophy className="w-8 h-8 text-victory-lime mx-auto mb-1" />
+            <Trophy className="w-8 h-8 text-victory-accent mx-auto mb-1" />
             <p className="font-heading font-extrabold text-2xl text-victory-text">{peak.title}</p>
           </PeakStamp>
           {peak.line && <p className="text-victory-muted text-sm">{peak.line}</p>}

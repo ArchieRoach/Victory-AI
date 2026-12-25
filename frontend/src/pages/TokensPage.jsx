@@ -45,9 +45,9 @@ function PackageCard({ pkg, selected, onSelect }) {
   return (
     <button
       onClick={() => onSelect(pkg.id)}
-      className={`relative w-full text-left rounded-2xl border-2 p-4 transition-all ${
+      className={`relative w-full text-left rounded-2xl border-2 p-4 transition ${
         isSelected
-          ? "border-victory-lime bg-victory-card-highlight scale-[1.01]"
+          ? "border-victory-accent bg-victory-card-highlight scale-[1.01]"
           : pkg.highlight
           ? "border-victory-border bg-victory-card"
           : "border-victory-border bg-victory-card hover:border-victory-border"
@@ -55,8 +55,8 @@ function PackageCard({ pkg, selected, onSelect }) {
     >
       {/* Badge */}
       {pkg.badge && (
-        <span className={`absolute -top-3 left-4 text-[11px] font-bold px-3 py-0.5 rounded-full ${
-          pkg.badge === "Most Popular" ? "bg-victory-lime text-victory-bg"
+        <span className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full ${
+          pkg.badge === "Most Popular" ? "bg-victory-accent text-victory-bg"
           : pkg.badge === "Best Value" ? "bg-violet-500 text-white"
           : "bg-victory-orange text-white"
         }`}>
@@ -67,14 +67,14 @@ function PackageCard({ pkg, selected, onSelect }) {
       <div className="flex items-start justify-between gap-3 mt-1">
         {/* Left: name + perks */}
         <div className="flex-1 min-w-0">
-          <p className={`font-bold text-base ${isSelected ? "text-victory-lime" : "text-victory-text"}`}>
+          <p className={`font-bold text-base ${isSelected ? "text-victory-accent" : "text-victory-text"}`}>
             {pkg.label}
           </p>
           <p className="text-victory-muted text-xs mb-2">{pkg.tagline}</p>
           <div className="space-y-1">
             {pkg.perks.map((perk) => (
-              <div key={perk} className="flex items-center gap-1.5">
-                <Check className={`w-3 h-3 flex-shrink-0 ${isSelected ? "text-victory-lime" : "text-victory-muted"}`} />
+              <div key={perk} className="flex items-center gap-2">
+                <Check className={`w-3 h-3 flex-shrink-0 ${isSelected ? "text-victory-accent" : "text-victory-muted"}`} />
                 <span className={`text-xs ${isSelected ? "text-victory-text" : "text-victory-muted"}`}>{perk}</span>
               </div>
             ))}
@@ -83,15 +83,15 @@ function PackageCard({ pkg, selected, onSelect }) {
 
         {/* Right: token count + price */}
         <div className="text-right flex-shrink-0">
-          <p className={`font-mono font-black text-2xl leading-none ${isSelected ? "text-victory-lime" : "text-victory-text"}`}>
+          <p className={`font-mono font-black text-2xl leading-none ${isSelected ? "text-victory-accent" : "text-victory-text"}`}>
             {pkg.tokens >= 1000 ? `${pkg.tokens / 1000}K` : pkg.tokens}
           </p>
-          <p className={`text-xs mt-0.5 ${isSelected ? "text-victory-lime/70" : "text-victory-muted"}`}>{tx("ui.tokensPage.tokens", "tokens")}</p>
-          <p className={`font-bold text-sm mt-2 ${isSelected ? "text-victory-lime" : "text-victory-text"}`}>
+          <p className={`text-xs mt-1 ${isSelected ? "text-victory-accent/70" : "text-victory-muted"}`}>{tx("ui.tokensPage.tokens", "tokens")}</p>
+          <p className={`font-bold text-sm mt-2 ${isSelected ? "text-victory-accent" : "text-victory-text"}`}>
             £{pkg.price.toFixed(2)}
           </p>
           {pkg.savings_pct > 0 && (
-            <p className="text-victory-lime text-[10px] font-semibold mt-0.5">
+            <p className="text-victory-accent text-xs font-semibold mt-1">
               {tx("ui.tokensPage.save", "Save")} {pkg.savings_pct}%
             </p>
           )}
@@ -164,14 +164,14 @@ export default function TokensPage() {
           <p className="text-victory-muted text-xs">{tx("ui.tokensPage.fuelYourFight", "Fuel your fight")}</p>
         </div>
         {balance !== null && (
-          <div className="flex items-center gap-1.5 bg-victory-card-highlight rounded-full px-3 py-1">
-            <Zap className="w-3.5 h-3.5 text-victory-lime" />
-            <span className="text-victory-lime text-xs font-bold font-mono">{balance.toLocaleString()}</span>
+          <div className="flex items-center gap-2 bg-victory-card-highlight rounded-full px-3 py-1">
+            <Zap className="w-3.5 h-3.5 text-victory-accent" />
+            <span className="text-victory-accent text-xs font-bold font-mono">{balance.toLocaleString()}</span>
           </div>
         )}
       </div>
 
-      <div className="max-w-lg mx-auto px-4 py-5 space-y-6">
+      <div className="max-w-lg mx-auto px-4 py-6 space-y-6">
 
         {/* What tokens do */}
         <div className="grid grid-cols-2 gap-3">
@@ -180,7 +180,7 @@ export default function TokensPage() {
               <span className="text-xl flex-shrink-0">{u.emoji}</span>
               <div>
                 <p className="text-victory-text text-xs font-semibold">{u.label}</p>
-                <p className="text-victory-muted text-[10px] mt-0.5 leading-snug">{u.sub}</p>
+                <p className="text-victory-muted text-xs mt-1 leading-snug">{u.sub}</p>
               </div>
             </div>
           ))}
@@ -196,7 +196,7 @@ export default function TokensPage() {
 
         {/* Trust row */}
         <div className="flex items-center justify-center gap-6 text-victory-muted text-xs">
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-2">
             <Shield className="w-3.5 h-3.5" /> {tx("ui.tokensPage.securedByStripe", "Secured by Stripe")}
           </span>
           <span>·</span>
@@ -213,7 +213,7 @@ export default function TokensPage() {
           <button
             onClick={handleBuy}
             disabled={loading || !pkg}
-            className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-victory-lime text-victory-bg font-extrabold text-base disabled:opacity-40 active:scale-[0.99] transition-all"
+            className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-victory-accent text-victory-bg font-extrabold text-base disabled:opacity-40 active:scale-[0.99] transition"
           >
             {loading ? (
               <><RefreshCw className="w-5 h-5 animate-spin" /> {tx("ui.tokensPage.openingCheckout", "Opening checkout…")}</>
@@ -222,7 +222,7 @@ export default function TokensPage() {
             ) : null}
           </button>
           {pkg?.savings_pct > 0 && !loading && (
-            <p className="text-center text-victory-lime text-xs mt-2 font-medium">
+            <p className="text-center text-victory-accent text-xs mt-2 font-medium">
               {pkg.savings_pct}{tx("ui.tokensPage.cheaperPerTokenThan", "% cheaper per token than the base rate")}
             </p>
           )}

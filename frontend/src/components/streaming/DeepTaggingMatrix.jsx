@@ -22,9 +22,9 @@ function Pill({ active, onClick, children }) {
   return (
     <button
       onClick={onClick}
-      className={`text-xs font-medium px-3 py-1.5 rounded-full whitespace-nowrap transition-colors flex-shrink-0 ${
+      className={`text-xs font-medium px-3 py-2 rounded-full whitespace-nowrap transition-colors flex-shrink-0 ${
         active
-          ? "bg-victory-lime text-victory-bg"
+          ? "bg-victory-accent text-victory-bg"
           : "bg-victory-card text-victory-muted hover:border-victory-border hover:text-victory-text"
       }`}
     >
@@ -64,7 +64,7 @@ export function DeepTaggingMatrix({ filters, onChange }) {
       {/* Row 1: status tabs + filter toggle button */}
       <div className="flex items-center gap-2 px-4">
         {/* Horizontally scrollable status pills */}
-        <div className="flex gap-1.5 flex-1 overflow-x-auto scrollbar-none pb-0.5">
+        <div className="flex gap-2 flex-1 overflow-x-auto scrollbar-none pb-1">
           {STATUSES.map(({ label, value }) => (
             <Pill
               key={label}
@@ -79,16 +79,16 @@ export function DeepTaggingMatrix({ filters, onChange }) {
         {/* Expand / collapse button */}
         <button
           onClick={() => setExpanded((v) => !v)}
-          className={`flex-shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors ${
+          className={`flex-shrink-0 flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-full border transition-colors ${
             activeCount > 0 || expanded
-              ? "border-victory-lime text-victory-lime bg-victory-card-highlight"
+              ? "border-victory-accent text-victory-accent bg-victory-card-highlight"
               : "border-victory-border text-victory-muted hover:border-victory-border"
           }`}
         >
           <SlidersHorizontal className="w-3.5 h-3.5" />
           {tx("ui.deepTaggingMatrix.filters", "Filters")}
           {activeCount > 0 && (
-            <span className="w-4 h-4 rounded-full bg-victory-lime text-victory-bg text-[10px] font-bold flex items-center justify-center">
+            <span className="w-4 h-4 rounded-full bg-victory-accent text-victory-bg text-xs font-bold flex items-center justify-center">
               {activeCount}
             </span>
           )}
@@ -97,7 +97,7 @@ export function DeepTaggingMatrix({ filters, onChange }) {
 
       {/* Row 2: active filter chips (quick-clear) */}
       {activeCount > 0 && !expanded && (
-        <div className="flex items-center gap-2 px-4 overflow-x-auto scrollbar-none pb-0.5">
+        <div className="flex items-center gap-2 px-4 overflow-x-auto scrollbar-none pb-1">
           {[
             { key: "category",    val: filters.category    },
             { key: "role",        val: filters.role        },
@@ -108,7 +108,7 @@ export function DeepTaggingMatrix({ filters, onChange }) {
               <button
                 key={key}
                 onClick={() => onChange({ ...filters, [key]: null })}
-                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-victory-card-highlight text-victory-lime flex-shrink-0"
+                className="flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-victory-card-highlight text-victory-accent flex-shrink-0"
               >
                 {val}
                 <X className="w-3 h-3" />

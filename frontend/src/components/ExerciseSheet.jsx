@@ -9,7 +9,7 @@ export function ExerciseSheet({ exercise: e, onClose }) {
   const derived = (e.derived_fields || []).length > 0;
   return (
     <BottomSheet onClose={onClose} label={e.name} testId="exercise-sheet">
-      <div className="p-5 pb-8 space-y-4 max-w-md mx-auto">
+      <div className="p-6 pb-8 space-y-4 max-w-md mx-auto">
         <div>
           <p className="section-label">{categoryLabel(e.category)}</p>
           <h2 className="text-xl font-heading font-extrabold text-victory-text leading-tight">{e.name}</h2>
@@ -18,8 +18,8 @@ export function ExerciseSheet({ exercise: e, onClose }) {
             {e.unilateral && ` · ${tx("ui.exercises.oneSide", "one side at a time")}`}
           </p>
           {e.tags?.length > 0 && (
-            <div className="flex gap-1.5 flex-wrap mt-2">
-              {e.tags.map((t) => <span key={t} className="text-[11px] px-2 py-0.5 rounded-md border border-victory-border text-victory-muted">{t}</span>)}
+            <div className="flex gap-2 flex-wrap mt-2">
+              {e.tags.map((t) => <span key={t} className="text-xs px-2 py-1 rounded-md border border-victory-border text-victory-muted">{t}</span>)}
             </div>
           )}
         </div>
@@ -34,7 +34,7 @@ export function ExerciseSheet({ exercise: e, onClose }) {
             <div key={i} className="text-sm">
               <p className="text-victory-text font-semibold">{sourceLabel(s)}</p>
               {s.url && (
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-victory-lime inline-flex items-center gap-1 min-h-[40px]" data-testid="exercise-source-link">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-victory-accent inline-flex items-center gap-1 min-h-[40px]" data-testid="exercise-source-link">
                   {tx("ui.exercises.viewPost", "See the original post")}{s.date ? ` (${s.date})` : ""} <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -43,7 +43,7 @@ export function ExerciseSheet({ exercise: e, onClose }) {
         </div>
         {(e.inferred_from_video || derived) && (
           <div className="flex gap-2 text-xs text-victory-muted">
-            <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
+            <Info className="w-4 h-4 flex-shrink-0 mt-1" />
             <p>
               {e.inferred_from_video && tx("ui.exercises.inferred", "The name is our description of the move in the video. The post doesn't name it.")}{" "}
               {derived && tx("ui.exercises.derived", "Level, cue, muscles and boxing tip are Victory AI's notes, not the creator's.")}{" "}

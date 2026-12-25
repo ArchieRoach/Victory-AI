@@ -61,7 +61,7 @@ export default function BlockedAccountsPage() {
                   className="w-11 h-11 rounded-full object-cover border border-victory-border flex-shrink-0"
                   onError={(e) => { e.target.style.display = "none"; }} />
               ) : (
-                <div className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
+                <div className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent font-bold flex-shrink-0">
                   {(u.display_name || u.name || "F")[0].toUpperCase()}
                 </div>
               )}

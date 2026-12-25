@@ -30,7 +30,7 @@ export default function SchoolLeaderboardPage() {
         </button>
         <div className="flex-1 min-w-0">
           <h1 className="text-lg font-heading font-bold text-victory-text flex items-center gap-2">
-            <GraduationCap className="w-5 h-5 text-victory-lime" />
+            <GraduationCap className="w-5 h-5 text-victory-accent" />
             {t("schools.title")}
           </h1>
           <p className="text-victory-muted text-xs">{t("schools.subtitle")}</p>
@@ -43,7 +43,7 @@ export default function SchoolLeaderboardPage() {
             onClick={() => navigate("/profile")}
             className="victory-card w-full p-4 flex items-center gap-3 text-left bg-victory-card-highlight"
           >
-            <GraduationCap className="w-5 h-5 text-victory-lime flex-shrink-0" />
+            <GraduationCap className="w-5 h-5 text-victory-accent flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-victory-text text-sm font-semibold">{t("schools.setYourSchool")}</p>
               <p className="text-victory-muted text-xs">{t("schools.privacyHint")}</p>
@@ -64,16 +64,16 @@ export default function SchoolLeaderboardPage() {
               <div key={s.school_name} className="p-4 flex items-center gap-3">
                 <span className="font-mono text-sm text-victory-muted w-6">#{idx + 1}</span>
                 <div className="flex-1 min-w-0">
-                  <p className={`font-semibold truncate ${s.is_my_school ? "text-victory-lime" : "text-victory-text"}`}>
+                  <p className={`font-semibold truncate ${s.is_my_school ? "text-victory-accent" : "text-victory-text"}`}>
                     {s.school_name}
                     {s.is_my_school && <span className="text-victory-muted font-normal"> {t("schools.yours")}</span>}
                   </p>
                   <p className="text-victory-muted text-xs">
-                    <Users className="w-3 h-3 inline mr-0.5" />{s.member_count}
+                    <Users className="w-3 h-3 inline mr-1" />{s.member_count}
                   </p>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <p className="font-mono font-bold text-victory-lime">{s.sessions_this_week}</p>
+                  <p className="font-mono font-bold text-victory-accent">{s.sessions_this_week}</p>
                   <p className="text-victory-muted text-xs">{t("schools.thisWeek")}</p>
                 </div>
               </div>

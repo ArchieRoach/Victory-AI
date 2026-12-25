@@ -41,7 +41,7 @@ export function LeagueSwitcher({ api, leagues, value, onChange, onLeaguesChanged
 
   return (
     <div className="space-y-2" data-testid="league-switcher">
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar">
         {[{ league_id: "squad", name: "Friends" }, ...leagues].map((l) => (
           <button
             key={l.league_id}
@@ -63,8 +63,8 @@ export function LeagueSwitcher({ api, leagues, value, onChange, onLeaguesChanged
       </div>
 
       {current?.code && (
-        <button onClick={copyCode} className="text-[11px] text-victory-muted flex items-center gap-1 min-h-[44px]">
-          {tx("ui.leagueSwitcher.inviteCode", "Invite code")} <span className="font-mono code-text font-bold text-victory-lime">{current.code}</span> <Copy className="w-3 h-3" />
+        <button onClick={copyCode} className="text-xs text-victory-muted flex items-center gap-1 min-h-[44px]">
+          {tx("ui.leagueSwitcher.inviteCode", "Invite code")} <span className="font-mono code-text font-bold text-victory-accent">{current.code}</span> <Copy className="w-3 h-3" />
         </button>
       )}
 

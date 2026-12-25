@@ -30,21 +30,21 @@ export function HowToPlay() {
         {STEPS.map(({ icon: Icon, text }, i) => (
           <li key={text} className="flex flex-col items-center text-center gap-1">
             <span className="w-9 h-9 rounded-2xl bg-victory-card-highlight flex items-center justify-center">
-              <Icon className="w-4 h-4 text-victory-lime" />
+              <Icon className="w-4 h-4 text-victory-accent" />
             </span>
-            <span className="text-[11px] text-victory-text leading-tight"><span className="font-mono text-victory-lime">{i + 1}.</span> {text}</span>
+            <span className="text-xs text-victory-text leading-tight"><span className="font-mono text-victory-accent">{i + 1}.</span> {text}</span>
           </li>
         ))}
       </ol>
 
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
         {SCORES.map((s) => (
           <p key={s.what} className="flex justify-between gap-2 text-victory-muted">
             <span>{s.what}</span><span className="font-mono font-bold text-victory-text">{s.pts}</span>
           </p>
         ))}
         {BONUSES.map((s) => (
-          <p key={s.what} className="flex justify-between gap-2 text-victory-lime">
+          <p key={s.what} className="flex justify-between gap-2 text-victory-accent">
             <span className="flex items-center gap-1"><Star className="w-3 h-3" /> {s.what}</span><span className="font-mono font-bold">+{s.pts}</span>
           </p>
         ))}

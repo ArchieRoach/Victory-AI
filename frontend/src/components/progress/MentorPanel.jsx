@@ -36,11 +36,11 @@ export function MentorPanel() {
     <div className="space-y-4" data-testid="mentors">
       <section className="victory-card p-4 flex items-center gap-3">
         <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-          <Bot className="w-5 h-5 text-victory-lime" />
+          <Bot className="w-5 h-5 text-victory-accent" />
         </div>
         <div className="min-w-0">
           <p className="text-victory-text font-semibold">{data.ai?.name}</p>
-          <p className="text-victory-muted text-[12px]">{tx("ui.mentorPanel.yourAiMentorReviews", "Your AI mentor. Reviews every round and sets your next focus.")}</p>
+          <p className="text-victory-muted text-xs">{tx("ui.mentorPanel.yourAiMentorReviews", "Your AI mentor. Reviews every round and sets your next focus.")}</p>
         </div>
       </section>
 
@@ -53,12 +53,12 @@ export function MentorPanel() {
               <div className="flex items-center gap-3">
                 <GraduationCap className="w-5 h-5 text-victory-teal flex-shrink-0" />
                 <p className="flex-1 text-victory-text text-sm font-semibold truncate">{m.mentor.name}</p>
-                <span className="text-[10px] font-heading font-bold text-victory-muted">{m.status === "pending" ? tx("ui.mentorPanel.asked", "Asked") : tx("ui.mentorPanel.mentor", "Mentor")}</span>
+                <span className="text-xs font-heading font-bold text-victory-muted">{m.status === "pending" ? tx("ui.mentorPanel.asked", "Asked") : tx("ui.mentorPanel.mentor", "Mentor")}</span>
                 <button aria-label={tx("ui.mentorPanel.endMentorship", "End mentorship")} className="w-11 h-11 rounded-full flex items-center justify-center text-victory-muted"
                   onClick={() => act(() => axios.delete(`${API}/mentors/${m.link_id}`), "Ended")}><X className="w-4 h-4" /></button>
               </div>
               {m.notes.map((n) => (
-                <p key={n.note_id} className="text-[12px] text-victory-text bg-victory-card-highlight rounded-lg px-3 py-2">“{n.text}”</p>
+                <p key={n.note_id} className="text-xs text-victory-text bg-victory-card-highlight rounded-lg px-3 py-2">“{n.text}”</p>
               ))}
             </section>
           ))}
@@ -73,9 +73,9 @@ export function MentorPanel() {
               <div key={o.user_id} className="victory-card p-3 flex items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-victory-text text-sm font-semibold truncate">{o.name}</p>
-                  <p className="text-victory-muted text-[11px]">{o.role} · {o.gym}</p>
+                  <p className="text-victory-muted text-xs">{o.role} · {o.gym}</p>
                 </div>
-                <button className="victory-btn-secondary w-auto px-4 min-h-[44px] flex items-center gap-1.5"
+                <button className="victory-btn-secondary w-auto px-4 min-h-[44px] flex items-center gap-2"
                   onClick={() => act(() => axios.post(`${API}/mentors/requests`, { mentor_id: o.user_id }), "Request sent")}>
                   <UserPlus className="w-4 h-4" /> {tx("ui.mentorPanel.ask", "Ask")}
                 </button>
@@ -99,7 +99,7 @@ export function MentorPanel() {
                   {m.status === "pending" ? (
                     <button className="victory-btn-primary w-auto px-4 min-h-[44px]" onClick={() => act(() => axios.post(`${API}/mentors/${m.link_id}/accept`), "You're their mentor now")}>{tx("ui.mentorPanel.accept", "Accept")}</button>
                   ) : (
-                    <span className="text-[11px] text-victory-muted">{tx("ui.mentorPanel.lvl", "Lvl")} <span className="font-mono text-victory-text">{m.progress?.level}</span> · <span className="font-mono text-victory-text">{m.progress?.sessions_this_week}</span> {tx("ui.mentorPanel.thisWeek", "this week ·")} <span className="font-mono text-victory-text">{m.progress?.streak}</span>{tx("ui.mentorPanel.dStreak", "d streak")}</span>
+                    <span className="text-xs text-victory-muted">{tx("ui.mentorPanel.lvl", "Lvl")} <span className="font-mono text-victory-text">{m.progress?.level}</span> · <span className="font-mono text-victory-text">{m.progress?.sessions_this_week}</span> {tx("ui.mentorPanel.thisWeek", "this week ·")} <span className="font-mono text-victory-text">{m.progress?.streak}</span>{tx("ui.mentorPanel.dStreak", "d streak")}</span>
                   )}
                   <button aria-label={tx("ui.mentorPanel.endMentorship", "End mentorship")} className="w-11 h-11 rounded-full flex items-center justify-center text-victory-muted"
                     onClick={() => act(() => axios.delete(`${API}/mentors/${m.link_id}`), "Ended")}><X className="w-4 h-4" /></button>

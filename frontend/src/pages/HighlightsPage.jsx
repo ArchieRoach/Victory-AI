@@ -32,7 +32,7 @@ function HighlightCard({ hl, isBest, onOpen, onDelete }) {
       onClick={() => onOpen(hl)}
       onKeyDown={(e) => { if (e.key === "Enter") onOpen(hl); }}
       className={`relative aspect-[9/16] rounded-2xl overflow-hidden bg-victory-card border cursor-pointer active:scale-[0.99] transition-transform ${
-        isBest ? "border-victory-lime/60" : failed ? "border-victory-danger/40" : "border-victory-border"
+        isBest ? "border-victory-accent/60" : failed ? "border-victory-danger/40" : "border-victory-border"
       }`}
     >
       {hl.status === "ready" && hl.thumbnail_url ? (
@@ -45,19 +45,19 @@ function HighlightCard({ hl, isBest, onOpen, onDelete }) {
 
       <div className="absolute top-2 left-2 right-1 flex items-start justify-between gap-1">
         {isBest ? (
-          <span className="flex items-center gap-1 bg-victory-lime text-victory-bg text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md">
+          <span className="flex items-center gap-1 bg-victory-accent text-victory-bg text-xs font-heading font-extrabold px-2 py-1 rounded-md">
             <Trophy className="w-3 h-3" /> {tx("ui.highlightsPage.best", "BEST")}
           </span>
         ) : hl.source === "auto" ? (
-          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-lime text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
+          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-accent text-xs font-heading font-bold px-2 py-1 rounded-md border border-victory-border">
             <Flame className="w-3 h-3" /> {tx("ui.highlightsPage.auto", "AUTO")}
           </span>
         ) : hl.source === "training" ? (
-          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-teal text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
+          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-teal text-xs font-heading font-bold px-2 py-1 rounded-md border border-victory-border">
             <Dumbbell className="w-3 h-3" /> {tx("ui.highlightsPage.round", "ROUND")}
           </span>
         ) : (
-          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-muted text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border border-victory-border">
+          <span className="flex items-center gap-1 bg-victory-bg/80 text-victory-muted text-xs font-heading font-bold px-2 py-1 rounded-md border border-victory-border">
             <Scissors className="w-3 h-3" /> {tx("ui.highlightsPage.clip", "CLIP")}
           </span>
         )}
@@ -72,7 +72,7 @@ function HighlightCard({ hl, isBest, onOpen, onDelete }) {
 
       {pending && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-3 text-center">
-          <Scissors className="w-6 h-6 text-victory-lime" />
+          <Scissors className="w-6 h-6 text-victory-accent" />
           <p className="text-victory-text text-xs font-heading font-bold">{tx("ui.highlightsPage.rendering", "Rendering…")}</p>
         </div>
       )}
@@ -83,22 +83,22 @@ function HighlightCard({ hl, isBest, onOpen, onDelete }) {
         </div>
       )}
 
-      <div className="absolute bottom-0 left-0 right-0 p-2.5">
+      <div className="absolute bottom-0 left-0 right-0 p-3">
         {hl.source === "training" && hl.round_score != null && (
-          <p className="font-mono font-bold text-lg text-victory-lime leading-none">
-            {Number(hl.round_score).toFixed(1)}<span className="text-victory-muted text-[10px] font-body font-medium ml-1">{tx("ui.highlightsPage.aiScore", "AI score")}</span>
+          <p className="font-mono font-bold text-lg text-victory-accent leading-none">
+            {Number(hl.round_score).toFixed(1)}<span className="text-victory-muted text-xs font-body font-medium ml-1">{tx("ui.highlightsPage.aiScore", "AI score")}</span>
           </p>
         )}
         {hl.peak_reactions > 0 && (
-          <p className="font-mono font-bold text-lg text-victory-lime leading-none">
-            {hl.peak_reactions}<span className="text-victory-muted text-[10px] font-body font-medium ml-1">{tx("ui.highlightsPage.reactions", "reactions")}</span>
+          <p className="font-mono font-bold text-lg text-victory-accent leading-none">
+            {hl.peak_reactions}<span className="text-victory-muted text-xs font-body font-medium ml-1">{tx("ui.highlightsPage.reactions", "reactions")}</span>
           </p>
         )}
         <p className="text-victory-text text-xs font-semibold truncate mt-1">{hl.stream_title || tx("ui.highlightsPage.stream", "Stream")}</p>
-        <div className="flex items-center justify-between text-victory-muted text-[10px] mt-0.5">
+        <div className="flex items-center justify-between text-victory-muted text-xs mt-1">
           <span>{timeAgo(hl.created_at)}</span>
           {hl.share_count > 0 && (
-            <span className="flex items-center gap-0.5"><Share2 className="w-3 h-3" />{hl.share_count}</span>
+            <span className="flex items-center gap-1"><Share2 className="w-3 h-3" />{hl.share_count}</span>
           )}
         </div>
       </div>
@@ -217,15 +217,15 @@ export default function HighlightsPage() {
         {stats && stats.total > 0 && (
           <div className="grid grid-cols-3 gap-2">
             <div className="stat-pill">
-              <span className="font-mono font-bold text-xl text-victory-lime">{stats.total}</span>
+              <span className="font-mono font-bold text-xl text-victory-accent">{stats.total}</span>
               <span className="text-victory-muted text-xs mt-1">{tx("ui.highlightsPage.highlights", "Highlights")}</span>
             </div>
             <div className="stat-pill">
-              <span className="font-mono font-bold text-xl text-victory-lime">{stats.best_reactions}</span>
+              <span className="font-mono font-bold text-xl text-victory-accent">{stats.best_reactions}</span>
               <span className="text-victory-muted text-xs mt-1">{tx("ui.highlightsPage.biggestPop", "Biggest pop")}</span>
             </div>
             <div className="stat-pill">
-              <span className="font-mono font-bold text-xl text-victory-lime">{stats.total_shares}</span>
+              <span className="font-mono font-bold text-xl text-victory-accent">{stats.total_shares}</span>
               <span className="text-victory-muted text-xs mt-1">{tx("ui.highlightsPage.shares", "Shares")}</span>
             </div>
           </div>
@@ -240,7 +240,7 @@ export default function HighlightsPage() {
         {!loading && items.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
             <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-              <Scissors className="w-8 h-8 text-victory-lime/60" />
+              <Scissors className="w-8 h-8 text-victory-accent/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.highlightsPage.noHighlightsYet", "No highlights yet")}</p>
             <p className="text-victory-muted text-sm">

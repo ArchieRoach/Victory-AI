@@ -18,12 +18,12 @@ import { defaultPlan } from "@/lib/planDefault";
 import { NativePurchaseNoticePage } from "@/components/NativePurchaseNotice";
 
 const StepDots = ({ step }) => (
-  <div className="flex items-center gap-1.5" aria-hidden="true">
+  <div className="flex items-center gap-2" aria-hidden="true">
     {[1, 2, 3].map((n) => (
       <span
         key={n}
-        className={`h-1.5 rounded-full transition-all ${
-          n === step ? "w-6 bg-victory-lime" : n < step ? "w-1.5 bg-victory-lime" : "w-1.5 bg-victory-border"
+        className={`h-1.5 rounded-full transition ${
+          n === step ? "w-6 bg-victory-accent" : n < step ? "w-1.5 bg-victory-accent" : "w-1.5 bg-victory-border"
         }`}
       />
     ))}
@@ -43,28 +43,28 @@ const saving = (plans) => {
 
 function StorePlanList({ plans, selected, onSelect }) {
   if (!plans) {
-    return <div className="space-y-3 mb-5">{[0, 1].map((i) => <div key={i} className="h-20 rounded-2xl skeleton-shimmer" />)}</div>;
+    return <div className="space-y-3 mb-6">{[0, 1].map((i) => <div key={i} className="h-20 rounded-2xl skeleton-shimmer" />)}</div>;
   }
   if (!plans.length) {
-    return <p className="victory-card p-4 mb-5 text-victory-muted text-sm">{tx("ui.paywallPage.plansUnavailable", "Plans aren't available right now. Try again in a minute.")}</p>;
+    return <p className="victory-card p-4 mb-6 text-victory-muted text-sm">{tx("ui.paywallPage.plansUnavailable", "Plans aren't available right now. Try again in a minute.")}</p>;
   }
   return (
-    <div className="space-y-3 mb-5" role="radiogroup" aria-label={tx("ui.paywallPage.choosePlan", "Choose a plan")}>
+    <div className="space-y-3 mb-6" role="radiogroup" aria-label={tx("ui.paywallPage.choosePlan", "Choose a plan")}>
       {plans.map((p, i) => {
         const on = selected === p.id;
         return (
           <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => onSelect(p.id)}
             data-testid={`store-plan-${p.plan}`}
-            className={`w-full p-4 rounded-2xl border text-left relative transition-colors ${on ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"}`}>
+            className={`w-full p-4 rounded-2xl border text-left relative transition-colors ${on ? "bg-victory-card-highlight border-victory-accent" : "bg-victory-card border-victory-border"}`}>
             {i === 0 && p.plan === "annual" && plans.length > 1 && (
-              <span className="absolute -top-2 right-4 bg-victory-lime text-victory-bg text-xs font-semibold px-2 py-0.5 rounded-md">
+              <span className="absolute -top-2 right-4 bg-victory-accent text-victory-bg text-xs font-semibold px-2 py-1 rounded-md">
                 {saving(plans) ? tx("ui.paywallPage.saveVsMonthly", "Save {{pct}}%", { pct: saving(plans) }) : tx("ui.paywallPage.bestValue", "Best value")}
               </span>
             )}
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-victory-text flex items-center gap-2">
-                  {on && <Check className="w-4 h-4 text-victory-lime" />}
+                  {on && <Check className="w-4 h-4 text-victory-accent" />}
                   {PLAN_NAME[p.plan] || p.plan}
                 </p>
                 {p.trialDays > 0 && (
@@ -75,7 +75,7 @@ function StorePlanList({ plans, selected, onSelect }) {
                 <p className="text-lg font-heading font-bold text-victory-text">{priceLabel(p)}</p>
                 {/* Lead with annual, priced monthly: the yearly plan's real cost per month makes it the obvious pick. */}
                 {p.plan === "annual" && p.price > 0 && (
-                  <p className="text-xs text-victory-lime font-semibold">
+                  <p className="text-xs text-victory-accent font-semibold">
                     {money(p.price / 12, p.currency || "gbp", true)}{tx("ui.paywallPage.perMonth", "/month")}
                   </p>
                 )}
@@ -281,7 +281,7 @@ export default function PaywallPage() {
         </button>
         <div className="flex-1">
           <StepDots step={step} />
-          <p className="text-victory-muted text-xs mt-1.5">
+          <p className="text-victory-muted text-xs mt-2">
             {t(`paywall.steps.${["value", "concerns", "payment"][step - 1]}`)}
           </p>
         </div>
@@ -310,7 +310,7 @@ export default function PaywallPage() {
             </div>
 
             {mine?.sessions > 0 && (
-              <div className="victory-card p-4 mb-5 space-y-1" data-testid="paywall-your-progress">
+              <div className="victory-card p-4 mb-6 space-y-1" data-testid="paywall-your-progress">
                 <p className="section-label">{tx("ui.paywallPage.yourTrainingSoFar", "Your training so far")}</p>
                 <p className="text-victory-text text-sm">
                   {mine.sessions} {tx("ui.paywallPage.session", "session")}{mine.sessions === 1 ? "" : "s"}
@@ -326,7 +326,7 @@ export default function PaywallPage() {
               {valuePoints.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-4 h-4 text-victory-lime" />
+                    <Icon className="w-4 h-4 text-victory-accent" />
                   </div>
                   <span className="text-victory-text text-sm">{text}</span>
                 </li>
@@ -379,19 +379,19 @@ export default function PaywallPage() {
 
             {founder && (
               <div className="victory-card p-3 mb-4 border-victory-border bg-victory-card-highlight" data-testid="founder-offer">
-                <p className="text-victory-lime text-sm font-semibold">
+                <p className="text-victory-accent text-sm font-semibold">
                   {tx("ui.paywallPage.foundingMember", "Founding member:")} {founder.percent_off}{tx("ui.paywallPage.offPro", "% off Pro")}{founder.lifetime ? tx("ui.paywallPage.lockedInForLife", ", locked in for life") : ""}
                 </p>
                 {founder.lifetime && (
-                  <p className="text-victory-muted text-xs mt-0.5">{tx("ui.paywallPage.yoursForAsLong", "Yours for as long as you stay subscribed. If you cancel, it's gone for good.")}</p>
+                  <p className="text-victory-muted text-xs mt-1">{tx("ui.paywallPage.yoursForAsLong", "Yours for as long as you stay subscribed. If you cancel, it's gone for good.")}</p>
                 )}
               </div>
             )}
 
             {/* What they own, as one named bundle (Hormozi's value stack): their whole team, by name. */}
-            <div className="victory-card p-4 mb-5 space-y-2" data-testid="value-stack">
+            <div className="victory-card p-4 mb-6 space-y-2" data-testid="value-stack">
               <p className="text-victory-text font-heading font-bold">{tx("ui.paywallPage.stackTitle", "Your Fighter’s Corner")}</p>
-              <ul className="space-y-1.5 text-sm">
+              <ul className="space-y-2 text-sm">
                 <li className="text-victory-text">{tx("ui.paywallPage.stackFight", "{{name}}, your Fight Coach: calls your combos and scores every round", { name: team.fight.name })}</li>
                 <li className="text-victory-text">{tx("ui.paywallPage.stackSc", "{{name}}, your S&C Coach: circuits built for boxers", { name: team.sc.name })}</li>
                 <li className="text-victory-text">{tx("ui.paywallPage.stackPromoter", "{{name}}, your Promoter: posters and clips to build your name", { name: team.promoter.name })}</li>
@@ -403,31 +403,31 @@ export default function PaywallPage() {
               <StorePlanList plans={plans} selected={selectedPlan} onSelect={choosePlan} />
             ) : (
             <>
-            <div className="space-y-3 mb-5">
+            <div className="space-y-3 mb-6">
               <button
                 onClick={() => choosePlan("annual")}
-                className={`w-full p-4 rounded-lg border text-left relative transition-all ${
-                  selectedPlan === "annual" ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"
+                className={`w-full p-4 rounded-lg border text-left relative transition ${
+                  selectedPlan === "annual" ? "bg-victory-card-highlight border-victory-accent" : "bg-victory-card border-victory-border"
                 }`}
                 data-testid="plan-annual"
               >
-                <div className="absolute -top-2 right-4 bg-victory-lime text-victory-bg text-xs font-semibold px-2 py-0.5 rounded">
+                <div className="absolute -top-2 right-4 bg-victory-accent text-victory-bg text-xs font-semibold px-2 py-1 rounded">
                   {t("paywall.plans.bestValue")}
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-semibold text-victory-text flex items-center gap-2">
-                      {selectedPlan === "annual" && <Check className="w-4 h-4 text-victory-lime" />}
+                      {selectedPlan === "annual" && <Check className="w-4 h-4 text-victory-accent" />}
                       {t("paywall.plans.annual")}
                     </h3>
                     <p className="text-victory-muted text-sm">{t("paywall.plans.annualSavings")}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-heading font-bold text-victory-text">
-                      {founder && <span className="text-victory-muted text-sm font-normal line-through mr-1.5">{money(regularPrice("annual", 59.99), currency)}</span>}
+                      {founder && <span className="text-victory-muted text-sm font-normal line-through mr-2">{money(regularPrice("annual", 59.99), currency)}</span>}
                       {money(planPrice("annual", 59.99), currency)}
                     </p>
-                    <p className="text-victory-lime text-xs font-semibold">{perMonth(planPrice("annual", 59.99))}</p>
+                    <p className="text-victory-accent text-xs font-semibold">{perMonth(planPrice("annual", 59.99))}</p>
                     <p className="text-victory-muted text-xs">{tx("ui.paywallPage.perWeekLine", "That’s {{week}} a week", { week: money(planPrice("annual", 59.99) / 52, currency, true) })}</p>
                   </div>
                 </div>
@@ -435,22 +435,22 @@ export default function PaywallPage() {
 
               <button
                 onClick={() => choosePlan("monthly")}
-                className={`w-full p-4 rounded-lg border text-left transition-all ${
-                  selectedPlan === "monthly" ? "bg-victory-card-highlight border-victory-lime" : "bg-victory-card border-victory-border"
+                className={`w-full p-4 rounded-lg border text-left transition ${
+                  selectedPlan === "monthly" ? "bg-victory-card-highlight border-victory-accent" : "bg-victory-card border-victory-border"
                 }`}
                 data-testid="plan-monthly"
               >
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-semibold text-victory-text flex items-center gap-2">
-                      {selectedPlan === "monthly" && <Check className="w-4 h-4 text-victory-lime" />}
+                      {selectedPlan === "monthly" && <Check className="w-4 h-4 text-victory-accent" />}
                       {t("paywall.plans.monthly")}
                     </h3>
                     <p className="text-victory-muted text-sm">{t("paywall.plans.monthlyFlexible")}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-heading font-bold text-victory-text">
-                      {founder && <span className="text-victory-muted text-sm font-normal line-through mr-1.5">{money(regularPrice("monthly", 7.99), currency)}</span>}
+                      {founder && <span className="text-victory-muted text-sm font-normal line-through mr-2">{money(regularPrice("monthly", 7.99), currency)}</span>}
                       {money(planPrice("monthly", 7.99), currency)}
                     </p>
                     <p className="text-victory-muted text-xs">{tx("ui.paywallPage.yearTotal", "Total investment {{total}} a year", { total: money(planPrice("monthly", 7.99) * 12, currency) })}</p>
@@ -461,10 +461,10 @@ export default function PaywallPage() {
             </>
             )}
 
-            <div className="space-y-2 mb-5">
+            <div className="space-y-2 mb-6">
               {proAdds.map((text) => (
                 <div key={text} className="flex items-center gap-3">
-                  <Zap className="w-4 h-4 text-victory-lime flex-shrink-0" />
+                  <Zap className="w-4 h-4 text-victory-accent flex-shrink-0" />
                   <span className="text-victory-text text-sm">{text}</span>
                 </div>
               ))}
@@ -514,7 +514,7 @@ export default function PaywallPage() {
               </button>
             )}
 
-            <p className="text-victory-muted text-[11px] text-center mt-4">
+            <p className="text-victory-muted text-xs text-center mt-4">
               <button onClick={() => navigate("/terms")} className="underline">{t("profile.termsOfService")}</button>
               {" · "}
               <button onClick={() => navigate("/privacy")} className="underline">{t("profile.privacyPolicy")}</button>

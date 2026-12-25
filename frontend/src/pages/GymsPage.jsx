@@ -95,12 +95,12 @@ function CreateGymModal({ onClose, onCreated, defaultCity }) {
         >
           <div className="text-left pr-3">
             <p className="text-victory-text text-sm">{t("gyms.publicGym")}</p>
-            <p className="text-victory-muted text-xs mt-0.5">
+            <p className="text-victory-muted text-xs mt-1">
               {isPublic ? t("gyms.publicGymDescOn") : t("gyms.publicGymDescOff")}
             </p>
           </div>
-          <div className={`w-12 h-6 rounded-full flex-shrink-0 transition-colors ${isPublic ? "bg-victory-lime" : "bg-victory-border"}`}>
-            <div className={`w-5 h-5 rounded-full bg-white mt-0.5 transition-transform ${isPublic ? "translate-x-6" : "translate-x-0.5"}`} />
+          <div className={`w-12 h-6 rounded-full flex-shrink-0 transition-colors ${isPublic ? "bg-victory-accent" : "bg-victory-border"}`}>
+            <div className={`w-5 h-5 rounded-full bg-white mt-1 transition-transform ${isPublic ? "translate-x-6" : "translate-x-0.5"}`} />
           </div>
         </button>
         <button onClick={submit} disabled={loading} className="victory-btn-primary w-full">
@@ -172,29 +172,29 @@ function GymRow({ gym, canJoin, joining, onOpen, onJoin }) {
         </div>
         <div className="min-w-0">
           <p className="font-semibold text-victory-text truncate">{gym.name}</p>
-          <p className="text-victory-muted text-xs flex items-center gap-1.5 flex-wrap">
-            {gym.city && <span className="flex items-center"><MapPin className="w-3 h-3 mr-0.5" />{gym.city}</span>}
-            <span><Users className="w-3 h-3 inline mr-0.5" />{gym.member_count}/{gym.member_cap ?? GYM_DEFAULT_CAP}</span>
-            <span><Star className="w-3 h-3 inline mr-0.5" />{gym.avg_score?.toFixed(1) || "—"}</span>
+          <p className="text-victory-muted text-xs flex items-center gap-2 flex-wrap">
+            {gym.city && <span className="flex items-center"><MapPin className="w-3 h-3 mr-1" />{gym.city}</span>}
+            <span><Users className="w-3 h-3 inline mr-1" />{gym.member_count}/{gym.member_cap ?? GYM_DEFAULT_CAP}</span>
+            <span><Star className="w-3 h-3 inline mr-1" />{gym.avg_score?.toFixed(1) || "—"}</span>
           </p>
         </div>
       </button>
       {gym.is_member ? (
-        <span className="text-xs text-victory-lime flex-shrink-0">{t("gyms.member")}</span>
+        <span className="text-xs text-victory-accent flex-shrink-0">{t("gyms.member")}</span>
       ) : gym.is_full ? (
         <span className="text-xs text-victory-muted flex-shrink-0">{spots}</span>
       ) : canJoin ? (
         <button
           onClick={onJoin}
           disabled={joining}
-          className="touch-target flex flex-col items-center justify-center text-xs text-victory-lime border border-victory-border rounded-full px-3 disabled:opacity-50 flex-shrink-0"
+          className="touch-target flex flex-col items-center justify-center text-xs text-victory-accent border border-victory-border rounded-full px-3 disabled:opacity-50 flex-shrink-0"
         >
           {joining ? (
-            <span className="w-3 h-3 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+            <span className="w-3 h-3 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
           ) : (
             <>
               <span>{t("gyms.joinBtn")}</span>
-              {spots && <span className="text-victory-muted text-[10px] leading-none mt-0.5">{spots}</span>}
+              {spots && <span className="text-victory-muted text-xs leading-none mt-1">{spots}</span>}
             </>
           )}
         </button>
@@ -276,20 +276,20 @@ export default function GymsPage() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h1 className="text-xl font-heading font-extrabold text-victory-text flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-victory-lime" />
+              <Building2 className="w-5 h-5 text-victory-accent" />
               {t("gyms.title")}
             </h1>
             <p className="text-victory-muted text-sm">{t("gyms.subtitle")}</p>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => setShowJoinCode(true)} className="victory-btn-ghost px-3 py-1.5 text-sm">
+            <button onClick={() => setShowJoinCode(true)} className="victory-btn-ghost px-3 py-2 text-sm">
               {t("gyms.joinCode")}
             </button>
             {hasSubscription ? (
               <button
                 onClick={() => setShowCreate(true)}
                 aria-label={t("gyms.createBtn")}
-                className="w-11 h-11 rounded-full bg-victory-lime flex items-center justify-center touch-target"
+                className="w-11 h-11 rounded-full bg-victory-accent flex items-center justify-center touch-target"
               >
                 <Plus className="w-5 h-5 text-victory-bg" />
               </button>
@@ -311,7 +311,7 @@ export default function GymsPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`touch-target px-4 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
-                activeTab === tab ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-muted"
+                activeTab === tab ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-muted"
               }`}
             >
               {t(`gyms.tab_${tab}`)}
@@ -330,7 +330,7 @@ export default function GymsPage() {
               className="victory-card w-full p-4 flex items-center gap-4 text-left bg-victory-card-highlight"
             >
               <div className="w-12 h-12 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                <Building2 className="w-6 h-6 text-victory-lime" />
+                <Building2 className="w-6 h-6 text-victory-accent" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-victory-text truncate">{myGym.name}</p>
@@ -353,7 +353,7 @@ export default function GymsPage() {
                 onClick={() => navigate("/profile")}
                 className="victory-card w-full p-4 flex items-center gap-3 text-left bg-victory-card-highlight"
               >
-                <MapPin className="w-5 h-5 text-victory-lime flex-shrink-0" />
+                <MapPin className="w-5 h-5 text-victory-accent flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-victory-text text-sm font-semibold">{t("gyms.setCityPrompt")}</p>
                   <p className="text-victory-muted text-xs">{t("gyms.cityHint")}</p>
@@ -405,13 +405,13 @@ export default function GymsPage() {
                   >
                     <span className="font-mono text-sm text-victory-muted w-6">#{idx + 1}</span>
                     <div className="flex-1 min-w-0">
-                      <p className={`font-semibold truncate ${gym.is_my_gym ? "text-victory-lime" : "text-victory-text"}`}>{gym.name}</p>
+                      <p className={`font-semibold truncate ${gym.is_my_gym ? "text-victory-accent" : "text-victory-text"}`}>{gym.name}</p>
                       <p className="text-victory-muted text-xs">
-                        <Users className="w-3 h-3 inline mr-0.5" />{gym.member_count}/{gym.member_cap ?? GYM_DEFAULT_CAP} · {gym.total_sessions} {t("gyms.sessions")}
+                        <Users className="w-3 h-3 inline mr-1" />{gym.member_count}/{gym.member_cap ?? GYM_DEFAULT_CAP} · {gym.total_sessions} {t("gyms.sessions")}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-mono font-bold text-victory-lime">{gym.avg_score?.toFixed(1) || "—"}</p>
+                      <p className="font-mono font-bold text-victory-accent">{gym.avg_score?.toFixed(1) || "—"}</p>
                       <p className="text-victory-muted text-xs">{t("gyms.avgScore")}</p>
                     </div>
                   </button>

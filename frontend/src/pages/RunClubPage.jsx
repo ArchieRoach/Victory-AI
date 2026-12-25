@@ -66,10 +66,10 @@ export default function RunClubPage() {
         {club && (
           <>
             <section className="victory-card p-4 space-y-2">
-              <p className="text-victory-text flex items-center gap-2"><CalendarDays className="w-4 h-4 text-victory-lime" /> {scheduleLine(club)}</p>
-              {club.meeting_point && <p className="text-victory-text flex items-center gap-2"><MapPin className="w-4 h-4 text-victory-lime" /> {club.meeting_point}</p>}
+              <p className="text-victory-text flex items-center gap-2"><CalendarDays className="w-4 h-4 text-victory-accent" /> {scheduleLine(club)}</p>
+              {club.meeting_point && <p className="text-victory-text flex items-center gap-2"><MapPin className="w-4 h-4 text-victory-accent" /> {club.meeting_point}</p>}
               {club.description && <p className="text-sm text-victory-muted">{club.description}</p>}
-              <p className="text-[12px] text-victory-muted">{nextRunLine(club)}</p>
+              <p className="text-xs text-victory-muted">{nextRunLine(club)}</p>
             </section>
             {club.is_member && <GoingButton club={club} onChange={setClub} />}
             {!club.is_member && club.invite_id && <InviteRow club={club} onAnswered={(fresh) => (fresh ? setClub(fresh) : navigate(-1))} />}
@@ -80,12 +80,12 @@ export default function RunClubPage() {
             )}
             {club.members && (
               <section className="space-y-2">
-                <p className="section-label flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> {tx("ui.runClubPage.members", "Members · {{count}}", { count: club.member_count })}</p>
+                <p className="section-label flex items-center gap-2"><Users className="w-3.5 h-3.5" /> {tx("ui.runClubPage.members", "Members · {{count}}", { count: club.member_count })}</p>
                 <ul className="victory-card space-y-1">
                   {club.members.map((m) => (
                     <li key={m.user_id} className="flex items-center gap-3 px-4 min-h-[48px]">
                       <span className="flex-1 text-sm text-victory-text truncate">{m.name}</span>
-                      {m.going && <span className="text-[11px] text-victory-lime">{tx("ui.runClubPage.going", "Going")}</span>}
+                      {m.going && <span className="text-xs text-victory-accent">{tx("ui.runClubPage.going", "Going")}</span>}
                     </li>
                   ))}
                 </ul>

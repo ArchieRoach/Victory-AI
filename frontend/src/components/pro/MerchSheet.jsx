@@ -43,7 +43,7 @@ export function MerchSheet({ item, onClose }) {
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={tx("ui.merchSheet.size", "Size")}>
             {item.sizes.map((s) => (
               <button key={s} role="radio" aria-checked={size === s} onClick={() => setSize(s)}
-                className={`min-w-[48px] min-h-[44px] px-3 rounded-full text-sm font-semibold border ${size === s ? "bg-victory-lime text-victory-bg border-victory-lime" : "border-victory-border text-victory-text"}`}>
+                className={`min-w-[48px] min-h-[44px] px-3 rounded-full text-sm font-semibold border ${size === s ? "bg-victory-accent text-victory-bg border-victory-accent" : "border-victory-border text-victory-text"}`}>
                 {s}
               </button>
             ))}
@@ -53,7 +53,7 @@ export function MerchSheet({ item, onClose }) {
           <div className="flex justify-between"><dt className="text-victory-muted">{tx("ui.merchSheet.item", "Item")}</dt><dd className="font-mono">{gbp(t.item)}</dd></div>
           <div className="flex justify-between"><dt className="text-victory-muted">{tx("ui.merchSheet.delivery", "Delivery")}</dt><dd className="font-mono">{t.shipping ? gbp(t.shipping) : tx("ui.merchSheet.free", "Free")}</dd></div>
           <div className="flex justify-between"><dt className="text-victory-muted flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5 text-victory-teal" /> {tx("ui.merchSheet.buyerProtection", "Buyer Protection")}</dt><dd className="font-mono">{gbp(t.buyerProtection)}</dd></div>
-          <div className="flex justify-between pt-1 font-semibold"><dt>{tx("ui.merchSheet.total", "Total")}</dt><dd className="font-mono text-victory-lime">{gbp(t.total)}</dd></div>
+          <div className="flex justify-between pt-1 font-semibold"><dt>{tx("ui.merchSheet.total", "Total")}</dt><dd className="font-mono text-victory-accent">{gbp(t.total)}</dd></div>
         </dl>
         <p className="text-victory-muted text-xs" data-testid="wallets-line">{tx("ui.merchSheet.wallets", "Pay in one tap with Apple Pay, Google Pay or a saved card.")}</p>
         <p className="text-victory-muted text-xs">{tx("ui.merchSheet.buyerProtectionWeHold", "Buyer Protection: we hold your money until you confirm it arrived. If it doesn't, or it's not as described, you get a refund.")}</p>

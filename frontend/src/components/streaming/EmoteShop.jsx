@@ -54,8 +54,8 @@ export function EmoteShop({ streamOwnerId, onClose, tokenBalance, onBalanceChang
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-victory-text font-bold text-base">{tx("ui.emoteShop.emoteShop", "Emote Shop")}</h2>
-            <p className="text-victory-muted text-xs mt-0.5">
-              {tx("ui.emoteShop.balance", "Balance:")} <span className="text-victory-lime font-semibold">{tokenBalance?.toLocaleString()} {tx("ui.emoteShop.tokens", "tokens")}</span>
+            <p className="text-victory-muted text-xs mt-1">
+              {tx("ui.emoteShop.balance", "Balance:")} <span className="text-victory-accent font-semibold">{tokenBalance?.toLocaleString()} {tx("ui.emoteShop.tokens", "tokens")}</span>
             </p>
           </div>
           <button onClick={onClose} aria-label={tx("ui.emoteShop.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target text-victory-muted hover:text-victory-text">
@@ -65,11 +65,11 @@ export function EmoteShop({ streamOwnerId, onClose, tokenBalance, onBalanceChang
 
         {/* Emote grid */}
         {loading ? (
-          <div className="flex justify-center py-10">
-            <div className="w-7 h-7 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+          <div className="flex justify-center py-12">
+            <div className="w-7 h-7 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
           </div>
         ) : emotes.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
+          <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
             <Smile className="w-8 h-8 text-victory-muted" />
             <p className="text-victory-text text-sm font-semibold">{tx("ui.emoteShop.noEmotesYet", "No emotes yet")}</p>
             <p className="text-victory-muted text-xs">{tx("ui.emoteShop.thisStreamerHasnT", "This streamer hasn't created any emotes yet.")}</p>
@@ -81,7 +81,7 @@ export function EmoteShop({ streamOwnerId, onClose, tokenBalance, onBalanceChang
                 key={emote.emote_id}
                 onClick={() => handlePurchase(emote)}
                 disabled={emote.owned || buying === emote.emote_id}
-                className={`flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-colors ${
+                className={`flex flex-col items-center gap-2 p-2 rounded-xl border transition-colors ${
                   emote.owned
                     ? "border-victory-border bg-victory-card-highlight cursor-default"
                     : "border-victory-border hover:border-victory-border active:scale-[0.97]"
@@ -95,17 +95,17 @@ export function EmoteShop({ streamOwnerId, onClose, tokenBalance, onBalanceChang
                     loading="lazy"
                   />
                   {emote.owned && (
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-victory-lime rounded-full flex items-center justify-center">
+                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-victory-accent rounded-full flex items-center justify-center">
                       <Check className="w-2.5 h-2.5 text-victory-bg" strokeWidth={3} />
                     </div>
                   )}
                 </div>
-                <span className="text-[10px] font-bold text-victory-text leading-tight text-center">{emote.name}</span>
-                <span className="text-[9px] text-victory-muted">{emote.emoji}</span>
+                <span className="text-xs font-bold text-victory-text leading-tight text-center">{emote.name}</span>
+                <span className="text-xs text-victory-muted">{emote.emoji}</span>
                 {emote.owned ? (
-                  <span className="text-[10px] text-victory-lime font-semibold">{tx("ui.emoteShop.owned", "Owned")}</span>
+                  <span className="text-xs text-victory-accent font-semibold">{tx("ui.emoteShop.owned", "Owned")}</span>
                 ) : (
-                  <span className="flex items-center gap-0.5 text-[10px] text-victory-muted">
+                  <span className="flex items-center gap-1 text-xs text-victory-muted">
                     <Coins className="w-2.5 h-2.5" />
                     {emote.token_price === 0 ? tx("ui.emoteShop.free", "Free") : emote.token_price.toLocaleString()}
                   </span>

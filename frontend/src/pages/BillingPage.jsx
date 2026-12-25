@@ -96,7 +96,7 @@ export default function BillingPage() {
           <>
             <section className="victory-card p-4 space-y-3" data-testid="billing-summary">
               <div className="flex items-center justify-between">
-                <p className="section-label flex items-center gap-1.5"><CreditCard className="w-3 h-3" /> {billing.plan_id === "lifetime" ? tx("ui.billingPage.lifetime", "Lifetime") : billing.plan_id === "annual" ? tx("ui.billingPage.annual", "Annual") : tx("ui.billingPage.monthly", "Monthly")} {tx("ui.billingPage.plan", "plan")}</p>
+                <p className="section-label flex items-center gap-2"><CreditCard className="w-3 h-3" /> {billing.plan_id === "lifetime" ? tx("ui.billingPage.lifetime", "Lifetime") : billing.plan_id === "annual" ? tx("ui.billingPage.annual", "Annual") : tx("ui.billingPage.monthly", "Monthly")} {tx("ui.billingPage.plan", "plan")}</p>
                 <span className="text-victory-muted text-xs capitalize">{billing.status === "trialing" ? tx("ui.billingPage.freeTrial", "Free trial") : billing.status.replace("_", " ")}</span>
               </div>
               {appStore ? (
@@ -106,7 +106,7 @@ export default function BillingPage() {
                 {terms && <span className="ml-2 text-victory-muted text-sm font-body font-normal line-through">{terms.regular}</span>}
               </p>}
               {terms && (
-                <p className="text-victory-lime text-sm flex items-center gap-1.5" data-testid="founder-badge">
+                <p className="text-victory-accent text-sm flex items-center gap-2" data-testid="founder-badge">
                   <Lock className="w-3.5 h-3.5" /> {tx("ui.billingPage.founderPriceYoursFor", "Founder price, yours for life while you stay subscribed")}
                 </p>
               )}
@@ -154,11 +154,11 @@ export default function BillingPage() {
             {terms ? (
               <>
                 <div className="flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-victory-orange flex-shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-victory-orange flex-shrink-0 mt-1" />
                   <div className="space-y-2">
                     <p className="text-victory-text font-heading font-bold">{tx("ui.billingPage.youLlLoseYour", "You'll lose your founder price")}</p>
                     <p className="text-victory-text text-sm">
-                      {tx("ui.billingPage.youPay", "You pay")} <span className="font-mono text-victory-lime">{terms.now}</span> {tx("ui.billingPage.forLifeIfYou", "for life. If you cancel, it's gone for good. Founder codes can only be used once, so coming back would cost")}{" "}
+                      {tx("ui.billingPage.youPay", "You pay")} <span className="font-mono text-victory-accent">{terms.now}</span> {tx("ui.billingPage.forLifeIfYou", "for life. If you cancel, it's gone for good. Founder codes can only be used once, so coming back would cost")}{" "}
                       <span className="font-mono">{terms.regular}</span>{tx("ui.billingPage.about", ", about")} {terms.extraPerYear} {tx("ui.billingPage.moreAYear", "more a year.")}
                     </p>
                   </div>

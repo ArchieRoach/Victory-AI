@@ -145,7 +145,7 @@ export default function SessionDetailPage() {
                   href={session.video_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 touch-target text-victory-lime hover:underline mt-1"
+                  className="flex items-center gap-2 touch-target text-victory-accent hover:underline mt-1"
                   data-testid="video-link"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -172,7 +172,7 @@ export default function SessionDetailPage() {
                 const score = dim.score ?? 0;
                 const pct = (score / 10) * 100;
                 const barColor =
-                  score >= 8 ? "bg-victory-lime" :
+                  score >= 8 ? "bg-victory-accent" :
                   score >= 5 ? "bg-victory-orange" :
                   "bg-victory-danger";
                 return (
@@ -187,7 +187,7 @@ export default function SessionDetailPage() {
                         style={{ "--pct": pct }}
                       />
                     </div>
-                    <span className="font-mono text-lg font-semibold text-victory-lime w-8 text-right flex-shrink-0">
+                    <span className="font-mono text-lg font-semibold text-victory-accent w-8 text-right flex-shrink-0">
                       {score}
                     </span>
                   </div>
@@ -221,7 +221,7 @@ export default function SessionDetailPage() {
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center">
-                <Play className="w-5 h-5 text-victory-lime" />
+                <Play className="w-5 h-5 text-victory-accent" />
               </div>
               <div>
                 <p className="text-victory-text font-semibold">{t("sessionDetail.replay")}</p>
@@ -229,7 +229,7 @@ export default function SessionDetailPage() {
               </div>
             </div>
             {replayLoading ? (
-              <div className="w-5 h-5 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
             ) : replayOpen ? (
               <ChevronUp className="w-5 h-5 text-victory-muted" />
             ) : (
@@ -253,7 +253,7 @@ export default function SessionDetailPage() {
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-victory-card-highlight flex items-center justify-center">
-                          <span className="text-victory-lime font-bold text-sm">{round.round_number}</span>
+                          <span className="text-victory-accent font-bold text-sm">{round.round_number}</span>
                         </div>
                         <div>
                           <p className="text-victory-text font-medium">{t("sessionDetail.roundLabel", { num: round.round_number })}</p>
@@ -275,7 +275,7 @@ export default function SessionDetailPage() {
                             href={round.video_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 touch-target text-victory-lime text-sm hover:underline"
+                            className="flex items-center gap-2 touch-target text-victory-accent text-sm hover:underline"
                           >
                             <ExternalLink className="w-4 h-4" />
                             {t("sessionDetail.watchRound")}
@@ -283,7 +283,7 @@ export default function SessionDetailPage() {
                         )}
                         {round.video_url && (
                           <button type="button" onClick={() => navigate(`/compare?video=${encodeURIComponent(round.video_url)}`)}
-                            className="flex items-center gap-2 touch-target text-victory-lime text-sm" data-testid="compare-round">
+                            className="flex items-center gap-2 touch-target text-victory-accent text-sm" data-testid="compare-round">
                             <Columns2 className="w-4 h-4" />
                             {tx("ui.sessionDetailPage.compareWithFighter", "Compare with a fighter you look up to")}
                           </button>
@@ -298,7 +298,7 @@ export default function SessionDetailPage() {
                         {/* What went well / improve */}
                         {round.what_did_well && (
                           <div className="flex items-start gap-2">
-                            <span className="text-victory-lime text-sm">✓</span>
+                            <span className="text-victory-accent text-sm">✓</span>
                             <p className="text-victory-text text-sm">{round.what_did_well}</p>
                           </div>
                         )}
@@ -317,9 +317,9 @@ export default function SessionDetailPage() {
                               <div key={d.dimension_name}>
                                 <div className="flex justify-between text-sm">
                                   <span className="text-victory-muted">{d.dimension_name}</span>
-                                  <span className="font-mono text-victory-lime">{d.score}/10</span>
+                                  <span className="font-mono text-victory-accent">{d.score}/10</span>
                                 </div>
-                                {d.evidence && <p className="text-victory-muted text-[11px] leading-snug">{d.evidence}</p>}
+                                {d.evidence && <p className="text-victory-muted text-xs leading-snug">{d.evidence}</p>}
                               </div>
                             ))}
                           </div>

@@ -100,7 +100,7 @@ export function StreakShareButton({ streak, squadName }) {
 
   return (
     <button onClick={share} disabled={busy} data-testid="streak-share"
-      className="text-[12px] text-victory-lime min-h-[44px] px-2 -mr-2 flex items-center gap-1 disabled:opacity-50">
+      className="text-xs text-victory-accent min-h-[44px] px-2 -mr-2 flex items-center gap-1 disabled:opacity-50">
       <Share2 className="w-3.5 h-3.5" /> {busy ? tx("ui.streakShareButton.makingIt", "Making it…") : tx("ui.streakShareButton.share", "Share")}
     </button>
   );

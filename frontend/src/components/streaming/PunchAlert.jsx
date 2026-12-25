@@ -2,17 +2,17 @@ import { useEffect, useState } from "react";
 import { tx } from "@/i18n/tx";
 
 const TIER_STYLES = {
-  bronze:   { bg: "bg-victory-card",   ring: "ring-victory-lime/50",   text: "text-victory-lime",  duration: 3000 },
-  silver:   { bg: "bg-victory-card",   ring: "ring-victory-lime/50",   text: "text-victory-lime",  duration: 3500 },
-  gold:     { bg: "bg-victory-card", ring: "ring-victory-lime/60",  text: "text-victory-lime", duration: 4000 },
-  platinum: { bg: "bg-victory-card",     ring: "ring-victory-lime/70",    text: "text-victory-lime",   duration: 5000 },
-  diamond:  { bg: "bg-victory-card", ring: "ring-victory-lime/80",  text: "text-victory-lime", duration: 6000 },
+  bronze:   { bg: "bg-victory-card",   ring: "ring-victory-accent/50",   text: "text-victory-accent",  duration: 3000 },
+  silver:   { bg: "bg-victory-card",   ring: "ring-victory-accent/50",   text: "text-victory-accent",  duration: 3500 },
+  gold:     { bg: "bg-victory-card", ring: "ring-victory-accent/60",  text: "text-victory-accent", duration: 4000 },
+  platinum: { bg: "bg-victory-card",     ring: "ring-victory-accent/70",    text: "text-victory-accent",   duration: 5000 },
+  diamond:  { bg: "bg-victory-card", ring: "ring-victory-accent/80",  text: "text-victory-accent", duration: 6000 },
 };
 
 // Tier badge colors for the combo badge
 const COMBO_TIER_BADGE = {
-  silver: "bg-victory-card text-victory-lime ring-victory-lime/50",
-  gold:   "bg-victory-card text-victory-lime ring-victory-lime/50",
+  silver: "bg-victory-card text-victory-accent ring-victory-accent/50",
+  gold:   "bg-victory-card text-victory-accent ring-victory-accent/50",
 };
 
 // ── Gift sub banner ───────────────────────────────────────────────────────────
@@ -25,7 +25,7 @@ function GiftSubBanner({ event, onDone }) {
   return (
     <div className="fixed inset-x-0 top-1/4 z-50 overflow-hidden pointer-events-none">
       <div
-        className="inline-flex items-center gap-3 bg-victory-lime text-victory-bg px-5 py-3 rounded-2xl shadow-2xl font-bold text-sm animate-fly-across"
+        className="inline-flex items-center gap-3 bg-victory-accent text-victory-bg px-6 py-3 rounded-2xl shadow-2xl font-bold text-sm animate-fly-across"
         style={{ animationDuration: "4000ms" }}
       >
         <span className="text-xl">🎁</span>
@@ -64,7 +64,7 @@ function ComboAlert({ event, onDone }) {
         {sequence.map((emoji, i) => (
           <span
             key={i}
-            className={`text-5xl transition-all duration-150 ${
+            className={`text-5xl transition duration-150 ${
               i < step
                 ? "opacity-100 scale-100 animate-scale-in"
                 : "opacity-0 scale-90"
@@ -136,7 +136,7 @@ function TipBanner({ event, onDone }) {
   return (
     <div className="fixed inset-x-0 top-1/4 z-50 overflow-hidden pointer-events-none">
       <div
-        className={`inline-flex items-center gap-3 ${tier.bg} ring-1 ${tier.ring} px-5 py-3 rounded-2xl shadow-2xl max-w-xs animate-fly-across`}
+        className={`inline-flex items-center gap-3 ${tier.bg} ring-1 ${tier.ring} px-6 py-3 rounded-2xl shadow-2xl max-w-xs animate-fly-across`}
         style={{ animationDuration: `${tier.duration}ms` }}
       >
         <span className="text-2xl">{event.punch_emoji}</span>

@@ -88,7 +88,7 @@ export default function SquadDetailPage() {
         </button>
         <div className="flex-1 min-w-0">
           <h1 className="text-lg font-heading font-bold text-victory-text truncate flex items-center gap-2">
-            <Swords className="w-4 h-4 text-victory-lime flex-shrink-0" />
+            <Swords className="w-4 h-4 text-victory-accent flex-shrink-0" />
             {squad.name}
           </h1>
         </div>
@@ -107,7 +107,7 @@ export default function SquadDetailPage() {
           </div>
           <button
             onClick={copyCode}
-            className="touch-target px-3 flex items-center gap-1.5 justify-center rounded-xl text-xs font-bold border border-victory-lime text-victory-lime hover:bg-victory-card-highlight flex-shrink-0"
+            className="touch-target px-3 flex items-center gap-2 justify-center rounded-xl text-xs font-bold border border-victory-accent text-victory-accent hover:bg-victory-card-highlight flex-shrink-0"
           >
             <Copy className="w-3.5 h-3.5" />
             {copied ? t("squads.codeCopied") : t("squads.copyCode")}
@@ -127,7 +127,7 @@ export default function SquadDetailPage() {
                     className="w-10 h-10 rounded-full object-cover border border-victory-border flex-shrink-0"
                     onError={(e) => { e.target.style.display = "none"; }} />
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime font-bold flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent font-bold flex-shrink-0">
                     {(m.display_name || m.name || "F")[0].toUpperCase()}
                   </div>
                 )}
@@ -135,10 +135,10 @@ export default function SquadDetailPage() {
                   <p className="font-semibold text-victory-text truncate">
                     {m.display_name || m.name}
                     {m.user_id === user?.user_id && <span className="text-victory-muted font-normal"> {t("squads.you")}</span>}
-                    {m.user_id === squad.owner_id && <span className="text-victory-lime text-xs font-normal"> · {t("squads.owner")}</span>}
+                    {m.user_id === squad.owner_id && <span className="text-victory-accent text-xs font-normal"> · {t("squads.owner")}</span>}
                   </p>
                 </div>
-                <p className="font-mono font-bold text-victory-lime flex-shrink-0">{m.sessions_this_week}</p>
+                <p className="font-mono font-bold text-victory-accent flex-shrink-0">{m.sessions_this_week}</p>
               </div>
             ))}
           </div>

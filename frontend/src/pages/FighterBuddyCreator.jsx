@@ -106,7 +106,7 @@ export default function FighterBuddyCreator() {
     >
       <header className="p-4 border-b border-victory-border">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-full bg-victory-lime flex items-center justify-center">
+          <div className="w-10 h-10 rounded-full bg-victory-accent flex items-center justify-center">
             <User className="w-5 h-5 text-victory-bg" />
           </div>
           <div>
@@ -169,9 +169,9 @@ export default function FighterBuddyCreator() {
                   <button
                     key={stance}
                     onClick={() => setBuddyData({ ...buddyData, stance })}
-                    className={`p-4 rounded-lg border text-center touch-target transition-all ${
+                    className={`p-4 rounded-lg border text-center touch-target transition ${
                       buddyData.stance === stance
-                        ? "bg-victory-card-highlight border-victory-lime text-victory-lime"
+                        ? "bg-victory-card-highlight border-victory-accent text-victory-accent"
                         : "bg-victory-card border-victory-border text-victory-text"
                     }`}
                     data-testid={`stance-${stance.toLowerCase()}`}
@@ -235,9 +235,9 @@ export default function FighterBuddyCreator() {
                 <button
                   key={key}
                   onClick={() => setBuddyData({ ...buddyData, archetype: key })}
-                  className={`w-full p-4 rounded-lg border text-left transition-all ${
+                  className={`w-full p-4 rounded-lg border text-left transition ${
                     buddyData.archetype === key
-                      ? "bg-victory-card-highlight border-victory-lime"
+                      ? "bg-victory-card-highlight border-victory-accent"
                       : "bg-victory-card border-victory-border hover:border-victory-muted"
                   }`}
                   data-testid={`archetype-${key}`}
@@ -247,7 +247,7 @@ export default function FighterBuddyCreator() {
                       {archetype.name}
                     </h3>
                     {buddyData.archetype === key && (
-                      <Zap className="w-5 h-5 text-victory-lime" />
+                      <Zap className="w-5 h-5 text-victory-accent" />
                     )}
                   </div>
                   <p className="text-victory-muted text-sm mb-2">
@@ -263,7 +263,7 @@ export default function FighterBuddyCreator() {
             {/* Preview */}
             {selectedArchetype && (
               <div className="victory-card p-4 mt-4">
-                <h3 className="text-victory-lime font-semibold mb-2">
+                <h3 className="text-victory-accent font-semibold mb-2">
                   {buddyData.name} {tx("ui.fighterBuddyCreator.preview", "Preview")}
                 </h3>
                 <p className="text-victory-muted text-sm mb-2">

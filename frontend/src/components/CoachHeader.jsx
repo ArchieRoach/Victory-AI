@@ -30,7 +30,7 @@ export function CoachHeader({ id, name, avatarUrl }) {
             <Icon className={`w-7 h-7 ${TONE_TEXT[c.tone]}`} />
           </div>
         )}
-        <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-victory-lime text-victory-bg border-2 border-victory-bg flex items-center justify-center">
+        <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-victory-card-highlight text-victory-text border-2 border-victory-bg flex items-center justify-center">
           <Pencil className="w-3 h-3" />
         </span>
       </button>

@@ -79,7 +79,7 @@ export default function RateRoundPage() {
         {missing && (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
             <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-              <Swords className="w-8 h-8 text-victory-lime/60" />
+              <Swords className="w-8 h-8 text-victory-accent/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.rateRoundPage.thisRoundIsnT", "This round isn't available")}</p>
             <p className="text-victory-muted text-sm">{tx("ui.rateRoundPage.itMayHaveBeen", "It may have been deleted, or it wasn't sent to your squad.")}</p>
@@ -106,7 +106,7 @@ export default function RateRoundPage() {
                     onClick={() => submit(key)}
                     disabled={sending}
                     className={`min-h-[52px] rounded-xl border flex items-center justify-center gap-2 font-heading font-bold text-sm transition-colors ${
-                      active ? "bg-victory-card-highlight border-victory-lime text-victory-lime" : "bg-victory-card border-victory-border text-victory-text"
+                      active ? "bg-victory-card-highlight border-victory-accent text-victory-accent" : "bg-victory-card border-victory-border text-victory-text"
                     }`}
                   >
                     <Icon className="w-4 h-4" /> {label}
@@ -133,7 +133,7 @@ export default function RateRoundPage() {
 
             {done && summary && (
               <p className="text-victory-muted text-sm text-center animate-fade-in">
-                <span className="font-mono text-victory-lime font-bold">{summary.count}</span> {tx("ui.rateRoundPage.of", "of")} {summary.sent_to} {tx("ui.rateRoundPage.squad", "squad")} {summary.sent_to === 1 ? tx("ui.rateRoundPage.mateHas", "mate has") : tx("ui.rateRoundPage.matesHave", "mates have")} {tx("ui.rateRoundPage.weighedIn", "weighed in")}
+                <span className="font-mono text-victory-accent font-bold">{summary.count}</span> {tx("ui.rateRoundPage.of", "of")} {summary.sent_to} {tx("ui.rateRoundPage.squad", "squad")} {summary.sent_to === 1 ? tx("ui.rateRoundPage.mateHas", "mate has") : tx("ui.rateRoundPage.matesHave", "mates have")} {tx("ui.rateRoundPage.weighedIn", "weighed in")}
                 {summary.verdict_in > 0 ? tx("ui.rateRoundPage.moreForTheVerdict", " · {{verdict_in}} more for the verdict", { verdict_in: summary.verdict_in }) : tx("ui.rateRoundPage.verdictRevealed", " · verdict revealed")}
               </p>
             )}

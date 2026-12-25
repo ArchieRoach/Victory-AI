@@ -46,7 +46,7 @@ function Stepper({ label, value, onChange, min, max, step, format = (v) => v, te
           onClick={() => set(value - step)} disabled={value <= min} aria-label={`Less ${label.toLowerCase()}`}>
           <Minus className="w-4 h-4 text-victory-text" />
         </button>
-        <span className="font-mono text-victory-lime text-lg w-16 text-center">{format(value)}</span>
+        <span className="font-mono text-victory-accent text-lg w-16 text-center">{format(value)}</span>
         <button type="button" className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center disabled:opacity-40"
           onClick={() => set(value + step)} disabled={value >= max} aria-label={`More ${label.toLowerCase()}`}>
           <Plus className="w-4 h-4 text-victory-text" />
@@ -80,7 +80,7 @@ function Editor({ draft: initial, types, onSave, onDelete, onClose }) {
             <input id="workout-name" className="victory-input" maxLength={40} placeholder={tx("ui.timerPage.mondayBagSession", "Monday bag session")}
               value={d.name} onChange={(e) => set("name")(e.target.value)} />
           </div>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={tx("ui.timerPage.workoutType", "Workout type")}>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={tx("ui.timerPage.workoutType", "Workout type")}>
             {Object.entries(types).map(([k, label]) => (
               <button key={k} type="button" aria-pressed={d.type === k}
                 onClick={() => setD((x) => (k === "circuit" && !x.stations.length
@@ -108,7 +108,7 @@ function Editor({ draft: initial, types, onSave, onDelete, onClose }) {
                     onClick={() => setStation(i, { seconds: Math.max(5, s.seconds - 5) })} aria-label={`Shorter ${s.name}`}>
                     <Minus className="w-4 h-4 text-victory-text" />
                   </button>
-                  <span className="font-mono text-victory-lime w-12 text-center">{clock(s.seconds)}</span>
+                  <span className="font-mono text-victory-accent w-12 text-center">{clock(s.seconds)}</span>
                   <button type="button" className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center"
                     onClick={() => setStation(i, { seconds: Math.min(3600, s.seconds + 5) })} aria-label={`Longer ${s.name}`}>
                     <Plus className="w-4 h-4 text-victory-text" />
@@ -373,16 +373,16 @@ function Runner({ run, onExit }) {
       <div className="fixed inset-0 z-50 bg-victory-bg flex flex-col items-center justify-center p-6 text-center" data-testid="timer-done">
         <p className="section-label">{result.complete ? tx("ui.timerPage.workoutDone", "Workout done") : tx("ui.timerPage.stoppedEarly", "Stopped early")}</p>
         <h1 className="font-heading font-extrabold text-victory-text text-3xl mt-2">{preset.name}</h1>
-        <p className="font-mono text-victory-lime text-5xl mt-4">{clock(result.trained)}</p>
+        <p className="font-mono text-victory-accent text-5xl mt-4">{clock(result.trained)}</p>
         <p className="text-victory-muted text-sm mt-1">{tx("ui.timerPage.trained", "trained ·")} {result.roundsDone} {preset.stations?.length ? tx("ui.timerPage.exercise", "exercise") : tx("ui.timerPage.round", "round")}{result.roundsDone === 1 ? "" : "s"}</p>
         {result.logged && line && (
-          <p className="text-victory-text text-sm mt-4 flex items-center gap-1.5"><Flame className="w-4 h-4 text-victory-orange" /> {line.text}</p>
+          <p className="text-victory-text text-sm mt-4 flex items-center gap-2"><Flame className="w-4 h-4 text-victory-orange" /> {line.text}</p>
         )}
         {/* Peak-end: a training record (effort, never a score), then the level bar. */}
         {result.bests?.[0] && (
-          <div className="mt-5 victory-card p-4 border-victory-border bg-victory-card-highlight w-full max-w-sm" data-testid="timer-best">
+          <div className="mt-6 victory-card p-4 border-victory-border bg-victory-card-highlight w-full max-w-sm" data-testid="timer-best">
             <p className="font-heading font-extrabold text-victory-text text-xl flex items-center justify-center gap-2">
-              <Trophy className="w-5 h-5 text-victory-lime" /> {tx("ui.results.peak.pb", "New personal best!")}
+              <Trophy className="w-5 h-5 text-victory-accent" /> {tx("ui.results.peak.pb", "New personal best!")}
             </p>
             <p className="text-victory-muted text-sm">{tx("ui.results.peak.pbLine", "{{name}}: {{value}} (was {{prev}})", { name: bestName(result.bests[0]), value: result.bests[0].value, prev: result.bests[0].prev })}</p>
           </div>
@@ -404,7 +404,7 @@ function Runner({ run, onExit }) {
   const filming = film && cameraOk;
   const warning = seg && ((seg.kind === "work" && preset.round_warning_s && pos.left <= preset.round_warning_s)
     || (seg.kind === "rest" && preset.rest_warning_s && pos.left <= preset.rest_warning_s));
-  const tone = !seg ? "text-victory-text" : warning ? "text-victory-orange" : seg.kind === "work" ? "text-victory-lime" : seg.kind === "rest" ? "text-victory-teal" : "text-victory-text";
+  const tone = !seg ? "text-victory-text" : warning ? "text-victory-orange" : seg.kind === "work" ? "text-victory-accent" : seg.kind === "rest" ? "text-victory-teal" : "text-victory-text";
   const circuit = (preset.stations?.length || 0) > 0;
   const where = !seg ? "" : seg.kind === "warmup" ? "Get ready"
     : seg.station ? `Set ${seg.round} of ${preset.rounds} · Exercise ${seg.station} of ${preset.stations.length}`
@@ -422,7 +422,7 @@ function Runner({ run, onExit }) {
       {filming && <div className="absolute inset-0 bg-black/45" aria-hidden="true" />}
 
       <div className="relative flex-1 flex flex-col items-center justify-center px-6 text-center" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-        {filming && <p className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-1.5 text-white text-xs font-semibold"><span className="w-2 h-2 rounded-full bg-victory-danger" /> {tx("ui.timerPage.rec", "REC")}</p>}
+        {filming && <p className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-2 text-white text-xs font-semibold"><span className="w-2 h-2 rounded-full bg-victory-danger" /> {tx("ui.timerPage.rec", "REC")}</p>}
         <p className={`text-sm font-semibold ${sub}`}>{where}</p>
         <p className={`font-heading font-extrabold text-2xl mt-1 ${fg}`}>{seg ? seg.label : tx("ui.timerPage.done", "Done")}</p>
         <p className={`font-mono font-bold leading-none mt-3 tabular-nums ${tone} ${warning ? "animate-pulse" : ""}`}
@@ -434,14 +434,14 @@ function Runner({ run, onExit }) {
 
       <div className="relative px-6 pb-8 safe-bottom">
         <div className={`h-1.5 rounded-full overflow-hidden mb-6 ${filming ? "bg-white/15" : "bg-victory-card-highlight"}`} aria-hidden="true">
-          <div className="bar-fill h-full bg-victory-lime" style={{ "--pct": (elapsed / total) * 100 }} />
+          <div className="bar-fill h-full bg-victory-accent" style={{ "--pct": (elapsed / total) * 100 }} />
         </div>
-        <div className="flex items-center justify-center gap-5">
+        <div className="flex items-center justify-center gap-6">
           <button className={`w-14 h-14 rounded-full border flex items-center justify-center ${ghost}`} aria-label={tx("ui.timerPage.stopWorkout", "Stop workout")}
             onClick={() => finish(elapsed)} data-testid="timer-stop">
             <Square className={`w-5 h-5 ${fg}`} />
           </button>
-          <button className="w-20 h-20 rounded-full bg-victory-lime flex items-center justify-center" aria-label={paused ? tx("ui.timerPage.resume", "Resume") : tx("ui.timerPage.pause", "Pause")}
+          <button className="w-20 h-20 rounded-full bg-victory-accent flex items-center justify-center" aria-label={paused ? tx("ui.timerPage.resume", "Resume") : tx("ui.timerPage.pause", "Pause")}
             onClick={togglePause} data-testid="timer-pause">
             <IconSwap on={paused} onIcon={<Play className="w-8 h-8 text-victory-bg" />} offIcon={<Pause className="w-8 h-8 text-victory-bg" />} />
           </button>
@@ -451,7 +451,7 @@ function Runner({ run, onExit }) {
           </button>
         </div>
         <div className="flex justify-center mt-4">
-          <button className={`min-h-[44px] px-3 text-xs flex items-center gap-1.5 ${sub}`} onClick={() => setVoiceOn((v) => !v)} aria-pressed={voiceOn}>
+          <button className={`min-h-[44px] px-3 text-xs flex items-center gap-2 ${sub}`} onClick={() => setVoiceOn((v) => !v)} aria-pressed={voiceOn}>
             <IconSwap on={voiceOn} onIcon={<Volume2 className="w-4 h-4" />} offIcon={<VolumeX className="w-4 h-4" />} /> {tx("ui.timerPage.coachSVoice", "Coach's voice")} {voiceOn ? tx("ui.timerPage.on", "on") : tx("ui.timerPage.off", "off")}
           </button>
         </div>
@@ -530,7 +530,7 @@ export default function TimerPage() {
           </div>
           <button className="w-11 h-11 rounded-full bg-victory-card-highlight flex items-center justify-center"
             onClick={() => setEditing(newPreset("bag"))} aria-label={tx("ui.timerPage.newWorkout", "New workout")} data-testid="timer-new">
-            <Plus className="w-5 h-5 text-victory-lime" />
+            <Plus className="w-5 h-5 text-victory-accent" />
           </button>
         </header>
       </div>
@@ -540,7 +540,7 @@ export default function TimerPage() {
         {data === false && (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-              <Timer className="w-8 h-8 text-victory-lime/60" />
+              <Timer className="w-8 h-8 text-victory-accent/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.timerPage.couldnTLoadYour", "Couldn't load your workouts")}</p>
             <button className="victory-btn-ghost mt-3" onClick={() => window.location.reload()}><RefreshCw className="w-4 h-4 inline mr-1" /> {tx("ui.timerPage.tryAgain", "Try again")}</button>
@@ -568,7 +568,7 @@ function PresetCard({ p, types, onOpen }) {
   return (
     <button className="victory-card p-4 w-full flex items-center gap-3 text-left active:scale-[0.99] transition-transform" onClick={onOpen} data-testid="timer-preset">
       <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-        <Timer className="w-5 h-5 text-victory-lime" />
+        <Timer className="w-5 h-5 text-victory-accent" />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-victory-text font-semibold truncate">{p.name}</p>

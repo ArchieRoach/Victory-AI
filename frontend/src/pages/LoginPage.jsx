@@ -89,8 +89,8 @@ export default function LoginPage() {
               headerSubtitle: "hidden",
               // Let Clerk render each provider's own branded button — Sign in with
               // Apple in particular must keep Apple's required styling (Guideline 4.8).
-              formButtonPrimary: "bg-victory-lime text-victory-bg hover:opacity-90",
-              footerActionLink: "text-victory-lime",
+              formButtonPrimary: "bg-victory-accent text-victory-bg hover:opacity-90",
+              footerActionLink: "text-victory-accent",
               formFieldInput: "bg-victory-bg border-victory-border text-victory-text",
               dividerLine: "bg-victory-border",
               dividerText: "text-victory-muted",

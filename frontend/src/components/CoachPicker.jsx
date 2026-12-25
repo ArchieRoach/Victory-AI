@@ -42,10 +42,10 @@ export function CoachPicker({ role, line, value, faces, names, onChange, nameTes
             <button key={f.id} type="button" role="radio" aria-checked={on && !custom} onClick={() => pickFace(f)}
               data-testid={`team-face-${role}-${f.id}`}
               className="flex-shrink-0 w-16 flex flex-col items-center gap-1 transition-transform active:scale-[0.97]">
-              <span className={`w-14 h-14 rounded-full p-[2px] ${on ? "bg-victory-lime" : "bg-transparent"}`}>
+              <span className={`w-14 h-14 rounded-full p-[2px] ${on ? "bg-victory-accent" : "bg-transparent"}`}>
                 <img src={f.url} alt="" loading="lazy" className="w-full h-full rounded-full object-cover bg-victory-card-highlight" />
               </span>
-              <span className={`text-xs font-semibold truncate max-w-full ${on && !custom ? "text-victory-lime" : "text-victory-muted"}`}>{f.name}</span>
+              <span className={`text-xs font-semibold truncate max-w-full ${on && !custom ? "text-victory-accent" : "text-victory-muted"}`}>{f.name}</span>
             </button>
           );
         }) : faces === null || faces === undefined
@@ -54,10 +54,10 @@ export function CoachPicker({ role, line, value, faces, names, onChange, nameTes
         {hasFaces && (
           <button type="button" role="radio" aria-checked={custom} onClick={pickOwn} data-testid={`team-own-${role}`}
             className="flex-shrink-0 w-16 flex flex-col items-center gap-1 transition-transform active:scale-[0.97]">
-            <span className={`w-14 h-14 rounded-full flex items-center justify-center border-2 ${custom ? "border-victory-lime text-victory-lime" : "border-dashed border-victory-border text-victory-muted"}`}>
+            <span className={`w-14 h-14 rounded-full flex items-center justify-center border-2 ${custom ? "border-victory-accent text-victory-accent" : "border-dashed border-victory-border text-victory-muted"}`}>
               <Pencil className="w-5 h-5" aria-hidden="true" />
             </span>
-            <span className={`text-xs font-semibold ${custom ? "text-victory-lime" : "text-victory-muted"}`}>{tx("ui.onboardingFlow.ownName", "Your own")}</span>
+            <span className={`text-xs font-semibold ${custom ? "text-victory-accent" : "text-victory-muted"}`}>{tx("ui.onboardingFlow.ownName", "Your own")}</span>
           </button>
         )}
       </div>
@@ -71,7 +71,7 @@ export function CoachPicker({ role, line, value, faces, names, onChange, nameTes
           {names.map((n) => (
             <button key={n} type="button" onClick={() => onChange({ ...value, name: n })}
               className={`touch-target px-3 flex items-center justify-center rounded-full text-sm transition-colors ${
-                value.name === n ? "bg-victory-lime text-victory-bg" : "bg-victory-card text-victory-text"}`}>
+                value.name === n ? "bg-victory-accent text-victory-bg" : "bg-victory-card text-victory-text"}`}>
               {n}
             </button>
           ))}

@@ -52,7 +52,7 @@ function AddClip({ onAdded }) {
         placeholder={tx("ui.comparePage.pasteLink", "Paste a YouTube, TikTok or Instagram link")} data-testid="clip-url" />
       <input className="victory-input" required minLength={2} maxLength={60} value={name} onChange={(e) => setName(e.target.value)}
         placeholder={tx("ui.comparePage.fighterName", "Fighter's name, e.g. Lomachenko")} data-testid="clip-fighter" />
-      <p className="text-[11px] text-victory-muted">{tx("ui.comparePage.howToLink", "In the app, tap Share, then Copy link. The clip plays from the original post, so the person who posted it keeps the views.")}</p>
+      <p className="text-xs text-victory-muted">{tx("ui.comparePage.howToLink", "In the app, tap Share, then Copy link. The clip plays from the original post, so the person who posted it keeps the views.")}</p>
       <button type="submit" disabled={saving} className="victory-btn-secondary w-full min-h-[44px]" data-testid="clip-add">
         {saving ? tx("ui.comparePage.adding", "Adding…") : tx("ui.comparePage.addClip", "Add clip")}
       </button>
@@ -129,7 +129,7 @@ export default function ComparePage() {
         </button>
         <div>
           <h1 className="font-heading font-bold text-xl text-victory-text">{tx("ui.comparePage.title", "Side by side")}</h1>
-          <p className="text-[12px] text-victory-muted">{tx("ui.comparePage.subtitle", "Your round next to a fighter you look up to")}</p>
+          <p className="text-xs text-victory-muted">{tx("ui.comparePage.subtitle", "Your round next to a fighter you look up to")}</p>
         </div>
       </header>
 
@@ -145,12 +145,12 @@ export default function ComparePage() {
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <a href={clip.watch_url} target="_blank" rel="noopener noreferrer" className="text-[12px] text-victory-muted flex items-center gap-1 min-h-[32px]">
+                  <a href={clip.watch_url} target="_blank" rel="noopener noreferrer" className="text-xs text-victory-muted flex items-center gap-1 min-h-[32px]">
                     <ExternalLink className="w-3.5 h-3.5" /> {tx("ui.comparePage.watchOn", "Watch on {{site}}", { site: PROVIDER_NAME[clip.provider] })}
                   </a>
                 </div>
                 {clip.provider === "instagram" && (
-                  <p className="text-[11px] text-victory-muted">{tx("ui.comparePage.instagramNote", "Instagram doesn't let apps start its player, so tap play on their clip yourself.")}</p>
+                  <p className="text-xs text-victory-muted">{tx("ui.comparePage.instagramNote", "Instagram doesn't let apps start its player, so tap play on their clip yourself.")}</p>
                 )}
               </>
             )}
@@ -174,7 +174,7 @@ export default function ComparePage() {
                 <IconSwap on={playing} onIcon={<Pause className="w-4 h-4" />} offIcon={<Play className="w-4 h-4" />} />
                 {playing ? tx("ui.comparePage.pauseBoth", "Pause both") : tx("ui.comparePage.playBoth", "Play both")}
               </button>
-              <button type="button" onClick={restart} className="victory-btn-ghost min-h-[44px] flex items-center justify-center gap-1.5">
+              <button type="button" onClick={restart} className="victory-btn-ghost min-h-[44px] flex items-center justify-center gap-2">
                 <RotateCcw className="w-4 h-4" /> {tx("ui.comparePage.restart", "Restart")}
               </button>
             </div>
@@ -182,17 +182,17 @@ export default function ComparePage() {
               <div className="flex gap-1" role="group" aria-label={tx("ui.comparePage.speed", "Speed")}>
                 {SPEEDS.map((sp) => (
                   <button key={sp} type="button" onClick={() => setSpeed(sp)} aria-pressed={speed === sp}
-                    className={`px-3 min-h-[40px] rounded-full text-sm font-mono ${speed === sp ? "bg-victory-lime text-victory-bg" : "bg-victory-card-highlight text-victory-text"}`}>
+                    className={`px-3 min-h-[40px] rounded-full text-sm font-mono ${speed === sp ? "bg-victory-accent text-victory-bg" : "bg-victory-card-highlight text-victory-text"}`}>
                     {sp}×
                   </button>
                 ))}
               </div>
               <button type="button" onClick={() => setMirror((m) => !m)} aria-pressed={mirror}
-                className={`px-3 min-h-[40px] rounded-full text-sm flex items-center gap-1.5 ${mirror ? "bg-victory-lime text-victory-bg" : "bg-victory-card-highlight text-victory-text"}`} data-testid="mirror">
+                className={`px-3 min-h-[40px] rounded-full text-sm flex items-center gap-2 ${mirror ? "bg-victory-accent text-victory-bg" : "bg-victory-card-highlight text-victory-text"}`} data-testid="mirror">
                 <FlipHorizontal className="w-4 h-4" /> {tx("ui.comparePage.flipMe", "Flip me")}
               </button>
             </div>
-            <p className="text-[11px] text-victory-muted">{tx("ui.comparePage.flipNote", "Southpaw against orthodox? Flip your video so you're facing the same way.")}</p>
+            <p className="text-xs text-victory-muted">{tx("ui.comparePage.flipNote", "Southpaw against orthodox? Flip your video so you're facing the same way.")}</p>
           </section>
         )}
 
@@ -202,7 +202,7 @@ export default function ComparePage() {
           {clips?.length > 0 && (
             <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
               {clips.map((c) => (
-                <div key={c.clip_id} className={`shrink-0 flex items-center rounded-full border ${clip?.clip_id === c.clip_id ? "border-victory-lime text-victory-lime" : "border-victory-border text-victory-text"}`}>
+                <div key={c.clip_id} className={`shrink-0 flex items-center rounded-full border ${clip?.clip_id === c.clip_id ? "border-victory-accent text-victory-accent" : "border-victory-border text-victory-text"}`}>
                   <button type="button" onClick={() => { setClip(c); setPlaying(false); }} className="pl-3 pr-1 min-h-[40px] text-sm">
                     {c.fighter_name} · {PROVIDER_NAME[c.provider]}
                   </button>
@@ -224,7 +224,7 @@ export default function ComparePage() {
             <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
               {rounds.map((r) => (
                 <button key={r.video_id || r.video_url} type="button" onClick={() => { setMine({ url: r.video_url, label: tx("ui.comparePage.roundOn", "Round {{n}}, {{date}}", { n: r.round_number, date: r.date }) }); setPlaying(false); }}
-                  className={`shrink-0 px-3 min-h-[40px] rounded-full border text-sm ${mine?.url === r.video_url ? "border-victory-lime text-victory-lime" : "border-victory-border text-victory-text"}`}>
+                  className={`shrink-0 px-3 min-h-[40px] rounded-full border text-sm ${mine?.url === r.video_url ? "border-victory-accent text-victory-accent" : "border-victory-border text-victory-text"}`}>
                   {tx("ui.comparePage.roundOn", "Round {{n}}, {{date}}", { n: r.round_number, date: r.date })}
                 </button>
               ))}
@@ -234,7 +234,7 @@ export default function ComparePage() {
             <Smartphone className="w-4 h-4" /> {tx("ui.comparePage.fromPhone", "Use a video from my phone")}
             <input type="file" accept="video/*" className="sr-only" onChange={pickFile} data-testid="my-file" />
           </label>
-          <p className="text-[11px] text-victory-muted">{tx("ui.comparePage.staysOnPhone", "A video from your phone stays on your phone. It isn't uploaded.")}</p>
+          <p className="text-xs text-victory-muted">{tx("ui.comparePage.staysOnPhone", "A video from your phone stays on your phone. It isn't uploaded.")}</p>
         </section>
       </main>
       <BottomNav />

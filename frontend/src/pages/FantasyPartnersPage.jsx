@@ -65,7 +65,7 @@ export default function FantasyPartnersPage() {
         {sent ? (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
             <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-              <Check className="w-8 h-8 text-victory-lime/60" />
+              <Check className="w-8 h-8 text-victory-accent/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.fantasyPartnersPage.thanksWeLlBe", "Thanks — we'll be in touch")}</p>
             <p className="text-victory-muted text-sm">{tx("ui.fantasyPartnersPage.weReplyFromHello", "We reply from hello@victoryai.co.uk, usually within two working days.")}</p>
@@ -73,7 +73,7 @@ export default function FantasyPartnersPage() {
         ) : (
           <form onSubmit={submit} className="space-y-3">
             {promoterKey && (
-              <div className="victory-card p-3 text-[12px] text-victory-teal border-victory-border" data-testid="trusted-promoter">
+              <div className="victory-card p-3 text-xs text-victory-teal border-victory-border" data-testid="trusted-promoter">
                 {tx("ui.fantasyPartnersPage.thisIsYourPromoter", "This is your promoter link. Add the date and your card below: it goes live straight away.")}
               </div>
             )}
@@ -81,14 +81,14 @@ export default function FantasyPartnersPage() {
               {KINDS.map(({ key, icon: Icon, title, text }) => (
                 <button type="button" key={key} onClick={() => setForm((f) => ({ ...f, kind: key }))}
                   className={`victory-card p-3 text-left flex flex-col items-start gap-1 ${form.kind === key ? "border-victory-border bg-victory-card-highlight" : ""}`}>
-                  <Icon className="w-4 h-4 text-victory-lime" />
+                  <Icon className="w-4 h-4 text-victory-accent" />
                   <p className="text-victory-text text-sm font-semibold">{title}</p>
-                  <p className="text-victory-muted text-[11px] leading-snug">{text}</p>
+                  <p className="text-victory-muted text-xs leading-snug">{text}</p>
                 </button>
               ))}
             </div>
 
-            <div className="victory-card p-3 text-[11px] text-victory-muted flex gap-2">
+            <div className="victory-card p-3 text-xs text-victory-muted flex gap-2">
               <ShieldCheck className="w-4 h-4 text-victory-teal flex-shrink-0" />
               <span>{tx("ui.fantasyPartnersPage.theGameIsFree", "The game is free, with no prizes paid for by players. We don't work with gambling, alcohol or interest-based lending brands, and sponsors never change prices or points.")}</span>
             </div>
@@ -108,16 +108,16 @@ export default function FantasyPartnersPage() {
             {form.kind === "promoter" && (
               <div className="victory-card p-3 space-y-2" data-testid="promoter-card">
                 <p className="text-victory-text text-sm font-semibold">{tx("ui.fantasyPartnersPage.yourFightCardOptional", "Your fight card (optional, but it gets you listed fastest)")}</p>
-                <p className="text-victory-muted text-[11px]">{tx("ui.fantasyPartnersPage.oneFightPerLine", "One fight per line, with records if you have them. You'll get a private link to add the results on the night.")}</p>
+                <p className="text-victory-muted text-xs">{tx("ui.fantasyPartnersPage.oneFightPerLine", "One fight per line, with records if you have them. You'll get a private link to add the results on the night.")}</p>
                 <div className="grid grid-cols-2 gap-2">
                   <input type="date" className="victory-input" aria-label={tx("ui.fantasyPartnersPage.showDate", "Show date")} value={card.date} onChange={(e) => setCard({ ...card, date: e.target.value })} />
                   <input className="victory-input" maxLength={120} placeholder={tx("ui.fantasyPartnersPage.townEngland", "Town, England")} aria-label={tx("ui.fantasyPartnersPage.town", "Town")} value={card.location} onChange={(e) => setCard({ ...card, location: e.target.value })} />
                 </div>
-                <textarea className="victory-input min-h-[120px] py-3 font-mono text-[12px]" aria-label={tx("ui.fantasyPartnersPage.fightCard", "Fight card")}
+                <textarea className="victory-input min-h-[120px] py-3 font-mono text-xs" aria-label={tx("ui.fantasyPartnersPage.fightCard", "Fight card")}
                   placeholder={"Lee Smith (8-0) vs Kay Jones (3-5-1), 6 rounds\nMax Hill 1-0 v Rob Day, 4 rounds"}
                   value={card.text} onChange={(e) => setCard({ ...card, text: e.target.value })} />
                 {card.text && (
-                  <p className={`text-[11px] ${parsed.skipped.length ? "text-victory-orange" : "text-victory-teal"}`}>
+                  <p className={`text-xs ${parsed.skipped.length ? "text-victory-orange" : "text-victory-teal"}`}>
                     {parsed.bouts.length} {tx("ui.fantasyPartnersPage.fight", "fight")}{parsed.bouts.length === 1 ? "" : "s"} {tx("ui.fantasyPartnersPage.read", "read")}
                     {parsed.skipped.length ? ` · couldn't read: ${parsed.skipped.slice(0, 2).join("; ")}` : ""}
                     {!card.date && parsed.bouts.length ? tx("ui.fantasyPartnersPage.addTheDateTo", " · add the date to send it") : ""}
@@ -127,8 +127,8 @@ export default function FantasyPartnersPage() {
             )}
 
             {form.kind === "sponsor" && (
-              <label className="flex items-start gap-2 text-[12px] text-victory-text min-h-[44px]">
-                <input type="checkbox" className="mt-1 accent-victory-lime" checked={form.halal_confirmed} onChange={set("halal_confirmed")} required />
+              <label className="flex items-start gap-2 text-xs text-victory-text min-h-[44px]">
+                <input type="checkbox" className="mt-1 accent-victory-accent" checked={form.halal_confirmed} onChange={set("halal_confirmed")} required />
                 {tx("ui.fantasyPartnersPage.myBrandIsnT", "My brand isn't in gambling, alcohol or interest-based lending.")}
               </label>
             )}

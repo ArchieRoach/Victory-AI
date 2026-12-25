@@ -12,7 +12,7 @@ import { tx } from "@/i18n/tx";
 const STEP_MS = 520;
 const LEAD_IN_MS = 700;
 
-const colour = (tk) => (tk.body ? "text-victory-orange" : tk.hand === "lead" ? "text-victory-lime" : tk.hand === "rear" ? "text-victory-teal" : "text-victory-text");
+const colour = (tk) => (tk.body ? "text-victory-orange" : tk.hand === "lead" ? "text-victory-accent" : tk.hand === "rear" ? "text-victory-teal" : "text-victory-text");
 
 // Which piece of the combo the fighter is on. With the camera: right after the last punch it
 // counted. Without: one piece every half second or so, after the call has been said.
@@ -49,7 +49,7 @@ export function ComboDisplay({ combo, stance, startedAt, getPunches, overlay = f
       <p className={`font-mono font-extrabold leading-none flex flex-wrap items-end justify-center gap-x-1 ${overlay ? "text-3xl" : "text-7xl"}`}>
         {tokens.map((tk, i) => (
           <span key={tk.key} className="flex items-end whitespace-nowrap">
-            {i > 0 && <span className="text-victory-muted px-0.5">-</span>}
+            {i > 0 && <span className="text-victory-muted px-1">-</span>}
             <span className={`${colour(tk)} inline-block origin-bottom motion-safe:transition-transform motion-safe:duration-150 ${
               i === idx ? "scale-125" : i < idx ? "opacity-35" : "opacity-80"
             } ${tk.punch ? "" : overlay ? "text-lg" : "text-4xl"}`}>
@@ -66,7 +66,7 @@ export function ComboDisplay({ combo, stance, startedAt, getPunches, overlay = f
           : next.punch ? tx("ui.comboDisplay.next", "Next: {{label}} · {{name}}", { label: next.label, name: next.name })
           : tx("ui.comboDisplay.nextMove", "Next: {{name}}", { name: next.name })}
       </p>
-      {caption && <p className={`mt-1 text-[11px] ${overlay ? "text-white/70" : "text-victory-muted"}`}>{caption}</p>}
+      {caption && <p className={`mt-1 text-xs ${overlay ? "text-white/70" : "text-victory-muted"}`}>{caption}</p>}
     </div>
   );
 }

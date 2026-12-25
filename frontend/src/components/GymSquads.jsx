@@ -27,7 +27,7 @@ export function GymSquads() {
   return (
     <section className="victory-card p-4 space-y-3" data-testid="gym-squads">
       <div className="flex items-center gap-2">
-        <Users className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+        <Users className="w-5 h-5 text-victory-accent" aria-hidden="true" />
         <p className="font-heading font-bold text-victory-text">{tx("ui.gymSquads.title", "Squads at {{gym}}", { gym: data.gym })}</p>
       </div>
       {data.squads.map((s) => (
@@ -36,7 +36,7 @@ export function GymSquads() {
             <p className="text-victory-text text-sm font-semibold truncate">{s.name}</p>
             <p className="text-victory-muted text-xs">{tx("ui.gymSquads.members", "{{n}} training together", { n: s.member_count })}</p>
           </div>
-          <button type="button" disabled={busy} onClick={() => go(s.squad_id)} className="rounded-full px-4 min-h-[40px] text-sm font-semibold border border-victory-lime text-victory-lime" data-testid="gym-squad-join">
+          <button type="button" disabled={busy} onClick={() => go(s.squad_id)} className="rounded-full px-4 min-h-[40px] text-sm font-semibold border border-victory-accent text-victory-accent" data-testid="gym-squad-join">
             {tx("ui.gymSquads.join", "Join")}
           </button>
         </div>

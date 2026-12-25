@@ -98,7 +98,7 @@ export default function LibraryPage() {
         ) : (
           <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
             <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-              <BookOpen className="w-8 h-8 text-victory-lime/60" />
+              <BookOpen className="w-8 h-8 text-victory-accent/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">
               {t("library.noTechniques")}
@@ -111,7 +111,7 @@ export default function LibraryPage() {
             {activeFilter !== "All" && (
               <button
                 onClick={() => setActiveFilter("All")}
-                className="mt-4 text-victory-lime text-sm font-semibold underline underline-offset-2"
+                className="mt-4 text-victory-accent text-sm font-semibold underline underline-offset-2"
               >
                 {tx("ui.libraryPage.showAllTechniques", "Show all techniques")}
               </button>

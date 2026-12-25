@@ -84,7 +84,7 @@ export const BottomNav = () => {
               to={path}
               ref={(el) => { itemRefs.current[i] = el; }}
               className={`relative z-10 flex flex-col items-center justify-center gap-1 min-h-[52px] min-w-[56px] px-2 py-2 transition-colors ${
-                isActive ? "text-victory-lime duration-200 delay-150" : "text-victory-muted hover:text-victory-text duration-150"
+                isActive ? "text-victory-accent duration-200 delay-150" : "text-victory-muted hover:text-victory-text duration-150"
               }`}
               data-testid={`nav-${key}`}
               aria-current={isActive ? "page" : undefined}
@@ -93,7 +93,7 @@ export const BottomNav = () => {
                 <Icon className="w-5 h-5" strokeWidth={isActive ? 2.5 : 2} fill={isActive ? "currentColor" : "none"} fillOpacity={isActive ? 0.25 : 0}
                   />
               </div>
-              <span className={`bold-reserve text-[10px] leading-none ${isActive ? "font-bold" : "font-medium"}`} data-text={item.label}>
+              <span className={`bold-reserve text-xs leading-none ${isActive ? "font-bold" : "font-medium"}`} data-text={item.label}>
                 {item.label}
               </span>
             </NavLink>

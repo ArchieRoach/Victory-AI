@@ -34,13 +34,13 @@ const GIFTER_BADGE = (lifetimeGifts = 0) => {
 
 function TipMessage({ msg }) {
   return (
-    <div className="flex gap-2 items-start px-2 py-1.5 rounded-lg bg-victory-card-highlight">
+    <div className="flex gap-2 items-start px-2 py-2 rounded-lg bg-victory-card-highlight">
       <span className="text-lg flex-shrink-0">{msg.punch_emoji || "⚡"}</span>
       <div className="min-w-0">
-        <span className="text-victory-lime text-xs font-extrabold">{msg.user_name}</span>
-        <span className="text-victory-muted text-xs ml-1.5"><span className="font-mono">+{msg.amount?.toLocaleString()}</span> {tx("ui.liveChat.tokens", "tokens")}</span>
-        {msg.message && <p className="text-victory-text text-xs mt-0.5 break-words">"{msg.message}"</p>}
-        {msg.punch_action && <p className="text-victory-lime text-[10px] mt-0.5 opacity-70">{msg.punch_action}</p>}
+        <span className="text-victory-accent text-xs font-extrabold">{msg.user_name}</span>
+        <span className="text-victory-muted text-xs ml-2"><span className="font-mono">+{msg.amount?.toLocaleString()}</span> {tx("ui.liveChat.tokens", "tokens")}</span>
+        {msg.message && <p className="text-victory-text text-xs mt-1 break-words">"{msg.message}"</p>}
+        {msg.punch_action && <p className="text-victory-accent text-xs mt-1 opacity-70">{msg.punch_action}</p>}
       </div>
     </div>
   );
@@ -48,9 +48,9 @@ function TipMessage({ msg }) {
 
 function GiftSubMessage({ msg }) {
   return (
-    <div className="flex gap-2 items-center px-2 py-1.5 rounded-lg bg-victory-card-highlight border border-victory-border">
+    <div className="flex gap-2 items-center px-2 py-2 rounded-lg bg-victory-card-highlight border border-victory-border">
       <span className="text-lg">🎁</span>
-      <p className="text-victory-lime text-xs font-bold">
+      <p className="text-victory-accent text-xs font-bold">
         {msg.user_name} {tx("ui.liveChat.gifted", "gifted")} <strong>{msg.count}</strong> {tx("ui.liveChat.sub", "sub")}{msg.count > 1 ? "s" : ""} {tx("ui.liveChat.toTheCommunity", "to the community!")}
       </p>
     </div>
@@ -66,7 +66,7 @@ function ChatText({ text, emoteMap }) {
       {parts.map((part, i) => {
         const match = part.match(/^:(\w+):$/);
         if (match && emoteMap[match[1]] && isSafeImageUrl(emoteMap[match[1]])) {
-          return <img key={i} src={emoteMap[match[1]]} alt={part} title={part} className="inline-block w-5 h-5 rounded align-middle mx-0.5 object-cover" loading="lazy" />;
+          return <img key={i} src={emoteMap[match[1]]} alt={part} title={part} className="inline-block w-5 h-5 rounded align-middle mx-1 object-cover" loading="lazy" />;
         }
         return part;
       })}
@@ -221,7 +221,7 @@ export default function LiveChat({ streamId, streamOwnerId, user, className = ""
         <span className="text-victory-text text-sm font-semibold">{tx("ui.liveChat.liveChat", "Live Chat")}</span>
         <div className="flex items-center gap-2">
           <span className="text-victory-muted text-xs">{viewerCount} {tx("ui.liveChat.watching", "watching")}</span>
-          <span className={`w-2 h-2 rounded-full ${connected ? "bg-victory-lime" : "bg-victory-muted"}`} />
+          <span className={`w-2 h-2 rounded-full ${connected ? "bg-victory-accent" : "bg-victory-muted"}`} />
         </div>
       </div>
 
@@ -240,14 +240,14 @@ export default function LiveChat({ streamId, streamOwnerId, user, className = ""
           return (
             <div key={msg.message_id || i} className="flex gap-2 items-start">
               {msg.user_avatar && isSafeImageUrl(msg.user_avatar) ? (
-                <img src={msg.user_avatar} alt={msg.user_name} className="w-6 h-6 rounded-full object-cover flex-shrink-0 mt-0.5" onError={(e) => { e.target.style.display = "none"; }} />
+                <img src={msg.user_avatar} alt={msg.user_name} className="w-6 h-6 rounded-full object-cover flex-shrink-0 mt-1" onError={(e) => { e.target.style.display = "none"; }} />
               ) : (
-                <div className="w-6 h-6 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-[10px] font-bold flex-shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-xs font-bold flex-shrink-0 mt-1">
                   {(msg.user_name || "F")[0].toUpperCase()}
                 </div>
               )}
               <div className="min-w-0">
-                <span className="text-victory-lime text-xs font-semibold mr-1">{msg.user_name}</span>
+                <span className="text-victory-accent text-xs font-semibold mr-1">{msg.user_name}</span>
                 {badge && <span className="text-xs mr-1">{badge}</span>}
                 <ChatText text={msg.message} emoteMap={emoteMap} />
               </div>
@@ -263,14 +263,14 @@ export default function LiveChat({ streamId, streamOwnerId, user, className = ""
           {unlockedEmotes.length === 0 ? (
             <p className="text-victory-muted text-xs text-center py-2">{tx("ui.liveChat.noEmotesUnlockedYet", "No emotes unlocked yet")}</p>
           ) : (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {unlockedEmotes.filter((e) => isSafeImageUrl(e.image_url)).map((e) => (
                 <button
                   key={e.emote_id}
                   onClick={() => sendEmote(e)}
                   title={`:${e.name}:`}
                   aria-label={`Send ${e.name} emote`}
-                  className="w-11 h-11 touch-target rounded-lg hover:bg-victory-card-highlight transition-colors p-0.5"
+                  className="w-11 h-11 touch-target rounded-lg hover:bg-victory-card-highlight transition-colors p-1"
                 >
                   <img src={e.image_url} alt={e.name} className="w-full h-full rounded object-cover" loading="lazy" />
                 </button>
@@ -281,13 +281,13 @@ export default function LiveChat({ streamId, streamOwnerId, user, className = ""
       )}
 
       {/* Input row */}
-      <div className="flex gap-1.5 p-2 border-t border-victory-border">
+      <div className="flex gap-2 p-2 border-t border-victory-border">
         {/* Tip button */}
         <button
           onClick={onTipClick}
           title={tx("ui.liveChat.sendTokens", "Send tokens")}
           aria-label={tx("ui.liveChat.sendTokens", "Send tokens")}
-          className="w-11 h-11 touch-target flex items-center justify-center rounded-lg border border-victory-border text-victory-lime hover:bg-victory-card-highlight transition-colors flex-shrink-0"
+          className="w-11 h-11 touch-target flex items-center justify-center rounded-lg border border-victory-border text-victory-accent hover:bg-victory-card-highlight transition-colors flex-shrink-0"
         >
           <Zap className="w-4 h-4" />
         </button>
@@ -297,7 +297,7 @@ export default function LiveChat({ streamId, streamOwnerId, user, className = ""
           onClick={onGiftClick}
           title={tx("ui.liveChat.giftASubscription", "Gift a subscription")}
           aria-label={tx("ui.liveChat.giftASubscription", "Gift a subscription")}
-          className="w-11 h-11 touch-target flex items-center justify-center rounded-lg border border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-lime transition-colors flex-shrink-0"
+          className="w-11 h-11 touch-target flex items-center justify-center rounded-lg border border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-accent transition-colors flex-shrink-0"
         >
           <Gift className="w-4 h-4" />
         </button>
@@ -310,7 +310,7 @@ export default function LiveChat({ streamId, streamOwnerId, user, className = ""
             aria-label={tx("ui.liveChat.toggleEmotePicker", "Toggle emote picker")}
             aria-pressed={showEmotes}
             className={`w-11 h-11 touch-target flex items-center justify-center rounded-lg border transition-colors flex-shrink-0 ${
-              showEmotes ? "border-victory-lime text-victory-lime bg-victory-card-highlight" : "border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-lime"
+              showEmotes ? "border-victory-accent text-victory-accent bg-victory-card-highlight" : "border-victory-border text-victory-muted hover:border-victory-border hover:text-victory-accent"
             }`}
           >
             <Smile className="w-4 h-4" />
@@ -324,13 +324,13 @@ export default function LiveChat({ streamId, streamOwnerId, user, className = ""
           placeholder={connected ? tx("ui.liveChat.sendAMessage", "Send a message...") : tx("ui.liveChat.connecting", "Connecting...")}
           disabled={!connected}
           maxLength={500}
-          className="flex-1 bg-victory-bg rounded-lg px-3 py-2 text-victory-text text-sm placeholder:text-victory-muted focus:outline-none focus:border-victory-lime disabled:opacity-40"
+          className="flex-1 bg-victory-bg rounded-lg px-3 py-2 text-victory-text text-sm placeholder:text-victory-muted focus:outline-none focus:border-victory-accent disabled:opacity-40"
         />
         <button
           onClick={() => send()}
           disabled={!connected || !input.trim()}
           aria-label={tx("ui.liveChat.sendMessage", "Send message")}
-          className="w-11 h-11 touch-target flex items-center justify-center rounded-lg bg-victory-lime text-victory-bg disabled:opacity-40 transition-opacity flex-shrink-0"
+          className="w-11 h-11 touch-target flex items-center justify-center rounded-lg bg-victory-accent text-victory-bg disabled:opacity-40 transition-opacity flex-shrink-0"
         >
           <Send className="w-4 h-4" />
         </button>

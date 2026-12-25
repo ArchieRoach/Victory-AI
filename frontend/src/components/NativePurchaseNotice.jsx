@@ -14,8 +14,8 @@ const COPY = {
 function NoticeBody() {
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center mb-5">
-        <Lock className="w-7 h-7 text-victory-lime" />
+      <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center mb-6">
+        <Lock className="w-7 h-7 text-victory-accent" />
       </div>
       <h2 className="font-heading font-extrabold text-victory-text text-xl mb-2">{COPY.title}</h2>
       <p className="text-victory-muted text-sm max-w-xs leading-relaxed">{COPY.body}</p>

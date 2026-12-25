@@ -96,7 +96,7 @@ export function StreamDestinations() {
                 <input id={`dest-key-${d.platform}`} value={value(d, "stream_key")} onChange={(e) => set(d.platform, "stream_key", e.target.value)} type="password" autoCapitalize="none" autoCorrect="off" autoComplete="off"
                   placeholder={d.key_hint ? tx("ui.streamDestinations.keepKey", "Leave empty to keep the saved key") : tx("ui.streamDestinations.pasteKey", "Paste your stream key")}
                   className="w-full min-h-[44px] rounded-xl bg-victory-card-highlight px-3 text-sm text-victory-text" />
-                {d.key_hint && <p className="text-victory-muted text-[11px]">{HELP[d.platform]}</p>}
+                {d.key_hint && <p className="text-victory-muted text-xs">{HELP[d.platform]}</p>}
               </>
             )}
           </div>

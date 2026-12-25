@@ -104,7 +104,7 @@ export const RadarChart = ({
       {/* Center Score */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="text-center">
-          <span className="radar-center-score text-4xl text-victory-lime">
+          <span className="radar-center-score text-4xl text-victory-accent">
             {overallScore?.toFixed(1) || "—"}
           </span>
           <span className="text-victory-muted text-sm block">/10</span>
@@ -114,12 +114,12 @@ export const RadarChart = ({
       {/* Legend — the two series are told apart by more than color alone (dots vs
           no dots, solid vs faint fill), but that's not obvious without this. */}
       {previousScores && previousScores.length > 0 && (
-        <div className="flex items-center justify-center gap-5 -mt-2 text-xs">
-          <span className="flex items-center gap-1.5 text-victory-text">
-            <span className="w-3 h-3 rounded-full border-2 border-victory-lime bg-victory-lime/30" />
+        <div className="flex items-center justify-center gap-6 -mt-2 text-xs">
+          <span className="flex items-center gap-2 text-victory-text">
+            <span className="w-3 h-3 rounded-full border-2 border-victory-accent bg-victory-accent/30" />
             {tx("ui.radarChart.thisSession", "This session")}
           </span>
-          <span className="flex items-center gap-1.5 text-victory-muted">
+          <span className="flex items-center gap-2 text-victory-muted">
             <span className="w-3 h-3 rounded-full border border-dashed border-victory-teal" />
             {tx("ui.radarChart.lastSession", "Last session")}
           </span>

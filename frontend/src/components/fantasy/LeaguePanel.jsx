@@ -11,7 +11,7 @@ export function LeaguePanel({ league, movement }) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center px-6">
         <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-          <Users className="w-8 h-8 text-victory-lime/60" />
+          <Users className="w-8 h-8 text-victory-accent/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.leaguePanel.noFriendsHereYet", "No friends here yet")}</p>
         <p className="text-victory-muted text-sm">{tx("ui.leaguePanel.saveYourTeamAnd", "Save your team and you'll see how you rank against your friends.")}</p>
@@ -20,7 +20,7 @@ export function LeaguePanel({ league, movement }) {
   }
 
   return (
-    <div className="space-y-1.5" data-testid="fantasy-league">
+    <div className="space-y-2" data-testid="fantasy-league">
       <p className="section-label mb-2">{tx("ui.leaguePanel.whoSWinning", "Who's winning")}</p>
       {league.map((m) => {
         const move = movement[m.user_id];
@@ -29,19 +29,19 @@ export function LeaguePanel({ league, movement }) {
             key={m.user_id}
             className={`victory-card px-3 py-2 flex items-center gap-3 ${m.isMe ? "border-victory-border bg-victory-card-highlight" : ""}`}
           >
-            <span className={`font-mono font-bold w-6 text-center ${m.rank === 1 ? "text-victory-lime" : "text-victory-muted"}`}>{m.rank}</span>
+            <span className={`font-mono font-bold w-6 text-center ${m.rank === 1 ? "text-victory-accent" : "text-victory-muted"}`}>{m.rank}</span>
             <div className="flex-1 min-w-0">
               <p className="text-victory-text text-sm font-semibold truncate">
                 {m.isMe ? tx("ui.leaguePanel.you", "{{name}} (you)", { name: m.name }) : m.name}
                 {m.cosmetic && <CosmeticBadge style={m.cosmetic} />}
               </p>
-              {m.team_name && <p className="text-victory-teal text-[10px] truncate">{m.team_name}</p>}
-              <p className="text-victory-muted text-[10px] truncate">
+              {m.team_name && <p className="text-victory-teal text-xs truncate">{m.team_name}</p>}
+              <p className="text-victory-muted text-xs truncate">
                 {m.breakdown.map((b) => b.fighter?.name.split(" ").slice(-1)[0]).join(" · ")}
               </p>
             </div>
             {move ? (
-              <span className={`flex items-center text-[10px] font-mono font-bold ${move > 0 ? "text-victory-lime" : "text-victory-danger"}`}>
+              <span className={`flex items-center text-xs font-mono font-bold ${move > 0 ? "text-victory-accent" : "text-victory-danger"}`}>
                 {move > 0 ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}{Math.abs(move)}
               </span>
             ) : null}

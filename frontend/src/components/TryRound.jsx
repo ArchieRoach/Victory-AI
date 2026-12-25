@@ -22,12 +22,12 @@ const LENGTHS = { 90: 90, 60: 60 };
 
 const Option = ({ icon: Icon, label, selected, onClick, testid }) => (
   <button type="button" onClick={onClick} data-testid={testid} aria-pressed={selected}
-    className={`w-full p-4 rounded-lg border bg-victory-card text-left flex items-center gap-4 touch-target transition-all active:scale-[0.98] ${selected ? "border-victory-lime" : "border-victory-border hover:border-victory-lime"}`}>
+    className={`w-full p-4 rounded-lg border bg-victory-card text-left flex items-center gap-4 touch-target transition active:scale-[0.98] ${selected ? "border-victory-accent" : "border-victory-border hover:border-victory-accent"}`}>
     <span className="w-10 h-10 rounded-xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-      <Icon className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+      <Icon className="w-5 h-5 text-victory-accent" aria-hidden="true" />
     </span>
     <span className="text-victory-text font-medium flex-1">{label}</span>
-    {selected && <Check className="w-5 h-5 text-victory-lime" aria-hidden="true" />}
+    {selected && <Check className="w-5 h-5 text-victory-accent" aria-hidden="true" />}
   </button>
 );
 
@@ -58,7 +58,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
 
   if (step === "space") {
     return (
-      <div className="space-y-5" data-testid="try-space">
+      <div className="space-y-6" data-testid="try-space">
         <div>
           <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.tryRound.title", "Want to try a round right now?")}</h1>
           <p className="text-victory-muted text-sm">{tx("ui.tryRound.whySec5", "{{coach}} calls the combos, you throw them. {{seconds}} seconds.", { coach, seconds })}</p>
@@ -78,7 +78,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
       : kit.bag ? tx("ui.tryRound.kitBagNoGloves", "No gloves? Shadowbox next to the bag today. It’s kinder on your hands.")
       : tx("ui.tryRound.kitShadow", "Shadowboxing it is. Nothing needed, just room to move.");
     return (
-      <div className="space-y-5" data-testid="try-kit">
+      <div className="space-y-6" data-testid="try-kit">
         <h1 className="text-xl font-heading font-extrabold text-victory-text">{tx("ui.tryRound.kitQ", "What have you got with you right now?")}</h1>
         <div className="space-y-3 stagger-rows">
           <Option icon={Package} label={tx("ui.tryRound.kitBagOpt", "A boxing bag")} selected={kit.bag} onClick={() => toggle("bag")} testid="kit-bag" />
@@ -94,7 +94,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
 
   if (step === "focus") {
     return (
-      <div className="space-y-5" data-testid="try-focus">
+      <div className="space-y-6" data-testid="try-focus">
         <div>
           <h1 className="text-xl font-heading font-extrabold text-victory-text mb-1">{tx("ui.tryRound.focusQ", "What do you feel like you’re struggling with?")}</h1>
         </div>
@@ -106,7 +106,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
   if (step === "ready") {
     const sample = (struggleCombos(struggle) || []).slice(0, 2);
     return (
-      <div className="space-y-5" data-testid="try-ready">
+      <div className="space-y-6" data-testid="try-ready">
         <h1 className="text-xl font-heading font-extrabold text-victory-text">{tx("ui.tryRound.readyTitle", "Your round is ready")}</h1>
         <div className="victory-card p-4 space-y-2">
           <p className="text-victory-text font-heading font-bold">{struggleLabel(struggle)}</p>
@@ -121,7 +121,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
           </ul>
         </div>
         <p className="text-victory-muted text-sm flex items-start gap-2">
-          <Volume2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-victory-lime" aria-hidden="true" />
+          <Volume2 className="w-4 h-4 mt-1 flex-shrink-0 text-victory-accent" aria-hidden="true" />
           {tx("ui.tryRound.readyTip", "Turn your sound up and stand the phone where you can see it.")}
         </p>
         <button type="button" onClick={() => setStep("round")} className="victory-btn-primary w-full" data-testid="try-start">
@@ -143,7 +143,7 @@ export function TryRound({ answers = {}, coachName, stance, onFinish }) {
   }
 
   return (
-    <div className="space-y-5 text-center" data-testid="try-done">
+    <div className="space-y-6 text-center" data-testid="try-done">
       <h1 className="text-2xl font-heading font-extrabold text-victory-text">
         {result?.stopped ? tx("ui.tryRound.doneStopped", "That’s how it feels") : tx("ui.tryRound.doneTitle", "Round one, done")}
       </h1>

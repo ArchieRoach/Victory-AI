@@ -59,8 +59,8 @@ export default function AdvertisePage({ success = false }) {
   if (success) {
     return (
       <div className="min-h-screen bg-victory-bg flex flex-col items-center justify-center px-6 text-center gap-6">
-        <div className="w-20 h-20 rounded-full bg-victory-card-highlight border-2 border-victory-lime flex items-center justify-center">
-          <CheckCircle2 className="w-10 h-10 text-victory-lime" />
+        <div className="w-20 h-20 rounded-full bg-victory-card-highlight border-2 border-victory-accent flex items-center justify-center">
+          <CheckCircle2 className="w-10 h-10 text-victory-accent" />
         </div>
         <div className="space-y-2">
           <h1 className="font-heading font-extrabold text-victory-text text-2xl">{tx("ui.advertisePage.campaignLive", "Campaign Live")}</h1>
@@ -131,7 +131,7 @@ export default function AdvertisePage({ success = false }) {
 
         {/* Hero */}
         <div className="text-center space-y-3">
-          <span className="inline-block text-[11px] font-bold text-victory-lime bg-victory-card-highlight px-3 py-1 rounded-full">
+          <span className="inline-block text-xs font-bold text-victory-accent bg-victory-card-highlight px-3 py-1 rounded-full">
             {tx("ui.advertisePage.sponsorBanner", "Sponsor Banner")}
           </span>
           <h2 className="text-victory-text font-heading font-extrabold text-2xl leading-tight">
@@ -147,11 +147,11 @@ export default function AdvertisePage({ success = false }) {
           {STATS.map(({ icon: Icon, value, label }) => (
             <div key={label} className="bg-victory-card rounded-xl p-4 flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                <Icon className="w-4 h-4 text-victory-lime" />
+                <Icon className="w-4 h-4 text-victory-accent" />
               </div>
               <div>
                 <p className="text-victory-text font-extrabold text-lg font-mono leading-tight">{value}</p>
-                <p className="text-victory-muted text-[11px]">{label}</p>
+                <p className="text-victory-muted text-xs">{label}</p>
               </div>
             </div>
           ))}
@@ -163,23 +163,23 @@ export default function AdvertisePage({ success = false }) {
           <div className="bg-[#0d0d14] border border-victory-border rounded-xl px-4 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-lg bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                <span className="text-victory-lime text-sm font-extrabold">{initial}</span>
+                <span className="text-victory-accent text-sm font-extrabold">{initial}</span>
               </div>
               <div className="min-w-0">
                 <p className="text-white text-xs font-semibold truncate">
-                  {tx("ui.advertisePage.sponsoredBy", "Sponsored by")} <span className="text-victory-lime">{previewName}</span>
+                  {tx("ui.advertisePage.sponsoredBy", "Sponsored by")} <span className="text-victory-accent">{previewName}</span>
                 </p>
-                <p className="text-victory-muted text-[10px] truncate">{previewTag}</p>
+                <p className="text-victory-muted text-xs truncate">{previewTag}</p>
               </div>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
-              <span className="text-[10px] font-semibold text-victory-lime border border-victory-border rounded-lg px-2.5 py-1 whitespace-nowrap">
+              <span className="text-xs font-semibold text-victory-accent border border-victory-border rounded-lg px-3 py-1 whitespace-nowrap">
                 {tx("ui.advertisePage.learnMore", "Learn More")}
               </span>
-              <span className="text-[9px] text-victory-muted">{tx("ui.advertisePage.ad", "AD")}</span>
+              <span className="text-xs text-victory-muted">{tx("ui.advertisePage.ad", "AD")}</span>
             </div>
           </div>
-          <p className="text-victory-muted text-[11px] mt-1.5 text-center">{tx("ui.advertisePage.updatesAsYouType", "Updates as you type below")}</p>
+          <p className="text-victory-muted text-xs mt-2 text-center">{tx("ui.advertisePage.updatesAsYouType", "Updates as you type below")}</p>
         </div>
 
         {/* Package selector */}
@@ -190,15 +190,15 @@ export default function AdvertisePage({ success = false }) {
               <button
                 key={p.id}
                 onClick={() => setSelectedPkg(p.id)}
-                className={`w-full flex items-start gap-4 p-4 rounded-xl border text-left transition-all ${
+                className={`w-full flex items-start gap-4 p-4 rounded-xl border text-left transition ${
                   selectedPkg === p.id
-                    ? "border-victory-lime bg-victory-card-highlight ring-1 ring-victory-lime/40"
+                    ? "border-victory-accent bg-victory-card-highlight ring-1 ring-victory-accent/40"
                     : "border-victory-border bg-victory-card hover:border-victory-border"
                 }`}
               >
                 {/* Radio */}
-                <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 mt-0.5 transition-colors ${
-                  selectedPkg === p.id ? "border-victory-lime bg-victory-lime" : "border-victory-muted"
+                <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 mt-1 transition-colors ${
+                  selectedPkg === p.id ? "border-victory-accent bg-victory-accent" : "border-victory-muted"
                 }`} />
 
                 <div className="flex-1 min-w-0">
@@ -207,29 +207,29 @@ export default function AdvertisePage({ success = false }) {
                       {p.label}
                     </span>
                     {p.badge && (
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                        p.highlight ? "bg-victory-lime text-victory-bg" : "bg-violet-500/20 text-violet-300 border border-violet-500/30"
+                      <span className={`text-xs font-bold px-2 py-1 rounded-md ${
+                        p.highlight ? "bg-victory-accent text-victory-bg" : "bg-violet-500/20 text-violet-300 border border-violet-500/30"
                       }`}>
                         {p.badge}
                       </span>
                     )}
                   </div>
-                  <p className="text-victory-muted text-xs mt-0.5">{p.description} · {p.reach}</p>
+                  <p className="text-victory-muted text-xs mt-1">{p.description} · {p.reach}</p>
                   <ul className="mt-2 space-y-1">
                     {p.perks.map((perk) => (
-                      <li key={perk} className="flex items-center gap-1.5">
-                        <CheckCircle2 className={`w-3 h-3 flex-shrink-0 ${selectedPkg === p.id ? "text-victory-lime" : "text-victory-muted"}`} />
-                        <span className="text-victory-muted text-[11px]">{perk}</span>
+                      <li key={perk} className="flex items-center gap-2">
+                        <CheckCircle2 className={`w-3 h-3 flex-shrink-0 ${selectedPkg === p.id ? "text-victory-accent" : "text-victory-muted"}`} />
+                        <span className="text-victory-muted text-xs">{perk}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div className="text-right flex-shrink-0">
-                  <p className={`font-mono font-extrabold text-lg ${selectedPkg === p.id ? "text-victory-lime" : "text-victory-text"}`}>
+                  <p className={`font-mono font-extrabold text-lg ${selectedPkg === p.id ? "text-victory-accent" : "text-victory-text"}`}>
                     £{p.price}
                   </p>
-                  <p className="text-victory-muted text-[10px]">{p.days} {tx("ui.advertisePage.days", "days")}</p>
+                  <p className="text-victory-muted text-xs">{p.days} {tx("ui.advertisePage.days", "days")}</p>
                 </div>
               </button>
             ))}

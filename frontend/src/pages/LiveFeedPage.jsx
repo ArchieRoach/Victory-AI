@@ -136,26 +136,26 @@ function StreamCard({ stream, muted, onToggleMute }) {
       {/* Top-left badges */}
       <div className="absolute top-16 left-4 flex items-center gap-2 z-20 pointer-events-none">
         {isLive ? (
-          <span className="flex items-center gap-1.5 bg-victory-danger text-white text-xs font-bold px-2.5 py-1 rounded">
+          <span className="flex items-center gap-2 bg-victory-danger text-white text-xs font-bold px-3 py-1 rounded">
             <span className="w-1.5 h-1.5 bg-white rounded-full" />
             {tx("ui.liveFeedPage.live", "LIVE")}
           </span>
         ) : (
-          <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded">
+          <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded">
             {tx("ui.liveFeedPage.recent", "Recent")}
           </span>
         )}
         {stream.category && (
-          <span className={`text-xs font-semibold px-2.5 py-1 rounded backdrop-blur-sm ${
+          <span className={`text-xs font-semibold px-3 py-1 rounded backdrop-blur-sm ${
             stream.category === "Professional"
-              ? "bg-victory-lime text-black"
+              ? "bg-victory-accent text-black"
               : "bg-white/20 text-white"
           }`}>
             {stream.category}
           </span>
         )}
         {stream.weight_class && (
-          <span className="text-xs bg-white/20 backdrop-blur-sm text-white px-2.5 py-1 rounded">
+          <span className="text-xs bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded">
             {stream.weight_class}
           </span>
         )}
@@ -176,12 +176,12 @@ function StreamCard({ stream, muted, onToggleMute }) {
               onError={(e) => { e.target.style.display = "none"; }}
             />
           ) : (
-            <div className="w-12 h-12 rounded-full bg-victory-lime flex items-center justify-center text-black text-lg font-bold border-2 border-white shadow-lg">
+            <div className="w-12 h-12 rounded-full bg-victory-accent flex items-center justify-center text-black text-lg font-bold border-2 border-white shadow-lg">
               {initial}
             </div>
           )}
           {isLive && (
-            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-victory-danger text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded">
+            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-victory-danger text-white text-xs font-extrabold px-2 py-1 rounded">
               {tx("ui.liveFeedPage.live", "LIVE")}
             </span>
           )}
@@ -189,7 +189,7 @@ function StreamCard({ stream, muted, onToggleMute }) {
 
         {/* Viewer count rolls digit by digit, so a real move is noticeable without the whole
             number popping on every poll (same as GoLivePage/StreamViewPage). */}
-        <div className="flex flex-col items-center gap-0.5">
+        <div className="flex flex-col items-center gap-1">
           <Users className="w-7 h-7 text-white drop-shadow" />
           <RollingNumber value={fmtViewers(stream.viewer_count)} className="text-white text-xs font-semibold drop-shadow" />
         </div>
@@ -197,7 +197,7 @@ function StreamCard({ stream, muted, onToggleMute }) {
         {/* Mute toggle */}
         <button
           onClick={(e) => { e.stopPropagation(); onToggleMute(); }}
-          className="flex flex-col items-center gap-0.5"
+          className="flex flex-col items-center gap-1"
         >
           {muted
             ? <VolumeX className="w-7 h-7 text-white drop-shadow" />
@@ -208,9 +208,9 @@ function StreamCard({ stream, muted, onToggleMute }) {
         {/* Go Live shortcut */}
         <button
           onClick={(e) => { e.stopPropagation(); navigate("/go-live"); }}
-          className="flex flex-col items-center gap-0.5"
+          className="flex flex-col items-center gap-1"
         >
-          <div className="w-10 h-10 rounded-xl bg-victory-lime flex items-center justify-center shadow-lg">
+          <div className="w-10 h-10 rounded-xl bg-victory-accent flex items-center justify-center shadow-lg">
             <Radio className="w-5 h-5 text-black" />
           </div>
           <span className="text-white text-xs drop-shadow">{tx("ui.liveFeedPage.goLive", "Go Live")}</span>
@@ -221,9 +221,9 @@ function StreamCard({ stream, muted, onToggleMute }) {
       <div className="absolute bottom-24 left-4 right-20 z-20 pointer-events-none">
         <p className="text-white font-bold text-base leading-tight drop-shadow-lg">{name}</p>
         {record && (
-          <p className="text-white/80 text-sm font-mono mt-0.5 drop-shadow">{record}</p>
+          <p className="text-white/80 text-sm font-mono mt-1 drop-shadow">{record}</p>
         )}
-        <p className="text-white/80 text-sm mt-1.5 line-clamp-2 drop-shadow leading-snug">
+        <p className="text-white/80 text-sm mt-2 line-clamp-2 drop-shadow leading-snug">
           {stream.title || tx("ui.liveFeedPage.liveBoxingSession", "Live boxing session")}
         </p>
       </div>
@@ -236,13 +236,13 @@ function EmptyCard({ onGoLive }) {
   return (
     <div className="h-screen w-full snap-start relative flex-shrink-0 bg-victory-bg flex flex-col items-center justify-center gap-6 text-center px-8">
       <div className="w-20 h-20 rounded-full bg-victory-card-highlight flex items-center justify-center">
-        <Tv className="w-10 h-10 text-victory-lime/60" />
+        <Tv className="w-10 h-10 text-victory-accent/60" />
       </div>
       <div className="space-y-2">
         <h2 className="text-victory-text font-heading font-extrabold text-2xl">{tx("ui.liveFeedPage.nobodySLiveYet", "Nobody's live yet")}</h2>
         <p className="text-victory-muted text-sm">{tx("ui.liveFeedPage.beTheFirstIn", "Be the first in the gym today.")}</p>
       </div>
-      <button onClick={onGoLive} className="victory-btn-primary px-10 py-3 font-bold text-base">
+      <button onClick={onGoLive} className="victory-btn-primary px-12 py-3 font-bold text-base">
         <Radio className="w-4 h-4 inline mr-2" />
         {tx("ui.liveFeedPage.goLiveNow", "Go live now")}
       </button>
@@ -290,7 +290,7 @@ export default function LiveFeedPage() {
             <button
               key={pill.label}
               onClick={() => setStatus(pill.value)}
-              className={`flex-shrink-0 text-sm font-semibold px-4 py-1.5 rounded-full transition-colors ${
+              className={`flex-shrink-0 text-sm font-semibold px-4 py-2 rounded-full transition-colors ${
                 status === pill.value
                   ? "bg-white text-black"
                   : "text-white/80 hover:text-white"
@@ -301,7 +301,7 @@ export default function LiveFeedPage() {
           ))}
           <button
             onClick={() => navigate("/fantasy")}
-            className="flex-shrink-0 flex items-center gap-1 text-sm font-semibold px-4 py-1.5 rounded-full text-victory-lime border border-victory-border"
+            className="flex-shrink-0 flex items-center gap-1 text-sm font-semibold px-4 py-2 rounded-full text-victory-accent border border-victory-border"
           >
             <Swords className="w-3.5 h-3.5" /> {tx("ui.liveFeedPage.fantasy", "Fantasy")}
           </button>
@@ -317,7 +317,7 @@ export default function LiveFeedPage() {
       {/* Snap-scroll feed */}
       {loading ? (
         <div className="h-screen flex items-center justify-center bg-black">
-          <div className="w-10 h-10 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-2 border-victory-accent border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <div
@@ -345,7 +345,7 @@ export default function LiveFeedPage() {
       <button
         onClick={() => navigate("/go-live")}
         aria-label={tx("ui.liveFeedPage.goLive2", "Go live")}
-        className="fixed bottom-24 left-1/2 -translate-x-1/2 z-30 w-12 h-12 bg-victory-lime rounded-2xl flex items-center justify-center pointer-events-auto"
+        className="fixed bottom-24 left-1/2 -translate-x-1/2 z-30 w-12 h-12 bg-victory-accent rounded-2xl flex items-center justify-center pointer-events-auto"
       >
         <Plus className="w-6 h-6 text-black stroke-[3]" />
       </button>

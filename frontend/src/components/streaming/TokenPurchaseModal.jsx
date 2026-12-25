@@ -23,9 +23,9 @@ function TokenStorePrompt({ onClose }) {
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-4 pb-4 sm:pb-0">
       <div className="w-full max-w-md bg-victory-bg rounded-2xl overflow-hidden shadow-2xl">
 
-        <div className="flex items-center justify-between px-5 py-4 border-b border-victory-border">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-victory-border">
           <div className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-victory-lime" />
+            <Zap className="w-5 h-5 text-victory-accent" />
             <h2 className="font-heading font-extrabold text-victory-text text-lg">{tx("ui.tokenPurchaseModal.topUpTokens", "Top up tokens")}</h2>
           </div>
           <button onClick={onClose} aria-label={tx("ui.tokenPurchaseModal.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target">
@@ -33,7 +33,7 @@ function TokenStorePrompt({ onClose }) {
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-6 space-y-4">
           <p className="text-victory-muted text-sm">
             {tx("ui.tokenPurchaseModal.useTokensToTip", "Use tokens to tip streamers, buy emotes, send punch alerts, and gift subscriptions.")}
           </p>
@@ -53,17 +53,17 @@ function TokenStorePrompt({ onClose }) {
                 }`}
               >
                 {p.popular && (
-                  <span className="absolute -top-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-md bg-victory-lime text-victory-bg">
+                  <span className="absolute -top-2 left-2 text-xs font-bold px-2 py-1 rounded-md bg-victory-accent text-victory-bg">
                     {tx("ui.tokenPurchaseModal.popular", "Popular")}
                   </span>
                 )}
                 {p.save && (
-                  <span className="absolute -top-2 right-2 text-[9px] font-bold px-2 py-0.5 rounded-md bg-violet-500 text-white">
+                  <span className="absolute -top-2 right-2 text-xs font-bold px-2 py-1 rounded-md bg-violet-500 text-white">
                     {tx("ui.tokenPurchaseModal.save", "Save")} {p.save}
                   </span>
                 )}
                 <p className="text-victory-text text-xs font-semibold mt-1">{p.label}</p>
-                <p className="text-victory-lime font-mono font-black text-lg">⚡{p.tokens >= 1000 ? `${p.tokens/1000}K` : p.tokens}</p>
+                <p className="text-victory-accent font-mono font-black text-lg">⚡{p.tokens >= 1000 ? `${p.tokens/1000}K` : p.tokens}</p>
                 <p className="text-victory-muted text-xs">£{p.price.toFixed(2)}</p>
               </div>
             ))}

@@ -21,7 +21,7 @@ import { tx } from "@/i18n/tx";
 const RARITY = {
   common: { get label() { return tx("ui.sessionRewards.scoutingReport", "SCOUTING REPORT"); }, cls: "bg-victory-card-highlight text-victory-muted border-victory-border" },
   rare:   { get label() { return tx("ui.sessionRewards.rareReport", "RARE REPORT"); },     cls: "bg-victory-card-highlight text-victory-teal border-victory-border" },
-  epic:   { get label() { return tx("ui.sessionRewards.epicReport", "EPIC REPORT"); },     cls: "bg-victory-card-highlight text-victory-lime border-victory-border" },
+  epic:   { get label() { return tx("ui.sessionRewards.epicReport", "EPIC REPORT"); },     cls: "bg-victory-card-highlight text-victory-accent border-victory-border" },
 };
 
 function PersonalBests({ pb }) {
@@ -35,16 +35,16 @@ function PersonalBests({ pb }) {
     >
       {fresh.length > 0 && (
         <div>
-          <p className="section-label mb-2 flex items-center gap-1.5">
+          <p className="section-label mb-2 flex items-center gap-2">
             <Trophy className="w-3 h-3" /> {fresh.length === 1 ? tx("ui.sessionRewards.newPersonalBest", "New personal best") : tx("ui.sessionRewards.newPersonalBests", "{{length}} new personal bests", { length: fresh.length })}
           </p>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {fresh.map((b) => (
               <div key={b.name} className="flex items-center justify-between animate-scale-in">
                 <span className="text-victory-text text-sm font-semibold">{b.name}</span>
                 <span className="font-mono text-sm">
                   <span className="text-victory-muted line-through mr-2">{Number(b.prev).toFixed(b.name === "Overall" ? 1 : 0)}</span>
-                  <span className="text-victory-lime font-bold">{Number(b.score).toFixed(b.name === "Overall" ? 1 : 0)}</span>
+                  <span className="text-victory-accent font-bold">{Number(b.score).toFixed(b.name === "Overall" ? 1 : 0)}</span>
                 </span>
               </div>
             ))}
@@ -53,10 +53,10 @@ function PersonalBests({ pb }) {
       )}
       {near.length > 0 && (
         <div>
-          <p className="text-victory-orange text-[10px] font-bold mb-2 flex items-center gap-1.5">
+          <p className="text-victory-orange text-xs font-bold mb-2 flex items-center gap-2">
             <Target className="w-3 h-3" /> {tx("ui.sessionRewards.soClose", "So close")}
           </p>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {near.map((n) => (
               <div key={n.name} className="flex items-center justify-between">
                 <span className="text-victory-text text-sm">{n.name}</span>
@@ -71,7 +71,7 @@ function PersonalBests({ pb }) {
       {!fresh.length && !near.length && baselines > 0 && (
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-            <Trophy className="w-5 h-5 text-victory-lime" />
+            <Trophy className="w-5 h-5 text-victory-accent" />
           </div>
           <div>
             <p className="text-victory-text text-sm font-semibold">{tx("ui.sessionRewards.personalBestsSetFor", "Personal bests set for")} {baselines} {tx("ui.sessionRewards.skills", "skills")}</p>
@@ -97,7 +97,7 @@ function ScoutingReport({ report }) {
           <p className="text-victory-text text-sm font-semibold">{report.title}</p>
           <p className="text-victory-muted text-xs mb-2">{report.body}</p>
           {report.reason !== "unscored" && (
-            <button onClick={() => navigate("/train")} className="text-victory-lime text-xs font-heading font-bold flex items-center gap-1 touch-target">
+            <button onClick={() => navigate("/train")} className="text-victory-accent text-xs font-heading font-bold flex items-center gap-1 touch-target">
               <Video className="w-3.5 h-3.5" /> {tx("ui.sessionRewards.turnOnVideoNext", "Turn on video next session")}
             </button>
           )}
@@ -112,16 +112,16 @@ function ScoutingReport({ report }) {
       data-testid="scouting-report"
     >
       <div className="flex items-center justify-between">
-        <span className={`flex items-center gap-1 text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md border ${rarity.cls}`}>
+        <span className={`flex items-center gap-1 text-xs font-heading font-extrabold px-2 py-1 rounded-md border ${rarity.cls}`}>
           {report.rarity === "common" ? <ScanSearch className="w-3 h-3" /> : <Zap className="w-3 h-3" />} {rarity.label}
         </span>
         {report.types_total > 0 && (
-          <span className="text-victory-muted text-[10px] font-mono">{report.types_found}/{report.types_total} {tx("ui.sessionRewards.reportTypesFound", "report types found")}</span>
+          <span className="text-victory-muted text-xs font-mono">{report.types_found}/{report.types_total} {tx("ui.sessionRewards.reportTypesFound", "report types found")}</span>
         )}
       </div>
       <p className="text-victory-text font-heading font-bold">{report.title}</p>
       <p className="text-victory-muted text-sm">{report.body}</p>
-      <p className="text-victory-muted text-[11px]">{tx("ui.sessionRewards.yourNextReportUnlocks", "Your next report unlocks after your next session.")}</p>
+      <p className="text-victory-muted text-xs">{tx("ui.sessionRewards.yourNextReportUnlocks", "Your next report unlocks after your next session.")}</p>
     </section>
   );
 }
@@ -137,25 +137,25 @@ function SeasonProgress({ season: initial }) {
   return (
     <section className="victory-card p-4 space-y-2" data-testid="season-progress">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><Shield className="w-3 h-3" /> {season.number ? tx("ui.sessionRewards.season", "Season {{number}}", { number: season.number }) : tx("ui.sessionRewards.preseason", "Preseason")}</p>
-        <span className="text-victory-muted text-[11px]">{season.days_left} {tx("ui.sessionRewards.daysLeft", "days left")}</span>
+        <p className="section-label flex items-center gap-2"><Shield className="w-3 h-3" /> {season.number ? tx("ui.sessionRewards.season", "Season {{number}}", { number: season.number }) : tx("ui.sessionRewards.preseason", "Preseason")}</p>
+        <span className="text-victory-muted text-xs">{season.days_left} {tx("ui.sessionRewards.daysLeft", "days left")}</span>
       </div>
       <div className="flex items-baseline justify-between">
         <p className="font-heading font-extrabold text-xl text-victory-text">
           {season.rank}
           {season.ranked_up && (
-            <span className="ml-2 align-middle text-[10px] font-heading font-extrabold bg-victory-lime text-victory-bg px-2 py-0.5 rounded-md animate-scale-in">{tx("ui.sessionRewards.rankedUp", "RANKED UP")}</span>
+            <span className="ml-2 align-middle text-xs font-heading font-extrabold bg-victory-accent text-victory-bg px-2 py-1 rounded-md animate-scale-in">{tx("ui.sessionRewards.rankedUp", "RANKED UP")}</span>
           )}
         </p>
-        <p className="font-mono text-sm text-victory-lime font-bold">
+        <p className="font-mono text-sm text-victory-accent font-bold">
           {season.points}{season.next_at ? <span className="text-victory-muted font-normal"> / {season.next_at}</span> : null}
         </p>
       </div>
       <div className="h-2 rounded-full bg-victory-border overflow-hidden" aria-hidden="true">
-        <div className="bar-fill h-full rounded-full bg-victory-lime" style={{ "--pct": pct }} />
+        <div className="bar-fill h-full rounded-full bg-victory-accent" style={{ "--pct": pct }} />
       </div>
       <p className="text-victory-muted text-xs">
-        {season.earned ? <><span className="font-mono text-victory-lime">+{season.earned}</span> {tx("ui.sessionRewards.thisSession", "this session ·")} </> : null}
+        {season.earned ? <><span className="font-mono text-victory-accent">+{season.earned}</span> {tx("ui.sessionRewards.thisSession", "this session ·")} </> : null}
         {label}
       </p>
     </section>
@@ -186,8 +186,8 @@ function CalloutButton({ pbs }) {
   };
   if (state === "sent") {
     return (
-      <p className="text-victory-muted text-xs flex items-center gap-1.5 pt-1">
-        <Megaphone className="w-3.5 h-3.5 text-victory-lime" /> {tx("ui.sessionRewards.calloutSentYourSquad", "Callout sent — your squad has 7 days to beat")} {pick.name} {pick.score}.
+      <p className="text-victory-muted text-xs flex items-center gap-2 pt-1">
+        <Megaphone className="w-3.5 h-3.5 text-victory-accent" /> {tx("ui.sessionRewards.calloutSentYourSquad", "Callout sent — your squad has 7 days to beat")} {pick.name} {pick.score}.
       </p>
     );
   }
@@ -204,13 +204,13 @@ function CalloutsBeaten({ beaten }) {
     <section className="victory-card p-4 space-y-2 border-victory-border bg-victory-card-highlight animate-scale-in" data-testid="callouts-beaten">
       {beaten.map((b) => (
         <div key={b.callout_id} className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-victory-lime flex items-center justify-center flex-shrink-0">
-            <Crown className="w-5 h-5 text-victory-bg" />
+          <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
+            <Crown className="w-5 h-5 text-victory-accent" />
           </div>
           <div>
             <p className="text-victory-text font-heading font-extrabold text-sm">{tx("ui.sessionRewards.youBeat", "You beat")} {b.challenger_name}{tx("ui.sessionRewards.sCallout", "'s callout")}</p>
             <p className="text-victory-muted text-xs">
-              {b.dimension} <span className="font-mono text-victory-lime">{b.your_score}</span> {tx("ui.sessionRewards.vs", "vs")} {b.score} {tx("ui.sessionRewards.titleTaken", "· title taken:")} {b.title}
+              {b.dimension} <span className="font-mono text-victory-accent">{b.your_score}</span> {tx("ui.sessionRewards.vs", "vs")} {b.score} {tx("ui.sessionRewards.titleTaken", "· title taken:")} {b.title}
             </p>
           </div>
         </div>
@@ -288,24 +288,24 @@ function StatusEarned({ status, quests, gloves }) {
   return (
     <section className={`victory-card p-4 space-y-2 ${status.leveled_up ? "border-victory-border bg-victory-card-highlight" : ""}`} data-testid="status-earned">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><Zap className="w-3 h-3" /> {tx("ui.sessionRewards.status", "Status")}</p>
-        <span className="font-mono font-bold text-victory-lime">+{status.earned}</span>
+        <p className="section-label flex items-center gap-2"><Zap className="w-3 h-3" /> {tx("ui.sessionRewards.status", "Status")}</p>
+        <span className="font-mono font-bold text-victory-accent">+{status.earned}</span>
       </div>
-      {status.booster && <p className="text-[11px] text-victory-teal">{status.booster} {tx("ui.sessionRewards.doubledIt", "doubled it")}</p>}
+      {status.booster && <p className="text-xs text-victory-teal">{status.booster} {tx("ui.sessionRewards.doubledIt", "doubled it")}</p>}
       {status.leveled_up ? (
         <p className="text-victory-text font-heading font-extrabold text-lg">{tx("ui.sessionRewards.level", "Level")} {status.level}!{status.unlocked?.length ? ` Unlocked ${status.unlocked.map((u) => u.name).join(", ")}.` : ""}</p>
       ) : (
-        <p className="text-victory-muted text-[12px]">{tx("ui.sessionRewards.level", "Level")} <span className="font-mono text-victory-text">{status.level}</span> · <span className="font-mono text-victory-text">{status.total}</span> {tx("ui.sessionRewards.statusPointsAndThey", "status points, and they never go down.")}</p>
+        <p className="text-victory-muted text-xs">{tx("ui.sessionRewards.level", "Level")} <span className="font-mono text-victory-text">{status.level}</span> · <span className="font-mono text-victory-text">{status.total}</span> {tx("ui.sessionRewards.statusPointsAndThey", "status points, and they never go down.")}</p>
       )}
       {quest && (
-        <button className="w-full text-left text-[12px] text-victory-muted min-h-[44px]" onClick={() => navigate("/leaderboard?tab=quests")}>
-          {quest.just_completed ? <span className="text-victory-lime font-semibold">{quest.name} {tx("ui.sessionRewards.justCompletedTheMission", "just completed the mission! Pick your booster.")}</span>
+        <button className="w-full text-left text-xs text-victory-muted min-h-[44px]" onClick={() => navigate("/leaderboard?tab=quests")}>
+          {quest.just_completed ? <span className="text-victory-accent font-semibold">{quest.name} {tx("ui.sessionRewards.justCompletedTheMission", "just completed the mission! Pick your booster.")}</span>
             : quest.counted === false ? <>{tx("ui.sessionRewards.thisOneDidnT", "This one didn't count toward")} {quest.name}{tx("ui.sessionRewards.sMissionCheckWhat", "'s mission. Check what it needs.")}</>
             : <>{tx("ui.sessionRewards.squadMission", "Squad mission:")} <span className="font-mono text-victory-text">{quest.progress}/{quest.target}</span> {tx("ui.sessionRewards.for", "for")} {quest.name}</>}
         </button>
       )}
       {glove && (
-        <button className={`w-full text-left text-[12px] min-h-[44px] ${gloves?.counted || gloves?.just_earned ? "text-victory-lime" : "text-victory-muted"}`}
+        <button className={`w-full text-left text-xs min-h-[44px] ${gloves?.counted || gloves?.just_earned ? "text-victory-accent" : "text-victory-muted"}`}
           onClick={() => navigate("/leaderboard")}>{glove}</button>
       )}
       {gloves?.just_earned ? <BragButton win={{ kind: "crown", name: gloves.just_earned }} /> : win && <BragButton win={win} />}
@@ -335,22 +335,22 @@ function Reflection({ sessionId, tags }) {
   return (
     <section className="victory-card p-4 space-y-3" data-testid="session-reflection">
       <p className="section-label">{tx("ui.sessionRewards.howDidThatFeel", "How did that feel?")}</p>
-      <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label={tx("ui.sessionRewards.howMuchYouEnjoyed", "How much you enjoyed it, 1 to 5")}>
+      <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label={tx("ui.sessionRewards.howMuchYouEnjoyed", "How much you enjoyed it, 1 to 5")}>
         {[1, 2, 3, 4, 5].map((v) => (
           <button key={v} role="radio" aria-checked={enjoyment === v} onClick={() => rate(v)}
-            className={`min-h-[44px] rounded-xl font-mono font-bold ${enjoyment === v ? "bg-victory-lime text-victory-bg" : "bg-victory-card-highlight text-victory-text"}`}>{v}</button>
+            className={`min-h-[44px] rounded-xl font-mono font-bold ${enjoyment === v ? "bg-victory-accent text-victory-bg" : "bg-victory-card-highlight text-victory-text"}`}>{v}</button>
         ))}
       </div>
-      <div className="flex justify-between text-[10px] text-victory-muted -mt-1"><span>{tx("ui.sessionRewards.notForMe", "Not for me")}</span><span>{tx("ui.sessionRewards.lovedIt", "Loved it")}</span></div>
+      <div className="flex justify-between text-xs text-victory-muted -mt-1"><span>{tx("ui.sessionRewards.notForMe", "Not for me")}</span><span>{tx("ui.sessionRewards.lovedIt", "Loved it")}</span></div>
       {enjoyment && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {Object.entries(tags).map(([k, label]) => (
             <button key={k} onClick={() => toggle(k)} aria-pressed={picked.includes(k)}
               className={`filter-pill ${picked.includes(k) ? "filter-pill-active" : "filter-pill-inactive"}`}>{label}</button>
           ))}
         </div>
       )}
-      {saved && <p className="text-[11px] text-victory-muted">{tx("ui.sessionRewards.notedYourPartnerLearns", "Noted. Your partner learns what you enjoy.")}</p>}
+      {saved && <p className="text-xs text-victory-muted">{tx("ui.sessionRewards.notedYourPartnerLearns", "Noted. Your partner learns what you enjoy.")}</p>}
     </section>
   );
 }
@@ -360,10 +360,10 @@ function BossResult({ boss }) {
   if (!boss) return null;
   return (
     <section className={`victory-card p-4 space-y-2 ${boss.beaten ? "border-victory-border bg-victory-card-highlight" : "border-victory-border"}`} data-testid="boss-result">
-      <p className="section-label flex items-center gap-1.5"><Skull className="w-3 h-3" /> {tx("ui.sessionRewards.bossRound", "Boss Round")}</p>
+      <p className="section-label flex items-center gap-2"><Skull className="w-3 h-3" /> {tx("ui.sessionRewards.bossRound", "Boss Round")}</p>
       <p className="text-victory-text font-heading font-extrabold text-lg">{boss.line}</p>
-      <p className="text-[12px] text-victory-muted">{boss.target?.line}{tx("ui.sessionRewards.youGot", ". You got:")} {Object.entries(boss.got || {}).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(", ") || tx("ui.sessionRewards.nothingCounted", "nothing counted")}.</p>
-      {boss.status > 0 && <p className="text-[12px] text-victory-lime">+{boss.status} {tx("ui.sessionRewards.status2", "status")}</p>}
+      <p className="text-xs text-victory-muted">{boss.target?.line}{tx("ui.sessionRewards.youGot", ". You got:")} {Object.entries(boss.got || {}).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(", ") || tx("ui.sessionRewards.nothingCounted", "nothing counted")}.</p>
+      {boss.status > 0 && <p className="text-xs text-victory-accent">+{boss.status} {tx("ui.sessionRewards.status2", "status")}</p>}
       {boss.beaten && <BragButton win={{ kind: "boss", name: boss.name }} label={tx("ui.sessionRewards.showOffTheWin", "Show off the win")} />}
       <BossVote />
     </section>
@@ -375,11 +375,11 @@ function Unlocked({ features }) {
   if (!features?.length) return null;
   return (
     <section className="victory-card p-4 space-y-2 border-victory-border" data-testid="unlocked">
-      <p className="section-label flex items-center gap-1.5"><LockOpen className="w-3 h-3" /> {tx("ui.sessionRewards.unlocked", "Unlocked")}</p>
+      <p className="section-label flex items-center gap-2"><LockOpen className="w-3 h-3" /> {tx("ui.sessionRewards.unlocked", "Unlocked")}</p>
       {features.map((f) => (
         <div key={f.key}>
           <p className="text-victory-text font-heading font-bold">{f.name}</p>
-          <p className="text-[12px] text-victory-muted">{f.line}</p>
+          <p className="text-xs text-victory-muted">{f.line}</p>
         </div>
       ))}
     </section>
@@ -391,9 +391,9 @@ function EasterEgg({ eggs }) {
   if (!eggs?.new?.length) return null;
   return (
     <section className="victory-card p-4 space-y-1 border-victory-border" data-testid="easter-egg">
-      <p className="section-label flex items-center gap-1.5"><Egg className="w-3 h-3" /> {tx("ui.sessionRewards.hiddenEggFound", "Hidden egg found")}</p>
+      <p className="section-label flex items-center gap-2"><Egg className="w-3 h-3" /> {tx("ui.sessionRewards.hiddenEggFound", "Hidden egg found")}</p>
       {eggs.new.map((e) => <p key={e.key} className="text-victory-text text-sm"><span className="font-heading font-bold">{e.name}</span> · {e.desc}</p>)}
-      <p className="text-[11px] text-victory-muted"><span className="font-mono">{eggs.found}</span> {tx("ui.sessionRewards.of", "of")} {eggs.total} {tx("ui.sessionRewards.foundTheRestAre", "found. The rest are still hidden.")}</p>
+      <p className="text-xs text-victory-muted"><span className="font-mono">{eggs.found}</span> {tx("ui.sessionRewards.of", "of")} {eggs.total} {tx("ui.sessionRewards.foundTheRestAre", "found. The rest are still hidden.")}</p>
     </section>
   );
 }
@@ -403,9 +403,9 @@ function OracleProved({ oracle }) {
   if (!oracle) return null;
   return (
     <section className="victory-card p-4 space-y-1 border-victory-border bg-victory-card-highlight" data-testid="oracle-proved">
-      <p className="section-label flex items-center gap-1.5"><Telescope className="w-3 h-3" /> {tx("ui.sessionRewards.predictionProved", "Prediction proved")}</p>
+      <p className="section-label flex items-center gap-2"><Telescope className="w-3 h-3" /> {tx("ui.sessionRewards.predictionProved", "Prediction proved")}</p>
       <p className="text-victory-text text-sm font-semibold">{oracle.line}</p>
-      <p className="text-[12px] text-victory-lime">+{oracle.status} {tx("ui.sessionRewards.status2", "status")}</p>
+      <p className="text-xs text-victory-accent">+{oracle.status} {tx("ui.sessionRewards.status2", "status")}</p>
     </section>
   );
 }
@@ -415,11 +415,11 @@ function CoachEye({ report }) {
   if (!report?.length) return null;
   return (
     <section className="victory-card p-4 space-y-2" data-testid="coach-eye">
-      <p className="section-label flex items-center gap-1.5"><Eye className="w-3 h-3" /> {tx("ui.sessionRewards.coachSEye", "Coach's Eye")}</p>
-      <ul className="space-y-1.5">
+      <p className="section-label flex items-center gap-2"><Eye className="w-3 h-3" /> {tx("ui.sessionRewards.coachSEye", "Coach's Eye")}</p>
+      <ul className="space-y-2">
         {report.map((r) => (
           <li key={r.dimension} className="flex items-center justify-between gap-2 text-sm">
-            <span className="text-victory-text">{r.dimension}{r.drill ? <span className="text-victory-muted text-[12px]"> {tx("ui.sessionRewards.drill", "· drill:")} {r.drill}</span> : null}</span>
+            <span className="text-victory-text">{r.dimension}{r.drill ? <span className="text-victory-muted text-xs"> {tx("ui.sessionRewards.drill", "· drill:")} {r.drill}</span> : null}</span>
             <span className="font-mono text-victory-text">{r.score}</span>
           </li>
         ))}
@@ -445,7 +445,7 @@ function CrewCheer() {
   };
   return (
     <section className="victory-card p-4 space-y-2" data-testid="crew-cheer">
-      <p className="section-label flex items-center gap-1.5"><PartyPopper className="w-3 h-3" /> {tx("ui.sessionRewards.yourSquadTrainedToday", "Your squad trained today too")}</p>
+      <p className="section-label flex items-center gap-2"><PartyPopper className="w-3 h-3" /> {tx("ui.sessionRewards.yourSquadTrainedToday", "Your squad trained today too")}</p>
       <div className="flex flex-wrap gap-2">
         {mates.map((m) => (
           <button key={m.user_id} disabled={m.cheered} onClick={() => cheer(m.user_id)}
@@ -468,7 +468,7 @@ function BossVote() {
   const vote = (key) => axios.post(`${API}/boss/vote`, { key }).then((r) => setV(r.data)).catch(() => toast.error(tx("ui.sessionRewards.couldnTCountThat", "Couldn't count that vote")));
   return (
     <div className="pt-2 space-y-2" data-testid="boss-vote">
-      <p className="text-[12px] text-victory-muted flex items-center gap-1.5"><Vote className="w-3.5 h-3.5" /> {tx("ui.sessionRewards.pickNextWeekS", "Pick next week's boss. Most votes wins.")}</p>
+      <p className="text-xs text-victory-muted flex items-center gap-2"><Vote className="w-3.5 h-3.5" /> {tx("ui.sessionRewards.pickNextWeekS", "Pick next week's boss. Most votes wins.")}</p>
       <div className="grid grid-cols-2 gap-2">
         {v.options.map((o) => (
           <button key={o.key} onClick={() => vote(o.key)} aria-pressed={v.my_vote === o.key}
@@ -485,8 +485,8 @@ function BossVote() {
 function CallsSummary({ calls }) {
   if (!calls?.calls) return null;
   return (
-    <section className="victory-card p-3 text-[12px] text-victory-muted flex items-center gap-2" data-testid="calls-summary">
-      <Megaphone className="w-4 h-4 text-victory-lime flex-shrink-0" />
+    <section className="victory-card p-3 text-xs text-victory-muted flex items-center gap-2" data-testid="calls-summary">
+      <Megaphone className="w-4 h-4 text-victory-accent flex-shrink-0" />
       <span>
         {calls.calls} {tx("ui.sessionRewards.combosCalled", "combos called.")}
         {calls.rate != null ? <> {tx("ui.sessionRewards.youLanded", "You landed")} <span className="font-mono text-victory-text">{calls.rate}%</span>{tx("ui.sessionRewards.nextSessionStartsAt", "; next session starts at that level.")}</> : tx("ui.sessionRewards.turnOnLiveCoach", " Turn on Live Coach and the calls adapt to you.")}
@@ -529,9 +529,9 @@ export function SessionRewards({ rewards, scoutingReport, overall, liveStats, se
     return (
       <div className="space-y-3" data-testid="session-rewards">
         <section className="victory-card p-4 space-y-1" data-testid="freestyle-done">
-          <p className="section-label flex items-center gap-1.5"><Music className="w-3 h-3" /> {tx("ui.sessionRewards.freestyle", "Freestyle")}</p>
+          <p className="section-label flex items-center gap-2"><Music className="w-3 h-3" /> {tx("ui.sessionRewards.freestyle", "Freestyle")}</p>
           <p className="text-victory-text text-sm">{tx("ui.sessionRewards.noScoreTodayJust", "No score today, just training. It counts for your week and your partner.")}</p>
-          {rewards.week && <p className="text-[12px] text-victory-muted flex items-center gap-1.5"><CalendarCheck className="w-3.5 h-3.5" /> {rewards.week.done}/{rewards.week.target} {tx("ui.sessionRewards.thisWeek", "this week")}</p>}
+          {rewards.week && <p className="text-xs text-victory-muted flex items-center gap-2"><CalendarCheck className="w-3.5 h-3.5" /> {rewards.week.done}/{rewards.week.target} {tx("ui.sessionRewards.thisWeek", "this week")}</p>}
         </section>
         <CallsSummary calls={calls} />
         <CornerSurprise surprise={rewards.surprise} />
@@ -554,7 +554,7 @@ export function SessionRewards({ rewards, scoutingReport, overall, liveStats, se
         <Reflection sessionId={sessionId} tags={rewards?.reflection_tags} />
         <GlovesTrophy gloves={rewards?.gloves} />
         <details className="victory-card p-3" data-testid="newcomer-details">
-          <summary className="text-[12px] text-victory-muted cursor-pointer min-h-[44px] flex items-center">{tx("ui.sessionRewards.seeAllYourNumbers", "See all your numbers")}</summary>
+          <summary className="text-xs text-victory-muted cursor-pointer min-h-[44px] flex items-center">{tx("ui.sessionRewards.seeAllYourNumbers", "See all your numbers")}</summary>
           <div className="space-y-3 mt-3">
             <PersonalBests pb={rewards?.personal_bests} />
             <ScoutingReport report={scoutingReport ?? rewards?.scouting_report} />
@@ -580,7 +580,7 @@ export function SessionRewards({ rewards, scoutingReport, overall, liveStats, se
       <EasterEgg eggs={rewards?.easter_eggs} />
       {rewards?.epic_line && (
         <p className="victory-card p-3 text-sm text-victory-text flex items-start gap-2" data-testid="epic-line">
-          <Mountain className="w-4 h-4 text-victory-teal mt-0.5 flex-shrink-0" /> {rewards.epic_line}
+          <Mountain className="w-4 h-4 text-victory-teal mt-1 flex-shrink-0" /> {rewards.epic_line}
         </p>
       )}
       <IdentityCard identity={rewards?.identity} />
@@ -593,7 +593,7 @@ export function SessionRewards({ rewards, scoutingReport, overall, liveStats, se
       <CoachEye report={rewards?.coach_eye} />
       {mastery ? (
         <details className="victory-card p-3">
-          <summary className="text-[12px] text-victory-muted cursor-pointer min-h-[32px] flex items-center">{tx("ui.sessionRewards.pointsStatusAndSeason", "Points, status and season")}</summary>
+          <summary className="text-xs text-victory-muted cursor-pointer min-h-[32px] flex items-center">{tx("ui.sessionRewards.pointsStatusAndSeason", "Points, status and season")}</summary>
           <div className="space-y-3 mt-3">{points}</div>
         </details>
       ) : points}

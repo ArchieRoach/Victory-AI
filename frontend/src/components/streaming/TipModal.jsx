@@ -116,15 +116,15 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
       <div className="w-full max-w-md bg-victory-bg rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
 
         {/* ── Header ── */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-victory-border flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-victory-border flex-shrink-0">
           <div className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-victory-lime" />
+            <Zap className="w-5 h-5 text-victory-accent" />
             <h2 className="font-heading font-extrabold text-victory-text text-lg">{tx("ui.tipModal.sendTokens", "Send Tokens")}</h2>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-victory-muted font-mono">
               {tx("ui.tipModal.balance", "Balance:")}{" "}
-              <span className="text-victory-lime font-bold">{balance.toLocaleString()}</span>
+              <span className="text-victory-accent font-bold">{balance.toLocaleString()}</span>
             </span>
             <button onClick={onClose} aria-label={tx("ui.tipModal.close", "Close")} className="w-11 h-11 flex items-center justify-center touch-target text-victory-muted hover:text-victory-text">
               <X className="w-5 h-5" />
@@ -140,7 +140,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
               onClick={() => setTab(t)}
               className={`flex-1 touch-target flex items-center justify-center text-sm font-semibold transition-colors ${
                 tab === t
-                  ? "text-victory-lime border-b-2 border-victory-lime"
+                  ? "text-victory-accent border-b-2 border-victory-accent"
                   : "text-victory-muted hover:text-victory-text"
               }`}
             >
@@ -160,7 +160,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
                     onClick={() => toggleCategory(cat.id)}
                     className="w-full touch-target flex items-center justify-between px-1"
                   >
-                    <span className={`text-[11px] font-bold ${cat.color}`}>
+                    <span className={`text-xs font-bold ${cat.color}`}>
                       {cat.label}
                     </span>
                     <span
@@ -181,7 +181,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
                           <button
                             key={item.key}
                             onClick={() => setSelectedKey(item.key)}
-                            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-all text-left ${
+                            className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl border transition text-left ${
                               isSelected
                                 ? `ring-1 ${TIER_RING[item.tier]} ${TIER_BG[item.tier]} border-transparent`
                                 : "border-victory-border/60 hover:border-victory-border hover:bg-victory-card/60"
@@ -204,7 +204,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
                                 {item.label}
                               </p>
                               {item.isCombo && (
-                                <p className="text-[10px] text-victory-muted mt-0.5 font-mono">
+                                <p className="text-xs text-victory-muted mt-1 font-mono">
                                   {tx("ui.tipModal.quickFire", "quick-fire ·")} {item.sequence.length} {tx("ui.tipModal.punches", "punches")}
                                 </p>
                               )}
@@ -213,13 +213,13 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
                             {/* Token count */}
                             <div className="flex items-center gap-1 flex-shrink-0">
                               <span className={`text-xs font-mono font-bold ${
-                                isSelected ? "text-victory-lime" : "text-victory-muted"
+                                isSelected ? "text-victory-accent" : "text-victory-muted"
                               }`}>
                                 {item.tokens}
                               </span>
-                              <span className="text-[10px] text-victory-muted">{tx("ui.tipModal.tkn", "tkn")}</span>
+                              <span className="text-xs text-victory-muted">{tx("ui.tipModal.tkn", "tkn")}</span>
                               {isSelected && (
-                                <ChevronRight className="w-3 h-3 text-victory-lime ml-0.5" />
+                                <ChevronRight className="w-3 h-3 text-victory-accent ml-1" />
                               )}
                             </div>
                           </button>
@@ -232,7 +232,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
             </div>
           ) : (
             /* Custom amount */
-            <div className="p-5 space-y-4">
+            <div className="p-6 space-y-4">
               <div className="flex flex-wrap gap-2">
                 {QUICK_AMOUNTS.map((a) => (
                   <button
@@ -240,7 +240,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
                     onClick={() => setCustom(String(a))}
                     className={`text-xs font-semibold touch-target px-3 flex items-center justify-center rounded-full border transition-colors ${
                       custom === String(a)
-                        ? "bg-victory-lime text-victory-bg border-victory-lime"
+                        ? "bg-victory-accent text-victory-bg border-victory-accent"
                         : "border-victory-border text-victory-muted hover:border-victory-border"
                     }`}
                   >
@@ -268,7 +268,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
         <div className="border-t border-victory-border p-4 space-y-3 flex-shrink-0 bg-victory-bg">
           {/* Selected item summary */}
           {tab === "menu" && selectedItem && (
-            <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl ring-1 ${TIER_RING[selectedItem.tier]} ${TIER_BG[selectedItem.tier]}`}>
+            <div className={`flex items-center gap-3 px-3 py-3 rounded-xl ring-1 ${TIER_RING[selectedItem.tier]} ${TIER_BG[selectedItem.tier]}`}>
               <span className="text-lg flex-shrink-0">
                 {selectedItem.isCombo
                   ? selectedItem.sequence.join("")
@@ -279,12 +279,12 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
                   {selectedItem.label}
                 </p>
                 {selectedItem.isCombo && (
-                  <p className="text-victory-muted text-[10px]">
+                  <p className="text-victory-muted text-xs">
                     {tx("ui.tipModal.fires", "Fires")} {selectedItem.sequence.length} {tx("ui.tipModal.overlays200msApart", "overlays · 200ms apart")}
                   </p>
                 )}
               </div>
-              <span className="text-victory-lime font-mono text-xs font-bold flex-shrink-0">
+              <span className="text-victory-accent font-mono text-xs font-bold flex-shrink-0">
                 {selectedItem.tokens} {tx("ui.tipModal.tkn", "tkn")}
               </span>
             </div>
@@ -303,7 +303,7 @@ export function TipModal({ streamId, balance, onClose, onSuccess, onTopUp }) {
           <button
             onClick={handleSend}
             disabled={!canSend}
-            className="w-full victory-btn-primary py-3.5 text-base font-extrabold flex items-center justify-center gap-2 disabled:opacity-40"
+            className="w-full victory-btn-primary py-3 text-base font-extrabold flex items-center justify-center gap-2 disabled:opacity-40"
           >
             {sending ? (
               <div className="w-5 h-5 border-2 border-victory-bg border-t-transparent rounded-full animate-spin" />

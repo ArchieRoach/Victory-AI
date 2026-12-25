@@ -56,10 +56,10 @@ const TRAINING_TIPS = [
 const NOTIF_META = {
   like:    { icon: Heart,   color: "text-victory-danger",          text: (n) => `${n.actor_name} liked your post` },
   comment: { icon: MessageCircle, color: "text-sky-400",    text: (n) => `${n.actor_name} commented: "${n.text?.slice(0, 60)}${n.text?.length > 60 ? "…" : ""}"` },
-  tip:     { icon: Zap,     color: "text-victory-lime",     text: (n) => `${n.actor_name} tipped you ${n.amount?.toLocaleString()} tokens${n.message ? ` · "${n.message}"` : ""}` },
+  tip:     { icon: Zap,     color: "text-victory-accent",     text: (n) => `${n.actor_name} tipped you ${n.amount?.toLocaleString()} tokens${n.message ? ` · "${n.message}"` : ""}` },
   gift_sub:{ icon: Gift,    color: "text-violet-400",       text: (n) => `${n.actor_name} gifted ${n.count || 1} sub${(n.count || 1) > 1 ? "s" : ""}` },
   streak_cheer: { icon: Flame, color: "text-victory-orange",    text: (n) => `${n.actor_name} cheered your streak` },
-  run_club_invite: { icon: Footprints, color: "text-victory-lime", text: (n) => tx("ui.homePage.runClubInvite", "{{name}} invited you to a run club. Tap to see it.", { name: n.actor_name || tx("ui.homePage.yourCoach", "Your coach") }) },
+  run_club_invite: { icon: Footprints, color: "text-victory-accent", text: (n) => tx("ui.homePage.runClubInvite", "{{name}} invited you to a run club. Tap to see it.", { name: n.actor_name || tx("ui.homePage.yourCoach", "Your coach") }) },
 };
 
 // ── Feed card: Live Stream ────────────────────────────────────────────────────
@@ -87,7 +87,7 @@ function LiveStreamFeedCard({ stream }) {
           {stream.user_avatar ? (
             <img src={stream.user_avatar} alt={name} className="w-16 h-16 rounded-full object-cover border-2 border-white/30 shadow-xl" onError={(e) => { e.target.style.display = "none"; }} />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-2xl font-bold">
+            <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-2xl font-bold">
               {name[0].toUpperCase()}
             </div>
           )}
@@ -96,21 +96,21 @@ function LiveStreamFeedCard({ stream }) {
         {/* Badges */}
         <div className="absolute top-3 left-3 flex items-center gap-2">
           {isLive ? (
-            <span className="flex items-center gap-1.5 bg-victory-danger text-white text-xs font-bold px-2.5 py-1 rounded shadow">
+            <span className="flex items-center gap-2 bg-victory-danger text-white text-xs font-bold px-3 py-1 rounded shadow">
               <span className="w-1.5 h-1.5 bg-white rounded-full" />{tx("ui.homePage.live", "Live")}
             </span>
           ) : (
-            <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded">
+            <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded">
               {tx("ui.homePage.recent", "Recent")}
             </span>
           )}
           {stream.category && (
-            <span className={`text-xs font-semibold px-2 py-0.5 rounded backdrop-blur-sm ${
-              stream.category === "Professional" ? "bg-victory-lime text-black" : "bg-white/20 text-white"
+            <span className={`text-xs font-semibold px-2 py-1 rounded backdrop-blur-sm ${
+              stream.category === "Professional" ? "bg-victory-accent text-black" : "bg-white/20 text-white"
             }`}>{stream.category}</span>
           )}
           {stream.weight_class && (
-            <span className="bg-black/50 backdrop-blur-sm text-white text-xs px-2 py-0.5 rounded">
+            <span className="bg-black/50 backdrop-blur-sm text-white text-xs px-2 py-1 rounded">
               {stream.weight_class}
             </span>
           )}
@@ -130,7 +130,7 @@ function LiveStreamFeedCard({ stream }) {
         {stream.user_avatar ? (
           <img src={stream.user_avatar} alt={name} className="w-9 h-9 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
         ) : (
-          <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-sm font-bold flex-shrink-0">
+          <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-sm font-bold flex-shrink-0">
             {name[0].toUpperCase()}
           </div>
         )}
@@ -138,7 +138,7 @@ function LiveStreamFeedCard({ stream }) {
           <p className="text-victory-text font-semibold text-sm line-clamp-2 break-words">{stream.title || tx("ui.homePage.liveBoxingSession", "Live boxing session")}</p>
           <p className="text-victory-muted text-xs truncate">{name}</p>
         </div>
-        <span className={`flex-shrink-0 text-xs font-bold px-2.5 py-1 rounded ${
+        <span className={`flex-shrink-0 text-xs font-bold px-3 py-1 rounded ${
           isLive ? "bg-victory-card-highlight text-victory-danger border border-victory-danger" : "bg-victory-border text-victory-muted"
         }`}>
           {isLive ? tx("ui.homePage.watchNow", "Watch Now") : tx("ui.homePage.replay", "Replay")}
@@ -208,7 +208,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
             <img src={post.author.avatar_url} alt={authorName} className="w-9 h-9 rounded-full object-cover border border-victory-border flex-shrink-0" onError={(e) => { e.target.style.display = "none"; }} />
           ) : (
             <div className="w-9 h-9 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-              <span className="text-victory-lime font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
+              <span className="text-victory-accent font-bold text-sm">{authorName[0]?.toUpperCase()}</span>
             </div>
           )}
           <div className="min-w-0">
@@ -217,7 +217,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
           </div>
         </button>
         {post.tags?.slice(0, 1).map((tag) => (
-          <span key={tag} className="text-[10px] bg-victory-card-highlight text-victory-lime px-2 py-0.5 rounded-md flex-shrink-0">
+          <span key={tag} className="text-xs bg-victory-card-highlight text-victory-accent px-2 py-1 rounded-md flex-shrink-0">
             #{tag}
           </span>
         ))}
@@ -243,14 +243,14 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
       )}
 
       {/* Actions */}
-      <div className="flex items-center gap-5 px-4 py-3">
+      <div className="flex items-center gap-6 px-4 py-3">
         <button onClick={() => onLike(post.post_id)}
-          className={`flex items-center gap-1.5 touch-target transition-colors ${post.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}>
+          className={`flex items-center gap-2 touch-target transition-colors ${post.liked_by_me ? "text-victory-danger" : "text-victory-muted hover:text-victory-danger"}`}>
           <LikeHeart liked={post.liked_by_me} />
           <RollingNumber value={post.like_count || 0} className="text-sm" />
         </button>
         <button onClick={toggleComments}
-          className="flex items-center gap-1.5 touch-target text-victory-muted hover:text-victory-text transition-colors">
+          className="flex items-center gap-2 touch-target text-victory-muted hover:text-victory-text transition-colors">
           <MessageCircle className="w-5 h-5" />
           <span className="text-sm">{post.comment_count || 0}</span>
           {showComments ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -258,7 +258,7 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
         {post.video_url && (
           <button
             onClick={() => setShareTarget(post)}
-            className={`flex items-center gap-1.5 touch-target transition-colors ${shareCount > 0 ? "text-victory-orange" : "text-victory-muted hover:text-victory-orange"}`}
+            className={`flex items-center gap-2 touch-target transition-colors ${shareCount > 0 ? "text-victory-orange" : "text-victory-muted hover:text-victory-orange"}`}
           >
             {isViral ? <Flame className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
             <span className="text-sm">{shareCount > 0 ? shareCount.toLocaleString() : ""}</span>
@@ -269,26 +269,31 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
       {showComments && (
         <div className="border-t border-victory-border px-4 py-3 space-y-3">
           {loadingCmts ? (
-            <div className="flex justify-center py-2">
-              <div className="w-4 h-4 border-2 border-victory-lime border-t-transparent rounded-full animate-spin" />
+            <div className="space-y-3" aria-busy="true">
+              {[0, 1].map((i) => (
+                <div key={i} className="flex gap-2">
+                  <div className="skeleton-shimmer w-6 h-6 rounded-full flex-shrink-0" />
+                  <div className="skeleton-shimmer h-4 flex-1" />
+                </div>
+              ))}
             </div>
           ) : comments.length === 0 ? (
             <p className="text-victory-muted text-xs text-center">{tx("ui.homePage.noCommentsYet", "No comments yet")}</p>
           ) : comments.map((c) => (
             <div key={c.comment_id} className="flex gap-2">
               <div className="w-6 h-6 rounded-full bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                <span className="text-victory-lime text-[10px] font-bold">
+                <span className="text-victory-accent text-xs font-bold">
                   {(c.author?.display_name || c.author?.name || "?")[0].toUpperCase()}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <span className="text-victory-lime text-xs font-semibold mr-1">{c.author?.display_name || c.author?.name}</span>
+                <span className="text-victory-accent text-xs font-semibold mr-1">{c.author?.display_name || c.author?.name}</span>
                 <span className="text-victory-text text-sm">{c.text}</span>
               </div>
               <button
                 onClick={() => setReportTarget({ type: "comment", id: c.comment_id })}
                 aria-label={tx("ui.homePage.reportComment", "Report comment")}
-                className="w-11 h-11 -my-2.5 flex items-center justify-center touch-target text-victory-muted hover:text-victory-danger flex-shrink-0"
+                className="w-11 h-11 -my-3 flex items-center justify-center touch-target text-victory-muted hover:text-victory-danger flex-shrink-0"
               >
                 <Flag className="w-3 h-3" />
               </button>
@@ -297,10 +302,10 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
           <div className="flex gap-2 pt-1">
             <input value={commentText} onChange={(e) => setCommentText(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && submitComment()}
-              placeholder={tx("ui.homePage.addAComment", "Add a comment…")} className="victory-input flex-1 text-sm py-1.5" maxLength={300} />
+              placeholder={tx("ui.homePage.addAComment", "Add a comment…")} className="victory-input flex-1 text-sm py-2" maxLength={300} />
             <button onClick={submitComment} disabled={submitting || !commentText.trim()}
               aria-label={tx("ui.homePage.postComment", "Post comment")}
-              className="w-11 h-11 rounded-full bg-victory-lime flex items-center justify-center disabled:opacity-40 flex-shrink-0 touch-target">
+              className="w-11 h-11 rounded-full bg-victory-accent flex items-center justify-center disabled:opacity-40 flex-shrink-0 touch-target">
               <Send className="w-4 h-4 text-victory-bg" />
             </button>
           </div>
@@ -314,13 +319,13 @@ function PostFeedCard({ post, onLike, onShareUpdate, currentUserId }) {
 function TipFeedCard({ tip }) {
   return (
     <div className="mx-4 my-2 bg-victory-card-highlight rounded-2xl px-4 py-4 flex items-start gap-3">
-      <div className="w-9 h-9 rounded-xl bg-victory-lime flex items-center justify-center flex-shrink-0 text-victory-bg text-base">
+      <div className="w-9 h-9 rounded-xl bg-victory-accent flex items-center justify-center flex-shrink-0 text-victory-bg text-base">
         🥊
       </div>
       <div className="flex-1 min-w-0">
         <p className="section-label mb-1">{tx("ui.homePage.coachSCorner", "Coach's Corner")}</p>
         <p className="text-victory-text text-sm font-semibold leading-snug">{tip.title}</p>
-        <p className="text-victory-muted text-xs mt-1.5 leading-relaxed">{tip.body}</p>
+        <p className="text-victory-muted text-xs mt-2 leading-relaxed">{tip.body}</p>
       </div>
     </div>
   );
@@ -336,7 +341,7 @@ function NotifItem({ notif }) {
   return (
     <div onClick={open} role={open ? "link" : undefined} tabIndex={open ? 0 : undefined}
       onKeyDown={open ? (e) => { if (e.key === "Enter") open(); } : undefined}
-      className={`flex items-start gap-3 px-4 py-3.5 border-b border-victory-border ${open ? "cursor-pointer" : ""} ${!notif.read ? "bg-victory-card-highlight" : ""}`}>
+      className={`flex items-start gap-3 px-4 py-3 border-b border-victory-border ${open ? "cursor-pointer" : ""} ${!notif.read ? "bg-victory-card-highlight" : ""}`}>
       {/* Actor avatar */}
       {notif.actor_avatar ? (
         <img src={notif.actor_avatar} alt={notif.actor_name}
@@ -352,7 +357,7 @@ function NotifItem({ notif }) {
 
       <div className="flex-1 min-w-0">
         <p className="text-victory-text text-sm leading-snug">{meta.text(notif)}</p>
-        <p className="text-victory-muted text-xs mt-0.5">{timeAgo(notif.created_at)}</p>
+        <p className="text-victory-muted text-xs mt-1">{timeAgo(notif.created_at)}</p>
       </div>
 
       <div className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${
@@ -368,17 +373,17 @@ function NotifItem({ notif }) {
 function FeedEmpty({ onGoLive }) {
   const navigate = useNavigate();
   return (
-    <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-5">
+    <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-6">
       <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center">
-        <Tv className="w-8 h-8 text-victory-lime/50" />
+        <Tv className="w-8 h-8 text-victory-accent/50" />
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <p className="text-victory-text font-bold text-lg">{tx("ui.homePage.yourFeedIsEmpty", "Your feed is empty")}</p>
         <p className="text-victory-muted text-sm">{LIVE_STREAMING ? tx("ui.homePage.followFightersOrBe", "Follow fighters or be the first to go live today.") : tx("ui.homePage.followFighters", "Follow fighters to fill your feed.")}</p>
       </div>
       {LIVE_STREAMING && <div className="flex gap-3">
-        <button onClick={() => navigate("/live")} className="victory-btn-ghost px-5 py-2.5 text-sm">{tx("ui.homePage.browseLive", "Browse Live")}</button>
-        <button onClick={onGoLive} className="victory-btn-primary px-5 py-2.5 text-sm">{tx("ui.homePage.goLive", "Go Live")}</button>
+        <button onClick={() => navigate("/live")} className="victory-btn-ghost px-6 py-3 text-sm">{tx("ui.homePage.browseLive", "Browse Live")}</button>
+        <button onClick={onGoLive} className="victory-btn-primary px-6 py-3 text-sm">{tx("ui.homePage.goLive", "Go Live")}</button>
       </div>}
     </div>
   );
@@ -386,7 +391,7 @@ function FeedEmpty({ onGoLive }) {
 
 function NotifEmpty() {
   return (
-    <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-5">
+    <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-6">
       <div className="w-20 h-20 rounded-full bg-victory-card flex items-center justify-center">
         <Bell className="w-10 h-10 text-victory-muted" />
       </div>
@@ -558,14 +563,6 @@ export default function HomePage() {
             <h1 className="text-xl font-heading font-extrabold text-victory-text leading-tight">{name} 🥊</h1>
           </div>
           <div className="flex items-center gap-3">
-            {/* Trending clips link */}
-            <button
-              onClick={() => navigate("/clips")}
-              className="flex items-center gap-1 touch-target text-victory-orange text-xs font-bold px-2.5 rounded-full bg-victory-card-highlight hover:bg-victory-card-highlight transition-colors"
-            >
-              <Flame className="w-3.5 h-3.5" />
-              {tx("ui.homePage.trending", "Trending")}
-            </button>
             {/* Notification bell */}
             <button
               onClick={() => setTab("notifications")}
@@ -574,7 +571,7 @@ export default function HomePage() {
             >
               <Bell className="w-5 h-5" />
               {unread > 0 && (
-                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-victory-danger text-white text-[9px] font-extrabold rounded-full flex items-center justify-center">
+                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-victory-danger text-white text-xs font-extrabold rounded-full flex items-center justify-center">
                   {unread > 9 ? "9+" : unread}
                 </span>
               )}
@@ -596,7 +593,7 @@ export default function HomePage() {
             onClick={() => setTab("foryou")}
             className={`pb-3 pt-3 pr-6 text-sm font-semibold border-b-2 transition-colors ${
               tab === "foryou"
-                ? "border-victory-lime text-victory-lime"
+                ? "border-victory-accent text-victory-accent"
                 : "border-transparent text-victory-muted hover:text-victory-text"
             }`}
           >
@@ -606,26 +603,11 @@ export default function HomePage() {
             onClick={() => setTab("following")}
             className={`pb-3 pt-3 pr-6 text-sm font-semibold border-b-2 transition-colors ${
               tab === "following"
-                ? "border-victory-lime text-victory-lime"
+                ? "border-victory-accent text-victory-accent"
                 : "border-transparent text-victory-muted hover:text-victory-text"
             }`}
           >
             {tx("ui.homePage.following", "Following")}
-          </button>
-          <button
-            onClick={() => setTab("notifications")}
-            className={`pb-3 pt-3 pr-6 text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 ${
-              tab === "notifications"
-                ? "border-victory-lime text-victory-lime"
-                : "border-transparent text-victory-muted hover:text-victory-text"
-            }`}
-          >
-            {tx("ui.homePage.notifications", "Notifications")}
-            {unread > 0 && (
-              <span className="bg-victory-danger text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-md min-w-[18px] text-center">
-                {unread > 9 ? "9+" : unread}
-              </span>
-            )}
           </button>
         </div>
       </header>
@@ -736,15 +718,15 @@ export default function HomePage() {
               ))}
             </div>
           ) : followingFeed.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-5">
+            <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-6">
               <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center">
-                <Users className="w-8 h-8 text-victory-lime/50" />
+                <Users className="w-8 h-8 text-victory-accent/50" />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <p className="text-victory-text font-bold text-lg">{tx("ui.homePage.noPostsYet", "No posts yet")}</p>
                 <p className="text-victory-muted text-sm">{tx("ui.homePage.followFightersOnDiscover", "Follow fighters on Discover to see their content here.")}</p>
               </div>
-              <button onClick={() => navigate("/discover")} className="victory-btn-primary px-5 py-2.5 text-sm">
+              <button onClick={() => navigate("/discover")} className="victory-btn-primary px-6 py-3 text-sm">
                 {tx("ui.homePage.findFighters", "Find Fighters")}
               </button>
             </div>
@@ -778,7 +760,7 @@ export default function HomePage() {
           {loadingNotif ? (
             <div className="space-y-px mt-1">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="flex items-center gap-3 px-4 py-3.5 border-b border-victory-border">
+                <div key={i} className="flex items-center gap-3 px-4 py-3 border-b border-victory-border">
                   <div className="skeleton-shimmer w-9 h-9 rounded-full flex-shrink-0" />
                   <div className="flex-1 space-y-2">
                     <div className="skeleton-shimmer h-3.5 w-4/5 rounded" />

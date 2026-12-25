@@ -31,14 +31,14 @@ function UsageBanner({ usage, onUpgrade }) {
         </div>
         <div className="h-1 bg-victory-border rounded-full overflow-hidden">
           <div
-            className={`bar-fill h-full rounded-full ${low ? "bg-victory-danger" : "bg-victory-lime"}`}
+            className={`bar-fill h-full rounded-full ${low ? "bg-victory-danger" : "bg-victory-accent"}`}
             style={{ "--pct": pct }}
           />
         </div>
       </div>
       <button
         onClick={onUpgrade}
-        className="text-xs text-victory-lime font-semibold whitespace-nowrap border border-victory-border rounded-lg px-2.5 touch-target flex items-center justify-center hover:bg-victory-card-highlight transition-colors"
+        className="text-xs text-victory-accent font-semibold whitespace-nowrap border border-victory-border rounded-lg px-3 touch-target flex items-center justify-center hover:bg-victory-card-highlight transition-colors"
       >
         {tx("ui.subscriptionGate.goPro", "Go Pro")}
       </button>
@@ -61,7 +61,7 @@ function QuotaExceededScreen({ feature }) {
       </p>
         <p className="text-victory-muted text-xs mb-8 max-w-xs">
           {tx("ui.subscriptionGate.resetsOnThe1st", "Resets on the 1st. Upgrade to Pro for unlimited")}{" "}
-          <span className="text-victory-lime">{feature}</span> {tx("ui.subscriptionGate.withNoMonthlyCap", "with no monthly cap.")}
+          <span className="text-victory-accent">{feature}</span> {tx("ui.subscriptionGate.withNoMonthlyCap", "with no monthly cap.")}
         </p>
         <button
           onClick={() => navigate("/paywall")}
@@ -85,13 +85,13 @@ function NoSubscriptionScreen({ feature }) {
   return (
     <div className="min-h-screen bg-victory-bg flex flex-col items-center justify-center p-6 text-center">
       <div className="w-20 h-20 rounded-full bg-victory-card-highlight flex items-center justify-center mb-6">
-        <Lock className="w-9 h-9 text-victory-lime" />
+        <Lock className="w-9 h-9 text-victory-accent" />
       </div>
       <h2 className="font-heading font-extrabold text-2xl text-victory-text mb-2">
         {tx("ui.subscriptionGate.proFeature", "Pro Feature")}
       </h2>
       <p className="text-victory-muted text-sm mb-6 max-w-xs leading-relaxed">
-        <span className="text-victory-lime font-semibold">{feature}</span> {tx("ui.subscriptionGate.usesAiCreditsFree", "uses AI credits. Free users get 10,000 credits per month — enough for ~5 full training analyses.")}
+        <span className="text-victory-accent font-semibold">{feature}</span> {tx("ui.subscriptionGate.usesAiCreditsFree", "uses AI credits. Free users get 10,000 credits per month — enough for ~5 full training analyses.")}
       </p>
       <div className="bg-victory-card rounded-xl p-4 mb-6 w-full max-w-xs text-left space-y-2">
         <p className="text-victory-muted text-xs font-semibold mb-3">
@@ -99,7 +99,7 @@ function NoSubscriptionScreen({ feature }) {
         </p>
         {FREE_FEATURES.filter((f) => LIVE_STREAMING || f !== "Live streaming").map((f) => (
           <div key={f} className="flex items-center gap-2 text-sm text-victory-text">
-            <span className="w-1.5 h-1.5 rounded-full bg-victory-lime flex-shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-victory-accent flex-shrink-0" />
             {f}
           </div>
         ))}
@@ -139,7 +139,7 @@ export default function SubscriptionGate({ children, feature = "AI coaching" }) 
   if (loading || usageLoading) {
     return (
       <div className="min-h-screen bg-victory-bg flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-victory-lime border-t-transparent rounded-full animate-spin" />
+        <div className="w-12 h-12 border-4 border-victory-accent border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }

@@ -70,7 +70,7 @@ export default function TokenSuccessPage() {
         {status === "checking" && (
           <>
             <div className="w-20 h-20 rounded-full bg-victory-card-highlight border-2 border-victory-border flex items-center justify-center mx-auto">
-              <Loader2 className="w-10 h-10 text-victory-lime animate-spin" />
+              <Loader2 className="w-10 h-10 text-victory-accent animate-spin" />
             </div>
             <div>
               <h1 className="text-victory-text font-black text-2xl">{tx("ui.tokenSuccessPage.confirmingPayment", "Confirming payment…")}</h1>
@@ -81,18 +81,18 @@ export default function TokenSuccessPage() {
 
         {status === "success" && (
           <>
-            <div className="w-20 h-20 rounded-full bg-victory-card-highlight border-2 border-victory-lime flex items-center justify-center mx-auto animate-bounce">
-              <CheckCircle className="w-10 h-10 text-victory-lime" />
+            <div className="w-20 h-20 rounded-full bg-victory-card-highlight border-2 border-victory-accent flex items-center justify-center mx-auto animate-bounce">
+              <CheckCircle className="w-10 h-10 text-victory-accent" />
             </div>
             <div>
               <h1 className="text-victory-text font-black text-2xl">{tx("ui.tokenSuccessPage.paymentConfirmed", "Payment confirmed!")}</h1>
               <p className="text-victory-muted text-sm mt-2">{tx("ui.tokenSuccessPage.yourTokensAreOn", "Your tokens are on the way — your balance will update within a moment.")}</p>
             </div>
-            <div className="bg-victory-card rounded-2xl p-5">
+            <div className="bg-victory-card rounded-2xl p-6">
               <p className="text-victory-muted text-xs mb-1">{confirmedPkg?.label || ""} {tx("ui.tokenSuccessPage.pack", "Pack")}</p>
               <div className="flex items-center justify-center gap-2">
-                <Zap className="w-6 h-6 text-victory-lime" />
-                <span className="text-4xl font-black text-victory-lime font-mono">
+                <Zap className="w-6 h-6 text-victory-accent" />
+                <span className="text-4xl font-black text-victory-accent font-mono">
                   +{typeof confirmedPkg?.tokens === "number" ? confirmedPkg.tokens.toLocaleString() : (confirmedPkg?.tokens ?? "—")}
                 </span>
               </div>
@@ -116,7 +116,7 @@ export default function TokenSuccessPage() {
             <div className="space-y-3">
               <button
                 onClick={() => navigate("/tokens")}
-                className="w-full py-3 rounded-xl bg-victory-lime text-victory-bg font-bold"
+                className="w-full py-3 rounded-xl bg-victory-accent text-victory-bg font-bold"
               >
                 {tx("ui.tokenSuccessPage.tryAgain", "Try again")}
               </button>

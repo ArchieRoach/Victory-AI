@@ -41,7 +41,7 @@ export function RankBoard() {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center px-6" data-testid="learning-mode">
         <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-          <GraduationCap className="w-8 h-8 text-victory-lime/60" />
+          <GraduationCap className="w-8 h-8 text-victory-accent/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.rankBoard.learningModeIsOn", "Learning mode is on")}</p>
         <p className="text-victory-muted text-sm">{tx("ui.rankBoard.whileYouLearnThe", "While you learn the basics, you only race your own numbers. Ranks are there when you want them.")}</p>
@@ -54,19 +54,19 @@ export function RankBoard() {
   const myTop = data?.me && data.me.rank <= 3 && data.size > 3;
   return (
     <div className="space-y-3" data-testid="rank-board">
-      <div className="flex gap-1.5 overflow-x-auto">
+      <div className="flex gap-2 overflow-x-auto">
         {SCOPES.map(([key, label]) => (
           <button key={key} onClick={() => setScope(key)} className={`filter-pill ${scope === key ? "filter-pill-active" : "filter-pill-inactive"}`}>{label}</button>
         ))}
       </div>
       <div className="flex items-center justify-between">
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           {PERIODS.map(([key, label]) => (
             <button key={key} onClick={() => setPeriod(key)}
-              className={`text-[11px] font-heading font-bold px-3 min-h-[36px] rounded-full ${period === key ? "bg-victory-card-highlight text-victory-text" : "text-victory-muted"}`}>{label}</button>
+              className={`text-xs font-heading font-bold px-3 min-h-[36px] rounded-full ${period === key ? "bg-victory-card-highlight text-victory-text" : "text-victory-muted"}`}>{label}</button>
           ))}
         </div>
-        {data?.resets_at && period === "week" && <span className="text-[11px] text-victory-muted">{resetCountdown(data.resets_at)}</span>}
+        {data?.resets_at && period === "week" && <span className="text-xs text-victory-muted">{resetCountdown(data.resets_at)}</span>}
       </div>
 
       {!data ? (
@@ -74,7 +74,7 @@ export function RankBoard() {
       ) : scope === "friends" && data.friend_count === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 text-center px-6">
           <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-            <Users className="w-8 h-8 text-victory-lime/60" />
+            <Users className="w-8 h-8 text-victory-accent/60" />
           </div>
           <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.rankBoard.noRivalsYet", "No rivals yet")}</p>
           <p className="text-victory-muted text-sm">{tx("ui.rankBoard.followFightersOrJoin", "Follow fighters or join a squad, and they'll show up here. Beating people you know hits different.")}</p>
@@ -82,21 +82,21 @@ export function RankBoard() {
         </div>
       ) : (
         <>
-          {headline && <p className="text-[12px] text-victory-teal flex items-center gap-1.5"><Swords className="w-3.5 h-3.5" /> {headline}</p>}
+          {headline && <p className="text-xs text-victory-teal flex items-center gap-2"><Swords className="w-3.5 h-3.5" /> {headline}</p>}
           <ol className="victory-card space-y-1">
             {data.rows.map((r) => (
-              <li key={`${r.rank}-${r.name}-${r.points}`} className={`flex items-center gap-3 px-3 py-2.5 ${r.is_me ? "bg-victory-card-highlight" : ""}`}>
-                <span className={`font-mono font-bold w-8 text-center ${r.is_me ? "text-victory-lime" : "text-victory-muted"}`}>{r.rank}</span>
+              <li key={`${r.rank}-${r.name}-${r.points}`} className={`flex items-center gap-3 px-3 py-3 ${r.is_me ? "bg-victory-card-highlight" : ""}`}>
+                <span className={`font-mono font-bold w-8 text-center ${r.is_me ? "text-victory-accent" : "text-victory-muted"}`}>{r.rank}</span>
                 {r.avatar ? <img src={r.avatar} alt="" className="w-8 h-8 rounded-full object-cover" />
                   : <span className="w-8 h-8 rounded-full bg-victory-card-highlight" aria-hidden="true" />}
                 <span className={`flex-1 truncate text-sm ${r.is_me ? "text-victory-text font-bold" : "text-victory-text"}`}>{r.name}</span>
-                <span className={`font-mono font-bold ${r.is_me ? "text-victory-lime" : "text-victory-text"}`}>{r.points}</span>
+                <span className={`font-mono font-bold ${r.is_me ? "text-victory-accent" : "text-victory-text"}`}>{r.points}</span>
               </li>
             ))}
           </ol>
-          <p className="text-[11px] text-victory-muted">{data.size} {tx("ui.rankBoard.fighter", "fighter")}{data.size === 1 ? "" : "s"} {tx("ui.rankBoard.onThisBoard", "on this board")}{data.level ? ` · ${data.level}` : ""}</p>
+          <p className="text-xs text-victory-muted">{data.size} {tx("ui.rankBoard.fighter", "fighter")}{data.size === 1 ? "" : "s"} {tx("ui.rankBoard.onThisBoard", "on this board")}{data.level ? ` · ${data.level}` : ""}</p>
           {myTop && <BragButton win={{ kind: "rank", rank: data.me.rank, board: scope === "friends" ? "among my friends" : scope === "similar" ? "at my level" : "on Victory AI" }} label={tx("ui.rankBoard.shareYourRank", "Share your rank")} />}
-          <button className="text-[11px] text-victory-muted underline min-h-[44px]" onClick={() => setLearning(true)}>{tx("ui.rankBoard.switchToLearningMode", "Switch to learning mode (hide ranks)")}</button>
+          <button className="text-xs text-victory-muted underline min-h-[44px]" onClick={() => setLearning(true)}>{tx("ui.rankBoard.switchToLearningMode", "Switch to learning mode (hide ranks)")}</button>
         </>
       )}
     </div>
@@ -112,16 +112,16 @@ export function GroupBoard() {
   }, [kind]);
   return (
     <div className="space-y-3" data-testid="group-board">
-      <div className="flex gap-1.5">
+      <div className="flex gap-2">
         {[["squad", "Squads"], ["gym", "Gyms"]].map(([key, label]) => (
           <button key={key} onClick={() => setKind(key)} className={`filter-pill ${kind === key ? "filter-pill-active" : "filter-pill-inactive"}`}>{label}</button>
         ))}
       </div>
-      <p className="text-[11px] text-victory-muted">{tx("ui.rankBoard.everyMemberSPoints", "Every member's points this week, added together.")} {data?.resets_at && resetCountdown(data.resets_at)}</p>
+      <p className="text-xs text-victory-muted">{tx("ui.rankBoard.everyMemberSPoints", "Every member's points this week, added together.")} {data?.resets_at && resetCountdown(data.resets_at)}</p>
       {!data ? <div className="skeleton-shimmer h-40 rounded-lg" /> : !data.rows.length ? (
         <div className="flex flex-col items-center justify-center py-12 text-center px-6">
           <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-            <Users className="w-8 h-8 text-victory-lime/60" />
+            <Users className="w-8 h-8 text-victory-accent/60" />
           </div>
           <p className="text-victory-text font-bold text-lg mb-1">{kind === "squad" ? tx("ui.rankBoard.noSquadYet", "No squad yet") : tx("ui.rankBoard.noGymYet", "No gym yet")}</p>
           <p className="text-victory-muted text-sm">{kind === "squad" ? tx("ui.rankBoard.startASquadAnd", "Start a squad and climb together.") : tx("ui.rankBoard.joinAGymTo", "Join a gym to fight for it on this board.")}</p>
@@ -131,16 +131,16 @@ export function GroupBoard() {
         </div>
       ) : (
         <>
-          {data.gap_up && <p className="text-[12px] text-victory-teal">{data.gap_up} {tx("ui.rankBoard.pointsBetweenYour", "points between your")} {kind} {tx("ui.rankBoard.andTheNextOne", "and the next one up.")}</p>}
+          {data.gap_up && <p className="text-xs text-victory-teal">{data.gap_up} {tx("ui.rankBoard.pointsBetweenYour", "points between your")} {kind} {tx("ui.rankBoard.andTheNextOne", "and the next one up.")}</p>}
           <ol className="victory-card space-y-1">
             {data.rows.map((r) => (
-              <li key={`${r.rank}-${r.name}`} className={`flex items-center gap-3 px-3 py-2.5 ${r.is_me ? "bg-victory-card-highlight" : ""}`}>
-                <span className={`font-mono font-bold w-8 text-center ${r.is_me ? "text-victory-lime" : "text-victory-muted"}`}>{r.rank}</span>
+              <li key={`${r.rank}-${r.name}`} className={`flex items-center gap-3 px-3 py-3 ${r.is_me ? "bg-victory-card-highlight" : ""}`}>
+                <span className={`font-mono font-bold w-8 text-center ${r.is_me ? "text-victory-accent" : "text-victory-muted"}`}>{r.rank}</span>
                 <span className="flex-1 min-w-0">
                   <span className={`block truncate text-sm ${r.is_me ? "font-bold text-victory-text" : "text-victory-text"}`}>{r.name}</span>
-                  <span className="text-[10px] text-victory-muted">{r.members} {tx("ui.rankBoard.member", "member")}{r.members === 1 ? "" : "s"}</span>
+                  <span className="text-xs text-victory-muted">{r.members} {tx("ui.rankBoard.member", "member")}{r.members === 1 ? "" : "s"}</span>
                 </span>
-                <span className={`font-mono font-bold ${r.is_me ? "text-victory-lime" : "text-victory-text"}`}>{r.points}</span>
+                <span className={`font-mono font-bold ${r.is_me ? "text-victory-accent" : "text-victory-text"}`}>{r.points}</span>
               </li>
             ))}
           </ol>

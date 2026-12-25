@@ -25,7 +25,7 @@ export function MerchStrip({ sellerId, items: given = null, title }) {
             <img src={i.image_url} alt={i.title} className="w-full aspect-square object-cover" loading="lazy" />
             <div className="p-2">
               <p className="text-victory-text text-xs font-semibold truncate">{i.title}</p>
-              <p className="font-mono text-victory-lime text-xs font-bold">{gbp(i.price_gbp)}</p>
+              <p className="font-mono text-victory-accent text-xs font-bold">{gbp(i.price_gbp)}</p>
             </div>
           </button>
         ))}

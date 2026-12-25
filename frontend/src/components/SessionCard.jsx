@@ -50,7 +50,7 @@ export const SessionCard = ({ session, onClick }) => {
                 return `${24 + r * Math.cos(angle)},${24 + r * Math.sin(angle)}`;
               })
               .join(" ")}
-            className="fill-victory-lime stroke-victory-lime"
+            className="fill-victory-accent stroke-victory-accent"
             fillOpacity="0.3"
             strokeWidth="1"
           />
@@ -72,13 +72,13 @@ export const SessionCard = ({ session, onClick }) => {
         <div className="text-right">
           {typeof session.overall_score === "number" ? (
             <>
-              <p className="font-mono font-bold text-victory-lime leading-none">{session.overall_score.toFixed(1)}</p>
-              <p className="text-victory-muted text-[10px] font-mono">/10</p>
+              <p className="font-mono font-bold text-victory-accent leading-none">{session.overall_score.toFixed(1)}</p>
+              <p className="text-victory-muted text-xs font-mono">/10</p>
             </>
           ) : (
             <>
               <p className="font-mono font-bold text-victory-muted leading-none">—</p>
-              <p className="text-victory-muted text-[10px]">{tx("ui.sessionCard.logged", "logged")}</p>
+              <p className="text-victory-muted text-xs">{tx("ui.sessionCard.logged", "logged")}</p>
             </>
           )}
         </div>

@@ -40,14 +40,14 @@ function DayDot({ d, run, burst }) {
   const letter = new Date(`${d.date}T12:00:00Z`).toLocaleDateString(i18n.language || undefined, { weekday: "narrow", timeZone: "UTC" });
   return (
     <div className="flex flex-col items-center gap-2">
-      <span className="text-[12px] text-victory-muted">{letter}</span>
+      <span className="text-xs text-victory-muted">{letter}</span>
       <div className="relative w-full h-8 flex items-center justify-center">
         {d.active && (run.left || run.right) && (
           <span className={`absolute inset-y-0 ${run.left ? "" : "rounded-l-full"} ${run.right ? "" : "rounded-r-full"}`}
             style={{ left: run.left ? 0 : "calc(50% - 16px)", right: run.right ? 0 : "calc(50% - 16px)", background: C("orange", 0.22) }} />
         )}
         <span
-          className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-semibold ${burst && d.isToday ? "streak-pop" : ""}`}
+          className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${burst && d.isToday ? "streak-pop" : ""}`}
           style={d.active
             ? (d.isToday ? { background: C("orange"), color: C("bg") }
               : { background: run.left || run.right ? "transparent" : C("orange", 0.22), color: C("orange") })
@@ -113,7 +113,7 @@ export function StreakFlame({ stats: given, showButton = false }) {
           </p>
         )}
         {!lit && streak > 0 && (
-          <p className="text-[12px] text-victory-muted mt-1">{tx("ui.streakFlame.current", "{{count}}-day streak so far. One rest day never breaks it.", { count: streak })}</p>
+          <p className="text-xs text-victory-muted mt-1">{tx("ui.streakFlame.current", "{{count}}-day streak so far. One rest day never breaks it.", { count: streak })}</p>
         )}
       </div>
 

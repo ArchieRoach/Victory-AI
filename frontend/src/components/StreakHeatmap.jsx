@@ -6,7 +6,7 @@ export function StreakHeatmap({ days }) {
   const todayStr = format(new Date(), "yyyy-MM-dd");
 
   return (
-    <div className="flex items-center justify-between gap-1.5">
+    <div className="flex items-center justify-between gap-2">
       {days.map((day) => {
         const isToday = day.date === todayStr;
         return (
@@ -18,7 +18,7 @@ export function StreakHeatmap({ days }) {
                   : "bg-victory-card-highlight"
               } ${isToday ? "ring-2 ring-offset-2 ring-offset-victory-bg ring-victory-orange" : ""}`}
             />
-            <span className="text-[10px] text-victory-muted">
+            <span className="text-xs text-victory-muted">
               {format(new Date(`${day.date}T00:00:00`), "EEEEE")}
             </span>
           </div>

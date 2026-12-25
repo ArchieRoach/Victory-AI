@@ -59,7 +59,7 @@ export default function AdminWaitlistPage() {
         {data?.error === "failed" && <p className="text-victory-muted text-sm">{tx("ui.adminWaitlist.failed", "Couldn't load the list. Try again.")}</p>}
         {data?.entries && (
           <>
-            <p className="text-victory-muted text-xs flex gap-2"><Lock className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+            <p className="text-victory-muted text-xs flex gap-2"><Lock className="w-3.5 h-3.5 flex-shrink-0 mt-1" />
               {tx("ui.adminWaitlist.privacy", "Private: people gave us these details to hear about the launch. Don't share them or add them to other lists. Every look at this page is logged.")}</p>
             {data.sources && (
               <div className="grid grid-cols-2 gap-3" data-testid="admin-waitlist-sources">
@@ -69,9 +69,9 @@ export default function AdminWaitlistPage() {
                     <p className="section-label mb-2">{label}</p>
                     {(data.sources[k] || []).length === 0 && <p className="text-victory-muted text-sm">{tx("ui.adminWaitlist.nobodyYet", "Nobody yet")}</p>}
                     {(data.sources[k] || []).map((r) => (
-                      <div key={r.channel} className="flex justify-between text-sm py-0.5">
+                      <div key={r.channel} className="flex justify-between text-sm py-1">
                         <span className="text-victory-text truncate">{r.channel}</span>
-                        <span className="text-victory-lime font-mono font-bold">{r.count}</span>
+                        <span className="text-victory-accent font-mono font-bold">{r.count}</span>
                       </div>
                     ))}
                   </div>
@@ -98,8 +98,8 @@ export default function AdminWaitlistPage() {
                   </div>
                   <div className="text-right flex-shrink-0">
                     <p className="text-victory-muted text-xs font-mono">{e.joined.slice(0, 10)}</p>
-                    {e.founder && <p className="text-victory-lime text-[11px] font-bold">{tx("ui.adminWaitlist.founder", "Founder spot")}</p>}
-                    {e.unsubscribed && <p className="text-victory-muted text-[11px]">{tx("ui.adminWaitlist.unsubscribed", "Unsubscribed")}</p>}
+                    {e.founder && <p className="text-victory-accent text-xs font-bold">{tx("ui.adminWaitlist.founder", "Founder spot")}</p>}
+                    {e.unsubscribed && <p className="text-victory-muted text-xs">{tx("ui.adminWaitlist.unsubscribed", "Unsubscribed")}</p>}
                   </div>
                 </div>
               ))}

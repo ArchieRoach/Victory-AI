@@ -56,7 +56,7 @@ function Chips({ options, value, onChange, names, testId }) {
       {options.map((o) => (
         <button key={o} type="button" onClick={() => onChange(o)} aria-pressed={value === o}
           className={`flex-shrink-0 px-3 min-h-[40px] rounded-full border text-sm font-semibold active:scale-[0.97] motion-safe:transition-transform ${
-            value === o ? "border-victory-lime bg-victory-card-highlight text-victory-lime" : "border-victory-border text-victory-muted"}`}>
+            value === o ? "border-victory-accent bg-victory-card-highlight text-victory-accent" : "border-victory-border text-victory-muted"}`}>
           {names[o] || o}
         </button>
       ))}
@@ -71,7 +71,7 @@ function Swatches({ value, onChange }) {
         const c = brandPalettes[p];
         return (
           <button key={p} type="button" onClick={() => onChange(p)} aria-pressed={value === p} aria-label={p}
-            className={`w-10 h-10 rounded-full border-2 flex items-center justify-center active:scale-[0.97] motion-safe:transition-transform ${value === p ? "border-victory-lime" : "border-victory-border"}`}
+            className={`w-10 h-10 rounded-full border-2 flex items-center justify-center active:scale-[0.97] motion-safe:transition-transform ${value === p ? "border-victory-accent" : "border-victory-border"}`}
             style={{ background: c.bg }}>
             <span className="w-4 h-4 rounded-full" style={{ background: c.accent }} />
           </button>
@@ -125,7 +125,7 @@ export default function BrandStudioPage() {
     .map((s) => ({ ...s, tagline: logo.tagline })) : []), [logo?.name, logo?.tagline, info?.fighter_style, round]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!info || !logo || !poster) {
-    return <div className="min-h-screen bg-victory-bg flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-victory-lime border-t-transparent animate-spin" /></div>;
+    return <div className="min-h-screen bg-victory-bg flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-victory-accent border-t-transparent animate-spin" /></div>;
   }
 
   const setL = (patch) => setLogo((s) => ({ ...s, ...patch }));
@@ -193,7 +193,7 @@ export default function BrandStudioPage() {
         <div className="flex p-1 rounded-full bg-victory-card mb-4" role="tablist">
           {tabs.map(([k, t]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} data-testid={`brand-tab-${k}`}
-              className={`flex-1 min-h-[40px] rounded-full text-sm font-bold motion-safe:transition-colors ${tab === k ? "bg-victory-lime text-victory-bg" : "text-victory-muted"}`}>{t}</button>
+              className={`flex-1 min-h-[40px] rounded-full text-sm font-bold motion-safe:transition-colors ${tab === k ? "bg-victory-accent text-victory-bg" : "text-victory-muted"}`}>{t}</button>
           ))}
         </div>
 
@@ -212,7 +212,7 @@ export default function BrandStudioPage() {
               <div className="flex items-center justify-between mb-2">
                 <p className="section-label">{tx("ui.brandStudio.ideas", "Your Promoter's ideas")}</p>
                 <button type="button" onClick={() => setRound((r) => r + 1)} data-testid="brand-shuffle"
-                  className="flex items-center gap-1 text-victory-lime text-sm font-bold min-h-[40px] px-2 active:scale-[0.97] motion-safe:transition-transform">
+                  className="flex items-center gap-1 text-victory-accent text-sm font-bold min-h-[40px] px-2 active:scale-[0.97] motion-safe:transition-transform">
                   <Shuffle className="w-4 h-4" /> {tx("ui.brandStudio.more", "More ideas")}
                 </button>
               </div>
@@ -279,7 +279,7 @@ export default function BrandStudioPage() {
             </div>
             <button type="button" onClick={() => setP({ show_logo: !poster.show_logo })} aria-pressed={poster.show_logo}
               className="flex items-center gap-2 text-sm text-victory-text min-h-[40px]">
-              <span className={`w-6 h-6 rounded-md border flex items-center justify-center ${poster.show_logo ? "bg-victory-lime border-victory-lime text-victory-bg" : "border-victory-border"}`}>
+              <span className={`w-6 h-6 rounded-md border flex items-center justify-center ${poster.show_logo ? "bg-victory-accent border-victory-accent text-victory-bg" : "border-victory-border"}`}>
                 {poster.show_logo && <Check className="w-4 h-4" />}
               </span>
               {tx("ui.brandStudio.showLogo", "Put my logo on it")}
@@ -287,7 +287,7 @@ export default function BrandStudioPage() {
             {hasFight ? (
               <button type="button" onClick={() => setP({ ticket_qr: !poster.ticket_qr })} aria-pressed={!!poster.ticket_qr} data-testid="poster-ticket-qr"
                 className="flex items-center gap-2 text-sm text-victory-text min-h-[40px]">
-                <span className={`w-6 h-6 rounded-md border flex items-center justify-center ${poster.ticket_qr ? "bg-victory-lime border-victory-lime text-victory-bg" : "border-victory-border"}`}>
+                <span className={`w-6 h-6 rounded-md border flex items-center justify-center ${poster.ticket_qr ? "bg-victory-accent border-victory-accent text-victory-bg" : "border-victory-border"}`}>
                   {poster.ticket_qr && <Check className="w-4 h-4" />}
                 </span>
                 {tx("ui.brandStudio.ticketQr", "Add a QR code for tickets")}

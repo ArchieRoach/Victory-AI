@@ -44,12 +44,12 @@ export function GoldenGloves() {
       <div className="flex items-center gap-3">
         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 border ${
           g.earned ? "bg-victory-card-highlight border-victory-border" : "bg-victory-card-highlight border-victory-border"}`}>
-          {g.earned ? <Trophy className="w-7 h-7 text-victory-lime" /> : <Lock className="w-6 h-6 text-victory-muted" />}
+          {g.earned ? <Trophy className="w-7 h-7 text-victory-accent" /> : <Lock className="w-6 h-6 text-victory-muted" />}
         </div>
         <div className="min-w-0">
           <p className="section-label">{g.preseason ? tx("ui.goldenGloves.comingAtLaunch", "Coming at launch") : tx("ui.goldenGloves.limitedToThisSeason", "Limited to this season")}</p>
           <p className="text-victory-text font-heading font-extrabold text-lg leading-tight">{g.name}</p>
-          <p className="text-victory-muted text-[11px]">{glovesHeadline(g)}</p>
+          <p className="text-victory-muted text-xs">{glovesHeadline(g)}</p>
         </div>
       </div>
 
@@ -57,9 +57,9 @@ export function GoldenGloves() {
         <>
           <div className="h-2 rounded-full bg-victory-card-highlight overflow-hidden" role="progressbar"
             aria-valuenow={g.pct} aria-valuemin={0} aria-valuemax={100} aria-label={tx("ui.goldenGloves.goldenGlovesProgress", "Golden Gloves progress")}>
-            <div className="bar-fill h-full bg-victory-lime rounded-full" style={{ "--pct": g.pct }} />
+            <div className="bar-fill h-full bg-victory-accent rounded-full" style={{ "--pct": g.pct }} />
           </div>
-          <div className="flex justify-between text-[11px] text-victory-muted">
+          <div className="flex justify-between text-xs text-victory-muted">
             <span><span className="font-mono text-victory-text">{g.verified_hours}</span> / {g.target_hours} {tx("ui.goldenGloves.provenHours", "proven hours")}</span>
             <span><span className="font-mono text-victory-text">{g.minutes_left_today}</span> {tx("ui.goldenGloves.verifiedMinLeftToday", "verified min left today")}</span>
           </div>
@@ -70,10 +70,10 @@ export function GoldenGloves() {
 
       {!g.pledged && g.window.open && (
         <div className="space-y-2">
-          <p className="text-[12px] text-victory-text">{tx("ui.goldenGloves.toEnterMakeThese", "To enter, make these promises. Entries close in")} <span className="font-mono">{g.window.days_to_close}</span> {tx("ui.goldenGloves.day", "day")}{g.window.days_to_close === 1 ? "" : "s"}.</p>
+          <p className="text-xs text-victory-text">{tx("ui.goldenGloves.toEnterMakeThese", "To enter, make these promises. Entries close in")} <span className="font-mono">{g.window.days_to_close}</span> {tx("ui.goldenGloves.day", "day")}{g.window.days_to_close === 1 ? "" : "s"}.</p>
           {g.promises.map((text, i) => (
-            <label key={text} className="flex items-start gap-2 text-[12px] text-victory-text min-h-[44px]">
-              <input type="checkbox" className="mt-1 accent-victory-lime" checked={!!promises[i]}
+            <label key={text} className="flex items-start gap-2 text-xs text-victory-text min-h-[44px]">
+              <input type="checkbox" className="mt-1 accent-victory-accent" checked={!!promises[i]}
                 onChange={(e) => setPromises((p) => p.map((v, j) => (j === i ? e.target.checked : v)))} />
               {text}
             </label>
@@ -83,19 +83,19 @@ export function GoldenGloves() {
       )}
 
       {g.preseason && (
-        <p className="text-[12px] text-victory-muted flex items-center gap-1.5"><Hourglass className="w-3.5 h-3.5" /> {tx("ui.goldenGloves.entriesOpenOnLaunch", "Entries open on launch day. Train with video on before then and you'll start ready.")}</p>
+        <p className="text-xs text-victory-muted flex items-center gap-2"><Hourglass className="w-3.5 h-3.5" /> {tx("ui.goldenGloves.entriesOpenOnLaunch", "Entries open on launch day. Train with video on before then and you'll start ready.")}</p>
       )}
 
       {!g.preseason && !g.pledged && !g.window.open && !g.earned && (
-        <p className="text-[12px] text-victory-muted flex items-center gap-1.5"><Hourglass className="w-3.5 h-3.5" /> {tx("ui.goldenGloves.entriesForTheseGloves", "Entries for these gloves have closed. The next chase opens when the new season starts.")}</p>
+        <p className="text-xs text-victory-muted flex items-center gap-2"><Hourglass className="w-3.5 h-3.5" /> {tx("ui.goldenGloves.entriesForTheseGloves", "Entries for these gloves have closed. The next chase opens when the new season starts.")}</p>
       )}
 
-      <details className="text-[11px] text-victory-muted">
-        <summary className="cursor-pointer min-h-[44px] flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-victory-teal" /> {tx("ui.goldenGloves.whatCountsAsProof", "What counts as proof")}</summary>
-        <ul className="space-y-1 pl-5 list-disc">
+      <details className="text-xs text-victory-muted">
+        <summary className="cursor-pointer min-h-[44px] flex items-center gap-2"><ShieldCheck className="w-3.5 h-3.5 text-victory-teal" /> {tx("ui.goldenGloves.whatCountsAsProof", "What counts as proof")}</summary>
+        <ul className="space-y-1 pl-6 list-disc">
           {g.rules.map((r) => <li key={r}>{r}</li>)}
         </ul>
-        <p className="mt-2 flex items-center gap-1.5"><Video className="w-3.5 h-3.5" /> {tx("ui.goldenGloves.recordYourRoundsOn", "Record your rounds on video so the AI can score them.")}</p>
+        <p className="mt-2 flex items-center gap-2"><Video className="w-3.5 h-3.5" /> {tx("ui.goldenGloves.recordYourRoundsOn", "Record your rounds on video so the AI can score them.")}</p>
       </details>
     </section>
   );

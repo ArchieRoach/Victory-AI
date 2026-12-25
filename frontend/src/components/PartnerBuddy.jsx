@@ -80,9 +80,9 @@ function AskBar({ name, onAsk, disabled }) {
     <form onSubmit={send} className="flex items-center gap-2 rounded-full pl-4 pr-1 py-1 bg-victory-card-highlight" data-testid="buddy-ask">
       <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={400}
         placeholder={tx("ui.partnerBuddy.askPlaceholder", "Ask {{name}} anything", { name })}
-        className="flex-1 min-w-0 bg-transparent text-sm text-victory-text placeholder:text-victory-muted outline-none min-h-[40px]" />
+        className="flex-1 min-w-0 bg-transparent text-sm text-victory-text placeholder:text-victory-muted outline-none min-h-[44px]" />
       <button type="submit" disabled={!draft.trim() || disabled} aria-label={tx("ui.partnerBuddy.send", "Send")}
-        className="w-10 h-10 rounded-full flex items-center justify-center bg-victory-lime text-victory-bg disabled:opacity-40">
+        className="w-11 h-11 rounded-full flex items-center justify-center bg-victory-bg text-victory-accent disabled:opacity-40">
         <ArrowUp className="w-4 h-4" strokeWidth={2.5} />
       </button>
     </form>
@@ -181,20 +181,20 @@ export function PartnerBuddy({ coach = "fight" }) {
       <div className="space-y-2" aria-live="polite" data-testid="buddy-thread">
         {opening.map((b, i) => <CoachSays key={`o${i}`} coach={coach} avatar={avatar} text={b} last={i === opening.length - 1} />)}
         {thread.map((m, i) => m.role === "user" ? (
-          <p key={i} className="ml-auto rounded-2xl rounded-br-md px-3 py-2 text-sm bg-victory-lime text-victory-bg max-w-[85%] w-fit">{m.text}</p>
+          <p key={i} className="ml-auto rounded-2xl rounded-br-md px-3 py-2 text-sm bg-victory-accent text-victory-bg max-w-[85%] w-fit">{m.text}</p>
         ) : (
           <div key={i} className="space-y-2" data-testid="buddy-answer">
             {m.bubbles.map((b, j) => <CoachSays key={j} coach={coach} avatar={avatar} text={b} last={j === m.bubbles.length - 1} />)}
             {m.offer && (
-              <div className="ml-9 rounded-2xl border border-victory-border p-3 space-y-2" data-testid="record-offer">
+              <div className="ml-8 rounded-2xl border border-victory-border p-3 space-y-2" data-testid="record-offer">
                 <p className="text-sm text-victory-text">{offerText(m.offer)}</p>
                 <div className="flex gap-2">
                   <button type="button" onClick={() => settleOffer(i, true)} data-testid="record-offer-add"
-                    className="rounded-full px-4 min-h-[36px] text-xs font-semibold bg-victory-card-highlight text-victory-lime">
+                    className="rounded-full px-4 min-h-[44px] text-xs font-semibold bg-victory-card-highlight text-victory-accent">
                     {tx("ui.partnerBuddy.offerAdd", "Add it")}
                   </button>
                   <button type="button" onClick={() => settleOffer(i, false)} data-testid="record-offer-no"
-                    className="rounded-full px-4 min-h-[36px] text-xs font-semibold border border-victory-border text-victory-muted">
+                    className="rounded-full px-4 min-h-[44px] text-xs font-semibold border border-victory-border text-victory-muted">
                     {tx("ui.partnerBuddy.offerNo", "Not now")}
                   </button>
                 </div>
@@ -203,7 +203,7 @@ export function PartnerBuddy({ coach = "fight" }) {
           </div>
         ))}
         {thinking && (
-          <p className="text-xs text-victory-muted pl-9" data-testid="buddy-thinking">
+          <p className="text-xs text-victory-muted pl-8" data-testid="buddy-thinking">
             {tx("ui.partnerBuddy.typing", "{{name}} is typing…", { name })}
           </p>
         )}
@@ -214,7 +214,7 @@ export function PartnerBuddy({ coach = "fight" }) {
         <div className="flex flex-wrap gap-2">
           {starters.map(([key, english]) => (
             <button key={key} type="button" onClick={() => ask(tx(key, english))}
-              className="rounded-full px-3 min-h-[36px] text-[12px] text-victory-text bg-victory-card-highlight">
+              className="rounded-full px-3 min-h-[44px] text-xs text-victory-text bg-victory-card-highlight">
               {tx(key, english)}
             </button>
           ))}
@@ -223,13 +223,13 @@ export function PartnerBuddy({ coach = "fight" }) {
 
       {lastReply && !thinking && !asked && (
         <div className="flex items-center gap-2">
-          <p className="text-[12px] text-victory-muted mr-auto">{tx("ui.partnerBuddy.didThatHelp", "Did that help?")}</p>
+          <p className="text-xs text-victory-muted mr-auto">{tx("ui.partnerBuddy.didThatHelp", "Did that help?")}</p>
           <button type="button" onClick={() => helped(false)} data-testid="buddy-no"
-            className="rounded-full px-3 min-h-[34px] text-xs font-semibold border border-victory-border text-victory-text">
+            className="rounded-full px-3 min-h-[44px] text-xs font-semibold border border-victory-border text-victory-text">
             {canDigDeeper(thread) ? tx("ui.partnerBuddy.noDeeper", "No, go deeper") : tx("ui.partnerBuddy.no", "No")}
           </button>
           <button type="button" onClick={() => helped(true)} data-testid="buddy-yes"
-            className="rounded-full px-3 min-h-[34px] text-xs font-semibold bg-victory-card-highlight text-victory-lime">
+            className="rounded-full px-3 min-h-[44px] text-xs font-semibold bg-victory-card-highlight text-victory-accent">
             {tx("ui.partnerBuddy.yes", "Yes")}
           </button>
         </div>
@@ -239,10 +239,10 @@ export function PartnerBuddy({ coach = "fight" }) {
           {tx("ui.partnerBuddy.trainNow", "Train now")}
         </button>
       )}
-      {asked === "stillNo" && <p className="text-[12px] text-victory-muted">{tx("ui.partnerBuddy.askAnotherWay", "Fair enough. Try asking me another way.")}</p>}
+      {asked === "stillNo" && <p className="text-xs text-victory-muted">{tx("ui.partnerBuddy.askAnotherWay", "Fair enough. Try asking me another way.")}</p>}
 
       <AskBar name={name} onAsk={ask} disabled={thinking} />
-      <button type="button" onClick={forget} className="text-[11px] text-victory-muted underline underline-offset-2" data-testid="buddy-forget">
+      <button type="button" onClick={forget} className="text-xs text-victory-muted underline underline-offset-2 min-h-[44px] px-2 -mx-2 inline-flex items-center" data-testid="buddy-forget">
         {tx("ui.partnerBuddy.forget", "Forget our chats")}
       </button>
     </section>

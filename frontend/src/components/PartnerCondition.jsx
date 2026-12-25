@@ -12,7 +12,7 @@ import { tx } from "@/i18n/tx";
 // Design: the partner's picture and three stats mirror your real training rhythm. They slide
 //   to the bench, then the couch, when you stop; one session lifts them straight back up.
 const STAT_LABELS = [["conditioning", "Conditioning"], ["sharpness", "Sharpness"], ["consistency", "Consistency"]];
-const ACCENT = { peak: "text-victory-lime", ready: "text-victory-teal", waiting: "text-victory-orange", rusty: "text-victory-orange", new: "text-victory-muted" };
+const ACCENT = { peak: "text-victory-accent", ready: "text-victory-teal", waiting: "text-victory-orange", rusty: "text-victory-orange", new: "text-victory-muted" };
 
 export function PartnerCondition() {
   const navigate = useNavigate();
@@ -32,8 +32,8 @@ export function PartnerCondition() {
       <div className="flex gap-3 p-3">
         <PartnerScene state={c.state} avatar={c.avatar_url} name={c.partner_name} label={c.label} />
         <div className="flex-1 min-w-0">
-          <p className={`text-[11px] font-heading font-bold ${ACCENT[c.state]}`}>{c.label}</p>
-          <p className="text-victory-text text-sm leading-snug mt-0.5">{c.line}</p>
+          <p className={`text-xs font-heading font-bold ${ACCENT[c.state]}`}>{c.label}</p>
+          <p className="text-victory-text text-sm leading-snug mt-1">{c.line}</p>
         </div>
       </div>
 
@@ -46,9 +46,9 @@ export function PartnerCondition() {
                 <span className="font-mono font-bold text-victory-text text-lg flex items-center gap-1">
                   {c.stats[key]}
                   {drop ? <TrendingDown className="w-3.5 h-3.5 text-victory-orange" aria-label={`down ${-drop}`} />
-                    : c.change_7d > 0 ? <TrendingUp className="w-3.5 h-3.5 text-victory-lime" aria-label={tx("ui.partnerCondition.rising", "rising")} /> : null}
+                    : c.change_7d > 0 ? <TrendingUp className="w-3.5 h-3.5 text-victory-accent" aria-label={tx("ui.partnerCondition.rising", "rising")} /> : null}
                 </span>
-                <span className="text-victory-muted text-[10px]">{label}{drop ? ` (${drop})` : ""}</span>
+                <span className="text-victory-muted text-xs">{label}{drop ? ` (${drop})` : ""}</span>
               </div>
             );
           })}
@@ -64,7 +64,7 @@ export function PartnerCondition() {
         </button>
       </div>
       {why && (
-        <p className="px-3 pb-3 text-[11px] text-victory-muted">
+        <p className="px-3 pb-3 text-xs text-victory-muted">
           {c.note} {c.target ?? 3} {tx("ui.partnerCondition.sessionsAWeekThe", "sessions a week (the number you picked) keeps your partner in peak shape. Rest days are fine: your partner only slides after")} {c.waiting_after ?? 4} {tx("ui.partnerCondition.daysWithoutTraining", "days without training.")}
         </p>
       )}
@@ -114,7 +114,7 @@ export function PartnerScene({ state, avatar, name, label }) {
           </g>
         )}
       </svg>
-      {state === "peak" && <div className="absolute inset-0 rounded-2xl ring-[3px] ring-inset ring-victory-lime animate-pulse" />}
+      {state === "peak" && <div className="absolute inset-0 rounded-2xl ring-[3px] ring-inset ring-victory-accent animate-pulse" />}
     </div>
   );
 }

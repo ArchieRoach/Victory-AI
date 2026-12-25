@@ -61,7 +61,7 @@ export function ReviewPromptModal({ onClose }) {
 
         <div className="px-6 pb-8 pt-2 flex flex-col items-center text-center">
           <div className="w-16 h-16 rounded-full bg-victory-card-highlight flex items-center justify-center mb-4">
-            <Trophy className="w-8 h-8 text-victory-lime" />
+            <Trophy className="w-8 h-8 text-victory-accent" />
           </div>
           <p className="text-victory-text font-heading font-extrabold text-lg mb-2">{t("review.title")}</p>
           <p className="text-victory-muted text-sm mb-6">{t("review.body")}</p>

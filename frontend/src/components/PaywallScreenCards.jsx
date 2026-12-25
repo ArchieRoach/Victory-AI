@@ -32,7 +32,7 @@ const Face = ({ src, size = "w-10 h-10" }) => (
 );
 
 const Example = () => (
-  <span className="text-[9px] text-victory-muted">{tx("ui.paywallCards.example", "Example")}</span>
+  <span className="text-xs text-victory-muted">{tx("ui.paywallCards.example", "Example")}</span>
 );
 
 function TeamScreen({ team }) {
@@ -44,12 +44,12 @@ function TeamScreen({ team }) {
   return (
     <div className="space-y-2">
       {rows.map(([role, label, job]) => (
-        <div key={role} className="flex items-center gap-2.5 rounded-2xl bg-victory-bg/60 p-2">
+        <div key={role} className="flex items-center gap-3 rounded-2xl bg-victory-bg/60 p-2">
           <Face src={team[role].avatar} />
           <div className="min-w-0">
             <p className="text-victory-text text-xs font-bold truncate">{team[role].name}</p>
-            <p className="text-victory-lime text-[10px] font-semibold">{label}</p>
-            <p className="text-victory-muted text-[10px] leading-tight line-clamp-2">{job}</p>
+            <p className="text-victory-accent text-xs font-semibold">{label}</p>
+            <p className="text-victory-muted text-xs leading-tight line-clamp-2">{job}</p>
           </div>
         </div>
       ))}
@@ -65,20 +65,20 @@ function ScoreScreen() {
       <Example />
       <svg viewBox="0 0 84 84" className="w-24 h-24 mt-1">
         <circle cx="42" cy="42" r={r} fill="none" strokeWidth="7" className="stroke-victory-border" />
-        <circle cx="42" cy="42" r={r} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-victory-lime"
+        <circle cx="42" cy="42" r={r} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-victory-accent"
           strokeDasharray={`${c * 0.74} ${c}`} transform="rotate(-90 42 42)" />
         <text x="42" y="46" textAnchor="middle" className="fill-victory-text font-heading" fontSize="18" fontWeight="800">7.4</text>
       </svg>
       <p className="text-victory-text text-xs font-bold mt-1">{tx("ui.paywallCards.roundScored", "Round scored")}</p>
-      <div className="grid grid-cols-3 gap-1.5 w-full mt-3">
+      <div className="grid grid-cols-3 gap-2 w-full mt-3">
         {stats.map(([label, v]) => (
           <div key={label} className="rounded-xl bg-victory-bg/60 py-2 text-center">
             <p className="text-victory-text text-sm font-heading font-extrabold">{v}</p>
-            <p className="text-victory-muted text-[9px]">{label}</p>
+            <p className="text-victory-muted text-xs">{label}</p>
           </div>
         ))}
       </div>
-      <p className="text-victory-muted text-[10px] mt-3 text-center leading-snug">
+      <p className="text-victory-muted text-xs mt-3 text-center leading-snug">
         {tx("ui.paywallCards.scoreTip", "Your right hand drops after the cross. Bring it home.")}
       </p>
     </div>
@@ -87,9 +87,9 @@ function ScoreScreen() {
 
 function ChatScreen({ coach }) {
   const Bubble = ({ me, children }) => (
-    <div className={`flex ${me ? "justify-end" : "items-end gap-1.5"}`}>
+    <div className={`flex ${me ? "justify-end" : "items-end gap-2"}`}>
       {!me && <Face src={coach.avatar} size="w-5 h-5" />}
-      <p className={`max-w-[80%] rounded-2xl px-2.5 py-1.5 text-[10px] leading-snug ${me ? "bg-victory-lime text-victory-bg" : "bg-victory-bg/70 text-victory-text"}`}>
+      <p className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-snug ${me ? "bg-victory-accent text-victory-bg" : "bg-victory-bg/70 text-victory-text"}`}>
         {children}
       </p>
     </div>
@@ -111,7 +111,7 @@ function CircuitScreen({ coach }) {
   const r = 30, c = 2 * Math.PI * r;
   return (
     <div className="flex flex-col items-center">
-      <p className="text-victory-muted text-[10px]">{tx("ui.paywallCards.circuitRound", "Station 2 of 6")}</p>
+      <p className="text-victory-muted text-xs">{tx("ui.paywallCards.circuitRound", "Station 2 of 6")}</p>
       <svg viewBox="0 0 76 76" className="w-24 h-24 mt-1">
         <circle cx="38" cy="38" r={r} fill="none" strokeWidth="6" className="stroke-victory-border" />
         <circle cx="38" cy="38" r={r} fill="none" strokeWidth="6" strokeLinecap="round" className="stroke-victory-teal"
@@ -119,10 +119,10 @@ function CircuitScreen({ coach }) {
         <text x="38" y="43" textAnchor="middle" className="fill-victory-text font-heading" fontSize="16" fontWeight="800">0:25</text>
       </svg>
       <p className="text-victory-text text-sm font-heading font-extrabold mt-1">{tx("ui.paywallCards.burpees", "Burpees")}</p>
-      <p className="text-victory-muted text-[10px]">{tx("ui.paywallCards.nextUp", "Next: plank, 30 seconds")}</p>
-      <div className="flex items-center gap-1.5 mt-3 rounded-full bg-victory-bg/60 px-2.5 py-1">
+      <p className="text-victory-muted text-xs">{tx("ui.paywallCards.nextUp", "Next: plank, 30 seconds")}</p>
+      <div className="flex items-center gap-2 mt-3 rounded-full bg-victory-bg/60 px-3 py-1">
         <Face src={coach.avatar} size="w-4 h-4" />
-        <p className="text-[10px] text-victory-text">{tx("ui.paywallCards.circuitCall", "\"Keep going, 25 left!\"")}</p>
+        <p className="text-xs text-victory-text">{tx("ui.paywallCards.circuitCall", "\"Keep going, 25 left!\"")}</p>
       </div>
     </div>
   );
@@ -131,12 +131,12 @@ function CircuitScreen({ coach }) {
 function PosterScreen({ name }) {
   return (
     <div className="rounded-2xl overflow-hidden bg-victory-bg p-3 text-center">
-      <p className="text-victory-lime text-[9px] font-bold">{tx("ui.paywallCards.fightNight", "Fight night")}</p>
+      <p className="text-victory-accent text-xs font-bold">{tx("ui.paywallCards.fightNight", "Fight night")}</p>
       <p className="text-victory-text font-heading font-extrabold text-lg leading-tight mt-2 break-words">{name}</p>
-      <p className="text-victory-muted text-[10px] font-bold my-1">VS</p>
+      <p className="text-victory-muted text-xs font-bold my-1">VS</p>
       <p className="text-victory-text font-heading font-extrabold text-sm">{tx("ui.paywallCards.opponent", "Your next opponent")}</p>
-      <div className="mt-3 rounded-lg bg-victory-bg/70 py-1.5">
-        <p className="text-[10px] text-victory-text">{tx("ui.paywallCards.posterLineTickets", "Poster and tickets link")}</p>
+      <div className="mt-3 rounded-lg bg-victory-bg/70 py-2">
+        <p className="text-xs text-victory-text">{tx("ui.paywallCards.posterLineTickets", "Poster and tickets link")}</p>
       </div>
     </div>
   );
@@ -174,9 +174,9 @@ export function PaywallScreenCards({ user }) {
           </figure>
         ))}
       </div>
-      <div className="flex justify-center gap-1.5 mt-2" aria-hidden="true">
+      <div className="flex justify-center gap-2 mt-2" aria-hidden="true">
         {cards.map((card, i) => (
-          <span key={card.key} className={`h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-victory-lime" : "w-1.5 bg-victory-border"}`} />
+          <span key={card.key} className={`h-1.5 rounded-full transition ${i === active ? "w-5 bg-victory-accent" : "w-1.5 bg-victory-border"}`} />
         ))}
       </div>
     </div>

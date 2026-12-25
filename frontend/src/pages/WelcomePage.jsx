@@ -45,22 +45,22 @@ export default function WelcomePage() {
         {/* Bullet Points */}
         <ul className="text-left space-y-3 mt-8 mb-6">
           <li className="flex items-start gap-3 text-victory-text">
-            <Swords className="w-5 h-5 text-victory-lime flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <Swords className="w-5 h-5 text-victory-accent flex-shrink-0 mt-1" aria-hidden="true" />
             <span>{t("welcome.feature1")}</span>
           </li>
           <li className="flex items-start gap-3 text-victory-text">
-            <Video className="w-5 h-5 text-victory-lime flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <Video className="w-5 h-5 text-victory-accent flex-shrink-0 mt-1" aria-hidden="true" />
             <span>{t("welcome.feature2")}</span>
           </li>
           <li className="flex items-start gap-3 text-victory-text">
-            <Target className="w-5 h-5 text-victory-lime flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <Target className="w-5 h-5 text-victory-accent flex-shrink-0 mt-1" aria-hidden="true" />
             <span>{t("welcome.feature3")}</span>
           </li>
         </ul>
 
         <p className="mt-6 text-victory-muted text-sm">
           {t("welcome.alreadyAccount")}{" "}
-          <button onClick={() => navigate("/login")} className="text-victory-lime hover:underline inline-block p-2 -m-2" data-testid="login-link">
+          <button onClick={() => navigate("/login")} className="text-victory-accent hover:underline inline-block p-2 -m-2" data-testid="login-link">
             {t("common.login")}
           </button>
         </p>

@@ -52,7 +52,7 @@ export default function CoachCheckinPage() {
 
   return (
     <div className="min-h-screen bg-victory-bg pb-nav" data-testid="coach-checkin-page">
-      <main className="max-w-md mx-auto p-6 pt-12 space-y-5">
+      <main className="max-w-md mx-auto p-6 pt-12 space-y-6">
         <p className="text-victory-muted text-sm text-center">{coach.name}</p>
         {bubble(tx("ui.coachCheckin.ask", "What do you feel like you’re struggling with?"), "checkin-ask")}
         {!picked ? (

@@ -19,7 +19,7 @@ export const DimensionSlider = ({
         <h3 className="text-victory-text font-medium">{dimension}</h3>
         <span
           className={`font-mono text-3xl font-semibold transition-colors ${
-            isScored ? "text-victory-lime" : "text-victory-muted"
+            isScored ? "text-victory-accent" : "text-victory-muted"
           }`}
         >
           {isScored ? value : "—"}

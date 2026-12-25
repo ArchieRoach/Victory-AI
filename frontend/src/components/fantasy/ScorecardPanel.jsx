@@ -14,7 +14,7 @@ export function ScorecardPanel({ myStable, me }) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center px-6">
         <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-          <Trophy className="w-8 h-8 text-victory-lime/60" />
+          <Trophy className="w-8 h-8 text-victory-accent/60" />
         </div>
         <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.scorecardPanel.noTeamYet", "No team yet")}</p>
         <p className="text-victory-muted text-sm">{tx("ui.scorecardPanel.goToPickChoose", "Go to Pick, choose 3 boxers, and save your team before the first fight.")}</p>
@@ -24,12 +24,12 @@ export function ScorecardPanel({ myStable, me }) {
 
   return (
     <div className="space-y-3" data-testid="fantasy-scorecard">
-      <div className={`victory-card p-4 flex items-center justify-between transition-colors ${flash ? "border-victory-lime bg-victory-card-highlight" : ""}`}>
+      <div className={`victory-card p-4 flex items-center justify-between transition-colors ${flash ? "border-victory-accent bg-victory-card-highlight" : ""}`}>
         <div>
           <p className="section-label">{tx("ui.scorecardPanel.yourTeam", "Your team")}</p>
           <p className="text-victory-muted text-xs">{myStable.decided} {tx("ui.scorecardPanel.of", "of")} {myStable.fighters.length} {tx("ui.scorecardPanel.fightsFinished", "fights finished")}</p>
         </div>
-        <p className="font-mono font-bold text-3xl text-victory-lime" aria-live="polite">{myStable.total}<span className="text-sm text-victory-muted ml-1">{tx("ui.scorecardPanel.points", "points")}</span></p>
+        <p className="font-mono font-bold text-3xl text-victory-accent" aria-live="polite">{myStable.total}<span className="text-sm text-victory-muted ml-1">{tx("ui.scorecardPanel.points", "points")}</span></p>
       </div>
 
       {myStable.fighters.map(({ fighter_id, fighter, bout, score }) => (
@@ -37,24 +37,24 @@ export function ScorecardPanel({ myStable, me }) {
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-victory-text text-sm font-semibold truncate">{fighter?.name}</p>
-              <p className="text-victory-muted text-[10px]">
+              <p className="text-victory-muted text-xs">
                 {tx("ui.scorecardPanel.fighting", "fighting")} {bout?.fighters.find((f) => f.fighter_id !== fighter_id)?.name} · {formatCoins(fighter?.salary || 0)}
               </p>
             </div>
             <BoutStatus bout={bout} score={score} />
           </div>
           {score && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {score.lines.map((l) => (
                 <span
                   key={l.label}
-                  className={`text-[10px] font-heading font-bold px-2 py-0.5 rounded-md border ${
+                  className={`text-xs font-heading font-bold px-2 py-1 rounded-md border ${
                     l.kind === "bonus"
-                      ? "border-victory-border bg-victory-card-highlight text-victory-lime"
+                      ? "border-victory-border bg-victory-card-highlight text-victory-accent"
                       : score.outcome === "loss" ? "border-victory-border text-victory-muted" : "border-victory-border bg-victory-card-highlight text-victory-teal"
                   }`}
                 >
-                  {l.kind === "bonus" && <Zap className="w-2.5 h-2.5 inline mr-0.5 -mt-0.5" />}
+                  {l.kind === "bonus" && <Zap className="w-2.5 h-2.5 inline mr-1 -mt-1" />}
                   {l.label} <span className="font-mono">+{l.pts}</span>
                 </span>
               ))}
@@ -68,17 +68,17 @@ export function ScorecardPanel({ myStable, me }) {
 
 function BoutStatus({ bout, score }) {
   if (score) {
-    const tone = score.outcome === "win" ? "text-victory-lime" : score.outcome === "loss" ? "text-victory-muted" : "text-victory-teal";
+    const tone = score.outcome === "win" ? "text-victory-accent" : score.outcome === "loss" ? "text-victory-muted" : "text-victory-teal";
     return <p className={`font-mono font-bold text-lg ${tone}`}>+{score.total}</p>;
   }
   if (bout?.status === "live") {
     return (
-      <span className="flex items-center gap-1 text-victory-danger text-[10px] font-heading font-bold">
+      <span className="flex items-center gap-1 text-victory-danger text-xs font-heading font-bold">
         <Radio className="w-3 h-3 animate-pulse" /> {tx("ui.scorecardPanel.fightingNow", "Fighting now")}
       </span>
     );
   }
-  return <span className="flex items-center gap-1 text-victory-muted text-[10px]"><Clock className="w-3 h-3" /> {tx("ui.scorecardPanel.fight", "Fight")} {bout?.order}</span>;
+  return <span className="flex items-center gap-1 text-victory-muted text-xs"><Clock className="w-3 h-3" /> {tx("ui.scorecardPanel.fight", "Fight")} {bout?.order}</span>;
 }
 
 // True for a moment whenever the value goes up.

@@ -89,7 +89,7 @@ export default function LivePlayer({ playbackId, autoPlay = true, className = ""
 
       {loading && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 gap-3">
-          <Wifi className="w-8 h-8 text-victory-lime animate-pulse" />
+          <Wifi className="w-8 h-8 text-victory-accent animate-pulse" />
           <p className="text-victory-muted text-sm">{tx("ui.livePlayer.connectingToStream", "Connecting to stream...")}</p>
         </div>
       )}

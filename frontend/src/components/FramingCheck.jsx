@@ -157,7 +157,7 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
             <span className="text-sm font-semibold">{tx("ui.framingCheck.cameraStarting", "Starting your camera…")}</span>
           </div>
         )}
-        <svg viewBox="0 0 90 160" className={`absolute inset-0 w-full h-full pointer-events-none ${ok ? "text-victory-lime" : "text-white/70"}`} aria-hidden="true">
+        <svg viewBox="0 0 90 160" className={`absolute inset-0 w-full h-full pointer-events-none ${ok ? "text-victory-accent" : "text-white/70"}`} aria-hidden="true">
           <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray={ok ? "0" : "3 2"}>
             <circle cx="45" cy="34" r="9" />
             <path d="M28 52 Q45 46 62 52 L66 92 M28 52 L24 92 M34 56 L36 104 L33 150 M56 56 L54 104 L57 150 M36 104 L54 104" />
@@ -166,11 +166,11 @@ export function FramingCheck({ videoRef, stream, framing: rawFraming, mirror, po
         </svg>
         {count !== null && count > 0 && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-            <span className="font-heading font-extrabold text-victory-lime text-9xl" data-testid="framing-countdown">{count}</span>
+            <span className="font-heading font-extrabold text-victory-accent text-9xl" data-testid="framing-countdown">{count}</span>
           </div>
         )}
         <div className={`absolute top-4 inset-x-4 mx-auto w-fit max-w-[90%] px-4 py-2 rounded-full text-center font-heading font-bold flex items-center gap-2 ${
-          ok ? "bg-victory-lime text-victory-bg" : "bg-black/70 text-white"}`} aria-live="polite" data-testid="framing-status">
+          ok ? "bg-victory-accent text-victory-bg" : "bg-black/70 text-white"}`} aria-live="polite" data-testid="framing-status">
           {ok && <Check className="w-5 h-5" />}
           <span className={framing === "searching" ? "text-sm" : "text-lg"}>{statusLine}</span>
         </div>

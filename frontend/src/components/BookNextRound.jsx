@@ -69,8 +69,8 @@ export function BookNextRound({ focusOptions = [] }) {
     return (
       <div className="space-y-3">
       <section className="victory-card p-4 flex items-center gap-3 border-victory-border bg-victory-card-highlight" data-testid="booking-confirmed">
-        <div className="w-11 h-11 rounded-2xl bg-victory-lime flex items-center justify-center flex-shrink-0">
-          <Check className="w-5 h-5 text-victory-bg" strokeWidth={2.5} />
+        <div className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
+          <Check className="w-5 h-5 text-victory-accent" strokeWidth={2.5} />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-victory-text font-heading font-bold text-sm">{tx("ui.bookNextRound.booked", "Booked:")} {formatBooking(existing.at)}</p>
@@ -89,7 +89,7 @@ export function BookNextRound({ focusOptions = [] }) {
 
   return (
     <section className="victory-card p-4 space-y-3" data-testid="book-next-round">
-      <p className="section-label flex items-center gap-1.5"><CalendarClock className="w-3 h-3" /> {tx("ui.bookNextRound.bookYourNextRound", "Book your next round")}</p>
+      <p className="section-label flex items-center gap-2"><CalendarClock className="w-3 h-3" /> {tx("ui.bookNextRound.bookYourNextRound", "Book your next round")}</p>
 
       <div className="flex flex-wrap gap-2">
         {chips.map((c) => (
@@ -122,7 +122,7 @@ export function BookNextRound({ focusOptions = [] }) {
 
       {focusOptions.length > 0 && (
         <div>
-          <p className="text-victory-muted text-xs mb-1.5">{tx("ui.bookNextRound.workOn", "Work on")}</p>
+          <p className="text-victory-muted text-xs mb-2">{tx("ui.bookNextRound.workOn", "Work on")}</p>
           <div className="flex flex-wrap gap-2">
             {focusOptions.map((f) => (
               <button

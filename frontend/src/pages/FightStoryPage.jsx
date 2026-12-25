@@ -52,25 +52,25 @@ export default function FightStoryPage() {
           <h1 className="text-xl font-heading font-extrabold text-victory-text">{tx("ui.fightStoryPage.yourFightStory", "Your fight story")}</h1>
           <p className="text-victory-muted text-sm">{tx("ui.fightStoryPage.everythingYouVeBuilt", "Everything you've built here. Yours to keep.")}</p>
         </div>
-        <button className="ml-auto text-[12px] text-victory-lime font-semibold flex items-center gap-1 min-h-[44px]" onClick={() => navigate("/wrapped")}>
+        <button className="ml-auto text-xs text-victory-accent font-semibold flex items-center gap-1 min-h-[44px]" onClick={() => navigate("/wrapped")}>
           <Zap className="w-3.5 h-3.5" /> {tx("ui.fightStoryPage.seasonWrapped", "Season Wrapped")}
         </button>
       </header>
 
       {!story ? <div className="max-w-lg mx-auto p-4 space-y-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton-shimmer h-24 rounded-lg" />)}</div> : (
         <main className="max-w-lg mx-auto p-4 space-y-4">
-          <section className="victory-card p-5 text-center">
-            <BookOpen className="w-6 h-6 text-victory-lime mx-auto mb-2" />
+          <section className="victory-card p-6 text-center">
+            <BookOpen className="w-6 h-6 text-victory-accent mx-auto mb-2" />
             <p className="text-victory-text font-heading font-extrabold text-2xl">{story.name}</p>
             {story.style && <p className="text-victory-teal text-sm font-semibold">{story.style}</p>}
-            <p className="text-victory-muted text-[12px] mt-1">{story.since ? tx("ui.fightStoryPage.trainingOnVictoryAi", "Training on Victory AI since {{since}}", { since: story.since }) : tx("ui.fightStoryPage.yourStoryStartsWith", "Your story starts with your first session")}</p>
+            <p className="text-victory-muted text-xs mt-1">{story.since ? tx("ui.fightStoryPage.trainingOnVictoryAi", "Training on Victory AI since {{since}}", { since: story.since }) : tx("ui.fightStoryPage.yourStoryStartsWith", "Your story starts with your first session")}</p>
           </section>
 
           <section className="grid grid-cols-3 gap-2">
             {[["Level", story.level], ["Proven hours", story.mastery.verified_hours], ["Sessions", story.sessions.total],
               ["AI-scored", story.sessions.scored], ["Best streak", `${story.sessions.longest_streak}d`], ["Belts", story.belts.length]].map(([label, value]) => (
               <div key={label} className="stat-pill">
-                <span className="font-mono font-bold text-xl text-victory-lime">{value}</span>
+                <span className="font-mono font-bold text-xl text-victory-accent">{value}</span>
                 <span className="text-victory-muted text-xs mt-1">{label}</span>
               </div>
             ))}
@@ -85,7 +85,7 @@ export default function FightStoryPage() {
               <p className="section-label mb-2">{tx("ui.fightStoryPage.personalBests", "Personal bests")}</p>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
                 {Object.entries(story.personal_bests).map(([k, v]) => (
-                  <li key={k} className="flex justify-between text-[12px]"><span className="text-victory-muted">{k}</span><span className="font-mono text-victory-text">{v}</span></li>
+                  <li key={k} className="flex justify-between text-xs"><span className="text-victory-muted">{k}</span><span className="font-mono text-victory-text">{v}</span></li>
                 ))}
               </ul>
             </section>
@@ -94,19 +94,19 @@ export default function FightStoryPage() {
           {(story.gloves.length > 0 || story.crowns.length > 0 || story.belts.length > 0) && (
             <section className="victory-card p-4">
               <p className="section-label mb-2">{tx("ui.fightStoryPage.honours", "Honours")}</p>
-              <p className="text-[12px] text-victory-text">{[...story.gloves.map((g) => g.name), ...story.crowns.map((c) => `${c.name} (${c.week_id})`), ...story.belts.map((b) => b.name)].join(" · ")}</p>
+              <p className="text-xs text-victory-text">{[...story.gloves.map((g) => g.name), ...story.crowns.map((c) => `${c.name} (${c.week_id})`), ...story.belts.map((b) => b.name)].join(" · ")}</p>
             </section>
           )}
 
           <section className="victory-card p-4 space-y-2 print:hidden">
             <p className="section-label">{tx("ui.fightStoryPage.boxingBeforeVictoryAi", "Boxing before Victory AI")}</p>
-            <p className="text-[11px] text-victory-muted">{tx("ui.fightStoryPage.shownOnYourFight", "Shown on your Fight Story as self-reported. It never counts as proven hours or levels.")}</p>
+            <p className="text-xs text-victory-muted">{tx("ui.fightStoryPage.shownOnYourFight", "Shown on your Fight Story as self-reported. It never counts as proven hours or levels.")}</p>
             <form onSubmit={saveHistory} className="grid grid-cols-2 gap-2">
-              <label className="text-[11px] text-victory-muted">{tx("ui.fightStoryPage.yearsBoxing", "Years boxing")}
+              <label className="text-xs text-victory-muted">{tx("ui.fightStoryPage.yearsBoxing", "Years boxing")}
                 <input type="number" min={0} max={60} className="victory-input mt-1" value={form.years_boxing}
                   onChange={(e) => setForm({ ...form, years_boxing: e.target.value })} />
               </label>
-              <label className="text-[11px] text-victory-muted">{tx("ui.fightStoryPage.sessionsAWeek", "Sessions a week")}
+              <label className="text-xs text-victory-muted">{tx("ui.fightStoryPage.sessionsAWeek", "Sessions a week")}
                 <input type="number" min={0} max={21} className="victory-input mt-1" value={form.sessions_per_week}
                   onChange={(e) => setForm({ ...form, sessions_per_week: e.target.value })} />
               </label>
@@ -114,14 +114,14 @@ export default function FightStoryPage() {
             </form>
           </section>
           {story.prior_experience?.years_boxing > 0 && (
-            <p className="text-[12px] text-victory-muted">{tx("ui.fightStoryPage.boxingFor", "Boxing for")} {story.prior_experience.years_boxing} {tx("ui.fightStoryPage.yearsBeforeJoiningAbout", "years before joining, about")} {story.prior_experience.sessions_per_week} {tx("ui.fightStoryPage.sessionsAWeekSelf", "sessions a week (self-reported).")}</p>
+            <p className="text-xs text-victory-muted">{tx("ui.fightStoryPage.boxingFor", "Boxing for")} {story.prior_experience.years_boxing} {tx("ui.fightStoryPage.yearsBeforeJoiningAbout", "years before joining, about")} {story.prior_experience.sessions_per_week} {tx("ui.fightStoryPage.sessionsAWeekSelf", "sessions a week (self-reported).")}</p>
           )}
 
           <div className="grid grid-cols-2 gap-2 print:hidden">
             <button className="victory-btn-ghost flex items-center justify-center gap-2" onClick={() => window.print()}><Printer className="w-4 h-4" /> {tx("ui.fightStoryPage.printOrPdf", "Print or PDF")}</button>
             <button className="victory-btn-ghost flex items-center justify-center gap-2" onClick={download}><Download className="w-4 h-4" /> {tx("ui.fightStoryPage.download", "Download")}</button>
           </div>
-          <p className="text-[11px] text-victory-muted print:hidden">{tx("ui.fightStoryPage.wantEverythingIncludingEvery", "Want everything, including every post and message? Use \"Download my data\" on your Profile.")}</p>
+          <p className="text-xs text-victory-muted print:hidden">{tx("ui.fightStoryPage.wantEverythingIncludingEvery", "Want everything, including every post and message? Use \"Download my data\" on your Profile.")}</p>
         </main>
       )}
     </div>

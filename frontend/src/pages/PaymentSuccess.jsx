@@ -75,7 +75,7 @@ export default function PaymentSuccess() {
       <div className="text-center max-w-md">
         {status === "checking" && (
           <>
-            <Loader2 className="w-16 h-16 text-victory-lime animate-spin mx-auto mb-4" />
+            <Loader2 className="w-16 h-16 text-victory-accent animate-spin mx-auto mb-4" />
             <h1 className="text-2xl font-heading font-bold text-victory-text mb-2">
               {t("payment.processing")}
             </h1>
@@ -85,7 +85,7 @@ export default function PaymentSuccess() {
 
         {status === "success" && (
           <>
-            <CheckCircle className="w-16 h-16 text-victory-lime mx-auto mb-4" />
+            <CheckCircle className="w-16 h-16 text-victory-accent mx-auto mb-4" />
             <h1 className="text-2xl font-heading font-bold text-victory-text mb-2">
               {t("payment.successTitle")}
             </h1>

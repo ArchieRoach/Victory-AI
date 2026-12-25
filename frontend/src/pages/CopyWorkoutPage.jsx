@@ -49,17 +49,17 @@ export default function CopyWorkoutPage() {
         )}
 
         {w && (
-          <div className="victory-card p-6 space-y-5">
+          <div className="victory-card p-6 space-y-6">
             {f.picture ? (
-              <img src={f.picture} alt="" className="w-28 h-28 rounded-full object-cover mx-auto border-2 border-victory-lime" />
+              <img src={f.picture} alt="" className="w-28 h-28 rounded-full object-cover mx-auto border-2 border-victory-accent" />
             ) : (
-              <div className="w-28 h-28 rounded-full bg-victory-card-highlight mx-auto flex items-center justify-center font-heading font-extrabold text-4xl text-victory-lime">{name?.charAt(0)}</div>
+              <div className="w-28 h-28 rounded-full bg-victory-card-highlight mx-auto flex items-center justify-center font-heading font-extrabold text-4xl text-victory-accent">{name?.charAt(0)}</div>
             )}
             <div className="space-y-1">
               <h1 className="font-heading font-extrabold text-2xl text-victory-text text-balance">{name}</h1>
               {f.alias && f.alias !== name && <p className="text-victory-muted text-sm">“{f.alias}”</p>}
-              <p className="text-victory-muted text-sm flex items-center justify-center gap-1.5">
-                <BadgeCheck className="w-4 h-4 text-victory-lime" />
+              <p className="text-victory-muted text-sm flex items-center justify-center gap-2">
+                <BadgeCheck className="w-4 h-4 text-victory-accent" />
                 {[f.division, f.record].filter(Boolean).join(" · ") || tx("ui.copyWorkout.verified", "Verified pro")}
               </p>
               {f.titles?.[0] && <p className="text-victory-text text-sm">{f.titles[0]}</p>}

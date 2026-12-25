@@ -12,7 +12,7 @@ export function StrugglePicker({ options, onPick, disabled = false }) {
   const pick = (id) => { haptic("selection"); onPick(id); };
   const row = (id, small = false) => (
     <button key={id} type="button" disabled={disabled} onClick={() => pick(id)} data-testid={`struggle-${id}`}
-      className={`w-full ${small ? "p-3" : "p-4"} rounded-lg border border-dashed bg-victory-card border-victory-border text-left touch-target transition-all hover:border-victory-lime active:scale-[0.98] disabled:opacity-50`}>
+      className={`w-full ${small ? "p-3" : "p-4"} rounded-lg border border-dashed bg-victory-card border-victory-border text-left touch-target transition hover:border-victory-accent active:scale-[0.98] disabled:opacity-50`}>
       <span className={`text-victory-text ${small ? "text-sm" : "font-medium"}`}>{struggleLabel(id)}</span>
     </button>
   );

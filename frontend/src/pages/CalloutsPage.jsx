@@ -13,8 +13,8 @@ function StatusLine({ c, mine }) {
   if (c.status === "beaten") {
     return (
       <p className="text-xs flex items-center gap-1 text-victory-muted">
-        <Crown className="w-3.5 h-3.5 text-victory-lime" />
-        {c.beaten_by_name} {tx("ui.calloutsPage.beatItWith", "beat it with")} <span className="font-mono text-victory-lime">{c.beaten_score}</span>
+        <Crown className="w-3.5 h-3.5 text-victory-accent" />
+        {c.beaten_by_name} {tx("ui.calloutsPage.beatItWith", "beat it with")} <span className="font-mono text-victory-accent">{c.beaten_score}</span>
       </p>
     );
   }
@@ -73,7 +73,7 @@ export default function CalloutsPage() {
         {empty && (
           <div className="flex flex-col items-center justify-center py-16 text-center px-6">
             <div className="w-16 h-16 rounded-2xl bg-victory-card-highlight flex items-center justify-center mb-4">
-              <Megaphone className="w-8 h-8 text-victory-lime/60" />
+              <Megaphone className="w-8 h-8 text-victory-accent/60" />
             </div>
             <p className="text-victory-text font-bold text-lg mb-1">{tx("ui.calloutsPage.noCalloutsYet", "No callouts yet")}</p>
             <p className="text-victory-muted text-sm">{tx("ui.calloutsPage.hitANewPersonal", "Hit a new personal best and you can call out your squad to beat it.")}</p>
@@ -89,7 +89,7 @@ export default function CalloutsPage() {
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-victory-text text-sm">
                     <span className="font-semibold">{c.challenger_name}</span> {tx("ui.calloutsPage.daresYouToBeat", "dares you to beat")}{" "}
-                    <span className="font-heading font-bold">{c.dimension} <span className="font-mono text-victory-lime">{c.score}</span></span>
+                    <span className="font-heading font-bold">{c.dimension} <span className="font-mono text-victory-accent">{c.score}</span></span>
                   </p>
                 </div>
                 <StatusLine c={c} />
@@ -100,7 +100,7 @@ export default function CalloutsPage() {
                     ) : (
                       <button onClick={() => accept(c)} className="victory-btn-ghost min-h-[44px] text-sm">{tx("ui.calloutsPage.accept", "Accept")}</button>
                     )}
-                    <button onClick={() => train(c)} className="victory-btn-secondary min-h-[44px] text-sm flex items-center justify-center gap-1.5">
+                    <button onClick={() => train(c)} className="victory-btn-secondary min-h-[44px] text-sm flex items-center justify-center gap-2">
                       <Swords className="w-4 h-4" /> {tx("ui.calloutsPage.trainIt", "Train it")}
                     </button>
                   </div>
@@ -116,11 +116,11 @@ export default function CalloutsPage() {
             {data.sent.map((c) => (
               <div key={c.callout_id} className="victory-card p-4 space-y-1">
                 <p className="text-victory-text text-sm font-heading font-bold">
-                  {c.dimension} <span className="font-mono text-victory-lime">{c.score}</span>
+                  {c.dimension} <span className="font-mono text-victory-accent">{c.score}</span>
                 </p>
                 <StatusLine c={c} mine />
                 {c.status === "beaten" && (
-                  <button onClick={() => train(c)} className="text-victory-lime text-xs font-heading font-bold touch-target">{tx("ui.calloutsPage.winItBack", "Win it back →")}</button>
+                  <button onClick={() => train(c)} className="text-victory-accent text-xs font-heading font-bold touch-target">{tx("ui.calloutsPage.winItBack", "Win it back →")}</button>
                 )}
               </div>
             ))}

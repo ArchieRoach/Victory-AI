@@ -66,7 +66,7 @@ function RoomList() {
     }
   };
   return (
-    <main className="max-w-md mx-auto p-4 pt-6 space-y-5">
+    <main className="max-w-md mx-auto p-4 pt-6 space-y-6">
       <Header title={tx("ui.filmRoom.title", "Film Room")} sub={tx("ui.filmRoom.sub", "Everyone’s sparring clips, in one place.")} onBack={() => navigate(-1)} />
       <button type="button" onClick={open} disabled={busy} className="victory-btn-primary flex items-center justify-center gap-2" data-testid="filmroom-open">
         <Plus className="w-5 h-5" aria-hidden="true" /> {tx("ui.filmRoom.open", "Open a Film Room")}
@@ -76,7 +76,7 @@ function RoomList() {
         <div className="flex gap-2">
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={8} autoCapitalize="characters"
             placeholder="ABC123" className="victory-input flex-1 min-w-0 font-mono text-center text-lg" data-testid="filmroom-code" />
-          <button type="submit" disabled={busy || code.trim().length < 6} className="victory-btn-secondary !w-auto px-5 disabled:opacity-40" data-testid="filmroom-join">
+          <button type="submit" disabled={busy || code.trim().length < 6} className="victory-btn-secondary !w-auto px-6 disabled:opacity-40" data-testid="filmroom-join">
             {tx("ui.filmRoom.join", "Join")}
           </button>
         </div>
@@ -88,7 +88,7 @@ function RoomList() {
             <li key={r.room_id}>
               <button type="button" onClick={() => navigate(`/film-room/${r.room_id}`)} className="victory-card w-full p-4 flex items-center gap-3 text-left">
                 <span className="w-11 h-11 rounded-2xl bg-victory-card-highlight flex items-center justify-center flex-shrink-0">
-                  <Film className="w-5 h-5 text-victory-lime" aria-hidden="true" />
+                  <Film className="w-5 h-5 text-victory-accent" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-victory-text font-heading font-bold truncate">{r.title}</span>
@@ -130,16 +130,16 @@ function Clip({ c, roomId, onChange, onReload }) {
         <span className="min-w-0 flex-1 text-xs text-victory-muted truncate">
           {tx("ui.filmRoom.filmedBy", "Filmed by {{name}}", { name: c.mine ? tx("ui.filmRoom.you", "you") : c.by_name })}
         </span>
-        <button type="button" onClick={save} disabled={saving} className="min-h-[40px] px-3 rounded-full border border-victory-border text-victory-text text-xs flex items-center gap-1" data-testid="filmroom-save">
+        <button type="button" onClick={save} disabled={saving} className="min-h-[44px] px-3 rounded-full border border-victory-border text-victory-text text-xs flex items-center gap-1" data-testid="filmroom-save">
           <Download className="w-4 h-4" aria-hidden="true" /> {saving ? "…" : tx("ui.filmRoom.save", "Save")}
         </button>
         <button type="button" onClick={remove} aria-label={c.can_remove ? tx("ui.filmRoom.remove", "Remove") : tx("ui.filmRoom.takeOut", "I’m in this, remove it")}
-          className="w-10 min-h-[40px] rounded-full border border-victory-border text-victory-muted flex items-center justify-center">
+          className="w-11 min-h-[44px] rounded-full border border-victory-border text-victory-muted flex items-center justify-center">
           <Trash2 className="w-4 h-4" />
         </button>
         {!c.mine && (
           <button type="button" onClick={() => setReporting(true)} aria-label={tx("ui.filmRoom.report", "Report")} data-testid="filmroom-report"
-            className="w-10 min-h-[40px] rounded-full border border-victory-border text-victory-muted flex items-center justify-center">
+            className="w-11 min-h-[44px] rounded-full border border-victory-border text-victory-muted flex items-center justify-center">
             <Flag className="w-4 h-4" />
           </button>
         )}
@@ -202,7 +202,7 @@ function Room({ roomId }) {
     );
   }
   return (
-    <main className="max-w-md mx-auto p-4 pt-6 space-y-5" data-testid="filmroom-room">
+    <main className="max-w-md mx-auto p-4 pt-6 space-y-6" data-testid="filmroom-room">
       <Header title={room.title} onBack={() => navigate("/film-room")}
         sub={room.member_count === 1
           ? tx("ui.filmRoom.onePerson", "Just you so far: {{names}}", { names: room.members.join(", ") })
@@ -212,7 +212,7 @@ function Room({ roomId }) {
           {qr && <img src={qr} alt="" className="w-28 h-28 rounded-lg bg-white p-1 flex-shrink-0" />}
           <div className="min-w-0">
             <p className="text-victory-muted text-xs">{tx("ui.filmRoom.scanOrType", "Scan, or type this code")}</p>
-            <p className="font-mono text-3xl font-bold text-victory-lime" data-testid="filmroom-code-value">{room.code}</p>
+            <p className="font-mono text-3xl font-bold text-victory-accent" data-testid="filmroom-code-value">{room.code}</p>
           </div>
         </section>
       )}

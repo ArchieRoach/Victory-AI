@@ -55,7 +55,7 @@ export function ReportModal({ contentType, contentId, onClose }) {
         </div>
 
         {done ? (
-          <div className="flex flex-col items-center justify-center py-10 px-6 gap-2 text-center">
+          <div className="flex flex-col items-center justify-center py-12 px-6 gap-2 text-center">
             <p className="text-victory-text font-bold">{tx("ui.reportModal.thanksWeLlReview", "Thanks — we'll review this.")}</p>
             <p className="text-victory-muted text-sm">{tx("ui.reportModal.reportsHelpKeepVictory", "Reports help keep Victory AI safe for everyone.")}</p>
             <button onClick={() => close()} className="victory-btn-primary mt-4 px-8">{tx("ui.reportModal.close", "Close")}</button>
@@ -68,7 +68,7 @@ export function ReportModal({ contentType, contentId, onClose }) {
                 onClick={() => setReason(r.value)}
                 className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors ${
                   reason === r.value
-                    ? "bg-victory-card-highlight border-victory-lime text-victory-lime"
+                    ? "bg-victory-card-highlight border-victory-accent text-victory-accent"
                     : "bg-victory-card border-victory-border text-victory-text"
                 }`}
               >

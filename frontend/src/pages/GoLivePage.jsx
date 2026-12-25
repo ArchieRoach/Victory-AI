@@ -297,18 +297,18 @@ export default function GoLivePage() {
 
           {/* Overlays */}
           <div className="absolute top-safe-top top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-            <span className="flex items-center gap-1.5">
-              <span className="flex items-center gap-1.5 bg-victory-danger text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+            <span className="flex items-center gap-2">
+              <span className="flex items-center gap-2 bg-victory-danger text-white text-xs font-bold px-3 py-2 rounded-full shadow">
                 <Radio className="w-3 h-3" />
                 {tx("ui.goLivePage.live", "LIVE")}
               </span>
               {streamInfo?.audience === "squad" && (
-                <span className="flex items-center gap-1 bg-victory-bg/80 backdrop-blur-sm border border-victory-border text-victory-teal text-xs font-bold px-3 py-1.5 rounded-full">
+                <span className="flex items-center gap-1 bg-victory-bg/80 backdrop-blur-sm border border-victory-border text-victory-teal text-xs font-bold px-3 py-2 rounded-full">
                   <Lock className="w-3 h-3" /> {tx("ui.goLivePage.squadOnly", "SQUAD ONLY")}
                 </span>
               )}
             </span>
-            <span className="flex items-center gap-1.5 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full">
+            <span className="flex items-center gap-2 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-2 rounded-full">
               <Users className="w-3 h-3" />
               {/* The streamer's own real-time signal: it rolls on change so it never updates
                   silently (change blindness), without popping on every poll. */}
@@ -317,7 +317,7 @@ export default function GoLivePage() {
           </div>
           {highlightCount > 0 && (
             <div className="absolute top-16 right-4 pointer-events-none">
-              <span className="flex items-center gap-1.5 bg-victory-bg/80 backdrop-blur-sm border border-victory-border text-victory-lime text-xs font-bold px-3 py-1.5 rounded-full">
+              <span className="flex items-center gap-2 bg-victory-bg/80 backdrop-blur-sm border border-victory-border text-victory-accent text-xs font-bold px-3 py-2 rounded-full">
                 <Scissors className="w-3 h-3" />
                 <RollingNumber value={highlightCount} />
                 {highlightCount === 1 ? tx("ui.goLivePage.highlight", "highlight") : tx("ui.goLivePage.highlights", "highlights")}
@@ -327,7 +327,7 @@ export default function GoLivePage() {
         </div>
 
         {/* Controls bar */}
-        <div className="bg-black/90 px-6 py-5 flex flex-col gap-3">
+        <div className="bg-black/90 px-6 py-6 flex flex-col gap-3">
           <p className="text-white/80 text-sm text-center font-medium">
             {streamInfo?.title || tx("ui.goLivePage.youReLive", "You're Live")}
           </p>
@@ -350,12 +350,12 @@ export default function GoLivePage() {
     <div className="min-h-screen bg-victory-bg pb-nav flex flex-col">
       <div className="flex-1 flex flex-col items-center justify-center px-6">
         {phase === "starting" ? (
-          <div className="flex flex-col items-center gap-5">
-            <div className="w-16 h-16 border-4 border-victory-lime border-t-transparent rounded-full animate-spin" />
+          <div className="flex flex-col items-center gap-6">
+            <div className="w-16 h-16 border-4 border-victory-accent border-t-transparent rounded-full animate-spin" />
             <p className="text-victory-muted text-base">{tx("ui.goLivePage.settingUpYourStream", "Setting up your stream…")}</p>
           </div>
         ) : phase === "error" ? (
-          <div className="flex flex-col items-center gap-5 text-center max-w-xs">
+          <div className="flex flex-col items-center gap-6 text-center max-w-xs">
             <div className="w-16 h-16 rounded-full bg-victory-danger/20 flex items-center justify-center">
               {errorMsg.toLowerCase().includes("camera") ? (
                 <VideoOff className="w-7 h-7 text-victory-danger" />
@@ -366,24 +366,24 @@ export default function GoLivePage() {
             <p className="text-victory-muted text-sm leading-relaxed">{errorMsg}</p>
             <button
               onClick={() => { setPhase("idle"); setErrorMsg(""); }}
-              className="victory-btn-primary px-10"
+              className="victory-btn-primary px-12"
             >
               {tx("ui.goLivePage.tryAgain", "Try Again")}
             </button>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-10 w-full max-w-xs">
+          <div className="flex flex-col items-center gap-12 w-full max-w-xs">
             {/* Avatar */}
             <div className="flex flex-col items-center gap-3">
               {user?.avatar_url ? (
                 <img
                   src={user.avatar_url}
                   alt={user?.name}
-                  className="w-20 h-20 rounded-full object-cover border-2 border-victory-lime"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-victory-accent"
                   onError={(e) => { e.target.style.display = "none"; }}
                 />
               ) : (
-                <div className="w-20 h-20 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-lime text-3xl font-bold">
+                <div className="w-20 h-20 rounded-full bg-victory-card-highlight flex items-center justify-center text-victory-accent text-3xl font-bold">
                   {(user?.name || "F")[0].toUpperCase()}
                 </div>
               )}
@@ -418,7 +418,7 @@ export default function GoLivePage() {
                       }}
                       className={`min-h-[48px] rounded-xl border flex items-center justify-center gap-2 font-heading font-bold text-sm transition-colors ${needsSquad ? "opacity-40" : ""} ${
                         active
-                          ? "bg-victory-card-highlight border-victory-lime text-victory-lime"
+                          ? "bg-victory-card-highlight border-victory-accent text-victory-accent"
                           : "bg-victory-card border-victory-border text-victory-muted"
                       }`}
                     >
@@ -435,9 +435,9 @@ export default function GoLivePage() {
                   onClick={() => setNotifySquad((v) => !v)}
                   className="w-full min-h-[48px] victory-card px-3 flex items-center gap-3 text-left"
                 >
-                  <BellRing className={`w-4 h-4 flex-shrink-0 ${notifySquad ? "text-victory-lime" : "text-victory-muted"}`} />
+                  <BellRing className={`w-4 h-4 flex-shrink-0 ${notifySquad ? "text-victory-accent" : "text-victory-muted"}`} />
                   <span className="flex-1 text-victory-text text-sm">{tx("ui.goLivePage.pingMySquadWhen", "Ping my squad when I go live")}</span>
-                  <span className={`w-10 h-6 rounded-full p-0.5 transition-colors ${notifySquad ? "bg-victory-lime" : "bg-victory-border"}`}>
+                  <span className={`w-10 h-6 rounded-full p-1 transition-colors ${notifySquad ? "bg-victory-accent" : "bg-victory-border"}`}>
                     <span className={`block w-5 h-5 rounded-full bg-victory-bg transition-transform ${notifySquad ? "translate-x-4" : ""}`} />
                   </span>
                 </button>
@@ -451,7 +451,7 @@ export default function GoLivePage() {
             {/* Big Go Live button */}
             <button
               onClick={handleGoLive}
-              className="w-full flex items-center justify-center gap-3 bg-victory-danger hover:bg-victory-danger/90 text-white font-bold text-xl rounded-2xl py-5 transition-colors active:scale-[0.97] transition-transform"
+              className="w-full flex items-center justify-center gap-3 bg-victory-danger hover:bg-victory-danger/90 text-white font-bold text-xl rounded-2xl py-6 transition-colors active:scale-[0.97] transition-transform"
             >
               <Radio className="w-6 h-6" />
               {tx("ui.goLivePage.goLive", "Go Live")}

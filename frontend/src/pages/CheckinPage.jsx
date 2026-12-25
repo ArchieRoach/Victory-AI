@@ -44,7 +44,7 @@ export default function CheckinPage() {
         )}
         {res?.checked_in && (
           <div className="victory-card p-6 space-y-3 border-victory-border bg-victory-card-highlight">
-            <CheckCircle2 className="w-12 h-12 mx-auto text-victory-lime" />
+            <CheckCircle2 className="w-12 h-12 mx-auto text-victory-accent" />
             <p className="text-victory-text font-heading font-extrabold text-xl">{res.gym}</p>
             <p className="text-victory-text text-sm">{res.line}</p>
             <button className="victory-btn-primary" onClick={() => navigate("/train")}>{tx("ui.checkinPage.startTraining", "Start training")}</button>

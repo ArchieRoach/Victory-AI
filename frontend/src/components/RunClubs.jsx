@@ -119,7 +119,7 @@ function NewRunClubSheet({ gymId, onClose, onCreated }) {
           <span className="victory-label">{tx("ui.runClubs.meetingPoint", "Where to meet")}</span>
           <input className="victory-input" required minLength={2} maxLength={120} value={form.meeting_point} onChange={set("meeting_point")}
             placeholder={tx("ui.runClubs.meetingPlaceholder", "e.g. Outside the gym's front door")} data-testid="run-club-meet" />
-          <span className="text-[11px] text-victory-muted">{tx("ui.runClubs.meetingPrivate", "Only people in the run club, or invited to it, see this.")}</span>
+          <span className="text-xs text-victory-muted">{tx("ui.runClubs.meetingPrivate", "Only people in the run club, or invited to it, see this.")}</span>
         </label>
         <label className="block">
           <span className="victory-label">{tx("ui.runClubs.notes", "Notes (optional)")}</span>
@@ -175,10 +175,10 @@ export function InviteSheet({ club, gymMembers, onClose, onSent }) {
             {options.map((m) => (
               <li key={m.user_id}>
                 <label className="flex items-center gap-3 min-h-[44px] cursor-pointer">
-                  <input type="checkbox" className="w-5 h-5 accent-current text-victory-lime" disabled={invited.has(m.user_id)}
+                  <input type="checkbox" className="w-5 h-5 accent-current text-victory-accent" disabled={invited.has(m.user_id)}
                     checked={picked.has(m.user_id) || invited.has(m.user_id)} onChange={() => flip(m.user_id)} />
                   <span className="flex-1 text-sm text-victory-text truncate">{m.display_name || m.name}</span>
-                  {invited.has(m.user_id) && <span className="text-[11px] text-victory-muted">{tx("ui.runClubs.invited", "Invited")}</span>}
+                  {invited.has(m.user_id) && <span className="text-xs text-victory-muted">{tx("ui.runClubs.invited", "Invited")}</span>}
                 </label>
               </li>
             ))}
@@ -192,7 +192,7 @@ export function InviteSheet({ club, gymMembers, onClose, onSent }) {
         <button type="button" onClick={copy} className="victory-btn-secondary w-full min-h-[44px] flex items-center justify-center gap-2">
           <Copy className="w-4 h-4" /> {tx("ui.runClubs.copyLink", "Copy invite link")}
         </button>
-        <p className="text-[11px] text-victory-muted">{tx("ui.runClubs.linkNote", "Anyone with the link can join in the app. Under-18s can only join run clubs at their own gym.")}</p>
+        <p className="text-xs text-victory-muted">{tx("ui.runClubs.linkNote", "Anyone with the link can join in the app. Under-18s can only join run clubs at their own gym.")}</p>
       </div>
       )}
     </BottomSheet>
@@ -205,11 +205,11 @@ export function RunClubCard({ club, onChange }) {
       <Link to={`/run-clubs/${club.club_id}`} className="block space-y-1">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-heading font-bold text-victory-text">{club.name}</h3>
-          <span className="text-[11px] text-victory-muted flex items-center gap-1 shrink-0"><Users className="w-3.5 h-3.5" /> {club.member_count}</span>
+          <span className="text-xs text-victory-muted flex items-center gap-1 shrink-0"><Users className="w-3.5 h-3.5" /> {club.member_count}</span>
         </div>
-        <p className="text-sm text-victory-text flex items-center gap-1.5"><CalendarDays className="w-4 h-4 text-victory-lime" /> {scheduleLine(club)}</p>
-        {club.meeting_point && <p className="text-sm text-victory-muted flex items-center gap-1.5"><MapPin className="w-4 h-4" /> {club.meeting_point}</p>}
-        <p className="text-[12px] text-victory-muted">{nextRunLine(club)}</p>
+        <p className="text-sm text-victory-text flex items-center gap-2"><CalendarDays className="w-4 h-4 text-victory-accent" /> {scheduleLine(club)}</p>
+        {club.meeting_point && <p className="text-sm text-victory-muted flex items-center gap-2"><MapPin className="w-4 h-4" /> {club.meeting_point}</p>}
+        <p className="text-xs text-victory-muted">{nextRunLine(club)}</p>
       </Link>
       {club.is_member && <GoingButton club={club} onChange={onChange} />}
       {!club.is_member && club.invite_id && <InviteRow club={club} onAnswered={(fresh) => onChange(fresh || { ...club, invite_id: null })} />}
@@ -233,9 +233,9 @@ export function RunClubs({ gymId, gymMembers }) {
   return (
     <section className="space-y-3" data-testid="run-clubs">
       <div className="flex items-center justify-between">
-        <p className="section-label flex items-center gap-1.5"><Footprints className="w-3.5 h-3.5" /> {tx("ui.runClubs.runClubs", "Run clubs")}</p>
+        <p className="section-label flex items-center gap-2"><Footprints className="w-3.5 h-3.5" /> {tx("ui.runClubs.runClubs", "Run clubs")}</p>
         {state.can_create && (
-          <button type="button" onClick={() => setCreating(true)} className="text-xs text-victory-lime flex items-center gap-1 min-h-[44px] px-2" data-testid="new-run-club-btn">
+          <button type="button" onClick={() => setCreating(true)} className="text-xs text-victory-accent flex items-center gap-1 min-h-[44px] px-2" data-testid="new-run-club-btn">
             <Plus className="w-4 h-4" /> {tx("ui.runClubs.new", "New")}
           </button>
         )}

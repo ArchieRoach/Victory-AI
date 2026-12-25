@@ -87,10 +87,10 @@ export function ShareSheet({ post, onClose, onShared }) {
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-victory-border">
           <div className="flex items-center gap-2">
-            <Share2 className="w-4 h-4 text-victory-lime" />
+            <Share2 className="w-4 h-4 text-victory-accent" />
             <p className="text-victory-text font-bold text-sm">{tx("ui.shareSheet.shareClip", "Share Clip")}</p>
             {isViral && (
-              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-orange text-[10px] font-bold px-2 py-0.5 rounded-md border border-victory-border">
+              <span className="flex items-center gap-1 bg-victory-card-highlight text-victory-orange text-xs font-bold px-2 py-1 rounded-md border border-victory-border">
                 <Flame className="w-3 h-3" /> {tx("ui.shareSheet.viral", "VIRAL")}
               </span>
             )}
@@ -112,7 +112,7 @@ export function ShareSheet({ post, onClose, onShared }) {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-victory-muted text-xs truncate">{post.caption || tx("ui.shareSheet.clip", "Clip")}</p>
-            <p className="text-victory-muted text-[10px] truncate">{tx("ui.shareSheet.by", "by")} {post.author?.display_name || post.author?.name || tx("ui.shareSheet.fighter", "Fighter")}</p>
+            <p className="text-victory-muted text-xs truncate">{tx("ui.shareSheet.by", "by")} {post.author?.display_name || post.author?.name || tx("ui.shareSheet.fighter", "Fighter")}</p>
           </div>
         </div>
 
@@ -122,7 +122,7 @@ export function ShareSheet({ post, onClose, onShared }) {
             <button
               onClick={handleVideoShare}
               disabled={sharing || !videoFile}
-              className="w-full flex items-center gap-3 bg-victory-lime text-victory-bg font-bold py-3.5 px-4 rounded-xl disabled:opacity-50 transition-opacity"
+              className="w-full flex items-center gap-3 bg-victory-accent text-victory-bg font-bold py-3 px-4 rounded-xl disabled:opacity-50 transition-opacity"
             >
               <Film className="w-5 h-5 flex-shrink-0" />
               <span className="flex-1 text-left">{videoFile ? tx("ui.shareSheet.shareVideoToTiktok", "Share video to TikTok, Reels…") : tx("ui.shareSheet.preparingVideo", "Preparing video…")}</span>
@@ -133,8 +133,8 @@ export function ShareSheet({ post, onClose, onShared }) {
           <button
             onClick={handleNativeShare}
             disabled={sharing}
-            className={`w-full flex items-center gap-3 font-bold py-3.5 px-4 rounded-xl disabled:opacity-50 transition-opacity ${
-              post.share_video_url ? "bg-victory-card text-victory-text" : "bg-victory-lime text-victory-bg"
+            className={`w-full flex items-center gap-3 font-bold py-3 px-4 rounded-xl disabled:opacity-50 transition-opacity ${
+              post.share_video_url ? "bg-victory-card text-victory-text" : "bg-victory-accent text-victory-bg"
             }`}
           >
             <Share2 className="w-5 h-5 flex-shrink-0" />
@@ -144,11 +144,11 @@ export function ShareSheet({ post, onClose, onShared }) {
           {/* Copy link */}
           <button
             onClick={handleCopyLink}
-            className="w-full flex items-center gap-3 bg-victory-card text-victory-text font-semibold py-3.5 px-4 rounded-xl hover:border-victory-border transition-colors"
+            className="w-full flex items-center gap-3 bg-victory-card text-victory-text font-semibold py-3 px-4 rounded-xl hover:border-victory-border transition-colors"
           >
             <Link className="w-5 h-5 flex-shrink-0 text-victory-muted" />
             <span className="flex-1 text-left">{copied ? tx("ui.shareSheet.copied", "Copied!") : tx("ui.shareSheet.copyLink", "Copy link")}</span>
-            {copied && <span className="text-victory-lime text-xs font-bold">✓</span>}
+            {copied && <span className="text-victory-accent text-xs font-bold">✓</span>}
           </button>
         </div>
       </div>
